@@ -1,0 +1,1375 @@
+{
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 84
+  },
+  "maxPerThousand": 1,
+  "units": [
+    {
+      "id": "unit-pirazzos-lost-legion",
+      "name": "Pirazzo's Lost Legion",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "pikemen"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "bretonnia",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [
+        "unit-tichi-huichis-raiders"
+      ],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "infantry"
+        },
+        {
+          "rule": "anyOf",
+          "category": "monster",
+          "armies": [
+            "tomb-kings"
+          ],
+          "additional": true
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+    },
+    {
+      "id": "unit-alcatani-fellowship",
+      "name": "Alcatani Fellowship",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "pikemen"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "bretonnia",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "infantry"
+        },
+        {
+          "rule": "anyOf",
+          "category": "monster",
+          "armies": [
+            "tomb-kings"
+          ],
+          "additional": true
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+    },
+    {
+      "id": "unit-riccos-republican-guard",
+      "name": "Ricco's Republican Guard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "pikemen"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "bretonnia",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "infantry"
+        },
+        {
+          "rule": "anyOf",
+          "category": "monster",
+          "armies": [
+            "tomb-kings"
+          ],
+          "additional": true
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+    },
+    {
+      "id": "unit-leopolds-leopard-company",
+      "name": "Leopold's Leopard Company",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "pikemen"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "bretonnia",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "infantry"
+        },
+        {
+          "rule": "anyOf",
+          "category": "monster",
+          "armies": [
+            "tomb-kings"
+          ],
+          "additional": true
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+    },
+    {
+      "id": "unit-marksmen-of-miragliano",
+      "name": "Marksmen of Miragliano",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "bretonnia",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "shootingInfantry"
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited shooting infantry unit; if there is none, hiring restricts nothing."
+    },
+    {
+      "id": "unit-braganzas-besiegers",
+      "name": "Braganza's Besiegers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "bretonnia",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "infantry"
+        },
+        {
+          "rule": "anyOf",
+          "category": "monster",
+          "armies": [
+            "tomb-kings"
+          ],
+          "additional": true
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+    },
+    {
+      "id": "unit-lumpin-croops-cocks",
+      "name": "Lumpin Croop's Cocks",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "dense-terrain"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "bretonnia",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "shootingInfantry"
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited shooting infantry unit; if there is none, hiring restricts nothing."
+    },
+    {
+      "id": "unit-vesperos-vendetta",
+      "name": "Vespero's Vendetta",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "throwing-weapons"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "bretonnia",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [],
+      "countsAsText": "Hiring restricts no other units."
+    },
+    {
+      "id": "unit-the-cursed-company",
+      "name": "The Cursed Company",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "undead"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "wood-elves"
+      ],
+      "incompatibleWith": [
+        "char-the-witch-hunters"
+      ],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "infantry"
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing."
+    },
+    {
+      "id": "unit-mengils-manflyers",
+      "name": "Mengil's Manflyers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "repeating-crossbows"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "empire",
+        "goblins",
+        "kislev",
+        "lizardmen",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts"
+      ],
+      "incompatibleWith": [
+        "char-asarnil-the-dragonlord",
+        "char-gotrek-and-felix",
+        "unit-long-drongs-slayer-pirates"
+      ],
+      "incompatibleArmyUnits": [
+        {
+          "army": "dogs-of-war",
+          "unit": "unit-dwarfs"
+        }
+      ],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "infantry"
+        },
+        {
+          "rule": "anyOf",
+          "category": "monster",
+          "armies": [
+            "tomb-kings"
+          ],
+          "additional": true
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+    },
+    {
+      "id": "unit-anakondas-amazons",
+      "name": "Anakonda's Amazons",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "throwing-weapons"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "bretonnia",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [],
+      "countsAsText": "Hiring restricts no other units."
+    },
+    {
+      "id": "unit-bearmen-of-urslo",
+      "name": "Bearmen of Urslo",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 1,
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "kislev",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "infantry"
+        },
+        {
+          "rule": "anyOf",
+          "category": "monster",
+          "armies": [
+            "tomb-kings"
+          ],
+          "additional": true
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+    },
+    {
+      "id": "unit-rugluds-armoured-orcs",
+      "name": "Ruglud's Armoured Orcs",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "alliedWith": [
+        "beastmen",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dogs-of-war",
+        "goblins",
+        "kislev",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts"
+      ],
+      "incompatibleWith": [
+        "char-gotrek-and-felix",
+        "unit-long-drongs-slayer-pirates"
+      ],
+      "incompatibleArmyUnits": [
+        {
+          "army": "dogs-of-war",
+          "unit": "unit-dwarfs"
+        }
+      ],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "infantry"
+        },
+        {
+          "rule": "anyOf",
+          "category": "monster",
+          "armies": [
+            "tomb-kings"
+          ],
+          "additional": true
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+    },
+    {
+      "id": "unit-long-drongs-slayer-pirates",
+      "name": "Long Drong's Slayer Pirates",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 120,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "pistols"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "cathay",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "kislev",
+        "lizardmen",
+        "ogre-kingdoms",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters"
+      ],
+      "incompatibleWith": [
+        "char-asarnil-the-dragonlord",
+        "unit-mengils-manflyers",
+        "unit-oglah-khans-wolfboyz",
+        "unit-rugluds-armoured-orcs"
+      ],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "infantry"
+        },
+        {
+          "rule": "anyOf",
+          "category": "monster",
+          "armies": [
+            "tomb-kings"
+          ],
+          "additional": true
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+    },
+    {
+      "id": "unit-golgfags-mercenary-ogres",
+      "name": "Golgfag's Mercenary Ogres",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 115,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "ogres"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "kislev",
+        "lizardmen",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "infantry"
+        },
+        {
+          "rule": "anyOf",
+          "category": "monster",
+          "armies": [
+            "tomb-kings"
+          ],
+          "additional": true
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+    },
+    {
+      "id": "unit-volands-venators",
+      "name": "Voland's Venators",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 120,
+      "min": null,
+      "max": 1,
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "bretonnia",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "cavalryOrChariot"
+        },
+        {
+          "rule": "unit",
+          "unit": "unit-chariots",
+          "armies": [
+            "high-elves"
+          ]
+        },
+        {
+          "rule": "unit",
+          "unit": "unit-rangers",
+          "armies": [
+            "dwarfs"
+          ]
+        },
+        {
+          "rule": "unit",
+          "unit": "unit-gutter-runners",
+          "armies": [
+            "skaven"
+          ]
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Dwarfs army it counts as a Rangers unit, in a Skaven army as a Gutter Runners unit."
+    },
+    {
+      "id": "unit-al-muktars-desert-dogs",
+      "name": "Al Muktar's Desert Dogs",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "light-cavalry"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "beastmen",
+        "bretonnia",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "dwarfs",
+        "goblins",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "nippon",
+        "norse",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "vampire-counts",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "cavalryOrChariot"
+        },
+        {
+          "rule": "unit",
+          "unit": "unit-chariots",
+          "armies": [
+            "high-elves"
+          ]
+        },
+        {
+          "rule": "unit",
+          "unit": "unit-rangers",
+          "armies": [
+            "dwarfs"
+          ]
+        },
+        {
+          "rule": "unit",
+          "unit": "unit-gutter-runners",
+          "armies": [
+            "skaven"
+          ]
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Dwarfs army it counts as a Rangers unit, in a Skaven army as a Gutter Runners unit."
+    },
+    {
+      "id": "unit-oglah-khans-wolfboyz",
+      "name": "Oglah Khan's Wolfboyz",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "light-cavalry"
+      ],
+      "alliedWith": [
+        "beastmen",
+        "cathay",
+        "chaos",
+        "chaos-dwarfs",
+        "daemons",
+        "dark-elves",
+        "dogs-of-war",
+        "goblins",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "vampire-counts"
+      ],
+      "incompatibleWith": [
+        "char-gotrek-and-felix",
+        "unit-long-drongs-slayer-pirates"
+      ],
+      "incompatibleArmyUnits": [
+        {
+          "army": "dogs-of-war",
+          "unit": "unit-dwarfs"
+        }
+      ],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "cavalryOrChariot"
+        },
+        {
+          "rule": "unit",
+          "unit": "unit-chariots",
+          "armies": [
+            "high-elves"
+          ]
+        },
+        {
+          "rule": "unit",
+          "unit": "unit-gutter-runners",
+          "armies": [
+            "skaven"
+          ]
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Skaven army it counts as a Gutter Runners unit."
+    },
+    {
+      "id": "unit-tichi-huichis-raiders",
+      "name": "Tichi-Huichi's Raiders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "light-cavalry"
+      ],
+      "alliedWith": [
+        "albion",
+        "araby",
+        "cathay",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "ogre-kingdoms",
+        "tomb-kings",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [
+        "unit-pirazzos-lost-legion"
+      ],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "cavalryOrChariot"
+        },
+        {
+          "rule": "unit",
+          "unit": "unit-chariots",
+          "armies": [
+            "high-elves"
+          ]
+        },
+        {
+          "rule": "unit",
+          "unit": "unit-rangers",
+          "armies": [
+            "dwarfs"
+          ]
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Dwarfs army it counts as a Rangers unit."
+    },
+    {
+      "id": "unit-birdmen-of-catrazza",
+      "name": "Birdmen of Catrazza",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 95,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "birdmen"
+      ],
+      "alliedWith": [
+        "araby",
+        "bretonnia",
+        "dogs-of-war",
+        "high-elves",
+        "nippon",
+        "norse"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "anyOf",
+          "category": "flyingOfThree"
+        }
+      ],
+      "countsAsText": "Takes the place of one limited flying unit of three stands in the army (player's choice); if there is none, hiring restricts nothing."
+    },
+    {
+      "id": "unit-bronzinos-galloper-guns",
+      "name": "Bronzino's Galloper Guns",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/2 + bounce",
+      "hits": 2,
+      "armour": null,
+      "command": null,
+      "unitSize": "2",
+      "points": 95,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "galloper-guns"
+      ],
+      "alliedWith": [
+        "bretonnia",
+        "cathay",
+        "chaos-dwarfs",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "goblins",
+        "kislev",
+        "ogre-kingdoms",
+        "orcs",
+        "skaven",
+        "tomb-kings",
+        "witch-hunters"
+      ],
+      "incompatibleWith": [],
+      "countsAs": [
+        {
+          "rule": "highestLimited",
+          "category": "artillery"
+        }
+      ],
+      "countsAsText": "Takes the place of the army's highest-point-value artillery unit."
+    },
+    {
+      "id": "char-asarnil-the-dragonlord",
+      "name": "Asarnil The Dragonlord",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+4",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 190,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "dragons"
+      ],
+      "alliedWith": [
+        "araby",
+        "dogs-of-war",
+        "empire",
+        "high-elves",
+        "wood-elves"
+      ],
+      "incompatibleWith": [
+        "char-gotrek-and-felix",
+        "unit-long-drongs-slayer-pirates",
+        "unit-mengils-manflyers"
+      ],
+      "incompatibleArmyUnits": [
+        {
+          "army": "dogs-of-war",
+          "unit": "unit-dwarfs"
+        }
+      ],
+      "countsAs": [
+        {
+          "rule": "anyOf",
+          "category": "hero"
+        },
+        {
+          "rule": "highestLimited",
+          "category": "monstrousMountTerror"
+        }
+      ],
+      "countsAsText": "Takes the place of one Hero of any type and of the army's highest-point-value limited Monstrous Mount that causes terror."
+    },
+    {
+      "id": "char-gotrek-and-felix",
+      "name": "Gotrek and Felix",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 100,
+      "min": null,
+      "max": 1,
+      "alliedWith": [
+        "albion",
+        "araby",
+        "bretonnia",
+        "cathay",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "kislev",
+        "witch-hunters"
+      ],
+      "incompatibleWith": [
+        "char-asarnil-the-dragonlord",
+        "unit-mengils-manflyers",
+        "unit-oglah-khans-wolfboyz",
+        "unit-rugluds-armoured-orcs"
+      ],
+      "countsAs": [
+        {
+          "rule": "anyOf",
+          "category": "hero"
+        }
+      ],
+      "countsAsText": "Takes the place of one Hero of any type."
+    },
+    {
+      "id": "char-the-witch-hunters",
+      "name": "The Witch Hunters",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "alliedWith": [
+        "albion",
+        "araby",
+        "bretonnia",
+        "dogs-of-war",
+        "dwarfs",
+        "empire",
+        "high-elves",
+        "kislev",
+        "lizardmen",
+        "witch-hunters",
+        "wood-elves"
+      ],
+      "incompatibleWith": [
+        "unit-the-cursed-company"
+      ],
+      "countsAs": [
+        {
+          "rule": "anyOf",
+          "category": "hero"
+        }
+      ],
+      "countsAsText": "Takes the place of one Hero of any type."
+    }
+  ],
+  "rules": [
+    {
+      "id": "for-hire",
+      "title": "For hire",
+      "summary": "An army may hire at most one Regiment of Renown per full 1000 points, chosen as the Allies Table allows. Each hired unit uses up a slot of the unit type named in its hiring entry.",
+      "page": 84
+    },
+    {
+      "id": "led-by-the-hero",
+      "title": "Led by the Hero",
+      "summary": "Regiments (artillery and heroes included) cost 10 points more than the matching standard units; the extra points are already in the listed cost. One stand also gets +1 Attack in total (not per stand), which is not in the profile. Hired units and heroes cannot carry magic items.",
+      "page": 84
+    },
+    {
+      "id": "independent-and-exclusive",
+      "title": "Independent and Exclusive",
+      "summary": "Regiments ignore the racial rules of the army they join, good and bad. They are ordered and brigaded without penalties, but a blunder is rolled separately for them when they are brigaded with ordinary troops. Friendly Wizards cannot target them and they gain nothing from friendly spells or effects, area effects included. Each regiment can appear only once per army; if both players hire the same one, a die roll for fun decides who has the authentic one.",
+      "page": 84
+    },
+    {
+      "id": "pikemen",
+      "title": "Pikemen",
+      "summary": "Based facing the short edge like cavalry, cannot enter dense terrain (even partially) and are defended only when fighting to the front on higher ground or behind a low obstacle. Enemies get no charge bonus charging their front, and Pikemen get none themselves. They can support and be supported only by other Pikemen; otherwise they count as infantry.",
+      "number": 1,
+      "page": 85
+    },
+    {
+      "id": "dense-terrain",
+      "title": "Dense Terrain",
+      "summary": "No Command penalty for dense terrain.",
+      "number": 2,
+      "page": 85
+    },
+    {
+      "id": "throwing-weapons",
+      "title": "Throwing weapons",
+      "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.",
+      "number": 3,
+      "page": 85
+    },
+    {
+      "id": "undead",
+      "title": "Undead",
+      "summary": "Never acts on initiative and moves in the Command phase only when ordered. Ignores the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for fighting terrifying troops, and can never become confused.",
+      "number": 4,
+      "page": 85
+    },
+    {
+      "id": "repeating-crossbows",
+      "title": "Repeating crossbows",
+      "summary": "Shoots once at up to 30 cm and twice at up to 15 cm (a three-stand unit has 6 Attacks within 15 cm, 3 beyond). Against chargers it shoots 1 Attack per stand regardless of range.",
+      "number": 5,
+      "page": 85
+    },
+    {
+      "id": "pistols",
+      "title": "Pistols",
+      "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.",
+      "number": 6,
+      "page": 85
+    },
+    {
+      "id": "ogres",
+      "title": "Ogres",
+      "summary": "If an Ogre unit could use initiative to charge an enemy unit of humans at the start of the Command phase, it must do so automatically (not against Dwarfs, Elves and the like).",
+      "number": 7,
+      "page": 85
+    },
+    {
+      "id": "light-cavalry",
+      "title": "Light Cavalry",
+      "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.",
+      "number": 8,
+      "page": 85
+    },
+    {
+      "id": "birdmen",
+      "title": "Birdmen",
+      "summary": "Birdmen fly and still shoot their crossbows, but can be pursued by any enemy type. They are based on the long edge like other infantry.",
+      "number": 9,
+      "page": 85
+    },
+    {
+      "id": "galloper-guns",
+      "title": "Galloper Guns",
+      "summary": "Light artillery that moves 20 cm and uses the cannon shooting rules (bounce through, no saves, reduced cover) with a range of only 40 cm. They may shoot grapeshot at chargers as usual.",
+      "number": 10,
+      "page": 85
+    },
+    {
+      "id": "dragons",
+      "title": "Dragons",
+      "summary": "Asarnil rides a Dragon: it flies (rider's move 100 cm) and its +3 Attacks are already in his profile. It breathes fire (20 cm, 3 Attacks) if he has joined a unit that is not in combat, and Asarnil causes terror.",
+      "number": 11,
+      "page": 85
+    }
+  ]
+}

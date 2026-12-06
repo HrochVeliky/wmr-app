@@ -1,0 +1,340 @@
+{
+  "id": "kislev",
+  "name": "Kislev",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 34
+  },
+  "units": [
+    {
+      "id": "unit-winged-lancers",
+      "name": "Winged Lancers",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 3,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-horse-archers",
+      "name": "Horse Archers",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-cossacks",
+      "name": "Cossacks",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 95,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-bowmen",
+      "name": "Bowmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": null,
+      "max": null,
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-red-guard",
+      "name": "Red Guard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-axemen",
+      "name": "Axemen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-bears",
+      "name": "Bears",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 4,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "unit-war-wagon",
+      "name": "War Wagon",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "4/4",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "1",
+      "points": 125,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "char-general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "char-hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "char-shaman",
+      "name": "Shaman",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-bear",
+      "name": "Bear",
+      "kind": "mount",
+      "type": "special-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 10,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-hero",
+          "char-shaman"
+        ]
+      },
+      "rules": [
+        "r7"
+      ]
+    },
+    {
+      "id": "mount-yozhin",
+      "name": "Yozhin",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 40,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-shaman"
+        ]
+      },
+      "rules": [
+        "r8"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Winged Lancers",
+      "summary": "Winged Lancers get +1 Attack in the first round of every combat when fighting to the front, and are immune to terror.",
+      "page": 34
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Horse Archers, Cossacks",
+      "summary": "Kislevite horsemen shoot only 15 cm but have 360 degree vision for evading and shooting (also at chargers). They still need front-edge line of sight to charge.",
+      "page": 34
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Bowmen",
+      "summary": "One Bowmen unit per full 1000 points may replace an Axemen unit and still count toward the Axemen min/max.",
+      "page": 34
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Red Guard",
+      "summary": "Armed with handguns as well as axes: enemy Armour counts one worse when shot by them (3+ becomes 4+, 6+ cannot save).",
+      "page": 34
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Bears",
+      "summary": "Bears are infantry for rules purposes but get +1 Attack when charging enemies in the open, like monsters and chariots. They can support and be supported only by Bear units, must pursue and advance when possible, and never count as defended outside dense terrain. This applies only to Bear units, not to characters riding Bears or Shamans in Monster Bear form.",
+      "page": 34
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "War Wagon",
+      "summary": "A wagon stand plus a horse team stand, always in column (team in front) or laager (team beside the wagon). It cannot charge and moves 20 cm; moving over 5 cm means ending in column, and if one stand moves 5 cm or less it may end in laager (also as an evade). In laager it neither pursues nor retreats, is never destroyed by retreat and counts as defended. Losing the horse team leaves the wagon in laager; losing the wagon leaves the team with no armour or attacks. Kislev infantry touching a laagered wagon's short edge count as defended in the first combat round. Attacks are shared between stands: 4 melee attacks and 4 shooting attacks with 360 degree vision; enemy Armour counts one worse; cannot be driven back or routed by shooting but rolls defended drive-backs for confusion. A column wagon cannot pursue.",
+      "page": 34
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Bear Mount",
+      "summary": "Generals, Heroes and Shamans may ride a Bear, which adds +1 Attack to the rider.",
+      "page": 35
+    },
+    {
+      "id": "r8",
+      "number": 8,
+      "title": "Yozhin",
+      "summary": "A swamp creature that hates Chaos. A single Shaman in the army may be assisted by a Yozhin, which moves freely through water, boggy and swamp terrain, adds +1 Attack and makes the joined unit cause terror.",
+      "page": 35
+    },
+    {
+      "id": "r9",
+      "number": 9,
+      "title": "Tzarina",
+      "summary": "The General may be a Tzarina, who rides a horse-drawn sled (not a chariot). She casts spells like a Wizard, may carry a Wizard's magic item and once per battle adds +1 to a spell casting roll, announced beforehand.",
+      "page": 35
+    }
+  ],
+  "items": [
+    {
+      "id": "item-tzarina",
+      "name": "Tzarina",
+      "kind": "upgrade",
+      "points": 25,
+      "host": [
+        {
+          "units": [
+            "char-general"
+          ]
+        }
+      ],
+      "max": 1,
+      "attacks": "+0",
+      "grantsRoles": [
+        "wizard"
+      ],
+      "rules": [
+        "r9"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "mount-yozhin",
+      "max": 1
+    },
+    {
+      "kind": "absoluteMax",
+      "unit": "item-tzarina",
+      "max": 1
+    }
+  ],
+  "minCredits": [
+    {
+      "unit": "unit-bowmen",
+      "countsTowardMinOf": "unit-axemen",
+      "perThousand": 1
+    }
+  ]
+}

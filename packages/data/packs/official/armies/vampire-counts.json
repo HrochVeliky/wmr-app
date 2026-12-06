@@ -1,0 +1,281 @@
+{
+  "id": "vampire-counts",
+  "name": "Vampire Counts",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 43
+  },
+  "units": [
+    {
+      "id": "unit-skeletons",
+      "name": "Skeletons",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 30,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-zombies",
+      "name": "Zombies",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2",
+      "hits": 4,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 35,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-ghouls",
+      "name": "Ghouls",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "unit-grave-guard",
+      "name": "Grave Guard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": 4
+    },
+    {
+      "id": "unit-ethereal-host",
+      "name": "Ethereal Host",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 4,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r1"
+      ],
+      "noItems": true
+    },
+    {
+      "id": "unit-black-knights",
+      "name": "Black Knights",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 4
+    },
+    {
+      "id": "unit-dire-wolves",
+      "name": "Dire Wolves",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "2",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": null,
+      "max": 4,
+      "rules": [
+        "r2"
+      ],
+      "noItems": true
+    },
+    {
+      "id": "unit-fell-bats",
+      "name": "Fell Bats",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3"
+      ],
+      "flying": true
+    },
+    {
+      "id": "char-vampire-lord",
+      "name": "Vampire Lord",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 150,
+      "min": 1,
+      "max": 1,
+      "rules": [
+        "r4"
+      ],
+      "itemRoles": [
+        "wizard"
+      ]
+    },
+    {
+      "id": "char-vampire",
+      "name": "Vampire",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "char-necromancer",
+      "name": "Necromancer",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-winged-nightmare",
+      "name": "Winged Nightmare",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-vampire-lord",
+          "char-vampire",
+          "char-necromancer"
+        ]
+      },
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "mount-black-coach",
+      "name": "Black Coach",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 40,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-vampire-lord",
+          "char-vampire"
+        ]
+      },
+      "rules": [
+        "r6"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "undead",
+      "title": "Undead",
+      "summary": "All units except Ghouls are Undead: they never act on initiative (so cannot make a supporting charge for Ghouls charging on initiative) and move in the Command phase only when ordered (Fell Bats may home back). They ignore the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for terrifying troops, and can never become confused. Ghouls count as ordinary mortals.",
+      "page": 43
+    },
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Ethereal Host",
+      "summary": "Always hit on 4+ whether the enemy is in the open, defended or fortified (the enemy still counts as such for everything else, like charge bonuses). Cannot be driven back by shooting, causes terror and cannot carry magic items.",
+      "page": 43
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Dire Wolves",
+      "summary": "When charging an enemy in the open they get an extra +1 Attack, as chariots and monsters do. Dire Wolves cannot carry magic items.",
+      "page": 43
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Fell Bats",
+      "summary": "Fell Bats fly and may home back without an order, though they cannot use initiative. They are based on the long edge like infantry.",
+      "page": 43
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Vampire Lords",
+      "summary": "The General is also a sorcerer: casts spells like a Wizard and can carry a magic item for a General or a Wizard. His command range still covers the whole battlefield.",
+      "page": 43
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Winged Nightmare",
+      "summary": "Any character may ride one. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+      "page": 43
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Black Coach",
+      "summary": "A Vampire Lord or Vampire may ride in it, adding +1 to his Attacks. The joined unit causes terror.",
+      "page": 43
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "id": "lizardmen",
+  "name": "Lizardmen",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 28
+  },
+  "units": [
+    {
+      "id": "unit-skinks",
+      "name": "Skinks",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 35,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-saurus",
+      "name": "Saurus",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-temple-guard",
+      "name": "Temple Guard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-salamander",
+      "name": "Salamander",
+      "kind": "addon",
+      "type": "infantry",
+      "attacks": "2/2",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "+1",
+      "points": 20,
+      "min": null,
+      "max": 2,
+      "attach": {
+        "units": [
+          "unit-skinks"
+        ]
+      },
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-kroxigor",
+      "name": "Kroxigor",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 135,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-cold-one-riders",
+      "name": "Cold One Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 140,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-terradons",
+      "name": "Terradons",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4"
+      ],
+      "flying": true
+    },
+    {
+      "id": "unit-stegadon",
+      "name": "Stegadon",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "10/3",
+      "hits": 10,
+      "armour": 4,
+      "command": null,
+      "unitSize": "1",
+      "points": 225,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "char-slann-mage-palanquin",
+      "name": "Slann Mage Palanquin",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 0,
+      "unitSize": "1",
+      "points": 95,
+      "min": 1,
+      "max": 1,
+      "rules": [
+        "r6"
+      ],
+      "itemRoles": [
+        "wizard"
+      ]
+    },
+    {
+      "id": "char-saurus-hero",
+      "name": "Saurus Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 6,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "char-skink-hero",
+      "name": "Skink Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 70,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "char-skink-shaman",
+      "name": "Skink Shaman",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 6,
+      "unitSize": "1",
+      "points": 30,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-stegadon",
+      "name": "Stegadon",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+3",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-slann-mage-palanquin"
+        ]
+      },
+      "rules": [
+        "r7"
+      ]
+    },
+    {
+      "id": "mount-carnosaur",
+      "name": "Carnosaur",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-saurus-hero"
+        ]
+      },
+      "rules": [
+        "r8"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "born-in-jungle",
+      "title": "Born in Jungle",
+      "summary": "Lizardmen units take no Command penalty for dense terrain.",
+      "page": 28
+    },
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Skinks",
+      "summary": "Skinks shoot only 15 cm but have 360 degree vision for evading and shooting (also at chargers). They still need front-edge line of sight to charge.",
+      "page": 28
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Reptilian",
+      "summary": "Reptilian units can be ordered only by a character within 20 cm; for a brigade, every reptilian unit must be within 20 cm of the ordering character.",
+      "page": 28
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Salamander",
+      "summary": "Not deployed alone: any Skink infantry unit may add one Salamander stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty and never causes command penalties or irregular formation. The whole unit then shoots with Salamander Venom (enemy saves suffer -1). The Salamander stand has 2 shooting attacks, 15 cm range and 360 degree vision, and can shoot at chargers.",
+      "page": 28
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Terradon",
+      "summary": "Terradons fly. Their riders shoot only 15 cm but with 360 degree vision (front-edge line of sight is still needed to charge).",
+      "page": 28
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Stegadon",
+      "summary": "Uses a 40 x 60 mm base (short edge front) and causes terror. It can be brigaded only with Skink units that have no Salamander (never with other Stegadons). Its crew shoots 15 cm with 360 degree vision. With 6-9 hits at the end of a Shooting or Combat phase and out of combat it is badly hurt: hits are wiped and Hits and Attacks halve (5 Hits, 5/2 Attacks).",
+      "page": 28
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Slann Mage",
+      "summary": "The General, but he cannot give orders. Any Skink character within 20 cm can use Divine Guidance and subtract 1 from his command roll (such a roll cannot blunder; a double 6 is just a fail). If it fails, other characters who have not yet ordered that turn cannot use it and get +1 on their first order. The Slann casts spells as a Wizard, re-rolling a failure unless it was a 1, may use a Skink Shaman as the focus of a spell, and can carry a General's or Wizard's magic item.",
+      "page": 28
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Stegadon Mount",
+      "summary": "Only the Slann Mage may ride a Stegadon. It adds +3 Attacks and any unit he joins causes terror.",
+      "page": 29
+    },
+    {
+      "id": "r8",
+      "number": 8,
+      "title": "Carnosaur",
+      "summary": "Only a Saurus Hero may ride a Carnosaur; any unit he joins causes terror.",
+      "page": 29
+    }
+  ]
+}

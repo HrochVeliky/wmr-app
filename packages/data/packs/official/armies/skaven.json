@@ -1,0 +1,335 @@
+{
+  "id": "skaven",
+  "name": "Skaven",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 25
+  },
+  "units": [
+    {
+      "id": "unit-clanrats",
+      "name": "Clanrats",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-stormvermin",
+      "name": "Stormvermin",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "unit-jezzails",
+      "name": "Jezzails",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-plague-monks",
+      "name": "Plague Monks",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-rat-swarms",
+      "name": "Rat Swarms",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 25,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r3"
+      ],
+      "noItems": true
+    },
+    {
+      "id": "unit-gutter-runners",
+      "name": "Gutter Runners",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-rat-ogres",
+      "name": "Rat Ogres",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "unit-warp-lightning-cannon",
+      "name": "Warp Lightning Cannon",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/3",
+      "hits": 2,
+      "armour": null,
+      "command": null,
+      "unitSize": "2",
+      "points": 60,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "unit-doom-wheel",
+      "name": "Doom Wheel",
+      "kind": "troop",
+      "type": "machine",
+      "attacks": "5",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "1",
+      "points": 125,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "char-grey-seer",
+      "name": "Grey Seer",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 130,
+      "min": 1,
+      "max": 1,
+      "rules": [
+        "r7"
+      ],
+      "itemRoles": [
+        "wizard"
+      ]
+    },
+    {
+      "id": "char-hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 70,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "char-warlock",
+      "name": "Warlock",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 6,
+      "unitSize": "1",
+      "points": 30,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "unit-screaming-bell",
+      "name": "Screaming Bell",
+      "kind": "troop",
+      "type": "machine",
+      "attacks": "0",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "1",
+      "points": 125,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r8"
+      ]
+    },
+    {
+      "id": "mount-rat-ogre-bodyguard",
+      "name": "Rat Ogre Bodyguard",
+      "kind": "mount",
+      "type": "special-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 10,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-grey-seer",
+          "char-hero",
+          "char-warlock"
+        ]
+      },
+      "rules": [
+        "r9"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "strength-in-numbers",
+      "title": "Strength in Numbers",
+      "summary": "Skaven brigades may be of any size; the usual four-unit maximum does not apply.",
+      "page": 25
+    },
+    {
+      "id": "vermintide",
+      "title": "Vermintide",
+      "summary": "A Skaven unit that wins a combat round may pursue any retreating enemy regardless of troop type (artillery too, and even flyers, cavalry and chariots), though terrain and fortified status still limit pursuit.",
+      "page": 25
+    },
+    {
+      "id": "under-the-lash",
+      "title": "Under the Lash",
+      "summary": "All Skaven characters, Generals included, have a Command range of only 20 cm.",
+      "page": 25
+    },
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Jezzails",
+      "summary": "Enemy Armour counts one worse when shot by Jezzails (3+ becomes 4+, 5+ becomes 6+, and 6+ cannot save).",
+      "page": 25
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Plague Monks",
+      "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+      "page": 25
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Rat Swarms",
+      "summary": "Cannot be driven back by shooting. A Rat Swarm stand can only be supported by other Rat Swarm stands (though it can support other infantry) and cannot carry magic items.",
+      "page": 25
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Gutter Runners",
+      "summary": "They shoot as if with bows, but only 15 cm, with 360 degree vision (front-edge line of sight is still needed to charge). They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first, and characters ignore Under the Lash when ordering them. Failed attempts may be retried. No Command penalty for dense terrain.",
+      "page": 25
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Warp Lightning Cannon",
+      "summary": "Follows the Elven Bolt Thrower rules (Rulebook p.75) but moves 20 cm (half pace 10 cm). Rolling double 1s to hit makes the unit confused, including when it stands and shoots.",
+      "page": 25
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Doom Wheel",
+      "summary": "When it charges targets in the open it gains D6 extra Attacks on top of the normal charge bonus (charging only, not pursuits, advances or when charged). Moves 20 cm and causes terror.",
+      "page": 26
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Grey Seer",
+      "summary": "The army's General. Uses Skaven magic like a Warlock and can carry a magic item meant for either a General or a Wizard.",
+      "page": 26
+    },
+    {
+      "id": "r8",
+      "number": 8,
+      "title": "Screaming Bell",
+      "summary": "Uses a 40 x 60 mm base (short edge front) and cannot move alone: it moves 20 cm only in the Command phase as part of a brigade with infantry. It cannot be driven back by shooting and is destroyed if forced to retreat. It can pursue, advance or fall back only while touching Skaven infantry. Skaven units touching it ignore terror; Skaven Heroes and Warlocks within 30 cm get +1 Command, enemy characters within 30 cm get -1. Maximum one per army.",
+      "page": 26
+    },
+    {
+      "id": "r9",
+      "number": 9,
+      "title": "Rat Ogre Bodyguard",
+      "summary": "The Grey Seer, Heroes and Warlocks may have a Rat Ogre Bodyguard, which adds +1 to the character's Attacks.",
+      "page": 26
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "unit-screaming-bell",
+      "max": 1
+    }
+  ]
+}

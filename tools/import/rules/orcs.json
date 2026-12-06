@@ -1,0 +1,18 @@
+{
+  "armyRules": [],
+  "rules": {
+    "1": {"title": "Goblins", "summary": "Goblin units may shoot as if armed with bows, but only up to 15 cm."},
+    "2": {"title": "Trolls", "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result."},
+    "3": {"title": "Ogres", "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like."},
+    "4": {"title": "Wolf Riders", "summary": "Shooting range is only 15 cm. They have 360 degree vision for evading and shooting (even at chargers), but still need front-edge line of sight to charge."},
+    "5": {"title": "Giants", "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror."},
+    "6": {"title": "Rock Lobber", "summary": "A Stone Thrower as described in the Rulebook (p.75)."},
+    "7": {"title": "Orc General", "summary": "Once per game, at any time in the Command phase, he ignores the Command penalty for an enemy within 20 cm of a unit for the rest of that phase."},
+    "8": {"title": "Wyverns", "summary": "Generals, Wizards and Heroes may ride one. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror."},
+    "9": {"title": "Chariots", "summary": "A General, Wizard or Hero may ride a Chariot and adds +1 to his Attacks."}
+  },
+  "attach": {"Wyvern": "*", "Chariot": "*"},
+  "terror": ["Wyvern"],
+  "constraints": [],
+  "minCredits": []
+}

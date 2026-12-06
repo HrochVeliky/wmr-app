@@ -34,3 +34,32 @@ test("publish writes an index whose hashes match the files", () => {
   const ids = index.packs.map((p) => p.channel).sort();
   assert.ok(ids.includes("stable") && ids.includes("experimental"));
 });
+
+test("validator rejects malformed items", () => {
+  const good = structuredClone(BUNDLED_PACK);
+  const pack = (mutate: (p: typeof good) => void) => {
+    const p = structuredClone(good);
+    mutate(p);
+    return validatePack(p);
+  };
+  assert.deepEqual(pack(() => {}), []);
+  // general items
+  assert.ok(pack((p) => { p.items!.items[0]!.id = "battle-banner"; }).some((m) => m.includes("item-")));
+  assert.ok(pack((p) => { p.items!.items[0]!.host = []; }).some((m) => m.includes("host")));
+  assert.ok(pack((p) => { (p.items!.items[0] as { points?: number }).points = 5; }).some((m) => m.includes("exactly one of points or variants"))); // Battle Banner has variants already
+  assert.ok(pack((p) => { (p.items!.items[0]!.variants![0]!.requires as { attacksMin?: unknown }).attacksMin = "5"; }).some((m) => m.includes("attacksMin")));
+  assert.ok(pack((p) => { delete p.items!.items[0]!.summary; }).some((m) => m.includes("needs a summary")));
+  assert.ok(pack((p) => { p.items!.items[0]!.excludeArmies = ["no-such-army"]; }).some((m) => m.includes("unknown army")));
+  assert.ok(pack((p) => { p.items!.items[0]!.host = [{ units: ["char-nobody"] }]; }).some((m) => m.includes("unknown unit")));
+  assert.ok(pack((p) => { p.items!.items[0]!.kind = "upgrade"; }).some((m) => m.includes("cannot be upgrades")));
+  assert.ok(pack((p) => { p.items!.items[1]!.id = p.items!.items[0]!.id; }).some((m) => m.includes("duplicate")));
+  assert.ok(pack((p) => { p.items!.maxPerHost = 0; }).some((m) => m.includes("maxPerHost")));
+  // army-specific items
+  const dwarfs = (p: typeof good) => p.armies.find((a) => a.id === "dwarfs")!;
+  assert.ok(pack((p) => { dwarfs(p).items![0]!.id = "mount-anvil"; }).some((m) => m.includes("item-")));
+  assert.ok(pack((p) => { dwarfs(p).items![0]!.rules = ["r999"]; }).some((m) => m.includes("unknown rule")));
+  assert.ok(pack((p) => { dwarfs(p).items![0]!.host = [{ units: ["char-nobody"] }]; }).some((m) => m.includes("unknown unit")));
+  assert.ok(pack((p) => { dwarfs(p).constraints!.push({ kind: "absoluteMax", unit: "item-nope", max: 1 }); }).some((m) => m.includes("unknown unit")));
+  assert.ok(pack((p) => { dwarfs(p).units[0]!.id = "knights"; }).some((m) => m.includes("must start with")));
+  assert.ok(pack((p) => { (dwarfs(p).units[0] as { noItems?: unknown }).noItems = "yes"; }).some((m) => m.includes("noItems")));
+});

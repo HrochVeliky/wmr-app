@@ -1,0 +1,85 @@
+{
+  "armyRules": [],
+  "rules": {
+    "1": {
+      "title": "Handgunners",
+      "summary": "Handguns pierce armour easily: enemy Armour counts one worse when shot by them. One Handgunners unit per full 1000 points may replace a Warriors unit and still count toward the Warriors min/max (it also counts toward the Handgunners max)."
+    },
+    "2": {
+      "title": "Rangers",
+      "summary": "One Rangers unit per full 1000 points may skip deployment and infiltrate later: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; on success place the unit there, not touching enemies, and the order counts as its first. If it fails, try again later. Rangers ignore the -1 Command penalty for dense terrain and can pursue any type of retreating enemy."
+    },
+    "3": {
+      "title": "Troll Slayers",
+      "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. Cannot be driven back by shooting, must pursue or advance when victorious, ignore the terror penalty and add +1 Attack against Monsters. If any stand survives, the enemy gets the unit's full points as victory points; if the unit is destroyed nobody scores for it (it still counts as a Dwarf loss for withdrawal)."
+    },
+    "4": {
+      "title": "Cannons",
+      "summary": "Full Cannon rules are in the Rulebook (p.74)."
+    },
+    "5": {
+      "title": "Flame Cannon",
+      "summary": "Range 30 cm and 2D6 Attacks. Rolling a double causes a misfire: it explodes with no attacks, explodes after 4+2D6 attacks, shoots 6 attacks and then only 1D6 in future, fails to shoot this turn, shoots 10 attacks, or shoots 12+D6 attacks (doubles 1 to 6 in that order). It may shoot at chargers normally."
+    },
+    "6": {
+      "title": "Gyrocopter",
+      "summary": "A flying machine that is always a single unit, gets individual orders, cannot be brigaded and cannot be joined by a character. Its light gun counts enemy Armour as one worse. It has 360 degree vision for evading and shooting but needs front-edge line of sight to charge."
+    },
+    "7": {
+      "title": "Hero",
+      "summary": "One Hero in the army may carry an Oathstone for +15 points. Once per game it inspires the unit he has joined (not Troll Slayers): the Hero and unit get +1 Attack per stand and are immune to terror until the end of the Combat phase."
+    },
+    "8": {
+      "title": "Runesmith",
+      "summary": "Not a Wizard, but can anti-magic: when an enemy Wizard within 50 cm casts any spell, roll a D6; on 4+ the spell is dispelled. Any number of spells per turn, but each spell can be challenged only once even with several Runesmiths in range."
+    },
+    "9": {
+      "title": "Anvil",
+      "summary": "Only one Anvil per army, carried on a Runesmith stand. Once per battle that Runesmith adds +1 to an anti-magic roll. In his own Shooting phase he may strike the Anvil: on a D6 of 4+ all Dwarf units within 20 cm ignore terror until the start of the Dwarf player's next turn."
+    }
+  },
+  "attach": {
+    "Anvil": [
+      "Runesmith"
+    ]
+  },
+  "extraUnits": [
+    {
+      "name": "Oathstone",
+      "kind": "addon",
+      "type": "upgrade",
+      "attacks": "-",
+      "unitSize": "-",
+      "points": 15,
+      "min": null,
+      "max": 1,
+      "attach": [
+        "Hero"
+      ],
+      "rules": [
+        7
+      ],
+      "notes": "Not in the Army Selector table; cost and rule are given in special rule 7 (Hero)."
+    }
+  ],
+  "terror": [],
+  "constraints": [
+    [
+      "absoluteMax",
+      "Anvil",
+      1
+    ],
+    [
+      "absoluteMax",
+      "Oathstone",
+      1
+    ]
+  ],
+  "minCredits": [
+    [
+      "Handgunners",
+      "Warriors",
+      1
+    ]
+  ]
+}

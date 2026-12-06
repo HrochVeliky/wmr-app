@@ -1,0 +1,360 @@
+{
+  "id": "orcs",
+  "name": "Orcs",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 16
+  },
+  "units": [
+    {
+      "id": "unit-orc-warriors",
+      "name": "Orc Warriors",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-goblins",
+      "name": "Goblins",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 30,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-black-orcs",
+      "name": "Black Orcs",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "unit-trolls",
+      "name": "Trolls",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 3,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-ogres",
+      "name": "Ogres",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 105,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-boar-riders",
+      "name": "Boar Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "unit-wolf-riders",
+      "name": "Wolf Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": null,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-wolf-chariots",
+      "name": "Wolf Chariots",
+      "kind": "troop",
+      "type": "chariot",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "unit-giant",
+      "name": "Giant",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 8,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 135,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "unit-rock-lobber",
+      "name": "Rock Lobber",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/3",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "1",
+      "points": 75,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "char-orc-general",
+      "name": "Orc General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 95,
+      "min": 1,
+      "max": 1,
+      "rules": [
+        "r7"
+      ]
+    },
+    {
+      "id": "char-orc-hero",
+      "name": "Orc Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "char-orc-shaman",
+      "name": "Orc Shaman",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "char-goblin-hero",
+      "name": "Goblin Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "char-goblin-shaman",
+      "name": "Goblin Shaman",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 6,
+      "unitSize": "1",
+      "points": 30,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-wyvern",
+      "name": "Wyvern",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-orc-general",
+          "char-orc-hero",
+          "char-orc-shaman",
+          "char-goblin-hero",
+          "char-goblin-shaman"
+        ]
+      },
+      "rules": [
+        "r8"
+      ]
+    },
+    {
+      "id": "mount-chariot",
+      "name": "Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 5,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-orc-general",
+          "char-orc-hero",
+          "char-orc-shaman",
+          "char-goblin-hero",
+          "char-goblin-shaman"
+        ]
+      },
+      "rules": [
+        "r9"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Goblins",
+      "summary": "Goblin units may shoot as if armed with bows, but only up to 15 cm.",
+      "page": 16
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Trolls",
+      "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result.",
+      "page": 16
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Ogres",
+      "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+      "page": 16
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Wolf Riders",
+      "summary": "Shooting range is only 15 cm. They have 360 degree vision for evading and shooting (even at chargers), but still need front-edge line of sight to charge.",
+      "page": 16
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Giants",
+      "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+      "page": 16
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Rock Lobber",
+      "summary": "A Stone Thrower as described in the Rulebook (p.75).",
+      "page": 16
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Orc General",
+      "summary": "Once per game, at any time in the Command phase, he ignores the Command penalty for an enemy within 20 cm of a unit for the rest of that phase.",
+      "page": 16
+    },
+    {
+      "id": "r8",
+      "number": 8,
+      "title": "Wyverns",
+      "summary": "Generals, Wizards and Heroes may ride one. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+      "page": 16
+    },
+    {
+      "id": "r9",
+      "number": 9,
+      "title": "Chariots",
+      "summary": "A General, Wizard or Hero may ride a Chariot and adds +1 to his Attacks.",
+      "page": 16
+    }
+  ]
+}

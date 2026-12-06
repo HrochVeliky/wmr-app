@@ -1,0 +1,14 @@
+{
+  "armyRules": [],
+  "rules": {
+    "1": {"title": "Handgunners", "summary": "Enemy Armour counts one worse when shot by a handgun (3+ becomes 4+, 5+ becomes 6+, and 6+ cannot save). One Crossbowmen unit per full 1000 points may be replaced by Handgunners (paying the 10 points extra) and still count toward the Crossbowmen min/max; it also counts toward the Handgunners min/max."},
+    "2": {"title": "Flagellants", "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty."},
+    "3": {"title": "Skirmishers", "summary": "Not deployed alone: any infantry unit except Flagellants may add one Skirmisher stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty and never causes command penalties or irregular formation."},
+    "4": {"title": "Pistoliers", "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge."},
+    "5": {"title": "Helblaster", "summary": "A crank-driven machine gun with 30 cm range and 8, 4 or 2 Attacks at 1-10, 11-20 and 21-30 cm. Targets count their Armour one worse. Count the 1s rolled to hit before resolving hits: one or two fizzle (attacks as normal), three is a misfire (no hits), four or more explodes and destroys the Helblaster (no hits unless it was shooting a charger, in which case 6 hits land automatically)."},
+    "6": {"title": "Steam Tank", "summary": "A unit on its own that moves up to 20 cm, needs its own order, cannot be brigaded or joined by a character and has 360 degree vision (front-edge line of sight is still needed to charge). It shoots 30 cm at the closest target, may shoot at chargers and makes enemy Armour count one worse. It always counts as defended, cannot be driven back or routed by shooting, and a double 6 on its order triggers the Malfunction chart (D6: 1 destroyed, 2 broken down for good, 3 stuck this turn and no shooting, 4 commander slain for -1 Command from now on, 5 halts this turn, 6 steam overload with double Attacks (6) when shooting). Even a General rolls for malfunctions."},
+    "7": {"title": "Griffons", "summary": "Generals, Wizards and Heroes may ride a Griffon. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror."},
+    "8": {"title": "War Altar", "summary": "A Wizard may ride a War Altar, which cuts his movement to 30 cm. Only one per army, and only if the army has at least one Flagellants unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling."}
+  },
+  "terror": ["Griffon"]
+}

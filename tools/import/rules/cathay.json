@@ -1,0 +1,19 @@
+{
+  "armyRules": [
+    {"title": "Structure and Discipline", "summary": "Cathay commanders may order brigades of up to 6 units instead of 4, but such a brigade must include at least 2 Bannermen units and cannot include chariots, cavalry or Terracotta Warriors."}
+  ],
+  "rules": {
+    "1": {"title": "Handguns", "summary": "Any or all Crossbows units may be replaced by Handguns and still count toward the Crossbows min/max. Units hit by Handguns take -1 on armour saves."},
+    "2": {"title": "Terracotta Warriors", "summary": "Undead: they cannot act on initiative, ignore terror and the enemy-within-20-cm penalty, and cannot be confused. They can only brigade with each other and support only each other. Only Sorcerers can order them, and do so with +1 Command."},
+    "3": {"title": "Hu Cavalry", "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge."},
+    "4": {"title": "Rocket Launcher", "summary": "A Stone Thrower (Rulebook p.75) that shoots 1D6 times per phase with hits still saved at -1. Rolling a 1 for the number of shots is a misfire (D6: 1 explodes, 2-3 a dud with one attack, 4-5 overshoots for D6 attacks on the first unit beyond the target, 6 gives 2D6 attacks)."},
+    "5": {"title": "Triple Bows", "summary": "Bolt Throwers as described in the Rulebook (p.75)."},
+    "6": {"title": "Celestial Dragon", "summary": "One Sorcerer per army may become a dragon: he flies, gives orders, casts spells and causes terror. He cannot order Terracotta Warriors."},
+    "7": {"title": "Tiger", "summary": "Tigers cannot be ridden by Sorcerers."},
+    "8": {"title": "Qilin", "summary": "Only a Sorcerer may ride a Qilin. Once per battle its magic adds +1 to a spell casting roll, announced beforehand."}
+  },
+  "attach": {"Chariot": "*", "Celestial Dragon": ["Sorcerer"], "Tiger": ["General", "Hero"], "Qilin": ["Sorcerer"]},
+  "terror": ["Celestial Dragon"],
+  "constraints": [["absoluteMax", "Celestial Dragon", 1]],
+  "minCredits": [["Handguns", "Crossbows", null]]
+}

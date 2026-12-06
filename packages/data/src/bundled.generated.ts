@@ -2,190 +2,145 @@
 import type { DataPack } from "./types.ts";
 
 export const BUNDLED_PACK: DataPack = {
-  "schema": 1,
+  "schema": 2,
   "id": "wmr-official",
   "name": "Warmaster Revolution – Official armies",
   "channel": "stable",
   "version": "2.26",
   "armies": [
     {
-      "id": "empire",
-      "name": "Empire",
+      "id": "albion",
+      "name": "Albion",
       "source": {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
-        "page": 6
+        "page": 56
       },
       "units": [
         {
-          "id": "halberdiers",
-          "name": "Halberdiers",
+          "id": "unit-warriors",
+          "name": "Warriors",
           "kind": "troop",
           "type": "infantry",
           "attacks": "3",
           "hits": 3,
-          "armour": 6,
+          "armour": 5,
           "command": null,
           "unitSize": "3",
-          "points": 45,
+          "points": 60,
           "min": 2,
           "max": null
         },
         {
-          "id": "crossbowmen",
-          "name": "Crossbowmen",
+          "id": "unit-slingers",
+          "name": "Slingers",
           "kind": "troop",
           "type": "infantry",
-          "attacks": "3/1",
+          "attacks": "2/1",
           "hits": 3,
           "armour": null,
           "command": null,
           "unitSize": "3",
-          "points": 55,
-          "min": 2,
-          "max": null
+          "points": 40,
+          "min": 1,
+          "max": 6
         },
         {
-          "id": "handgunners",
-          "name": "Handgunners",
+          "id": "unit-ogres",
+          "name": "Ogres",
           "kind": "troop",
           "type": "infantry",
-          "attacks": "3/1",
-          "hits": 3,
-          "armour": null,
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
           "command": null,
           "unitSize": "3",
-          "points": 65,
+          "points": 105,
           "min": null,
-          "max": 3,
+          "max": 2,
           "rules": [
-            "handgunners"
+            "r1"
           ]
         },
         {
-          "id": "flagellants",
-          "name": "Flagellants",
+          "id": "unit-wolfhounds",
+          "name": "Wolfhounds",
           "kind": "troop",
-          "type": "infantry",
-          "attacks": "5",
+          "type": "cavalry",
+          "attacks": "3",
           "hits": 3,
           "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 40,
+          "min": null,
+          "max": 6
+        },
+        {
+          "id": "unit-riders",
+          "name": "Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 4
+        },
+        {
+          "id": "unit-chariots",
+          "name": "Chariots",
+          "kind": "troop",
+          "type": "chariot",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 95,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "unit-giant",
+          "name": "Giant",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "8",
+          "hits": 8,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 135,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-giant-eagles",
+          "name": "Giant Eagles",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 6,
           "command": null,
           "unitSize": "3",
           "points": 70,
           "min": null,
           "max": 1,
           "rules": [
-            "flagellants"
-          ]
-        },
-        {
-          "id": "skirmishers",
-          "name": "Skirmishers",
-          "kind": "addon",
-          "type": "infantry",
-          "attacks": "4",
-          "hits": 3,
-          "armour": null,
-          "command": null,
-          "unitSize": "+1",
-          "points": 20,
-          "min": null,
-          "max": null,
-          "attach": {
-            "types": [
-              "infantry"
-            ],
-            "excludeUnits": [
-              "flagellants"
-            ]
-          },
-          "rules": [
-            "skirmishers"
+            "r3"
           ],
-          "notes": "Armour is the same as the parent unit."
+          "flying": true
         },
         {
-          "id": "knights",
-          "name": "Knights",
-          "kind": "troop",
-          "type": "cavalry",
-          "attacks": "3",
-          "hits": 3,
-          "armour": 4,
-          "command": null,
-          "unitSize": "3",
-          "points": 110,
-          "min": null,
-          "max": null
-        },
-        {
-          "id": "pistoliers",
-          "name": "Pistoliers",
-          "kind": "troop",
-          "type": "cavalry",
-          "attacks": "3/1",
-          "hits": 3,
-          "armour": 5,
-          "command": null,
-          "unitSize": "3",
-          "points": 95,
-          "min": null,
-          "max": 4,
-          "rules": [
-            "pistoliers"
-          ]
-        },
-        {
-          "id": "helblaster",
-          "name": "Helblaster",
-          "kind": "troop",
-          "type": "artillery",
-          "attacks": "1/8-4-2",
-          "hits": 2,
-          "armour": null,
-          "command": null,
-          "unitSize": "1",
-          "points": 50,
-          "min": null,
-          "max": 1,
-          "rules": [
-            "helblaster"
-          ]
-        },
-        {
-          "id": "cannon",
-          "name": "Cannon",
-          "kind": "troop",
-          "type": "artillery",
-          "attacks": "1/2+ bounce",
-          "hits": 2,
-          "armour": null,
-          "command": null,
-          "unitSize": "2",
-          "points": 85,
-          "min": null,
-          "max": 1
-        },
-        {
-          "id": "steam-tank",
-          "name": "Steam Tank",
-          "kind": "troop",
-          "type": "machine",
-          "attacks": "3/3",
-          "hits": 4,
-          "armour": 3,
-          "command": null,
-          "unitSize": "1",
-          "points": 130,
-          "min": null,
-          "max": 1,
-          "rules": [
-            "steam-tank"
-          ]
-        },
-        {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -199,7 +154,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -213,7 +168,296 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "wizard",
+          "id": "char-druid",
+          "name": "Druid",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 7,
+          "unitSize": "1",
+          "points": 45,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-giant-eagle",
+          "name": "Giant Eagle",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 20,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-druid"
+            ]
+          },
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "mount-chariot",
+          "name": "Chariot",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 5,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-druid"
+            ]
+          },
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-fenbeast",
+          "name": "Fenbeast",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "6",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 0,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ],
+          "notes": "Cannot be fielded in the standard way: it appears only through the Druid's Summon Fenbeast spell, so it costs no points."
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Ogres",
+          "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+          "page": 56
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Giant",
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 56
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Giant Eagle",
+          "summary": "Giant Eagles can fly.",
+          "page": 56
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Giant Eagle Mount",
+          "summary": "Only Druids may ride a Giant Eagle. It flies (rider's move 60 to 100 cm) and adds +2 Attacks.",
+          "page": 56
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Chariot Mount",
+          "summary": "Generals, Druids and Heroes may ride a Chariot and add +1 to their Attacks.",
+          "page": 56
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Fenbeast",
+          "summary": "Not fielded in the standard way: it appears only through the Druid's Summon Fenbeast spell. It cannot be brigaded (not even with other Fenbeasts) and never uses initiative to move. The Druid commands it at Command 8 (one better than his own 7). It moves through bogs as open terrain, makes way for friendly troops and causes terror.",
+          "page": 56
+        }
+      ]
+    },
+    {
+      "id": "araby",
+      "name": "Araby",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 46
+      },
+      "units": [
+        {
+          "id": "unit-spearmen",
+          "name": "Spearmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 45,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-bowmen",
+          "name": "Bowmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 55,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-guards",
+          "name": "Guards",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 65,
+          "min": null,
+          "max": 4,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-knights",
+          "name": "Knights",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": null
+        },
+        {
+          "id": "unit-desert-riders",
+          "name": "Desert Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 75,
+          "min": null,
+          "max": null,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-camel-riders",
+          "name": "Camel Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 100,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-magic-carpets",
+          "name": "Magic Carpets",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "1/2",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 85,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ],
+          "flying": true
+        },
+        {
+          "id": "unit-elephants",
+          "name": "Elephants",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "5",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 200,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "char-wizard",
           "name": "Wizard",
           "kind": "character",
           "type": "wizard",
@@ -227,7 +471,2765 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "griffon",
+          "id": "mount-flying-carpet",
+          "name": "Flying Carpet",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 10,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-wizard"
+            ]
+          },
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "mount-elephant",
+          "name": "Elephant",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 65,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-wizard"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "mount-djinn",
+          "name": "Djinn",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2/+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 90,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-wizard"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Guards",
+          "summary": "The first order given to Guards each turn succeeds on a command roll of 10 or less if it comes from the General himself, with no penalties. Further orders use the General's normal value and penalties. Applies to Guards alone, not to brigades that include them.",
+          "page": 46
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Desert Riders",
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge.",
+          "page": 46
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Camel Riders",
+          "summary": "Orders to Camel Riders ignore distance modifiers (characters still need to be in range), but every order to them or to a brigade containing them takes -1 Command.",
+          "page": 46
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Magic Carpets",
+          "summary": "They fly, are rated as aerial cavalry and can be pursued by any enemy type. They shoot 15 cm with 360 degree vision, but still need front-edge line of sight to charge.",
+          "page": 46
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Elephants",
+          "summary": "Elephants cause terror and cannot be brigaded with cavalry. Instead of becoming confused they stampede until the end of their player's next Command phase: they cannot be ordered or use initiative, and at the start of the Command phase each rolls a D6 (1-2 toward the nearest enemy, 3-4 away from the nearest enemy, 5 toward the nearest friend, 6 away from the nearest friend), charging or bursting through whatever they meet. A stampeding Elephant that charges fights as an enemy to everyone, must pursue when winning and halts if the foe is destroyed.",
+          "page": 46
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Flying Carpet",
+          "summary": "Counts as a flying chariot mount.",
+          "page": 46
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Elephant",
+          "summary": "A standard monster mount, except that a character riding it cannot join a friendly cavalry unit. A unit joined by the rider causes terror.",
+          "page": 46
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Djinn",
+          "summary": "The Djinn turns master and Djinn into a whirlwind so the stand flies like any flying mount. A Wizard with a Djinn casts the Curse of the Djinn with +1, and the Djinn adds +2 shooting Attacks to a stand of the unit he has joined (only when joined). A unit joined by the Wizard causes terror.",
+          "page": 46
+        }
+      ]
+    },
+    {
+      "id": "beastmen",
+      "name": "Beastmen",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 71
+      },
+      "units": [
+        {
+          "id": "unit-gor",
+          "name": "Gor",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": 2,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-ungor",
+          "name": "Ungor",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 45,
+          "min": 2,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-bestigors",
+          "name": "Bestigors",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 80,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-minotaurs",
+          "name": "Minotaurs",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 4,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 80,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-centigors",
+          "name": "Centigors",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 75,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-chaos-hounds",
+          "name": "Chaos Hounds",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 40,
+          "min": null,
+          "max": 6
+        },
+        {
+          "id": "unit-dragon-ogres",
+          "name": "Dragon Ogres",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "6",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 230,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-chaos-spawn",
+          "name": "Chaos Spawn",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "3/3",
+          "hits": 4,
+          "armour": 3,
+          "command": null,
+          "unitSize": "1",
+          "points": 110,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-dragon-ogre-shaggoth",
+          "name": "Dragon Ogre Shaggoth",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "8",
+          "hits": 8,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 160,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "char-beastlord",
+          "name": "Beastlord",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-doombull",
+          "name": "Doombull",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 6,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "char-wargor",
+          "name": "Wargor",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-bray-shaman",
+          "name": "Bray Shaman",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-tuskgor-chariot",
+          "name": "Tuskgor Chariot",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 5,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-beastlord",
+              "char-wargor"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "the-thing-in-the-woods",
+          "title": "The Thing in the Woods",
+          "summary": "Beastmen infantry takes no -1 Command penalty when within woodland.",
+          "page": 71
+        },
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Gor/Ungor",
+          "summary": "Up to half the Gor units and half the Ungor units (rounded down) may be Ambushers; tell your opponent how many before the game. They are deployed in a Command phase instead of at the start: name a character, the ambushing units and a point in dense terrain or on any board edge but the enemy's, then issue an Ambush order (range ignored; distance and enemy modifiers apply, dense terrain penalties do not). On success place one stand there and form up the rest around it (brigades within a full pace; in dense terrain every stand must be at least partly inside), never within 1 cm of an enemy. The order counts as their first, failed attempts may be retried, and afterwards they act as normal units. Ungor shoot 15 cm.",
+          "page": 71
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Minotaurs",
+          "summary": "Bloodlust: they always use initiative to charge when possible (cannot be ordered instead), never evade and must pursue or advance. They are immune to terror and cannot be driven back by shooting.",
+          "page": 71
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Centigors",
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge.",
+          "page": 71
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Dragon Ogres",
+          "summary": "Dragon Ogres are immune to terror.",
+          "page": 71
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Chaos Spawn",
+          "summary": "-1 Command unless the brigade has more non-Spawn than Spawn units; up to two Spawn per brigade do not count toward its size. They cause terror, cannot be driven back by shooting and must pursue or advance when victorious. They shoot 15 cm with 360 degree vision (front-edge line of sight is still needed to charge).",
+          "page": 71
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Dragon Ogre Shaggoth",
+          "summary": "Always gets its own order and cannot be brigaded, not even with other Shaggoths. With 5-7 hits at the end of a Shooting or Combat phase and out of combat it is badly hurt: hits are wiped and Hits and Attacks halve (to 4 each). It causes terror.",
+          "page": 71
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Doombull",
+          "summary": "A unit joined by a Doombull causes terror, and joined Gors, Ungors and Bestigors suffer Bloodlust like Minotaurs until the end of the following Beastmen Command phase.",
+          "page": 72
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Tuskgor Chariot",
+          "summary": "The Beastlord or Wargors may ride a Tuskgor Chariot and add +1 to their Attacks.",
+          "page": 72
+        }
+      ]
+    },
+    {
+      "id": "bretonnia",
+      "name": "Bretonnia",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 31
+      },
+      "units": [
+        {
+          "id": "unit-men-at-arms",
+          "name": "Men-at-Arms",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 45,
+          "min": 1,
+          "max": null
+        },
+        {
+          "id": "unit-bowmen",
+          "name": "Bowmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 55,
+          "min": null,
+          "max": null
+        },
+        {
+          "id": "unit-peasants",
+          "name": "Peasants",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 30,
+          "min": null,
+          "max": 4,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-squires",
+          "name": "Squires",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "unit-knights",
+          "name": "Knights",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": 1,
+          "max": null,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-grail-knights",
+          "name": "Grail Knights",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 120,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-pegasus-knights",
+          "name": "Pegasus Knights",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r2",
+            "r4"
+          ],
+          "flying": true
+        },
+        {
+          "id": "unit-trebuchet",
+          "name": "Trebuchet",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/4",
+          "hits": 4,
+          "armour": null,
+          "command": null,
+          "unitSize": "1",
+          "points": 100,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "char-enchantress",
+          "name": "Enchantress",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 7,
+          "unitSize": "1",
+          "points": 45,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-unicorn",
+          "name": "Unicorn",
+          "kind": "mount",
+          "type": "special-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 15,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-enchantress"
+            ]
+          },
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "mount-pegasus",
+          "name": "Pegasus",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 15,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-enchantress"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "mount-hippogriff",
+          "name": "Hippogriff",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        },
+        {
+          "id": "unit-grail-reliquae",
+          "name": "Grail Reliquae",
+          "kind": "addon",
+          "type": "special-bonus",
+          "attacks": "-",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 60,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "unit-peasants"
+            ]
+          },
+          "rules": [
+            "r9"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "feudal-society",
+          "title": "Feudal Society",
+          "summary": "Bretonnia withdraws by a different count: only units of Knights, Grail Knights and Pegasus Knights are counted at the start, and the army must withdraw once half or more of those units are lost.",
+          "page": 31
+        },
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Peasants",
+          "summary": "Peasants take an extra -1 Command penalty, waived if their brigade includes a non-Peasant unit. They cannot charge on initiative (but may evade), can make supporting charges and get no charge bonus.",
+          "page": 31
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Knights",
+          "summary": "Knights always use initiative to charge when possible (cannot be ordered instead) and never evade. They ignore the terror penalty.",
+          "page": 31
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Grail Knights",
+          "summary": "When charging an enemy in the open, Grail Knights get an extra +1 Attack, as chariots and monsters do.",
+          "page": 31
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Pegasus Knights",
+          "summary": "Pegasus Knights can fly.",
+          "page": 31
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Trebuchet",
+          "summary": "Uses a 40 x 60 mm base (short edge front). It may move or shoot, not both in one turn, and is destroyed if driven back more than 10 cm by shooting or forced to retreat from combat; the Gerroff!!! spell does not affect it. Range 80 cm; fortified targets count as defended, defended as open, and no armour save is allowed. It cannot shoot at chargers but can shoot over friends and obstacles on lower ground. With no visible target it may shoot blind at the nearest enemy in range, hitting on 6+ always.",
+          "page": 31
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Unicorn",
+          "summary": "Only an Enchantress may ride a Unicorn; it adds +1 Attacks. Once per battle its magic gives +1 to a spell casting roll, announced before rolling.",
+          "page": 31
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Pegasus",
+          "summary": "A General, Hero or Enchantress may ride a Pegasus, gaining +1 Attack and flight.",
+          "page": 31
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Hippogriff",
+          "summary": "A single General or Hero may ride a Hippogriff. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 32
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Grail Reliquae",
+          "summary": "Given to one Peasant unit only in the whole army. That unit and all Peasant units touching it are Grail Pilgrims while in contact: immune to terror, no Command penalty, +1 Attack (still no charge bonus in the open), must attack on initiative if possible and cannot be driven back or confused. Check contact before each action; without it they are ordinary Peasants.",
+          "page": 32
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-hippogriff",
+          "max": 1
+        },
+        {
+          "kind": "absoluteMax",
+          "unit": "unit-grail-reliquae",
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "cathay",
+      "name": "Cathay",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 78
+      },
+      "units": [
+        {
+          "id": "unit-bannermen",
+          "name": "Bannermen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 50,
+          "min": 3,
+          "max": null
+        },
+        {
+          "id": "unit-crossbows",
+          "name": "Crossbows",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 40,
+          "min": 1,
+          "max": null
+        },
+        {
+          "id": "unit-handguns",
+          "name": "Handguns",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 50,
+          "min": null,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-terracotta-warriors",
+          "name": "Terracotta Warriors",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 30,
+          "min": null,
+          "max": 6,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-maneaters",
+          "name": "Maneaters",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 140,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "unit-imperial-cavalry",
+          "name": "Imperial Cavalry",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-hu-cavalry",
+          "name": "Hu Cavalry",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": null,
+          "max": 3,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-rocket-launcher",
+          "name": "Rocket Launcher",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/1D6",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "1",
+          "points": 55,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-triple-bows",
+          "name": "Triple Bows",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/2+skewer",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 65,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "char-sorcerer",
+          "name": "Sorcerer",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "0",
+          "hits": null,
+          "armour": null,
+          "command": 7,
+          "unitSize": "1",
+          "points": 45,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-chariot",
+          "name": "Chariot",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 5,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-sorcerer"
+            ]
+          }
+        },
+        {
+          "id": "mount-celestial-dragon",
+          "name": "Celestial Dragon",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+3",
+          "hits": null,
+          "armour": null,
+          "command": 1,
+          "unitSize": "-",
+          "points": 100,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-sorcerer"
+            ]
+          },
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "mount-tiger",
+          "name": "Tiger",
+          "kind": "mount",
+          "type": "special-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 20,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "mount-qilin",
+          "name": "Qilin",
+          "kind": "mount",
+          "type": "special-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 15,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-sorcerer"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "structure-and-discipline",
+          "title": "Structure and Discipline",
+          "summary": "Cathay commanders may order brigades of up to 6 units instead of 4, but such a brigade must include at least 2 Bannermen units and cannot include chariots, cavalry or Terracotta Warriors.",
+          "page": 78
+        },
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Handguns",
+          "summary": "Any or all Crossbows units may be replaced by Handguns and still count toward the Crossbows min/max. Units hit by Handguns take -1 on armour saves.",
+          "page": 78
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Terracotta Warriors",
+          "summary": "Undead: they cannot act on initiative, ignore terror and the enemy-within-20-cm penalty, and cannot be confused. They can only brigade with each other and support only each other. Only Sorcerers can order them, and do so with +1 Command.",
+          "page": 78
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Hu Cavalry",
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+          "page": 78
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Rocket Launcher",
+          "summary": "A Stone Thrower (Rulebook p.75) that shoots 1D6 times per phase with hits still saved at -1. Rolling a 1 for the number of shots is a misfire (D6: 1 explodes, 2-3 a dud with one attack, 4-5 overshoots for D6 attacks on the first unit beyond the target, 6 gives 2D6 attacks).",
+          "page": 78
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Triple Bows",
+          "summary": "Bolt Throwers as described in the Rulebook (p.75).",
+          "page": 78
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Celestial Dragon",
+          "summary": "One Sorcerer per army may become a dragon: he flies, gives orders, casts spells and causes terror. He cannot order Terracotta Warriors.",
+          "page": 78
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Tiger",
+          "summary": "Tigers cannot be ridden by Sorcerers.",
+          "page": 78
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Qilin",
+          "summary": "Only a Sorcerer may ride a Qilin. Once per battle its magic adds +1 to a spell casting roll, announced beforehand.",
+          "page": 78
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-celestial-dragon",
+          "max": 1
+        }
+      ],
+      "minCredits": [
+        {
+          "unit": "unit-handguns",
+          "countsTowardMinOf": "unit-crossbows",
+          "perThousand": null
+        }
+      ]
+    },
+    {
+      "id": "chaos-dwarfs",
+      "name": "Chaos Dwarfs",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 65
+      },
+      "units": [
+        {
+          "id": "unit-chaos-dwarfs",
+          "name": "Chaos Dwarfs",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "unit-blunderbusses",
+          "name": "Blunderbusses",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/2",
+          "hits": 4,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-hobgoblins",
+          "name": "Hobgoblins",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 45,
+          "min": null,
+          "max": null,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-black-orcs",
+          "name": "Black Orcs",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "unit-orc-slaves",
+          "name": "Orc Slaves",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 40,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-hobgoblin-wolf-riders",
+          "name": "Hobgoblin Wolf Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 75,
+          "min": null,
+          "max": null,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-bull-centaurs",
+          "name": "Bull Centaurs",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 140,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-earthshaker-cannon",
+          "name": "Earthshaker Cannon",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "1",
+          "points": 90,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-death-rocket",
+          "name": "Death Rocket",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/1D6",
+          "hits": 2,
+          "armour": 6,
+          "command": null,
+          "unitSize": "1",
+          "points": 60,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-bolt-thrower",
+          "name": "Bolt Thrower",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/2+skewer",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 65,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-sorcerer",
+          "name": "Sorcerer",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 90,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-great-taurus",
+          "name": "Great Taurus",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-sorcerer"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "mount-lammasu",
+          "name": "Lammasu",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 35,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-sorcerer"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Blunderbusses",
+          "summary": "Range only 15 cm, with 2 shooting attacks; units hit take -1 on armour saves. One Blunderbusses unit per full 1000 points may replace a Chaos Dwarfs unit and still count toward the Chaos Dwarfs min/max (it also counts toward the Blunderbusses max).",
+          "page": 65
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Hobgoblins",
+          "summary": "Hobgoblins and Hobgoblin Wolf Riders shoot only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge. They hate Orcs: they cannot brigade with Black Orcs or Orc Slaves unless a Chaos Dwarfs or Blunderbusses unit is in the brigade.",
+          "page": 65
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Orc Slaves",
+          "summary": "Orders to Orc Slaves take an extra -1 Command penalty, waived if they are brigaded with Black Orcs, Chaos Dwarfs or Blunderbusses.",
+          "page": 65
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Earthshaker Cannon",
+          "summary": "A Stone Thrower (Rulebook p.75) whose drive backs confuse on 4+ instead of 6, and units touching the victim become confused on a 6 (rolled per unit). Earthshakers and Death Rockets together are limited to 1 per 1000 points.",
+          "page": 65
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Death Rocket",
+          "summary": "Acts like a Stone Thrower but shoots 1D6 times per phase and hits may still be saved with -1. Rolling a 1 for the number of shots is a misfire (D6: 1 explodes, 2-3 a dud with one attack, 4-5 overshoots for D6 attacks on the first unit beyond the target, 6 gives 2D6 attacks). Earthshakers and Death Rockets together are limited to 1 per 1000 points.",
+          "page": 65
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Bolt Thrower",
+          "summary": "The Hobgoblin Bolt Thrower is a Bolt Thrower as in the Rulebook (p.75).",
+          "page": 65
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Great Taurus",
+          "summary": "Any character may ride one. It causes terror and flies.",
+          "page": 65
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Lammasu",
+          "summary": "Only a Chaos Dwarf Sorcerer may ride one. It flies, and once per turn it may try to dispel one hostile spell cast on a friendly unit within 30 cm on a D6 of 4+. Only one Lammasu per army.",
+          "page": 65
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Sorcerer Lord",
+          "summary": "The General may be a Sorcerer Lord: he casts spells like a Wizard, may carry a Wizard's magic item and once per battle adds +1 to a spell casting roll, announced beforehand.",
+          "page": 65
+        }
+      ],
+      "items": [
+        {
+          "id": "item-sorcerer-lord",
+          "name": "Sorcerer Lord",
+          "kind": "upgrade",
+          "points": 25,
+          "host": [
+            {
+              "units": [
+                "char-general"
+              ]
+            }
+          ],
+          "max": 1,
+          "grantsRoles": [
+            "wizard"
+          ],
+          "rules": [
+            "r9"
+          ]
+        }
+      ],
+      "minCredits": [
+        {
+          "unit": "unit-blunderbusses",
+          "countsTowardMinOf": "unit-chaos-dwarfs",
+          "perThousand": 1
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-lammasu",
+          "max": 1
+        },
+        {
+          "kind": "combinedMax",
+          "units": [
+            "unit-earthshaker-cannon",
+            "unit-death-rocket"
+          ],
+          "perThousand": 1
+        }
+      ]
+    },
+    {
+      "id": "chaos",
+      "name": "Chaos",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 13
+      },
+      "units": [
+        {
+          "id": "unit-chaos-warriors",
+          "name": "Chaos Warriors",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 140,
+          "min": 1,
+          "max": null
+        },
+        {
+          "id": "unit-chaos-marauders",
+          "name": "Chaos Marauders",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": 1,
+          "max": null
+        },
+        {
+          "id": "unit-ogres",
+          "name": "Ogres",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 105,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-trolls",
+          "name": "Trolls",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 3,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-marauder-horsemen",
+          "name": "Marauder Horsemen",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 4
+        },
+        {
+          "id": "unit-chaos-knights",
+          "name": "Chaos Knights",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 180,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-chaos-hounds",
+          "name": "Chaos Hounds",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 40,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-chaos-chariots",
+          "name": "Chaos Chariots",
+          "kind": "troop",
+          "type": "chariot",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 95,
+          "min": null,
+          "max": 3
+        },
+        {
+          "id": "unit-harpies",
+          "name": "Harpies",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 65,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r3"
+          ],
+          "flying": true
+        },
+        {
+          "id": "unit-dragon-ogres",
+          "name": "Dragon Ogres",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "6",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 230,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-chaos-spawn",
+          "name": "Chaos Spawn",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "3/3",
+          "hits": 4,
+          "armour": 3,
+          "command": null,
+          "unitSize": "1",
+          "points": 110,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-sorcerer",
+          "name": "Sorcerer",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 90,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-chaos-dragon",
+          "name": "Chaos Dragon",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+3",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 100,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-sorcerer"
+            ]
+          },
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "mount-chariot",
+          "name": "Chariot",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 5,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-sorcerer"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Ogres",
+          "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+          "page": 13
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Trolls",
+          "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result.",
+          "page": 13
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Harpies",
+          "summary": "Harpies fly and are based facing the long edge like infantry. A character cannot join a Harpy unit.",
+          "page": 13
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Dragon Ogres",
+          "summary": "Dragon Ogres are immune to terror.",
+          "page": 13
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Spawn",
+          "summary": "Spawn cause terror in combat, cannot be driven back by shooting and must pursue or advance when victorious where permitted. They shoot at 15 cm with 360 degree vision (front-edge line of sight is still needed to charge). They take -1 Command unless their brigade has more non-Spawn than Spawn units; up to two Spawn can join any brigade without counting toward its size.",
+          "page": 13
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Chaos Dragon",
+          "summary": "Generals, Wizards and Heroes may ride it. It flies (rider's move 60 to 100 cm), adds +3 Attacks and makes the joined unit cause terror. Its 20 cm fire breath has 3 Attacks and works only when the rider has joined a unit and is not in combat.",
+          "page": 13
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Chariot Mount",
+          "summary": "Generals, Sorcerers and Heroes may ride a Chariot; the rider adds +1 to his Attacks.",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "id": "daemons",
+      "name": "Daemons",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 40
+      },
+      "units": [
+        {
+          "id": "unit-daemon-horde",
+          "name": "Daemon Horde",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 75,
+          "min": 3,
+          "max": null
+        },
+        {
+          "id": "unit-daemon-swarm",
+          "name": "Daemon Swarm",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2",
+          "hits": 4,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 45,
+          "min": null,
+          "max": 4,
+          "rules": [
+            "r1"
+          ],
+          "noItems": true
+        },
+        {
+          "id": "unit-daemon-cavalry",
+          "name": "Daemon Cavalry",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 3
+        },
+        {
+          "id": "unit-daemon-hounds",
+          "name": "Daemon Hounds",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-daemon-beasts",
+          "name": "Daemon Beasts",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "5",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 200,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "unit-daemon-flyers",
+          "name": "Daemon Flyers",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r2"
+          ],
+          "flying": true
+        },
+        {
+          "id": "unit-greater-daemon",
+          "name": "Greater Daemon",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "8",
+          "hits": 6,
+          "armour": 4,
+          "command": null,
+          "unitSize": "1",
+          "points": 280,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r3"
+          ],
+          "flying": true
+        },
+        {
+          "id": "char-daemon-overlord",
+          "name": "Daemon Overlord",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "char-daemon-lord-hero",
+          "name": "Daemon Lord Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-daemon-sorcerer",
+          "name": "Daemon Sorcerer",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 90,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-chariot",
+          "name": "Chariot",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 5,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-daemon-overlord",
+              "char-daemon-lord-hero",
+              "char-daemon-sorcerer"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "ignore-terror",
+          "title": "Ignore Terror",
+          "summary": "Daemon units ignore the -1 Attack penalty for fighting terrifying troops.",
+          "page": 40
+        },
+        {
+          "id": "daemonic-instability",
+          "title": "Daemonic Instability",
+          "summary": "At the start of your Command phase, before initiative moves, every Daemon unit that has lost at least one stand tests on a D6 (-1 if only one stand of three remains and no friendly Daemon Wizard is within 20 cm). On 0-1 a stand is removed (and a joined character with the last stand is destroyed), on 2-3 the unit becomes confused, on 4-5 nothing happens unless it is confused, in which case it recovers, and on 6+ the unit regains one stand placed against another stand, facing the same way, if there is room.",
+          "page": 40
+        },
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Daemon Swarms",
+          "summary": "Cannot be driven back by shooting and never roll for drive backs. A Daemon Swarm cannot carry a magic item.",
+          "page": 40
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Daemon Flyers",
+          "summary": "They fly and, unlike other monsters, are based facing the long edge like infantry.",
+          "page": 40
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Greater Daemons",
+          "summary": "They fly whatever the model looks like and cause terror. With 4-5 hits at the end of a Shooting or Combat phase and out of combat they are badly hurt: hits are wiped and Hits and Attacks halve (to 3 Hits, 4 Attacks).",
+          "page": 40
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Daemon Overlord",
+          "summary": "The General. For +25 points he gains Wizard powers and may then carry a magic item for a General or a Wizard. His command range still covers the whole battlefield.",
+          "page": 40
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Daemonic Wings",
+          "summary": "Daemon characters may be given the ability to fly (wings, hovering discs or teleporting, as the model suggests).",
+          "page": 40
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Favour of the Gods",
+          "summary": "The Daemon Overlord, Lord Heroes or Sorcerers may take it: +1 Attack and the character causes terror.",
+          "page": 40
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Chariot Mount",
+          "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks.",
+          "page": 40
+        }
+      ],
+      "items": [
+        {
+          "id": "item-daemonic-wings",
+          "name": "Daemonic Wings",
+          "kind": "upgrade",
+          "points": 10,
+          "host": [
+            {
+              "units": [
+                "char-daemon-overlord",
+                "char-daemon-lord-hero",
+                "char-daemon-sorcerer"
+              ]
+            }
+          ],
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "item-favour-of-the-gods",
+          "name": "Favour of the Gods",
+          "kind": "upgrade",
+          "points": 50,
+          "host": [
+            {
+              "units": [
+                "char-daemon-overlord",
+                "char-daemon-lord-hero",
+                "char-daemon-sorcerer"
+              ]
+            }
+          ],
+          "max": 1,
+          "attacks": "+1",
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "item-wizard-powers",
+          "name": "Wizard Powers",
+          "kind": "upgrade",
+          "points": 25,
+          "host": [
+            {
+              "units": [
+                "char-daemon-overlord"
+              ]
+            }
+          ],
+          "max": 1,
+          "grantsRoles": [
+            "wizard"
+          ],
+          "rules": [
+            "r4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dark-elves",
+      "name": "Dark Elves",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 37
+      },
+      "units": [
+        {
+          "id": "unit-spearmen",
+          "name": "Spearmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-crossbowmen",
+          "name": "Crossbowmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/2",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 75,
+          "min": 1,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-witch-elves",
+          "name": "Witch Elves",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 70,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-dark-riders",
+          "name": "Dark Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/2",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 95,
+          "min": null,
+          "max": 3,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-cold-one-knights",
+          "name": "Cold One Knights",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 130,
+          "min": null,
+          "max": 3,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-harpies",
+          "name": "Harpies",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 65,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ],
+          "flying": true
+        },
+        {
+          "id": "unit-war-hydra",
+          "name": "War Hydra",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "6/2",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "1",
+          "points": 125,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-bolt-thrower",
+          "name": "Bolt Thrower",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/3",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 55,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 10,
+          "unitSize": "1",
+          "points": 155,
+          "min": 1,
+          "max": 1,
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-sorceress",
+          "name": "Sorceress",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-manticore",
+          "name": "Manticore",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-sorceress"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        },
+        {
+          "id": "mount-chariot",
+          "name": "Chariot",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 5,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-sorceress"
+            ]
+          }
+        },
+        {
+          "id": "mount-cauldron-of-blood",
+          "name": "Cauldron of Blood",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 15,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-sorceress"
+            ]
+          },
+          "rules": [
+            "r9"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Crossbowmen and Dark Riders",
+          "summary": "Repeating crossbows: one shot per stand up to 30 cm and two per stand up to 15 cm (a three-stand unit shoots 6 Attacks at 15 cm or less, 3 beyond). Against chargers they shoot 1 Attack per stand regardless of range.",
+          "page": 37
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Witch Elves",
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 37
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Cold One Knights",
+          "summary": "+1 Attack in the first round of each combat when fighting to the front (touching the enemy in the front arc with the frontal edge or corners). They can be brigaded only with other Cold One Knights.",
+          "page": 37
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Harpies",
+          "summary": "Harpies fly and are based facing the long edge like infantry. A character cannot join a Harpy unit.",
+          "page": 37
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "War Hydra",
+          "summary": "Cannot be in any brigade, not even with other Hydras, and causes terror. Fire breath: 20 cm, 2 Attacks. After a combat round, if it survives, it regenerates 1 hit suffered that round (the hit still counts for the result).",
+          "page": 37
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Bolt Thrower",
+          "summary": "Dark Elf Bolt Throwers are Elven Bolt Throwers (Rulebook p.75).",
+          "page": 37
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "General",
+          "summary": "If a Hero or Sorceress rolls a double 6 on an order, the General must lose 1 level of Command (e.g. 10 to 9) or execute the character (removed without giving the enemy victory points). A General who blunders also loses 1 level. He can drop at most 2 levels (to 8); after that every blundering subordinate is executed and his own blunders just end the phase.",
+          "page": 37
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Manticore",
+          "summary": "Generals, Heroes and the Sorceress may ride one. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 37
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Cauldron of Blood",
+          "summary": "A Sorceress may carry it, which reduces her movement to 30 cm. Only one per army, and only if the army has at least one Witch Elves unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling.",
+          "page": 37
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-cauldron-of-blood",
+          "max": 1
+        },
+        {
+          "kind": "requires",
+          "unit": "mount-cauldron-of-blood",
+          "anyOf": [
+            "unit-witch-elves"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dogs-of-war",
+      "name": "Dogs of War",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 49
+      },
+      "units": [
+        {
+          "id": "unit-pikemen",
+          "name": "Pikemen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 50,
+          "min": 2,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-crossbowmen",
+          "name": "Crossbowmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 55,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-handgunners",
+          "name": "Handgunners",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 65,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-swordsmen",
+          "name": "Swordsmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 45,
+          "min": null,
+          "max": 4
+        },
+        {
+          "id": "unit-ogres",
+          "name": "Ogres",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 105,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-dwarfs",
+          "name": "Dwarfs",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-marauders",
+          "name": "Marauders",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-light-cavalry",
+          "name": "Light Cavalry",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 75,
+          "min": null,
+          "max": 4,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-knights",
+          "name": "Knights",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-galloper-guns",
+          "name": "Galloper Guns",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/2+ bounce",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 85,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-giant",
+          "name": "Giant",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "8",
+          "hits": 8,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 135,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "unit-birdmen",
+          "name": "Birdmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 85,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r7"
+          ],
+          "flying": true
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "char-paymaster",
+          "name": "Paymaster",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r8"
+          ]
+        },
+        {
+          "id": "char-wizard",
+          "name": "Wizard",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 7,
+          "unitSize": "1",
+          "points": 45,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-griffon",
           "name": "Griffon",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -239,19 +3241,687 @@ export const BUNDLED_PACK: DataPack = {
           "points": 80,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "wizard"
+              "char-general",
+              "char-hero",
+              "char-paymaster",
+              "char-wizard"
             ]
           },
           "rules": [
-            "griffon"
+            "r9"
           ]
         },
         {
-          "id": "war-altar",
+          "id": "mount-pay-wagon",
+          "name": "Pay Wagon",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 20,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-paymaster"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Pikemen",
+          "summary": "Pikemen are based facing the short edge like cavalry, cannot enter dense terrain (even partially) and are defended only when fighting to the front on higher ground or behind a low obstacle. Enemies get no charge bonus charging their front, and Pikemen get none themselves. They can support and be supported only by other Pikemen; otherwise they count as infantry.",
+          "page": 49
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Handgunners",
+          "summary": "Enemy Armour counts one worse when shot by Handgunners. One Crossbowmen unit per full 1000 points may be replaced by Handgunners (paying their extra cost) and still count toward the Crossbowmen min/max, while also counting toward the Handgunners min/max.",
+          "page": 49
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Ogres",
+          "summary": "An Ogre unit must use initiative to charge an enemy unit of humans (men, not Dwarfs, Elves and the like) that is within 20 cm at the start of the Command phase and can be reached. This is automatic.",
+          "page": 49
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Light Cavalry",
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+          "page": 49
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Galloper Guns",
+          "summary": "Light artillery that moves 20 cm (half pace 10 cm) and uses cannon shooting rules (bounce through, no saves, reduced cover; Rulebook p.74) with a range of only 40 cm. They may shoot grapeshot at chargers as usual.",
+          "page": 49
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Giants",
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 49
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Birdmen",
+          "summary": "Birdmen fly and still shoot their crossbows, but can be pursued by any enemy type. They are based on the long edge like other infantry.",
+          "page": 50
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Paymaster, Pay Wagon",
+          "summary": "At most one Paymaster per army, and only the Paymaster may use the Pay Wagon. With the wagon he may bribe nearby units, adding +1 to all his Command checks for a single turn.",
+          "page": 50
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Griffon",
+          "summary": "Generals, Wizards and Heroes may ride a Griffon. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 50
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "char-paymaster",
+          "max": 1
+        },
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-pay-wagon",
+          "max": 1
+        }
+      ],
+      "minCredits": [
+        {
+          "unit": "unit-handgunners",
+          "countsTowardMinOf": "unit-crossbowmen",
+          "perThousand": 1
+        }
+      ]
+    },
+    {
+      "id": "dwarfs",
+      "name": "Dwarfs",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 22
+      },
+      "units": [
+        {
+          "id": "unit-warriors",
+          "name": "Warriors",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-miners",
+          "name": "Miners",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 4,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-handgunners",
+          "name": "Handgunners",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 4,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-rangers",
+          "name": "Rangers",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-troll-slayers",
+          "name": "Troll Slayers",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 4,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 80,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-cannon",
+          "name": "Cannon",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/2+bounce",
+          "hits": 2,
+          "armour": 6,
+          "command": null,
+          "unitSize": "2",
+          "points": 90,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-flame-cannon",
+          "name": "Flame Cannon",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/2D6",
+          "hits": 2,
+          "armour": 6,
+          "command": null,
+          "unitSize": "1",
+          "points": 50,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-gyrocopter",
+          "name": "Gyrocopter",
+          "kind": "troop",
+          "type": "machine",
+          "attacks": "1/3",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 75,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ],
+          "flying": true
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 10,
+          "unitSize": "1",
+          "points": 155,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "char-runesmith",
+          "name": "Runesmith",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 90,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r8"
+          ],
+          "itemRoles": [
+            "antimagic"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Handgunners",
+          "summary": "Handguns pierce armour easily: enemy Armour counts one worse when shot by them. One Handgunners unit per full 1000 points may replace a Warriors unit and still count toward the Warriors min/max (it also counts toward the Handgunners max).",
+          "page": 22
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Rangers",
+          "summary": "One Rangers unit per full 1000 points may skip deployment and infiltrate later: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; on success place the unit there, not touching enemies, and the order counts as its first. If it fails, try again later. Rangers ignore the -1 Command penalty for dense terrain and can pursue any type of retreating enemy.",
+          "page": 22
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Troll Slayers",
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. Cannot be driven back by shooting, must pursue or advance when victorious, ignore the terror penalty and add +1 Attack against Monsters. If any stand survives, the enemy gets the unit's full points as victory points; if the unit is destroyed nobody scores for it (it still counts as a Dwarf loss for withdrawal).",
+          "page": 22
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Cannons",
+          "summary": "Full Cannon rules are in the Rulebook (p.74).",
+          "page": 22
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Flame Cannon",
+          "summary": "Range 30 cm and 2D6 Attacks. Rolling a double causes a misfire: it explodes with no attacks, explodes after 4+2D6 attacks, shoots 6 attacks and then only 1D6 in future, fails to shoot this turn, shoots 10 attacks, or shoots 12+D6 attacks (doubles 1 to 6 in that order). It may shoot at chargers normally.",
+          "page": 22
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Gyrocopter",
+          "summary": "A flying machine that is always a single unit, gets individual orders, cannot be brigaded and cannot be joined by a character. Its light gun counts enemy Armour as one worse. It has 360 degree vision for evading and shooting but needs front-edge line of sight to charge.",
+          "page": 22
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Hero",
+          "summary": "One Hero in the army may carry an Oathstone for +15 points. Once per game it inspires the unit he has joined (not Troll Slayers): the Hero and unit get +1 Attack per stand and are immune to terror until the end of the Combat phase.",
+          "page": 23
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Runesmith",
+          "summary": "Not a Wizard, but can anti-magic: when an enemy Wizard within 50 cm casts any spell, roll a D6; on 4+ the spell is dispelled. Any number of spells per turn, but each spell can be challenged only once even with several Runesmiths in range.",
+          "page": 23
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Anvil",
+          "summary": "Only one Anvil per army, carried on a Runesmith stand. Once per battle that Runesmith adds +1 to an anti-magic roll. In his own Shooting phase he may strike the Anvil: on a D6 of 4+ all Dwarf units within 20 cm ignore terror until the start of the Dwarf player's next turn.",
+          "page": 23
+        }
+      ],
+      "items": [
+        {
+          "id": "item-anvil",
+          "name": "Anvil",
+          "kind": "upgrade",
+          "points": 30,
+          "host": [
+            {
+              "units": [
+                "char-runesmith"
+              ]
+            }
+          ],
+          "max": 1,
+          "attacks": "+1",
+          "rules": [
+            "r9"
+          ]
+        },
+        {
+          "id": "item-oathstone",
+          "name": "Oathstone",
+          "kind": "upgrade",
+          "points": 15,
+          "host": [
+            {
+              "units": [
+                "char-hero"
+              ]
+            }
+          ],
+          "max": 1,
+          "rules": [
+            "r7"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "item-anvil",
+          "max": 1
+        },
+        {
+          "kind": "absoluteMax",
+          "unit": "item-oathstone",
+          "max": 1
+        }
+      ],
+      "minCredits": [
+        {
+          "unit": "unit-handgunners",
+          "countsTowardMinOf": "unit-warriors",
+          "perThousand": 1
+        }
+      ]
+    },
+    {
+      "id": "empire",
+      "name": "Empire",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 7
+      },
+      "units": [
+        {
+          "id": "unit-halberdiers",
+          "name": "Halberdiers",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 45,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-crossbowmen",
+          "name": "Crossbowmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 55,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-handgunners",
+          "name": "Handgunners",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 65,
+          "min": null,
+          "max": 3,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-flagellants",
+          "name": "Flagellants",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 70,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-skirmishers",
+          "name": "Skirmishers",
+          "kind": "addon",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "+1",
+          "points": 20,
+          "min": null,
+          "max": null,
+          "armourAlt": 6,
+          "attach": {
+            "types": [
+              "infantry"
+            ],
+            "excludeUnits": [
+              "unit-flagellants"
+            ]
+          },
+          "rules": [
+            "r3"
+          ],
+          "notes": "Armour is the same as the unit this stand is added to (printed as 'none or X+' in the book)."
+        },
+        {
+          "id": "unit-knights",
+          "name": "Knights",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": null
+        },
+        {
+          "id": "unit-pistoliers",
+          "name": "Pistoliers",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 95,
+          "min": null,
+          "max": 4,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-helblaster",
+          "name": "Helblaster",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/8-4-2",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "1",
+          "points": 50,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-cannon",
+          "name": "Cannon",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/2+ bounce",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 85,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "unit-steam-tank",
+          "name": "Steam Tank",
+          "kind": "troop",
+          "type": "machine",
+          "attacks": "3/3",
+          "hits": 4,
+          "armour": 3,
+          "command": null,
+          "unitSize": "1",
+          "points": 130,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "char-wizard",
+          "name": "Wizard",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 7,
+          "unitSize": "1",
+          "points": 45,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-griffon",
+          "name": "Griffon",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-wizard"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "mount-war-altar",
           "name": "War Altar",
           "kind": "mount",
           "type": "chariot-mount",
@@ -265,77 +3935,6218 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "wizard"
+              "char-wizard"
             ]
           },
           "rules": [
-            "war-altar"
+            "r8"
           ]
         }
       ],
       "rules": [
         {
-          "id": "handgunners",
+          "id": "r1",
+          "number": 1,
           "title": "Handgunners",
-          "summary": "Enemy armour counts one step worse against their shots (6+ cannot save). One Crossbowmen unit per full 1000 points may be replaced by Handgunners (+10 points) and still counts for the Crossbowmen minimum."
+          "summary": "Enemy Armour counts one worse when shot by a handgun (3+ becomes 4+, 5+ becomes 6+, and 6+ cannot save). One Crossbowmen unit per full 1000 points may be replaced by Handgunners (paying the 10 points extra) and still count toward the Crossbowmen min/max; it also counts toward the Handgunners min/max.",
+          "page": 7
         },
         {
-          "id": "flagellants",
+          "id": "r2",
+          "number": 2,
           "title": "Flagellants",
-          "summary": "Always charge if able, cannot be given orders instead, never evade, are not driven back by shooting, must pursue/advance after victory, and ignore the terror penalty."
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 7
         },
         {
-          "id": "skirmishers",
+          "id": "r3",
+          "number": 3,
           "title": "Skirmishers",
-          "summary": "Not deployed on their own: any infantry unit except Flagellants may add one Skirmisher stand (unit becomes 4 stands). Same armour as the parent unit; their casualties never cause command penalties and never cause irregular formation."
+          "summary": "Not deployed alone: any infantry unit except Flagellants may add one Skirmisher stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty and never causes command penalties or irregular formation.",
+          "page": 7
         },
         {
-          "id": "pistoliers",
+          "id": "r4",
+          "number": 4,
           "title": "Pistoliers",
-          "summary": "Shooting range only 15 cm, but 360° vision for evading and shooting (still needs front-edge line of sight to charge)."
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+          "page": 7
         },
         {
-          "id": "helblaster",
+          "id": "r5",
+          "number": 5,
           "title": "Helblaster",
-          "summary": "Range 30 cm, attacks fall with distance (8 / 4 / 2 at 1-10 / 11-20 / 21-30 cm). Targets count armour one worse. Rolled 1s cause fizzle, misfire or explosion."
+          "summary": "A crank-driven machine gun with 30 cm range and 8, 4 or 2 Attacks at 1-10, 11-20 and 21-30 cm. Targets count their Armour one worse. Count the 1s rolled to hit before resolving hits: one or two fizzle (attacks as normal), three is a misfire (no hits), four or more explodes and destroys the Helblaster (no hits unless it was shooting a charger, in which case 6 hits land automatically).",
+          "page": 7
         },
         {
-          "id": "steam-tank",
+          "id": "r6",
+          "number": 6,
           "title": "Steam Tank",
-          "summary": "Moves 20 cm, always its own unit and order, 360° vision, range 30 cm, enemy armour one worse versus it, always counts as defended, cannot be driven back or routed by shooting. A double six on an order triggers the Malfunction chart."
+          "summary": "A unit on its own that moves up to 20 cm, needs its own order, cannot be brigaded or joined by a character and has 360 degree vision (front-edge line of sight is still needed to charge). It shoots 30 cm at the closest target, may shoot at chargers and makes enemy Armour count one worse. It always counts as defended, cannot be driven back or routed by shooting, and a double 6 on its order triggers the Malfunction chart (D6: 1 destroyed, 2 broken down for good, 3 stuck this turn and no shooting, 4 commander slain for -1 Command from now on, 5 halts this turn, 6 steam overload with double Attacks (6) when shooting). Even a General rolls for malfunctions.",
+          "page": 7
         },
         {
-          "id": "griffon",
-          "title": "Griffon",
-          "summary": "General, Wizard or Hero may ride one: movement 100 cm, +2 Attacks, the unit causes terror."
+          "id": "r7",
+          "number": 7,
+          "title": "Griffons",
+          "summary": "Generals, Wizards and Heroes may ride a Griffon. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 8
         },
         {
-          "id": "war-altar",
+          "id": "r8",
+          "number": 8,
           "title": "War Altar",
-          "summary": "Wizard only; movement drops to 30 cm, +2 Attacks, once per battle +1 to a casting roll. Only one War Altar per army, and only if the army has at least one Flagellants unit."
+          "summary": "A Wizard may ride a War Altar, which cuts his movement to 30 cm. Only one per army, and only if the army has at least one Flagellants unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling.",
+          "page": 8
         }
       ],
       "constraints": [
         {
           "kind": "requires",
-          "unit": "war-altar",
+          "unit": "mount-war-altar",
           "anyOf": [
-            "flagellants"
+            "unit-flagellants"
           ]
         },
         {
           "kind": "absoluteMax",
-          "unit": "war-altar",
+          "unit": "mount-war-altar",
           "max": 1
         }
       ],
       "minCredits": [
         {
-          "unit": "handgunners",
-          "countsTowardMinOf": "crossbowmen",
+          "unit": "unit-handgunners",
+          "countsTowardMinOf": "unit-crossbowmen",
           "perThousand": 1
         }
       ]
+    },
+    {
+      "id": "goblins",
+      "name": "Goblins",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 59
+      },
+      "units": [
+        {
+          "id": "unit-goblins",
+          "name": "Goblins",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 30,
+          "min": 4,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-squig-herd",
+          "name": "Squig Herd",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 30,
+          "min": null,
+          "max": null
+        },
+        {
+          "id": "unit-trolls",
+          "name": "Trolls",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 4,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-wolf-riders",
+          "name": "Wolf Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": 2,
+          "max": null,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-wolf-chariots",
+          "name": "Wolf Chariots",
+          "kind": "troop",
+          "type": "chariot",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 75,
+          "min": null,
+          "max": 4
+        },
+        {
+          "id": "unit-pump-wagon",
+          "name": "Pump Wagon",
+          "kind": "troop",
+          "type": "chariot",
+          "attacks": "D6",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 50,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-giant",
+          "name": "Giant",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "8",
+          "hits": 8,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 135,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-doom-diver",
+          "name": "Doom Diver",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/3",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "unit-spear-chukka",
+          "name": "Spear Chukka",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/2 + skewer",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 65,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "char-goblin-warboss",
+          "name": "Goblin Warboss",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-goblin-hero",
+          "name": "Goblin Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 7,
+          "unitSize": "1",
+          "points": 45,
+          "min": null,
+          "max": 4
+        },
+        {
+          "id": "char-goblin-shaman",
+          "name": "Goblin Shaman",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 6,
+          "unitSize": "1",
+          "points": 30,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "mount-chariot",
+          "name": "Chariot",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 5,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-goblin-warboss",
+              "char-goblin-hero",
+              "char-goblin-shaman"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        },
+        {
+          "id": "mount-wyvern",
+          "name": "Wyvern",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-goblin-warboss",
+              "char-goblin-hero",
+              "char-goblin-shaman"
+            ]
+          },
+          "rules": [
+            "r9"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Goblins",
+          "summary": "Goblin units may shoot as if armed with bows, but only up to 15 cm. Up to two Goblin units per full 1000 points may be replaced by Squig Herd and still count toward the Goblin min/max.",
+          "page": 59
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Trolls",
+          "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result.",
+          "page": 59
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Wolf Riders",
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+          "page": 59
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Pump Wagon",
+          "summary": "It never moves by initiative or orders; instead it moves automatically once per Command phase 1D6 x 10 cm at any point, without interrupting orders or other moves. It gets D6 extra Attacks when charging, pursuing or advancing (D3 when charged or retreating), rolled every round. It cannot be driven back by shooting, ignores confusion, cannot be brigaded or joined by characters, gives no victory points when destroyed and never counts toward the army's break value.",
+          "page": 59
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Giant",
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 59
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Doom Diver",
+          "summary": "Range 60 cm; the target may make its normal armour save. It shoots on such a high trajectory that it cannot shoot at chargers.",
+          "page": 59
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Spear Chukka",
+          "summary": "A Bolt Thrower (Rulebook p.75).",
+          "page": 59
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Wolf Chariot",
+          "summary": "A General, Hero or Wizard may ride a Wolf Chariot and adds +1 to his Attacks.",
+          "page": 59
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Wyvern",
+          "summary": "Characters may ride a Wyvern. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 59
+        }
+      ],
+      "minCredits": [
+        {
+          "unit": "unit-squig-herd",
+          "countsTowardMinOf": "unit-goblins",
+          "perThousand": 2
+        }
+      ]
+    },
+    {
+      "id": "high-elves",
+      "name": "High Elves",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 19
+      },
+      "units": [
+        {
+          "id": "unit-spearmen",
+          "name": "Spearmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-archers",
+          "name": "Archers",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 75,
+          "min": 1,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-silver-helms",
+          "name": "Silver Helms",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 3
+        },
+        {
+          "id": "unit-reavers",
+          "name": "Reavers",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 3
+        },
+        {
+          "id": "unit-chariots",
+          "name": "Chariots",
+          "kind": "troop",
+          "type": "chariot",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 95,
+          "min": null,
+          "max": 3
+        },
+        {
+          "id": "unit-giant-eagles",
+          "name": "Giant Eagles",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 70,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r2"
+          ],
+          "flying": true
+        },
+        {
+          "id": "unit-dragon-rider",
+          "name": "Dragon Rider",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "6/3",
+          "hits": 6,
+          "armour": 4,
+          "command": null,
+          "unitSize": "1",
+          "points": 270,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r3"
+          ],
+          "flying": true
+        },
+        {
+          "id": "unit-elven-bolt-thrower",
+          "name": "Elven Bolt Thrower",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/3",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 55,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 10,
+          "unitSize": "1",
+          "points": 180,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-mage",
+          "name": "Mage",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 90,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "mount-giant-eagle",
+          "name": "Giant Eagle",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 20,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-mage"
+            ]
+          },
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "mount-dragon",
+          "name": "Dragon",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+3",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 100,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-mage"
+            ]
+          },
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "mount-chariot",
+          "name": "Chariot",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 5,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-mage"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Archers",
+          "summary": "High Elf archers add +1 to shooting dice, so they hit on 3+ in the open, 4+ against defended and 5+ against fortified targets.",
+          "page": 19
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Giant Eagles",
+          "summary": "Giant Eagles can fly.",
+          "page": 19
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Dragons",
+          "summary": "Dragons fly. Dragon Riders, and any unit joined by a Dragon-riding character, cause terror. With 4-5 hits at the end of a Shooting or Combat phase and out of combat, a Dragon Rider is badly hurt: hits are wiped and Hits and Attacks halve (to 3 Hits, 3/2 Attacks). Fire breath: 20 cm, 3 Attacks hitting on 4+, for Dragon Riders and for dragons ridden by a character who has joined a unit that is not in combat. Generals, Wizards and Heroes may ride a Dragon (move 60 to 100 cm, +3 Attacks).",
+          "page": 19
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Elven Bolt Thrower",
+          "summary": "Uses the Bolt Thrower rules in the Rulebook (p.75).",
+          "page": 19
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Wizard",
+          "summary": "High Elf Mages may re-roll a failed spell on any result except a 1.",
+          "page": 19
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Giant Eagle Mount",
+          "summary": "Generals, Wizards and Heroes may ride a Giant Eagle. It flies (rider's move 60 to 100 cm) and adds +2 Attacks.",
+          "page": 19
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Chariot Mount",
+          "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks.",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "id": "kislev",
+      "name": "Kislev",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 34
+      },
+      "units": [
+        {
+          "id": "unit-winged-lancers",
+          "name": "Winged Lancers",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 3,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-horse-archers",
+          "name": "Horse Archers",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 75,
+          "min": 2,
+          "max": null,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-cossacks",
+          "name": "Cossacks",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 95,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-bowmen",
+          "name": "Bowmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 55,
+          "min": null,
+          "max": null,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-red-guard",
+          "name": "Red Guard",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-axemen",
+          "name": "Axemen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 45,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-bears",
+          "name": "Bears",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 4,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-war-wagon",
+          "name": "War Wagon",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "4/4",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "1",
+          "points": 125,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "char-shaman",
+          "name": "Shaman",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 7,
+          "unitSize": "1",
+          "points": 45,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-bear",
+          "name": "Bear",
+          "kind": "mount",
+          "type": "special-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 10,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-hero",
+              "char-shaman"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "mount-yozhin",
+          "name": "Yozhin",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 40,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-shaman"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Winged Lancers",
+          "summary": "Winged Lancers get +1 Attack in the first round of every combat when fighting to the front, and are immune to terror.",
+          "page": 34
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Horse Archers, Cossacks",
+          "summary": "Kislevite horsemen shoot only 15 cm but have 360 degree vision for evading and shooting (also at chargers). They still need front-edge line of sight to charge.",
+          "page": 34
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Bowmen",
+          "summary": "One Bowmen unit per full 1000 points may replace an Axemen unit and still count toward the Axemen min/max.",
+          "page": 34
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Red Guard",
+          "summary": "Armed with handguns as well as axes: enemy Armour counts one worse when shot by them (3+ becomes 4+, 6+ cannot save).",
+          "page": 34
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Bears",
+          "summary": "Bears are infantry for rules purposes but get +1 Attack when charging enemies in the open, like monsters and chariots. They can support and be supported only by Bear units, must pursue and advance when possible, and never count as defended outside dense terrain. This applies only to Bear units, not to characters riding Bears or Shamans in Monster Bear form.",
+          "page": 34
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "War Wagon",
+          "summary": "A wagon stand plus a horse team stand, always in column (team in front) or laager (team beside the wagon). It cannot charge and moves 20 cm; moving over 5 cm means ending in column, and if one stand moves 5 cm or less it may end in laager (also as an evade). In laager it neither pursues nor retreats, is never destroyed by retreat and counts as defended. Losing the horse team leaves the wagon in laager; losing the wagon leaves the team with no armour or attacks. Kislev infantry touching a laagered wagon's short edge count as defended in the first combat round. Attacks are shared between stands: 4 melee attacks and 4 shooting attacks with 360 degree vision; enemy Armour counts one worse; cannot be driven back or routed by shooting but rolls defended drive-backs for confusion. A column wagon cannot pursue.",
+          "page": 34
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Bear Mount",
+          "summary": "Generals, Heroes and Shamans may ride a Bear, which adds +1 Attack to the rider.",
+          "page": 35
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Yozhin",
+          "summary": "A swamp creature that hates Chaos. A single Shaman in the army may be assisted by a Yozhin, which moves freely through water, boggy and swamp terrain, adds +1 Attack and makes the joined unit cause terror.",
+          "page": 35
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Tzarina",
+          "summary": "The General may be a Tzarina, who rides a horse-drawn sled (not a chariot). She casts spells like a Wizard, may carry a Wizard's magic item and once per battle adds +1 to a spell casting roll, announced beforehand.",
+          "page": 35
+        }
+      ],
+      "items": [
+        {
+          "id": "item-tzarina",
+          "name": "Tzarina",
+          "kind": "upgrade",
+          "points": 25,
+          "host": [
+            {
+              "units": [
+                "char-general"
+              ]
+            }
+          ],
+          "max": 1,
+          "attacks": "+0",
+          "grantsRoles": [
+            "wizard"
+          ],
+          "rules": [
+            "r9"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-yozhin",
+          "max": 1
+        },
+        {
+          "kind": "absoluteMax",
+          "unit": "item-tzarina",
+          "max": 1
+        }
+      ],
+      "minCredits": [
+        {
+          "unit": "unit-bowmen",
+          "countsTowardMinOf": "unit-axemen",
+          "perThousand": 1
+        }
+      ]
+    },
+    {
+      "id": "lizardmen",
+      "name": "Lizardmen",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 28
+      },
+      "units": [
+        {
+          "id": "unit-skinks",
+          "name": "Skinks",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 35,
+          "min": 2,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-saurus",
+          "name": "Saurus",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 80,
+          "min": 2,
+          "max": null,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-temple-guard",
+          "name": "Temple Guard",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-salamander",
+          "name": "Salamander",
+          "kind": "addon",
+          "type": "infantry",
+          "attacks": "2/2",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "+1",
+          "points": 20,
+          "min": null,
+          "max": 2,
+          "attach": {
+            "units": [
+              "unit-skinks"
+            ]
+          },
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-kroxigor",
+          "name": "Kroxigor",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 135,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-cold-one-riders",
+          "name": "Cold One Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 140,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-terradons",
+          "name": "Terradons",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 85,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ],
+          "flying": true
+        },
+        {
+          "id": "unit-stegadon",
+          "name": "Stegadon",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "10/3",
+          "hits": 10,
+          "armour": 4,
+          "command": null,
+          "unitSize": "1",
+          "points": 225,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "char-slann-mage-palanquin",
+          "name": "Slann Mage Palanquin",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 0,
+          "unitSize": "1",
+          "points": 95,
+          "min": 1,
+          "max": 1,
+          "rules": [
+            "r6"
+          ],
+          "itemRoles": [
+            "wizard"
+          ]
+        },
+        {
+          "id": "char-saurus-hero",
+          "name": "Saurus Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 6,
+          "unitSize": "1",
+          "points": 45,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-skink-hero",
+          "name": "Skink Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 70,
+          "min": null,
+          "max": 3
+        },
+        {
+          "id": "char-skink-shaman",
+          "name": "Skink Shaman",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 6,
+          "unitSize": "1",
+          "points": 30,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-stegadon",
+          "name": "Stegadon",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+3",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 90,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-slann-mage-palanquin"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "mount-carnosaur",
+          "name": "Carnosaur",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 65,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-saurus-hero"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "born-in-jungle",
+          "title": "Born in Jungle",
+          "summary": "Lizardmen units take no Command penalty for dense terrain.",
+          "page": 28
+        },
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Skinks",
+          "summary": "Skinks shoot only 15 cm but have 360 degree vision for evading and shooting (also at chargers). They still need front-edge line of sight to charge.",
+          "page": 28
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Reptilian",
+          "summary": "Reptilian units can be ordered only by a character within 20 cm; for a brigade, every reptilian unit must be within 20 cm of the ordering character.",
+          "page": 28
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Salamander",
+          "summary": "Not deployed alone: any Skink infantry unit may add one Salamander stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty and never causes command penalties or irregular formation. The whole unit then shoots with Salamander Venom (enemy saves suffer -1). The Salamander stand has 2 shooting attacks, 15 cm range and 360 degree vision, and can shoot at chargers.",
+          "page": 28
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Terradon",
+          "summary": "Terradons fly. Their riders shoot only 15 cm but with 360 degree vision (front-edge line of sight is still needed to charge).",
+          "page": 28
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Stegadon",
+          "summary": "Uses a 40 x 60 mm base (short edge front) and causes terror. It can be brigaded only with Skink units that have no Salamander (never with other Stegadons). Its crew shoots 15 cm with 360 degree vision. With 6-9 hits at the end of a Shooting or Combat phase and out of combat it is badly hurt: hits are wiped and Hits and Attacks halve (5 Hits, 5/2 Attacks).",
+          "page": 28
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Slann Mage",
+          "summary": "The General, but he cannot give orders. Any Skink character within 20 cm can use Divine Guidance and subtract 1 from his command roll (such a roll cannot blunder; a double 6 is just a fail). If it fails, other characters who have not yet ordered that turn cannot use it and get +1 on their first order. The Slann casts spells as a Wizard, re-rolling a failure unless it was a 1, may use a Skink Shaman as the focus of a spell, and can carry a General's or Wizard's magic item.",
+          "page": 28
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Stegadon Mount",
+          "summary": "Only the Slann Mage may ride a Stegadon. It adds +3 Attacks and any unit he joins causes terror.",
+          "page": 29
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Carnosaur",
+          "summary": "Only a Saurus Hero may ride a Carnosaur; any unit he joins causes terror.",
+          "page": 29
+        }
+      ]
+    },
+    {
+      "id": "nippon",
+      "name": "Nippon",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 81
+      },
+      "units": [
+        {
+          "id": "unit-ashigaru",
+          "name": "Ashigaru",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 45,
+          "min": 1,
+          "max": null
+        },
+        {
+          "id": "unit-ashigaru-bowmen",
+          "name": "Ashigaru Bowmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 55,
+          "min": null,
+          "max": null
+        },
+        {
+          "id": "unit-ashigaru-teppo",
+          "name": "Ashigaru Teppo",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 65,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-samurai",
+          "name": "Samurai",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 80,
+          "min": 2,
+          "max": 4,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-mikata-ronin-monks",
+          "name": "Mikata (Ronin & Monks)",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 70,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-ninja",
+          "name": "Ninja",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-oni",
+          "name": "Oni",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ],
+          "noItems": true
+        },
+        {
+          "id": "unit-samurai-cavalry",
+          "name": "Samurai Cavalry",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 3,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-komainu",
+          "name": "Komainu",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "2",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 40,
+          "min": null,
+          "max": 3,
+          "rules": [
+            "r5",
+            "r6"
+          ],
+          "noItems": true
+        },
+        {
+          "id": "unit-tengu",
+          "name": "Tengu",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5",
+            "r7"
+          ],
+          "noItems": true,
+          "flying": true
+        },
+        {
+          "id": "char-shogun",
+          "name": "Shogun",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1,
+          "rules": [
+            "r8"
+          ]
+        },
+        {
+          "id": "char-daimyo",
+          "name": "Daimyo",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-shugenja",
+          "name": "Shugenja",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "0",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 90,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r9"
+          ],
+          "itemRoles": [
+            "antimagic"
+          ]
+        },
+        {
+          "id": "mount-tatsu",
+          "name": "Tatsu",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-shogun",
+              "char-daimyo"
+            ]
+          },
+          "rules": [
+            "r10"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "honour-and-duty",
+          "title": "Honour and Duty",
+          "summary": "A Nippon army withdraws one unit later than normal: it adds 1 to the number of lost units needed before it must withdraw (16 units normally withdraw at 8 losses, Nippon at 9).",
+          "page": 81
+        },
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Ashigaru Teppo",
+          "summary": "Black powder handguns: units hit take -1 on armour saves.",
+          "page": 81
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Bushido",
+          "summary": "Samurai cannot use initiative to evade and roll one die fewer for drive backs.",
+          "page": 81
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Mikata",
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 81
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Ninja",
+          "summary": "Shoot only 15 cm but with 360 degree vision for evading and shooting (front-edge line of sight is still needed to charge). They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first, and failed attempts may be retried. Ninja ignore dense terrain penalties and count as Gutter Runners for the Scout rules.",
+          "page": 81
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Temple Daemons",
+          "summary": "Immune to terror and cannot carry magic items. At the start of the Nippon Command phase, every such unit that has lost a stand tests on a D6 (-1 if only one stand of three remains): 0-1 removes a stand (and a joined character with the last stand is destroyed), 2-3 makes the unit confused, 4-5 does nothing unless it is confused, in which case it recovers, and a 6 returns a lost stand into formation if there is room.",
+          "page": 81
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Komainu",
+          "summary": "+1 Attack when charging an enemy in the open, like chariots and monsters. Affected by Instability and immune to terror like other Temple Daemons.",
+          "page": 82
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Tengu",
+          "summary": "Tengu fly and, unlike other monsters, are based facing the long edge like infantry. Affected by Instability and immune to terror like other Temple Daemons.",
+          "page": 82
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Shogun",
+          "summary": "If a Daimyo or Shugenja rolls a double 6 on an order, roll on the Blunder table at -1. A 'You must be crazy' result puts the -1 Command penalty on a Samurai or Samurai Cavalry unit in the order or brigade (the player chooses if several).",
+          "page": 82
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Shugenja",
+          "summary": "Anti-magic: when an enemy Wizard within 50 cm casts any spell, roll a D6; on 4+ it is dispelled. Any number of spells per turn, but each spell only once even with several Shugenja in range. He adds +1 to Daemonic Instability rolls of friendly Temple Daemon units within 20 cm and may take a Dispel scroll.",
+          "page": 82
+        },
+        {
+          "id": "r10",
+          "number": 10,
+          "title": "Tatsu",
+          "summary": "Generals and Heroes may ride a Tatsu, a Nippon dragon. It flies, causes terror and adds +2 Attacks.",
+          "page": 82
+        },
+        {
+          "id": "r11",
+          "number": 11,
+          "title": "Shrine",
+          "summary": "Only one Shrine per army, carried on a Shugenja stand. Once per battle he adds +1 to an anti-magic roll. In his own Shooting phase he may invoke the gods: on a D6 of 4+ all Nippon units within 20 cm ignore terror until the start of the Nippon player's next turn.",
+          "page": 82
+        }
+      ],
+      "items": [
+        {
+          "id": "item-shrine",
+          "name": "Shrine",
+          "kind": "upgrade",
+          "points": 30,
+          "host": [
+            {
+              "units": [
+                "char-shugenja"
+              ]
+            }
+          ],
+          "max": 1,
+          "rules": [
+            "r11"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "item-shrine",
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "norse",
+      "name": "Norse",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 74
+      },
+      "units": [
+        {
+          "id": "unit-bondsmen",
+          "name": "Bondsmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-huscarls",
+          "name": "Huscarls",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "unit-huntsmen",
+          "name": "Huntsmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 55,
+          "min": null,
+          "max": null
+        },
+        {
+          "id": "unit-berserkers",
+          "name": "Berserkers",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 70,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-ulfwerener",
+          "name": "Ulfwerener",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r2"
+          ],
+          "noItems": true
+        },
+        {
+          "id": "unit-hird-horsemen",
+          "name": "Hird Horsemen",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 4
+        },
+        {
+          "id": "unit-storm-giant",
+          "name": "Storm Giant",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "8",
+          "hits": 8,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 135,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-war-mammoth",
+          "name": "War Mammoth",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "8",
+          "hits": 10,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 180,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-valkyries",
+          "name": "Valkyries",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ],
+          "flying": true
+        },
+        {
+          "id": "char-jarl",
+          "name": "Jarl",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-shaman",
+          "name": "Shaman",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 90,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-were-kin",
+          "name": "Were Kin",
+          "kind": "mount",
+          "type": "special-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 40,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-jarl",
+              "char-hero",
+              "char-shaman"
+            ]
+          },
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "mount-horn-of-resounding",
+          "name": "Horn of Resounding",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 20,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-shaman"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Berserkers",
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 74
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Ulfwerener",
+          "summary": "Based facing the short edge like cavalry. +1 Attack when charging an enemy in the open (like monsters and chariots) and they can pursue cavalry and chariots. They can never support or be supported. Only characters with the Were Kin upgrade may join them, and they cannot carry magic items.",
+          "page": 74
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Storm Giant",
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 74
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "War Mammoth",
+          "summary": "Uses a 40 x 60 mm base (short edge front) and causes terror. In a siege it can hit troops on ramparts with its trunk like a Giant, batter a wall or gate with its tusks like a battering ram, or let one Norse infantry unit assault the wall over its back (the defenders then count as defended rather than fortified), in which case the Mammoth does nothing else. With 6-9 hits at the end of a Shooting or Combat phase and out of combat it is badly hurt: hits are wiped and Hits and Attacks halve (to 5 Hits, 4 Attacks).",
+          "page": 74
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Valkyries",
+          "summary": "Valkyries fly. They always use initiative to charge when possible (cannot be ordered instead), never evade and ignore the terror penalty.",
+          "page": 74
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Were Kin",
+          "summary": "Any Norse character may take this upgrade; it is not really a mount. The character gets +1 Attack and the joined unit causes terror. No terrain restrictions apply.",
+          "page": 74
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Horn of Resounding",
+          "summary": "A single Shaman may take this chariot upgrade for +1 Attack. Once per battle it adds +1 to all his Command checks for one turn.",
+          "page": 74
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-horn-of-resounding",
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "ogre-kingdoms",
+      "name": "Ogre Kingdoms",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 53
+      },
+      "units": [
+        {
+          "id": "unit-bull-ogres",
+          "name": "Bull Ogres",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 105,
+          "min": 2,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-leadbelchers",
+          "name": "Leadbelchers",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/2",
+          "hits": 4,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-ironguts",
+          "name": "Ironguts",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 140,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-yhetees",
+          "name": "Yhetees",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 4,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-gnoblars",
+          "name": "Gnoblars",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 30,
+          "min": null,
+          "max": 4,
+          "rules": [
+            "r4"
+          ],
+          "noItems": true
+        },
+        {
+          "id": "unit-gorgers",
+          "name": "Gorgers",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-rhinox-riders",
+          "name": "Rhinox Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "5",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 200,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "unit-sabretusks",
+          "name": "Sabretusks",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 40,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "unit-slave-giant",
+          "name": "Slave Giant",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "8",
+          "hits": 8,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 135,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "unit-scrap-launcher",
+          "name": "Scrap Launcher",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/3",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "1",
+          "points": 75,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r8"
+          ]
+        },
+        {
+          "id": "char-tyrant",
+          "name": "Tyrant",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-bruiser",
+          "name": "Bruiser",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-butcher",
+          "name": "Butcher",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 90,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-bull-rhinox",
+          "name": "Bull Rhinox",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 65,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-tyrant",
+              "char-bruiser",
+              "char-butcher"
+            ]
+          },
+          "rules": [
+            "r9"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Bull Ogres",
+          "summary": "If Bull Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+          "page": 53
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Leadbelchers",
+          "summary": "Their cannons reach only 15 cm; the unit has 2 shooting attacks, and its hits impose -1 on armour saves.",
+          "page": 53
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Yhetees",
+          "summary": "When charging an enemy in the open they get an extra +1 Attack, like chariots and monsters. They can support and be supported only by other Yhetee units, and must pursue retreating enemies and advance into combat when able.",
+          "page": 53
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Gnoblars",
+          "summary": "May shoot as if with bows, but only 15 cm. A Gnoblar stand can be supported only by other Gnoblar stands (though it can support other infantry). Gnoblars cannot carry magic items and characters cannot join them.",
+          "page": 53
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Gorgers",
+          "summary": "Orders to Gorgers (or to a brigade with them) take -1 Command, but distance modifiers are ignored, and they can pursue any retreating enemy. They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; the standard -1 and enemy proximity apply). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first and failed attempts may be repeated. No Command penalty for dense terrain.",
+          "page": 53
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Rhinox Riders",
+          "summary": "Immune to terror, and +1 Attack when charging an enemy in the open, like chariots and monsters.",
+          "page": 53
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Slave Giant",
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 53
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Scrap Launcher",
+          "summary": "A Stone Thrower as described in the Rulebook (p.75).",
+          "page": 53
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Bull Rhinox",
+          "summary": "The Tyrant, Bruisers and Butchers may ride it. A unit joined by a character on this beast causes terror.",
+          "page": 53
+        }
+      ]
+    },
+    {
+      "id": "orcs",
+      "name": "Orcs",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 16
+      },
+      "units": [
+        {
+          "id": "unit-orc-warriors",
+          "name": "Orc Warriors",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-goblins",
+          "name": "Goblins",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 30,
+          "min": 2,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-black-orcs",
+          "name": "Black Orcs",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "unit-trolls",
+          "name": "Trolls",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 3,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-ogres",
+          "name": "Ogres",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 105,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-boar-riders",
+          "name": "Boar Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": null
+        },
+        {
+          "id": "unit-wolf-riders",
+          "name": "Wolf Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": null,
+          "max": null,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-wolf-chariots",
+          "name": "Wolf Chariots",
+          "kind": "troop",
+          "type": "chariot",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 75,
+          "min": null,
+          "max": 3
+        },
+        {
+          "id": "unit-giant",
+          "name": "Giant",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "8",
+          "hits": 8,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 135,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-rock-lobber",
+          "name": "Rock Lobber",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/3",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "1",
+          "points": 75,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "char-orc-general",
+          "name": "Orc General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 95,
+          "min": 1,
+          "max": 1,
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "char-orc-hero",
+          "name": "Orc Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "char-orc-shaman",
+          "name": "Orc Shaman",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 7,
+          "unitSize": "1",
+          "points": 45,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-goblin-hero",
+          "name": "Goblin Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 7,
+          "unitSize": "1",
+          "points": 45,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "char-goblin-shaman",
+          "name": "Goblin Shaman",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 6,
+          "unitSize": "1",
+          "points": 30,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-wyvern",
+          "name": "Wyvern",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-orc-general",
+              "char-orc-hero",
+              "char-orc-shaman",
+              "char-goblin-hero",
+              "char-goblin-shaman"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        },
+        {
+          "id": "mount-chariot",
+          "name": "Chariot",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 5,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-orc-general",
+              "char-orc-hero",
+              "char-orc-shaman",
+              "char-goblin-hero",
+              "char-goblin-shaman"
+            ]
+          },
+          "rules": [
+            "r9"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Goblins",
+          "summary": "Goblin units may shoot as if armed with bows, but only up to 15 cm.",
+          "page": 16
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Trolls",
+          "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result.",
+          "page": 16
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Ogres",
+          "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+          "page": 16
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Wolf Riders",
+          "summary": "Shooting range is only 15 cm. They have 360 degree vision for evading and shooting (even at chargers), but still need front-edge line of sight to charge.",
+          "page": 16
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Giants",
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 16
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Rock Lobber",
+          "summary": "A Stone Thrower as described in the Rulebook (p.75).",
+          "page": 16
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Orc General",
+          "summary": "Once per game, at any time in the Command phase, he ignores the Command penalty for an enemy within 20 cm of a unit for the rest of that phase.",
+          "page": 16
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Wyverns",
+          "summary": "Generals, Wizards and Heroes may ride one. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 16
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Chariots",
+          "summary": "A General, Wizard or Hero may ride a Chariot and adds +1 to his Attacks.",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "id": "skaven",
+      "name": "Skaven",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 25
+      },
+      "units": [
+        {
+          "id": "unit-clanrats",
+          "name": "Clanrats",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 40,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-stormvermin",
+          "name": "Stormvermin",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 55,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-jezzails",
+          "name": "Jezzails",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 70,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-plague-monks",
+          "name": "Plague Monks",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 70,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-rat-swarms",
+          "name": "Rat Swarms",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 25,
+          "min": 2,
+          "max": null,
+          "rules": [
+            "r3"
+          ],
+          "noItems": true
+        },
+        {
+          "id": "unit-gutter-runners",
+          "name": "Gutter Runners",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-rat-ogres",
+          "name": "Rat Ogres",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-warp-lightning-cannon",
+          "name": "Warp Lightning Cannon",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/3",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 60,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-doom-wheel",
+          "name": "Doom Wheel",
+          "kind": "troop",
+          "type": "machine",
+          "attacks": "5",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "1",
+          "points": 125,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "char-grey-seer",
+          "name": "Grey Seer",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 130,
+          "min": 1,
+          "max": 1,
+          "rules": [
+            "r7"
+          ],
+          "itemRoles": [
+            "wizard"
+          ]
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 70,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "char-warlock",
+          "name": "Warlock",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 6,
+          "unitSize": "1",
+          "points": 30,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "unit-screaming-bell",
+          "name": "Screaming Bell",
+          "kind": "troop",
+          "type": "machine",
+          "attacks": "0",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "1",
+          "points": 125,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r8"
+          ]
+        },
+        {
+          "id": "mount-rat-ogre-bodyguard",
+          "name": "Rat Ogre Bodyguard",
+          "kind": "mount",
+          "type": "special-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 10,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-grey-seer",
+              "char-hero",
+              "char-warlock"
+            ]
+          },
+          "rules": [
+            "r9"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "strength-in-numbers",
+          "title": "Strength in Numbers",
+          "summary": "Skaven brigades may be of any size; the usual four-unit maximum does not apply.",
+          "page": 25
+        },
+        {
+          "id": "vermintide",
+          "title": "Vermintide",
+          "summary": "A Skaven unit that wins a combat round may pursue any retreating enemy regardless of troop type (artillery too, and even flyers, cavalry and chariots), though terrain and fortified status still limit pursuit.",
+          "page": 25
+        },
+        {
+          "id": "under-the-lash",
+          "title": "Under the Lash",
+          "summary": "All Skaven characters, Generals included, have a Command range of only 20 cm.",
+          "page": 25
+        },
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Jezzails",
+          "summary": "Enemy Armour counts one worse when shot by Jezzails (3+ becomes 4+, 5+ becomes 6+, and 6+ cannot save).",
+          "page": 25
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Plague Monks",
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 25
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Rat Swarms",
+          "summary": "Cannot be driven back by shooting. A Rat Swarm stand can only be supported by other Rat Swarm stands (though it can support other infantry) and cannot carry magic items.",
+          "page": 25
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Gutter Runners",
+          "summary": "They shoot as if with bows, but only 15 cm, with 360 degree vision (front-edge line of sight is still needed to charge). They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first, and characters ignore Under the Lash when ordering them. Failed attempts may be retried. No Command penalty for dense terrain.",
+          "page": 25
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Warp Lightning Cannon",
+          "summary": "Follows the Elven Bolt Thrower rules (Rulebook p.75) but moves 20 cm (half pace 10 cm). Rolling double 1s to hit makes the unit confused, including when it stands and shoots.",
+          "page": 25
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Doom Wheel",
+          "summary": "When it charges targets in the open it gains D6 extra Attacks on top of the normal charge bonus (charging only, not pursuits, advances or when charged). Moves 20 cm and causes terror.",
+          "page": 26
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Grey Seer",
+          "summary": "The army's General. Uses Skaven magic like a Warlock and can carry a magic item meant for either a General or a Wizard.",
+          "page": 26
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Screaming Bell",
+          "summary": "Uses a 40 x 60 mm base (short edge front) and cannot move alone: it moves 20 cm only in the Command phase as part of a brigade with infantry. It cannot be driven back by shooting and is destroyed if forced to retreat. It can pursue, advance or fall back only while touching Skaven infantry. Skaven units touching it ignore terror; Skaven Heroes and Warlocks within 30 cm get +1 Command, enemy characters within 30 cm get -1. Maximum one per army.",
+          "page": 26
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Rat Ogre Bodyguard",
+          "summary": "The Grey Seer, Heroes and Warlocks may have a Rat Ogre Bodyguard, which adds +1 to the character's Attacks.",
+          "page": 26
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "unit-screaming-bell",
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "tomb-kings",
+      "name": "Tomb Kings",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 10
+      },
+      "units": [
+        {
+          "id": "unit-skeletons",
+          "name": "Skeletons",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 30,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-skeleton-bowmen",
+          "name": "Skeleton Bowmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 45,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-skeleton-cavalry",
+          "name": "Skeleton Cavalry",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": null,
+          "max": null
+        },
+        {
+          "id": "unit-skeletal-chariots",
+          "name": "Skeletal Chariots",
+          "kind": "troop",
+          "type": "chariot",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 3
+        },
+        {
+          "id": "unit-carrion",
+          "name": "Carrion",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 65,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r1"
+          ],
+          "flying": true
+        },
+        {
+          "id": "unit-bone-giant",
+          "name": "Bone Giant",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "6",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "1",
+          "points": 110,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-sphinx",
+          "name": "Sphinx",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "4",
+          "hits": 6,
+          "armour": 3,
+          "command": null,
+          "unitSize": "1",
+          "points": 135,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-skull-chukka",
+          "name": "Skull Chukka",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/3",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "1",
+          "points": 85,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-bone-thrower",
+          "name": "Bone Thrower",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/2 + skewer",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 65,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "char-tomb-king",
+          "name": "Tomb King",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 130,
+          "min": 1,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "char-liche-priest",
+          "name": "Liche Priest",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 90,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "mount-zombie-dragon",
+          "name": "Zombie Dragon",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+3",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 100,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-tomb-king",
+              "char-liche-priest"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        },
+        {
+          "id": "mount-liche-chariot",
+          "name": "Liche Chariot",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 5,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-tomb-king",
+              "char-liche-priest"
+            ]
+          },
+          "rules": [
+            "r8"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "undead",
+          "title": "Undead",
+          "summary": "Undead never act on initiative and move in the Command phase only when given orders (Carrion may also home back). They ignore the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for fighting terrifying troops, and can never become confused.",
+          "page": 10
+        },
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Carrion",
+          "summary": "Carrion fly and can always return to a character by homing back at the start of the Command phase.",
+          "page": 10
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Bone Giant",
+          "summary": "Bone Giants cause terror. Orders from a Tomb King to a Bone Giant (or to a brigade containing one) take -1 Command; a Liche Priest gives them without penalty.",
+          "page": 10
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Sphinx",
+          "summary": "Causes terror. If it holds 4-5 hits at the end of the Shooting or Combat phase and is out of combat, it counts as badly hurt: the hits are wiped and its maximum Hits and Attacks halve (to 3 and 2) for the rest of the battle.",
+          "page": 10
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Skull Chukka",
+          "summary": "A Stone Thrower (Rulebook p.75). A unit driven back by its hits becomes confused on a 4, 5 or 6 instead of only a 6; those dice are rolled separately from other hits.",
+          "page": 10
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Bone Thrower",
+          "summary": "A Bolt Thrower as described in the Rulebook (p.75).",
+          "page": 10
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Tomb King",
+          "summary": "Once per battle he can raise the Combat Attacks of every stand in one unit within 20 cm by +1 for one Combat phase.",
+          "page": 10
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Zombie Dragon",
+          "summary": "A Tomb King or Liche Priest may ride it. It flies (rider's move 60 to 100 cm), adds +3 Attacks and makes the joined unit cause terror. It also has a 20 cm corrosive breath with 3 Attacks, usable only when the rider has joined a unit and is not in combat.",
+          "page": 10
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Liche Chariot",
+          "summary": "A Tomb King or Liche Priest may ride it; the rider adds +1 to his Attacks.",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "id": "vampire-counts",
+      "name": "Vampire Counts",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 43
+      },
+      "units": [
+        {
+          "id": "unit-skeletons",
+          "name": "Skeletons",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 30,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-zombies",
+          "name": "Zombies",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "2",
+          "hits": 4,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 35,
+          "min": 2,
+          "max": null
+        },
+        {
+          "id": "unit-ghouls",
+          "name": "Ghouls",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 55,
+          "min": null,
+          "max": null
+        },
+        {
+          "id": "unit-grave-guard",
+          "name": "Grave Guard",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": null,
+          "max": 4
+        },
+        {
+          "id": "unit-ethereal-host",
+          "name": "Ethereal Host",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 4,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r1"
+          ],
+          "noItems": true
+        },
+        {
+          "id": "unit-black-knights",
+          "name": "Black Knights",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 4
+        },
+        {
+          "id": "unit-dire-wolves",
+          "name": "Dire Wolves",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "2",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 40,
+          "min": null,
+          "max": 4,
+          "rules": [
+            "r2"
+          ],
+          "noItems": true
+        },
+        {
+          "id": "unit-fell-bats",
+          "name": "Fell Bats",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 65,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r3"
+          ],
+          "flying": true
+        },
+        {
+          "id": "char-vampire-lord",
+          "name": "Vampire Lord",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 150,
+          "min": 1,
+          "max": 1,
+          "rules": [
+            "r4"
+          ],
+          "itemRoles": [
+            "wizard"
+          ]
+        },
+        {
+          "id": "char-vampire",
+          "name": "Vampire",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "char-necromancer",
+          "name": "Necromancer",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 7,
+          "unitSize": "1",
+          "points": 45,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-winged-nightmare",
+          "name": "Winged Nightmare",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 80,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-vampire-lord",
+              "char-vampire",
+              "char-necromancer"
+            ]
+          },
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "mount-black-coach",
+          "name": "Black Coach",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 40,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-vampire-lord",
+              "char-vampire"
+            ]
+          },
+          "rules": [
+            "r6"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "undead",
+          "title": "Undead",
+          "summary": "All units except Ghouls are Undead: they never act on initiative (so cannot make a supporting charge for Ghouls charging on initiative) and move in the Command phase only when ordered (Fell Bats may home back). They ignore the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for terrifying troops, and can never become confused. Ghouls count as ordinary mortals.",
+          "page": 43
+        },
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Ethereal Host",
+          "summary": "Always hit on 4+ whether the enemy is in the open, defended or fortified (the enemy still counts as such for everything else, like charge bonuses). Cannot be driven back by shooting, causes terror and cannot carry magic items.",
+          "page": 43
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Dire Wolves",
+          "summary": "When charging an enemy in the open they get an extra +1 Attack, as chariots and monsters do. Dire Wolves cannot carry magic items.",
+          "page": 43
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Fell Bats",
+          "summary": "Fell Bats fly and may home back without an order, though they cannot use initiative. They are based on the long edge like infantry.",
+          "page": 43
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Vampire Lords",
+          "summary": "The General is also a sorcerer: casts spells like a Wizard and can carry a magic item for a General or a Wizard. His command range still covers the whole battlefield.",
+          "page": 43
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Winged Nightmare",
+          "summary": "Any character may ride one. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 43
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Black Coach",
+          "summary": "A Vampire Lord or Vampire may ride in it, adding +1 to his Attacks. The joined unit causes terror.",
+          "page": 43
+        }
+      ]
+    },
+    {
+      "id": "witch-hunters",
+      "name": "Witch Hunters",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 62
+      },
+      "units": [
+        {
+          "id": "unit-zealots",
+          "name": "Zealots",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 35,
+          "min": 3,
+          "max": null,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-halberdiers",
+          "name": "Halberdiers",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 45,
+          "min": null,
+          "max": 4
+        },
+        {
+          "id": "unit-crossbowmen",
+          "name": "Crossbowmen",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 55,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "unit-handgunners",
+          "name": "Handgunners",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 65,
+          "min": null,
+          "max": 4,
+          "rules": [
+            "r2"
+          ]
+        },
+        {
+          "id": "unit-flagellants",
+          "name": "Flagellants",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "5",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 70,
+          "min": null,
+          "max": 4,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-warhounds",
+          "name": "Warhounds",
+          "kind": "addon",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "+1",
+          "points": 20,
+          "min": null,
+          "max": null,
+          "armourAlt": 6,
+          "attach": {
+            "types": [
+              "infantry"
+            ],
+            "excludeUnits": [
+              "unit-warhounds"
+            ]
+          },
+          "rules": [
+            "r4"
+          ],
+          "notes": "Armour is the same as the unit this stand is added to (printed as 'none or X+' in the book)."
+        },
+        {
+          "id": "unit-knights",
+          "name": "Knights",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 4,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "unit-pistoliers",
+          "name": "Pistoliers",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 95,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-cannon",
+          "name": "Cannon",
+          "kind": "troop",
+          "type": "artillery",
+          "attacks": "1/2+ bounce",
+          "hits": 2,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 85,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 9,
+          "unitSize": "1",
+          "points": 125,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-hero",
+          "name": "Hero",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 2
+        },
+        {
+          "id": "char-warrior-priest",
+          "name": "Warrior Priest",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 7,
+          "unitSize": "1",
+          "points": 55,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-war-altar",
+          "name": "War Altar",
+          "kind": "mount",
+          "type": "chariot-mount",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 15,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-warrior-priest"
+            ]
+          },
+          "rules": [
+            "r7"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "chaos-and-undead",
+          "title": "Chaos and Undead",
+          "summary": "Some Witch Hunter abilities affect 'Chaos' (the Chaos, Daemons, Beastmen, Chaos Dwarfs and Skaven armies) and 'Undead' (the Tomb Kings and Vampire Counts armies, Ghouls included).",
+          "page": 62
+        },
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Zealots",
+          "summary": "+1 Attack in the first round of combat against Undead or Chaos (whoever charged). They always use initiative to charge such enemies when possible and must pursue or advance when victorious against them.",
+          "page": 62
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Handgunners",
+          "summary": "Enemy Armour counts one worse when shot by a handgun (3+ becomes 4+, 5+ becomes 6+, and 6+ cannot save).",
+          "page": 62
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Flagellants",
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 62
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Warhounds",
+          "summary": "Not deployed alone: any infantry unit may add one Warhound stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty, never causes command penalties or irregular formation, and lets the unit pursue Cavalry and Chariots.",
+          "page": 62
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Pistoliers",
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+          "page": 62
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Cannons",
+          "summary": "Cannon rules are in the Rulebook (p.74).",
+          "page": 62
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "War Altar",
+          "summary": "A Warrior Priest may ride a War Altar, which cuts his movement to 30 cm. Only one per army, and only if the army has at least one Flagellants unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling.",
+          "page": 62
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-war-altar",
+          "max": 1
+        },
+        {
+          "kind": "requires",
+          "unit": "mount-war-altar",
+          "anyOf": [
+            "unit-flagellants"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood-elves",
+      "name": "Wood Elves",
+      "source": {
+        "book": "Warmaster Revolution Armies",
+        "version": "2.26",
+        "page": 68
+      },
+      "units": [
+        {
+          "id": "unit-glade-guard",
+          "name": "Glade Guard",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "3",
+          "points": 65,
+          "min": 2,
+          "max": 4,
+          "rules": [
+            "r1"
+          ]
+        },
+        {
+          "id": "unit-eternal-guard",
+          "name": "Eternal Guard",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": null,
+          "max": 3
+        },
+        {
+          "id": "unit-wardancers",
+          "name": "Wardancers",
+          "kind": "addon",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "+1",
+          "points": 25,
+          "min": null,
+          "max": 4,
+          "armourAlt": 5,
+          "attach": {
+            "units": [
+              "unit-glade-guard",
+              "unit-eternal-guard"
+            ]
+          },
+          "rules": [
+            "r2"
+          ],
+          "notes": "Armour is the same as the unit this stand is added to (printed as 'none or X+' in the book)."
+        },
+        {
+          "id": "unit-waywatchers",
+          "name": "Waywatchers",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "1/2",
+          "hits": 3,
+          "armour": null,
+          "command": null,
+          "unitSize": "2",
+          "points": 60,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r3"
+          ]
+        },
+        {
+          "id": "unit-dryads",
+          "name": "Dryads",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 60,
+          "min": 1,
+          "max": null,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-treekin",
+          "name": "Treekin",
+          "kind": "troop",
+          "type": "infantry",
+          "attacks": "4",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r4"
+          ]
+        },
+        {
+          "id": "unit-glade-riders",
+          "name": "Glade Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 90,
+          "min": null,
+          "max": 3
+        },
+        {
+          "id": "unit-wild-riders",
+          "name": "Wild Riders",
+          "kind": "troop",
+          "type": "cavalry",
+          "attacks": "3",
+          "hits": 3,
+          "armour": 5,
+          "command": null,
+          "unitSize": "3",
+          "points": 110,
+          "min": null,
+          "max": 2,
+          "rules": [
+            "r4",
+            "r5"
+          ]
+        },
+        {
+          "id": "unit-warhawk-riders",
+          "name": "Warhawk Riders",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "2/1",
+          "hits": 3,
+          "armour": 6,
+          "command": null,
+          "unitSize": "3",
+          "points": 85,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ],
+          "flying": true
+        },
+        {
+          "id": "unit-treeman",
+          "name": "Treeman",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "6",
+          "hits": 4,
+          "armour": 4,
+          "command": null,
+          "unitSize": "1",
+          "points": 130,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r4",
+            "r7"
+          ]
+        },
+        {
+          "id": "char-general",
+          "name": "General",
+          "kind": "character",
+          "type": "general",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 10,
+          "unitSize": "1",
+          "points": 155,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "char-noble",
+          "name": "Noble",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "char-treeman-ancient",
+          "name": "Treeman Ancient",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+3",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 130,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r8"
+          ],
+          "noItems": true
+        },
+        {
+          "id": "char-branchwraith",
+          "name": "Branchwraith",
+          "kind": "character",
+          "type": "hero",
+          "attacks": "+2",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 90,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r9"
+          ],
+          "noItems": true
+        },
+        {
+          "id": "char-spellweaver",
+          "name": "Spellweaver",
+          "kind": "character",
+          "type": "wizard",
+          "attacks": "+0",
+          "hits": null,
+          "armour": null,
+          "command": 8,
+          "unitSize": "1",
+          "points": 80,
+          "min": null,
+          "max": 1
+        },
+        {
+          "id": "mount-giant-stag",
+          "name": "Giant Stag",
+          "kind": "mount",
+          "type": "special-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 10,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-noble",
+              "char-spellweaver"
+            ]
+          },
+          "rules": [
+            "r10"
+          ]
+        },
+        {
+          "id": "mount-unicorn",
+          "name": "Unicorn",
+          "kind": "mount",
+          "type": "special-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 15,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-spellweaver"
+            ]
+          },
+          "rules": [
+            "r11"
+          ]
+        },
+        {
+          "id": "mount-warhawk",
+          "name": "Warhawk",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+1",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 15,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-noble",
+              "char-spellweaver"
+            ]
+          },
+          "rules": [
+            "r12"
+          ]
+        },
+        {
+          "id": "mount-forest-dragon",
+          "name": "Forest Dragon",
+          "kind": "mount",
+          "type": "monstrous-mount",
+          "attacks": "+3",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 100,
+          "min": null,
+          "max": 1,
+          "terror": true,
+          "attach": {
+            "units": [
+              "char-general",
+              "char-noble",
+              "char-spellweaver"
+            ]
+          },
+          "rules": [
+            "r13"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "woodland-folk",
+          "title": "Woodland Folk",
+          "summary": "Wood Elf infantry takes no -1 Command penalty when within woodland.",
+          "page": 68
+        },
+        {
+          "id": "r1",
+          "number": 1,
+          "title": "Glade Guard",
+          "summary": "Add +1 to shooting dice, so they hit on 3+ in the open, 4+ against defended and 5+ against fortified targets.",
+          "page": 68
+        },
+        {
+          "id": "r2",
+          "number": 2,
+          "title": "Wardancers",
+          "summary": "Not deployed alone: any Glade Guard or Eternal Guard unit may add one Wardancers stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty and never causes command penalties or irregular formation.",
+          "page": 68
+        },
+        {
+          "id": "r3",
+          "number": 3,
+          "title": "Waywatchers",
+          "summary": "Add +1 to shooting dice and their hits count the enemy's Armour one worse. They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first, and failed attempts may be retried. No Command penalty for dense terrain.",
+          "page": 68
+        },
+        {
+          "id": "r4",
+          "number": 4,
+          "title": "Forest Spirits",
+          "summary": "Forest Spirits are immune to terror and take -1 Command when ordered by the General or a Noble.",
+          "page": 68
+        },
+        {
+          "id": "r5",
+          "number": 5,
+          "title": "Wild Riders",
+          "summary": "+1 Attack in the first round of every combat when fighting to the front.",
+          "page": 68
+        },
+        {
+          "id": "r6",
+          "number": 6,
+          "title": "Warhawk Riders",
+          "summary": "They fly. Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge.",
+          "page": 68
+        },
+        {
+          "id": "r7",
+          "number": 7,
+          "title": "Treeman",
+          "summary": "Can enter woods without a Command penalty but gets no defended status there. Causes terror.",
+          "page": 68
+        },
+        {
+          "id": "r8",
+          "number": 8,
+          "title": "Treeman Ancient",
+          "summary": "-1 Command when ordering anything but Forest Spirits. Can join only Forest Spirit units, casts the Tree Singing spell and makes the joined unit cause terror. Only one per army; no magic items.",
+          "page": 68
+        },
+        {
+          "id": "r9",
+          "number": 9,
+          "title": "Branchwraith",
+          "summary": "-1 Command when ordering anything but Forest Spirits. Can join only Forest Spirit units and casts the Tree Singing spell. No magic items.",
+          "page": 69
+        },
+        {
+          "id": "r10",
+          "number": 10,
+          "title": "Giant Stag",
+          "summary": "The General, Nobles and Spellweavers may ride a Giant Stag, which adds +1 Attack.",
+          "page": 69
+        },
+        {
+          "id": "r11",
+          "number": 11,
+          "title": "Unicorn",
+          "summary": "Only a Spellweaver may ride it: +1 Attack, and once per battle +1 to a spell casting roll, announced beforehand. Only one Unicorn per army.",
+          "page": 69
+        },
+        {
+          "id": "r12",
+          "number": 12,
+          "title": "Warhawk",
+          "summary": "The General, Nobles and Spellweavers may ride a Warhawk. It flies (rider's move 60 to 100 cm) and adds +1 Attack.",
+          "page": 69
+        },
+        {
+          "id": "r13",
+          "number": 13,
+          "title": "Forest Dragon",
+          "summary": "The General, Nobles and Spellweavers may ride one. It flies (rider's move 100 cm), adds +3 Attacks and makes the joined unit cause terror. While attached to a unit it has a 20 cm corrosive breath with 3 Attacks.",
+          "page": 69
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-unicorn",
+          "max": 1
+        },
+        {
+          "kind": "absoluteMax",
+          "unit": "char-treeman-ancient",
+          "max": 1
+        }
+      ]
     }
-  ]
+  ],
+  "regiments": {
+    "source": {
+      "book": "Warmaster Revolution Armies",
+      "version": "2.26",
+      "page": 84
+    },
+    "maxPerThousand": 1,
+    "units": [
+      {
+        "id": "unit-pirazzos-lost-legion",
+        "name": "Pirazzo's Lost Legion",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3/1",
+        "hits": 3,
+        "armour": 6,
+        "command": null,
+        "unitSize": "3",
+        "points": 85,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "pikemen"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "bretonnia",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [
+          "unit-tichi-huichis-raiders"
+        ],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+      },
+      {
+        "id": "unit-alcatani-fellowship",
+        "name": "Alcatani Fellowship",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3",
+        "hits": 3,
+        "armour": 6,
+        "command": null,
+        "unitSize": "3",
+        "points": 60,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "pikemen"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "bretonnia",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+      },
+      {
+        "id": "unit-riccos-republican-guard",
+        "name": "Ricco's Republican Guard",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3",
+        "hits": 3,
+        "armour": 5,
+        "command": null,
+        "unitSize": "3",
+        "points": 75,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "pikemen"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "bretonnia",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+      },
+      {
+        "id": "unit-leopolds-leopard-company",
+        "name": "Leopold's Leopard Company",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3",
+        "hits": 3,
+        "armour": 6,
+        "command": null,
+        "unitSize": "3",
+        "points": 60,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "pikemen"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "bretonnia",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+      },
+      {
+        "id": "unit-marksmen-of-miragliano",
+        "name": "Marksmen of Miragliano",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3/1",
+        "hits": 3,
+        "armour": null,
+        "command": null,
+        "unitSize": "3",
+        "points": 65,
+        "min": null,
+        "max": 1,
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "bretonnia",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "shootingInfantry"
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited shooting infantry unit; if there is none, hiring restricts nothing."
+      },
+      {
+        "id": "unit-braganzas-besiegers",
+        "name": "Braganza's Besiegers",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3/1",
+        "hits": 3,
+        "armour": 5,
+        "command": null,
+        "unitSize": "3",
+        "points": 90,
+        "min": null,
+        "max": 1,
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "bretonnia",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+      },
+      {
+        "id": "unit-lumpin-croops-cocks",
+        "name": "Lumpin Croop's Cocks",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3/1",
+        "hits": 3,
+        "armour": null,
+        "command": null,
+        "unitSize": "3",
+        "points": 70,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "dense-terrain"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "bretonnia",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "shootingInfantry"
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited shooting infantry unit; if there is none, hiring restricts nothing."
+      },
+      {
+        "id": "unit-vesperos-vendetta",
+        "name": "Vespero's Vendetta",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3/1",
+        "hits": 3,
+        "armour": null,
+        "command": null,
+        "unitSize": "3",
+        "points": 60,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "throwing-weapons"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "bretonnia",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [],
+        "countsAsText": "Hiring restricts no other units."
+      },
+      {
+        "id": "unit-the-cursed-company",
+        "name": "The Cursed Company",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3",
+        "hits": 3,
+        "armour": 5,
+        "command": null,
+        "unitSize": "3",
+        "points": 70,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "undead"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "wood-elves"
+        ],
+        "incompatibleWith": [
+          "char-the-witch-hunters"
+        ],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing."
+      },
+      {
+        "id": "unit-mengils-manflyers",
+        "name": "Mengil's Manflyers",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3/2",
+        "hits": 3,
+        "armour": 6,
+        "command": null,
+        "unitSize": "3",
+        "points": 85,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "repeating-crossbows"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "empire",
+          "goblins",
+          "kislev",
+          "lizardmen",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts"
+        ],
+        "incompatibleWith": [
+          "char-asarnil-the-dragonlord",
+          "char-gotrek-and-felix",
+          "unit-long-drongs-slayer-pirates"
+        ],
+        "incompatibleArmyUnits": [
+          {
+            "army": "dogs-of-war",
+            "unit": "unit-dwarfs"
+          }
+        ],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+      },
+      {
+        "id": "unit-anakondas-amazons",
+        "name": "Anakonda's Amazons",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3/1",
+        "hits": 3,
+        "armour": 6,
+        "command": null,
+        "unitSize": "3",
+        "points": 75,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "throwing-weapons"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "bretonnia",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [],
+        "countsAsText": "Hiring restricts no other units."
+      },
+      {
+        "id": "unit-bearmen-of-urslo",
+        "name": "Bearmen of Urslo",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3",
+        "hits": 3,
+        "armour": 5,
+        "command": null,
+        "unitSize": "3",
+        "points": 70,
+        "min": null,
+        "max": 1,
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "kislev",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+      },
+      {
+        "id": "unit-rugluds-armoured-orcs",
+        "name": "Ruglud's Armoured Orcs",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3/1",
+        "hits": 3,
+        "armour": 5,
+        "command": null,
+        "unitSize": "3",
+        "points": 90,
+        "min": null,
+        "max": 1,
+        "alliedWith": [
+          "beastmen",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dogs-of-war",
+          "goblins",
+          "kislev",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts"
+        ],
+        "incompatibleWith": [
+          "char-gotrek-and-felix",
+          "unit-long-drongs-slayer-pirates"
+        ],
+        "incompatibleArmyUnits": [
+          {
+            "army": "dogs-of-war",
+            "unit": "unit-dwarfs"
+          }
+        ],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+      },
+      {
+        "id": "unit-long-drongs-slayer-pirates",
+        "name": "Long Drong's Slayer Pirates",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "3/1",
+        "hits": 4,
+        "armour": 5,
+        "command": null,
+        "unitSize": "3",
+        "points": 120,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "pistols"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "cathay",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "kislev",
+          "lizardmen",
+          "ogre-kingdoms",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters"
+        ],
+        "incompatibleWith": [
+          "char-asarnil-the-dragonlord",
+          "unit-mengils-manflyers",
+          "unit-oglah-khans-wolfboyz",
+          "unit-rugluds-armoured-orcs"
+        ],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+      },
+      {
+        "id": "unit-golgfags-mercenary-ogres",
+        "name": "Golgfag's Mercenary Ogres",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "4",
+        "hits": 4,
+        "armour": 5,
+        "command": null,
+        "unitSize": "3",
+        "points": 115,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "ogres"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "kislev",
+          "lizardmen",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+      },
+      {
+        "id": "unit-volands-venators",
+        "name": "Voland's Venators",
+        "kind": "troop",
+        "type": "cavalry",
+        "attacks": "3",
+        "hits": 3,
+        "armour": 4,
+        "command": null,
+        "unitSize": "3",
+        "points": 120,
+        "min": null,
+        "max": 1,
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "bretonnia",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "cavalryOrChariot"
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-chariots",
+            "armies": [
+              "high-elves"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-rangers",
+            "armies": [
+              "dwarfs"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-gutter-runners",
+            "armies": [
+              "skaven"
+            ]
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Dwarfs army it counts as a Rangers unit, in a Skaven army as a Gutter Runners unit."
+      },
+      {
+        "id": "unit-al-muktars-desert-dogs",
+        "name": "Al Muktar's Desert Dogs",
+        "kind": "troop",
+        "type": "cavalry",
+        "attacks": "3/1",
+        "hits": 3,
+        "armour": 6,
+        "command": null,
+        "unitSize": "3",
+        "points": 85,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "light-cavalry"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "beastmen",
+          "bretonnia",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "dwarfs",
+          "goblins",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "nippon",
+          "norse",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "vampire-counts",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "cavalryOrChariot"
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-chariots",
+            "armies": [
+              "high-elves"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-rangers",
+            "armies": [
+              "dwarfs"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-gutter-runners",
+            "armies": [
+              "skaven"
+            ]
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Dwarfs army it counts as a Rangers unit, in a Skaven army as a Gutter Runners unit."
+      },
+      {
+        "id": "unit-oglah-khans-wolfboyz",
+        "name": "Oglah Khan's Wolfboyz",
+        "kind": "troop",
+        "type": "cavalry",
+        "attacks": "2/1",
+        "hits": 3,
+        "armour": 6,
+        "command": null,
+        "unitSize": "3",
+        "points": 70,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "light-cavalry"
+        ],
+        "alliedWith": [
+          "beastmen",
+          "cathay",
+          "chaos",
+          "chaos-dwarfs",
+          "daemons",
+          "dark-elves",
+          "dogs-of-war",
+          "goblins",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "vampire-counts"
+        ],
+        "incompatibleWith": [
+          "char-gotrek-and-felix",
+          "unit-long-drongs-slayer-pirates"
+        ],
+        "incompatibleArmyUnits": [
+          {
+            "army": "dogs-of-war",
+            "unit": "unit-dwarfs"
+          }
+        ],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "cavalryOrChariot"
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-chariots",
+            "armies": [
+              "high-elves"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-gutter-runners",
+            "armies": [
+              "skaven"
+            ]
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Skaven army it counts as a Gutter Runners unit."
+      },
+      {
+        "id": "unit-tichi-huichis-raiders",
+        "name": "Tichi-Huichi's Raiders",
+        "kind": "troop",
+        "type": "cavalry",
+        "attacks": "3/1",
+        "hits": 3,
+        "armour": 6,
+        "command": null,
+        "unitSize": "3",
+        "points": 85,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "light-cavalry"
+        ],
+        "alliedWith": [
+          "albion",
+          "araby",
+          "cathay",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "ogre-kingdoms",
+          "tomb-kings",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [
+          "unit-pirazzos-lost-legion"
+        ],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "cavalryOrChariot"
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-chariots",
+            "armies": [
+              "high-elves"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-rangers",
+            "armies": [
+              "dwarfs"
+            ]
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Dwarfs army it counts as a Rangers unit."
+      },
+      {
+        "id": "unit-birdmen-of-catrazza",
+        "name": "Birdmen of Catrazza",
+        "kind": "troop",
+        "type": "infantry",
+        "attacks": "2/1",
+        "hits": 3,
+        "armour": 6,
+        "command": null,
+        "unitSize": "3",
+        "points": 95,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "birdmen"
+        ],
+        "alliedWith": [
+          "araby",
+          "bretonnia",
+          "dogs-of-war",
+          "high-elves",
+          "nippon",
+          "norse"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "anyOf",
+            "category": "flyingOfThree"
+          }
+        ],
+        "countsAsText": "Takes the place of one limited flying unit of three stands in the army (player's choice); if there is none, hiring restricts nothing."
+      },
+      {
+        "id": "unit-bronzinos-galloper-guns",
+        "name": "Bronzino's Galloper Guns",
+        "kind": "troop",
+        "type": "artillery",
+        "attacks": "1/2 + bounce",
+        "hits": 2,
+        "armour": null,
+        "command": null,
+        "unitSize": "2",
+        "points": 95,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "galloper-guns"
+        ],
+        "alliedWith": [
+          "bretonnia",
+          "cathay",
+          "chaos-dwarfs",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "goblins",
+          "kislev",
+          "ogre-kingdoms",
+          "orcs",
+          "skaven",
+          "tomb-kings",
+          "witch-hunters"
+        ],
+        "incompatibleWith": [],
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "artillery"
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value artillery unit."
+      },
+      {
+        "id": "char-asarnil-the-dragonlord",
+        "name": "Asarnil The Dragonlord",
+        "kind": "character",
+        "type": "hero",
+        "attacks": "+4",
+        "hits": null,
+        "armour": null,
+        "command": 8,
+        "unitSize": "1",
+        "points": 190,
+        "min": null,
+        "max": 1,
+        "rules": [
+          "dragons"
+        ],
+        "alliedWith": [
+          "araby",
+          "dogs-of-war",
+          "empire",
+          "high-elves",
+          "wood-elves"
+        ],
+        "incompatibleWith": [
+          "char-gotrek-and-felix",
+          "unit-long-drongs-slayer-pirates",
+          "unit-mengils-manflyers"
+        ],
+        "incompatibleArmyUnits": [
+          {
+            "army": "dogs-of-war",
+            "unit": "unit-dwarfs"
+          }
+        ],
+        "countsAs": [
+          {
+            "rule": "anyOf",
+            "category": "hero"
+          },
+          {
+            "rule": "highestLimited",
+            "category": "monstrousMountTerror"
+          }
+        ],
+        "countsAsText": "Takes the place of one Hero of any type and of the army's highest-point-value limited Monstrous Mount that causes terror."
+      },
+      {
+        "id": "char-gotrek-and-felix",
+        "name": "Gotrek and Felix",
+        "kind": "character",
+        "type": "hero",
+        "attacks": "+2",
+        "hits": null,
+        "armour": null,
+        "command": 8,
+        "unitSize": "1",
+        "points": 100,
+        "min": null,
+        "max": 1,
+        "alliedWith": [
+          "albion",
+          "araby",
+          "bretonnia",
+          "cathay",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "kislev",
+          "witch-hunters"
+        ],
+        "incompatibleWith": [
+          "char-asarnil-the-dragonlord",
+          "unit-mengils-manflyers",
+          "unit-oglah-khans-wolfboyz",
+          "unit-rugluds-armoured-orcs"
+        ],
+        "countsAs": [
+          {
+            "rule": "anyOf",
+            "category": "hero"
+          }
+        ],
+        "countsAsText": "Takes the place of one Hero of any type."
+      },
+      {
+        "id": "char-the-witch-hunters",
+        "name": "The Witch Hunters",
+        "kind": "character",
+        "type": "hero",
+        "attacks": "+1",
+        "hits": null,
+        "armour": null,
+        "command": 8,
+        "unitSize": "1",
+        "points": 90,
+        "min": null,
+        "max": 1,
+        "alliedWith": [
+          "albion",
+          "araby",
+          "bretonnia",
+          "dogs-of-war",
+          "dwarfs",
+          "empire",
+          "high-elves",
+          "kislev",
+          "lizardmen",
+          "witch-hunters",
+          "wood-elves"
+        ],
+        "incompatibleWith": [
+          "unit-the-cursed-company"
+        ],
+        "countsAs": [
+          {
+            "rule": "anyOf",
+            "category": "hero"
+          }
+        ],
+        "countsAsText": "Takes the place of one Hero of any type."
+      }
+    ],
+    "rules": [
+      {
+        "id": "for-hire",
+        "title": "For hire",
+        "summary": "An army may hire at most one Regiment of Renown per full 1000 points, chosen as the Allies Table allows. Each hired unit uses up a slot of the unit type named in its hiring entry.",
+        "page": 84
+      },
+      {
+        "id": "led-by-the-hero",
+        "title": "Led by the Hero",
+        "summary": "Regiments (artillery and heroes included) cost 10 points more than the matching standard units; the extra points are already in the listed cost. One stand also gets +1 Attack in total (not per stand), which is not in the profile. Hired units and heroes cannot carry magic items.",
+        "page": 84
+      },
+      {
+        "id": "independent-and-exclusive",
+        "title": "Independent and Exclusive",
+        "summary": "Regiments ignore the racial rules of the army they join, good and bad. They are ordered and brigaded without penalties, but a blunder is rolled separately for them when they are brigaded with ordinary troops. Friendly Wizards cannot target them and they gain nothing from friendly spells or effects, area effects included. Each regiment can appear only once per army; if both players hire the same one, a die roll for fun decides who has the authentic one.",
+        "page": 84
+      },
+      {
+        "id": "pikemen",
+        "title": "Pikemen",
+        "summary": "Based facing the short edge like cavalry, cannot enter dense terrain (even partially) and are defended only when fighting to the front on higher ground or behind a low obstacle. Enemies get no charge bonus charging their front, and Pikemen get none themselves. They can support and be supported only by other Pikemen; otherwise they count as infantry.",
+        "number": 1,
+        "page": 85
+      },
+      {
+        "id": "dense-terrain",
+        "title": "Dense Terrain",
+        "summary": "No Command penalty for dense terrain.",
+        "number": 2,
+        "page": 85
+      },
+      {
+        "id": "throwing-weapons",
+        "title": "Throwing weapons",
+        "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.",
+        "number": 3,
+        "page": 85
+      },
+      {
+        "id": "undead",
+        "title": "Undead",
+        "summary": "Never acts on initiative and moves in the Command phase only when ordered. Ignores the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for fighting terrifying troops, and can never become confused.",
+        "number": 4,
+        "page": 85
+      },
+      {
+        "id": "repeating-crossbows",
+        "title": "Repeating crossbows",
+        "summary": "Shoots once at up to 30 cm and twice at up to 15 cm (a three-stand unit has 6 Attacks within 15 cm, 3 beyond). Against chargers it shoots 1 Attack per stand regardless of range.",
+        "number": 5,
+        "page": 85
+      },
+      {
+        "id": "pistols",
+        "title": "Pistols",
+        "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.",
+        "number": 6,
+        "page": 85
+      },
+      {
+        "id": "ogres",
+        "title": "Ogres",
+        "summary": "If an Ogre unit could use initiative to charge an enemy unit of humans at the start of the Command phase, it must do so automatically (not against Dwarfs, Elves and the like).",
+        "number": 7,
+        "page": 85
+      },
+      {
+        "id": "light-cavalry",
+        "title": "Light Cavalry",
+        "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.",
+        "number": 8,
+        "page": 85
+      },
+      {
+        "id": "birdmen",
+        "title": "Birdmen",
+        "summary": "Birdmen fly and still shoot their crossbows, but can be pursued by any enemy type. They are based on the long edge like other infantry.",
+        "number": 9,
+        "page": 85
+      },
+      {
+        "id": "galloper-guns",
+        "title": "Galloper Guns",
+        "summary": "Light artillery that moves 20 cm and uses the cannon shooting rules (bounce through, no saves, reduced cover) with a range of only 40 cm. They may shoot grapeshot at chargers as usual.",
+        "number": 10,
+        "page": 85
+      },
+      {
+        "id": "dragons",
+        "title": "Dragons",
+        "summary": "Asarnil rides a Dragon: it flies (rider's move 100 cm) and its +3 Attacks are already in his profile. It breathes fire (20 cm, 3 Attacks) if he has joined a unit that is not in combat, and Asarnil causes terror.",
+        "number": 11,
+        "page": 85
+      }
+    ]
+  },
+  "items": {
+    "source": {
+      "book": "Warmaster Revolution Rulebook",
+      "version": "2.1.0",
+      "page": 77
+    },
+    "maxPerHost": 1,
+    "items": [
+      {
+        "id": "item-battle-banner",
+        "name": "Battle Banner",
+        "kind": "standard",
+        "variants": [
+          {
+            "label": "superior",
+            "points": 30,
+            "requires": {
+              "attacksMin": 5
+            }
+          },
+          {
+            "label": "major",
+            "points": 20,
+            "requires": {
+              "attacks": [
+                3
+              ]
+            }
+          },
+          {
+            "label": "minor",
+            "points": 15,
+            "requires": {
+              "attacks": [
+                2
+              ]
+            }
+          }
+        ],
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          }
+        ],
+        "summary": "Each stand of the unit gets +1 Attack in close combat. Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+        "page": 77
+      },
+      {
+        "id": "item-banner-of-shielding",
+        "name": "Banner of Shielding",
+        "kind": "standard",
+        "variants": [
+          {
+            "label": "major",
+            "points": 30,
+            "requires": {
+              "armour": [
+                5
+              ]
+            }
+          },
+          {
+            "label": "minor",
+            "points": 20,
+            "requires": {
+              "armour": [
+                6,
+                null
+              ]
+            }
+          }
+        ],
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          }
+        ],
+        "summary": "The unit's Armour is one step better (5+ becomes 4+ and so on). Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+        "page": 77
+      },
+      {
+        "id": "item-banner-of-fortitude",
+        "name": "Banner of Fortitude",
+        "kind": "standard",
+        "points": 30,
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ],
+            "hits": [
+              3
+            ]
+          }
+        ],
+        "summary": "Each stand of the unit has +1 Hit. Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+        "page": 77
+      },
+      {
+        "id": "item-banner-of-steadfastness",
+        "name": "Banner of Steadfastness",
+        "kind": "standard",
+        "variants": [
+          {
+            "label": "superior",
+            "points": 15,
+            "requires": {
+              "armour": [
+                4
+              ]
+            }
+          },
+          {
+            "label": "major",
+            "points": 10,
+            "requires": {
+              "armour": [
+                5
+              ]
+            }
+          },
+          {
+            "label": "minor",
+            "points": 5,
+            "requires": {
+              "armour": [
+                6,
+                null
+              ]
+            }
+          }
+        ],
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          }
+        ],
+        "summary": "In each turn one shooting hit that gets past the unit's armour is ignored, magic hits in the Shooting phase included. Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+        "page": 77
+      },
+      {
+        "id": "item-banner-of-fortune",
+        "name": "Banner of Fortune",
+        "kind": "standard",
+        "variants": [
+          {
+            "label": "superior",
+            "points": 15,
+            "requires": {
+              "attacksMin": 5
+            }
+          },
+          {
+            "label": "major",
+            "points": 10,
+            "requires": {
+              "attacks": [
+                3
+              ]
+            }
+          },
+          {
+            "label": "minor",
+            "points": 5,
+            "requires": {
+              "attacks": [
+                2
+              ]
+            }
+          }
+        ],
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          }
+        ],
+        "summary": "Once per game the player may re-roll all the unit's Attack dice in the Shooting or Combat phase, bonus attacks included. All dice must be re-rolled, even those that scored hits.",
+        "page": 77
+      },
+      {
+        "id": "item-sword-of-destruction",
+        "name": "Sword of Destruction",
+        "kind": "weapon",
+        "points": 10,
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          },
+          {
+            "kind": "character"
+          }
+        ],
+        "summary": "One enemy unit touching the bearer must re-roll one successful Armour roll in each round of combat. Only one enemy unit is affected.",
+        "page": 78
+      },
+      {
+        "id": "item-sword-of-fate",
+        "name": "Sword of Fate",
+        "kind": "weapon",
+        "points": 5,
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          },
+          {
+            "kind": "character"
+          }
+        ],
+        "summary": "In the first round of the unit's first combat one stand gets +1 Attack (+1 in total, not per stand). Works once per game.",
+        "page": 78
+      },
+      {
+        "id": "item-sword-of-cleaving",
+        "name": "Sword of Cleaving",
+        "kind": "weapon",
+        "points": 10,
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          },
+          {
+            "kind": "character"
+          }
+        ],
+        "summary": "The unit may re-roll one unsuccessful Attack die in each round of combat.",
+        "page": 78
+      },
+      {
+        "id": "item-sword-of-might",
+        "name": "Sword of Might",
+        "kind": "weapon",
+        "points": 10,
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          },
+          {
+            "kind": "character"
+          }
+        ],
+        "summary": "One stand of the unit gets +1 Attack, like a character bonus (+1 in total, not per stand).",
+        "page": 78
+      },
+      {
+        "id": "item-crown-of-command",
+        "name": "Crown of Command",
+        "kind": "device",
+        "points": 70,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "general"
+            ]
+          }
+        ],
+        "summary": "The General issues his first order each turn against an unmodified Command of 10, with no penalties. If that first order fails (an 11 or 12), the Crown stops working.",
+        "page": 78
+      },
+      {
+        "id": "item-helm-of-dominion",
+        "name": "Helm of Dominion",
+        "kind": "device",
+        "points": 40,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "general"
+            ]
+          }
+        ],
+        "summary": "The General has +1 Command (maximum 10) for one turn of the battle, announced at the start of that turn.",
+        "page": 78
+      },
+      {
+        "id": "item-orb-of-majesty",
+        "name": "Orb of Majesty",
+        "kind": "device",
+        "points": 30,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "general"
+            ]
+          }
+        ],
+        "summary": "Once per game the General may re-roll one failed Command test of his own as if his Command were 8 (usual modifiers; the failed roll does not count as a penalty). Not usable by Dark Elf and High Elf Generals.",
+        "page": 78,
+        "excludeArmies": [
+          "dark-elves",
+          "high-elves"
+        ]
+      },
+      {
+        "id": "item-ring-of-magic",
+        "name": "Ring of Magic",
+        "kind": "device",
+        "points": 30,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "wizard"
+            ]
+          }
+        ],
+        "summary": "Once per game the Wizard casts a spell on a roll of 2+. It cannot be combined with another item that gives a casting bonus.",
+        "page": 78
+      },
+      {
+        "id": "item-staff-of-spellbinding",
+        "name": "Staff of Spellbinding",
+        "kind": "device",
+        "points": 30,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "wizard",
+              "antimagic"
+            ]
+          }
+        ],
+        "summary": "When an enemy Wizard fails to cast a spell, he is spellbound on a D6 of 4+ and gets -1 on all later casting rolls. The Staff stops working after its first success, so it affects only one enemy Wizard.",
+        "page": 78
+      },
+      {
+        "id": "item-sceptre-of-sovereignty",
+        "name": "Sceptre of Sovereignty",
+        "kind": "device",
+        "points": 20,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "general"
+            ]
+          }
+        ],
+        "summary": "The General may ignore one double-6 blunder on an order given by himself or another character; for another character the blunder may be rolled first before deciding. Not usable by Dark Elf and High Elf Generals.",
+        "page": 78,
+        "excludeArmies": [
+          "dark-elves",
+          "high-elves"
+        ]
+      },
+      {
+        "id": "item-scroll-of-dispelling",
+        "name": "Scroll of Dispelling",
+        "kind": "device",
+        "points": 20,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "wizard",
+              "antimagic"
+            ]
+          }
+        ],
+        "summary": "Once per game the bearer cancels an enemy spell that has just worked on a roll of 2+. A Runesmith may use it after a failed anti-magic roll.",
+        "page": 78
+      },
+      {
+        "id": "item-wand-of-power",
+        "name": "Wand of Power",
+        "kind": "device",
+        "points": 10,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "wizard"
+            ]
+          }
+        ],
+        "summary": "Once per game the Wizard adds +1 to one casting roll, announced before rolling. A 1 still fails.",
+        "page": 78
+      },
+      {
+        "id": "item-rod-of-repetition",
+        "name": "Rod of Repetition",
+        "kind": "device",
+        "points": 10,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "wizard"
+            ]
+          }
+        ],
+        "summary": "Once per game, after a spell has worked, the Wizard may immediately cast another spell (the same or a different one). With spells that already allow a bonus spell it caps casting at three spells per turn.",
+        "page": 78
+      }
+    ]
+  }
 };

@@ -1,0 +1,361 @@
+{
+  "id": "cathay",
+  "name": "Cathay",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 78
+  },
+  "units": [
+    {
+      "id": "unit-bannermen",
+      "name": "Bannermen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 50,
+      "min": 3,
+      "max": null
+    },
+    {
+      "id": "unit-crossbows",
+      "name": "Crossbows",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": 1,
+      "max": null
+    },
+    {
+      "id": "unit-handguns",
+      "name": "Handguns",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 50,
+      "min": null,
+      "max": null,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-terracotta-warriors",
+      "name": "Terracotta Warriors",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 30,
+      "min": null,
+      "max": 6,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-maneaters",
+      "name": "Maneaters",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 140,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "unit-imperial-cavalry",
+      "name": "Imperial Cavalry",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "unit-hu-cavalry",
+      "name": "Hu Cavalry",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": 3,
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-rocket-launcher",
+      "name": "Rocket Launcher",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/1D6",
+      "hits": 2,
+      "armour": null,
+      "command": null,
+      "unitSize": "1",
+      "points": 55,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-triple-bows",
+      "name": "Triple Bows",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/2+skewer",
+      "hits": 2,
+      "armour": null,
+      "command": null,
+      "unitSize": "2",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "char-general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "char-hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "char-sorcerer",
+      "name": "Sorcerer",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-chariot",
+      "name": "Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 5,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-hero",
+          "char-sorcerer"
+        ]
+      }
+    },
+    {
+      "id": "mount-celestial-dragon",
+      "name": "Celestial Dragon",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+3",
+      "hits": null,
+      "armour": null,
+      "command": 1,
+      "unitSize": "-",
+      "points": 100,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-sorcerer"
+        ]
+      },
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "mount-tiger",
+      "name": "Tiger",
+      "kind": "mount",
+      "type": "special-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 20,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-hero"
+        ]
+      },
+      "rules": [
+        "r7"
+      ]
+    },
+    {
+      "id": "mount-qilin",
+      "name": "Qilin",
+      "kind": "mount",
+      "type": "special-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 15,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-sorcerer"
+        ]
+      },
+      "rules": [
+        "r8"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "structure-and-discipline",
+      "title": "Structure and Discipline",
+      "summary": "Cathay commanders may order brigades of up to 6 units instead of 4, but such a brigade must include at least 2 Bannermen units and cannot include chariots, cavalry or Terracotta Warriors.",
+      "page": 78
+    },
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Handguns",
+      "summary": "Any or all Crossbows units may be replaced by Handguns and still count toward the Crossbows min/max. Units hit by Handguns take -1 on armour saves.",
+      "page": 78
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Terracotta Warriors",
+      "summary": "Undead: they cannot act on initiative, ignore terror and the enemy-within-20-cm penalty, and cannot be confused. They can only brigade with each other and support only each other. Only Sorcerers can order them, and do so with +1 Command.",
+      "page": 78
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Hu Cavalry",
+      "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+      "page": 78
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Rocket Launcher",
+      "summary": "A Stone Thrower (Rulebook p.75) that shoots 1D6 times per phase with hits still saved at -1. Rolling a 1 for the number of shots is a misfire (D6: 1 explodes, 2-3 a dud with one attack, 4-5 overshoots for D6 attacks on the first unit beyond the target, 6 gives 2D6 attacks).",
+      "page": 78
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Triple Bows",
+      "summary": "Bolt Throwers as described in the Rulebook (p.75).",
+      "page": 78
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Celestial Dragon",
+      "summary": "One Sorcerer per army may become a dragon: he flies, gives orders, casts spells and causes terror. He cannot order Terracotta Warriors.",
+      "page": 78
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Tiger",
+      "summary": "Tigers cannot be ridden by Sorcerers.",
+      "page": 78
+    },
+    {
+      "id": "r8",
+      "number": 8,
+      "title": "Qilin",
+      "summary": "Only a Sorcerer may ride a Qilin. Once per battle its magic adds +1 to a spell casting roll, announced beforehand.",
+      "page": 78
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "mount-celestial-dragon",
+      "max": 1
+    }
+  ],
+  "minCredits": [
+    {
+      "unit": "unit-handguns",
+      "countsTowardMinOf": "unit-crossbows",
+      "perThousand": null
+    }
+  ]
+}

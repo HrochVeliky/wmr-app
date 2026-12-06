@@ -1,0 +1,311 @@
+{
+  "id": "araby",
+  "name": "Araby",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 46
+  },
+  "units": [
+    {
+      "id": "unit-spearmen",
+      "name": "Spearmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-bowmen",
+      "name": "Bowmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-guards",
+      "name": "Guards",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 65,
+      "min": null,
+      "max": 4,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-knights",
+      "name": "Knights",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "unit-desert-riders",
+      "name": "Desert Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": null,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-camel-riders",
+      "name": "Camel Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 100,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-magic-carpets",
+      "name": "Magic Carpets",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "1/2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4"
+      ],
+      "flying": true
+    },
+    {
+      "id": "unit-elephants",
+      "name": "Elephants",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "5",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 200,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "char-general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "char-hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "char-wizard",
+      "name": "Wizard",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-flying-carpet",
+      "name": "Flying Carpet",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 10,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-hero",
+          "char-wizard"
+        ]
+      },
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "mount-elephant",
+      "name": "Elephant",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-hero",
+          "char-wizard"
+        ]
+      },
+      "rules": [
+        "r7"
+      ]
+    },
+    {
+      "id": "mount-djinn",
+      "name": "Djinn",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2/+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-wizard"
+        ]
+      },
+      "rules": [
+        "r8"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Guards",
+      "summary": "The first order given to Guards each turn succeeds on a command roll of 10 or less if it comes from the General himself, with no penalties. Further orders use the General's normal value and penalties. Applies to Guards alone, not to brigades that include them.",
+      "page": 46
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Desert Riders",
+      "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge.",
+      "page": 46
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Camel Riders",
+      "summary": "Orders to Camel Riders ignore distance modifiers (characters still need to be in range), but every order to them or to a brigade containing them takes -1 Command.",
+      "page": 46
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Magic Carpets",
+      "summary": "They fly, are rated as aerial cavalry and can be pursued by any enemy type. They shoot 15 cm with 360 degree vision, but still need front-edge line of sight to charge.",
+      "page": 46
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Elephants",
+      "summary": "Elephants cause terror and cannot be brigaded with cavalry. Instead of becoming confused they stampede until the end of their player's next Command phase: they cannot be ordered or use initiative, and at the start of the Command phase each rolls a D6 (1-2 toward the nearest enemy, 3-4 away from the nearest enemy, 5 toward the nearest friend, 6 away from the nearest friend), charging or bursting through whatever they meet. A stampeding Elephant that charges fights as an enemy to everyone, must pursue when winning and halts if the foe is destroyed.",
+      "page": 46
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Flying Carpet",
+      "summary": "Counts as a flying chariot mount.",
+      "page": 46
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Elephant",
+      "summary": "A standard monster mount, except that a character riding it cannot join a friendly cavalry unit. A unit joined by the rider causes terror.",
+      "page": 46
+    },
+    {
+      "id": "r8",
+      "number": 8,
+      "title": "Djinn",
+      "summary": "The Djinn turns master and Djinn into a whirlwind so the stand flies like any flying mount. A Wizard with a Djinn casts the Curse of the Djinn with +1, and the Djinn adds +2 shooting Attacks to a stand of the unit he has joined (only when joined). A unit joined by the Wizard causes terror.",
+      "page": 46
+    }
+  ]
+}

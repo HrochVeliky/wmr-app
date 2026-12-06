@@ -1,0 +1,16 @@
+{
+  "armyRules": [],
+  "rules": {
+    "1": {"title": "Archers", "summary": "High Elf archers add +1 to shooting dice, so they hit on 3+ in the open, 4+ against defended and 5+ against fortified targets."},
+    "2": {"title": "Giant Eagles", "summary": "Giant Eagles can fly."},
+    "3": {"title": "Dragons", "summary": "Dragons fly. Dragon Riders, and any unit joined by a Dragon-riding character, cause terror. With 4-5 hits at the end of a Shooting or Combat phase and out of combat, a Dragon Rider is badly hurt: hits are wiped and Hits and Attacks halve (to 3 Hits, 3/2 Attacks). Fire breath: 20 cm, 3 Attacks hitting on 4+, for Dragon Riders and for dragons ridden by a character who has joined a unit that is not in combat. Generals, Wizards and Heroes may ride a Dragon (move 60 to 100 cm, +3 Attacks)."},
+    "4": {"title": "Elven Bolt Thrower", "summary": "Uses the Bolt Thrower rules in the Rulebook (p.75)."},
+    "5": {"title": "Wizard", "summary": "High Elf Mages may re-roll a failed spell on any result except a 1."},
+    "6": {"title": "Giant Eagle Mount", "summary": "Generals, Wizards and Heroes may ride a Giant Eagle. It flies (rider's move 60 to 100 cm) and adds +2 Attacks."},
+    "7": {"title": "Chariot Mount", "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks."}
+  },
+  "attach": {"Giant Eagle": "*", "Dragon": "*", "Chariot": "*"},
+  "terror": ["Dragon"],
+  "constraints": [],
+  "minCredits": []
+}

@@ -1,0 +1,283 @@
+{
+  "id": "albion",
+  "name": "Albion",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 56
+  },
+  "units": [
+    {
+      "id": "unit-warriors",
+      "name": "Warriors",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-slingers",
+      "name": "Slingers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": 1,
+      "max": 6
+    },
+    {
+      "id": "unit-ogres",
+      "name": "Ogres",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 105,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-wolfhounds",
+      "name": "Wolfhounds",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": null,
+      "max": 6
+    },
+    {
+      "id": "unit-riders",
+      "name": "Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 4
+    },
+    {
+      "id": "unit-chariots",
+      "name": "Chariots",
+      "kind": "troop",
+      "type": "chariot",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 95,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "id": "unit-giant",
+      "name": "Giant",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 8,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 135,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-giant-eagles",
+      "name": "Giant Eagles",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3"
+      ],
+      "flying": true
+    },
+    {
+      "id": "char-general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "char-hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "char-druid",
+      "name": "Druid",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-giant-eagle",
+      "name": "Giant Eagle",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 20,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-druid"
+        ]
+      },
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "mount-chariot",
+      "name": "Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 5,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-hero",
+          "char-druid"
+        ]
+      },
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "unit-fenbeast",
+      "name": "Fenbeast",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "6",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 0,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6"
+      ],
+      "notes": "Cannot be fielded in the standard way: it appears only through the Druid's Summon Fenbeast spell, so it costs no points."
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Ogres",
+      "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+      "page": 56
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Giant",
+      "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+      "page": 56
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Giant Eagle",
+      "summary": "Giant Eagles can fly.",
+      "page": 56
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Giant Eagle Mount",
+      "summary": "Only Druids may ride a Giant Eagle. It flies (rider's move 60 to 100 cm) and adds +2 Attacks.",
+      "page": 56
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Chariot Mount",
+      "summary": "Generals, Druids and Heroes may ride a Chariot and add +1 to their Attacks.",
+      "page": 56
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Fenbeast",
+      "summary": "Not fielded in the standard way: it appears only through the Druid's Summon Fenbeast spell. It cannot be brigaded (not even with other Fenbeasts) and never uses initiative to move. The Druid commands it at Command 8 (one better than his own 7). It moves through bogs as open terrain, makes way for friendly troops and causes terror.",
+      "page": 56
+    }
+  ]
+}

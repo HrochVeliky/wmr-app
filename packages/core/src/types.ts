@@ -3,6 +3,8 @@ export interface ArmyEntry {
   unit: string;
   /** id nosiče a/ou přídavku (max. jeden od každého druhu). */
   extras?: string[];
+  /** id předmětů (item-…): obecné magické předměty z balíčku i armádní vylepšení. */
+  items?: string[];
 }
 
 export interface ArmyList {
@@ -13,6 +15,8 @@ export interface ArmyList {
   size: number;
   name: string;
   entries: ArmyEntry[];
+  /** Najaté Regiments of Renown (id z `regiments` datového balíčku). */
+  regiments?: string[];
 }
 
 export type IssueCode =
@@ -24,7 +28,18 @@ export type IssueCode =
   | "ABOVE_MAX"
   | "GENERAL_COUNT"
   | "ABSOLUTE_MAX"
-  | "REQUIRES";
+  | "REQUIRES"
+  | "COMBINED_MAX"
+  | "REGIMENT_UNKNOWN"
+  | "REGIMENT_NOT_ALLOWED"
+  | "REGIMENT_DUPLICATE"
+  | "REGIMENT_LIMIT"
+  | "REGIMENT_EXCLUDED"
+  | "REGIMENT_NO_SLOT"
+  | "ITEM_UNKNOWN"
+  | "ITEM_NOT_ALLOWED"
+  | "ITEM_LIMIT"
+  | "ITEM_DUPLICATE";
 
 export interface Issue {
   code: IssueCode;

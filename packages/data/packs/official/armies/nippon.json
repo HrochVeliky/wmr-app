@@ -1,0 +1,367 @@
+{
+  "id": "nippon",
+  "name": "Nippon",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 81
+  },
+  "units": [
+    {
+      "id": "unit-ashigaru",
+      "name": "Ashigaru",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": 1,
+      "max": null
+    },
+    {
+      "id": "unit-ashigaru-bowmen",
+      "name": "Ashigaru Bowmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "unit-ashigaru-teppo",
+      "name": "Ashigaru Teppo",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 65,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-samurai",
+      "name": "Samurai",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": 2,
+      "max": 4,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-mikata-ronin-monks",
+      "name": "Mikata (Ronin & Monks)",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-ninja",
+      "name": "Ninja",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-oni",
+      "name": "Oni",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5"
+      ],
+      "noItems": true
+    },
+    {
+      "id": "unit-samurai-cavalry",
+      "name": "Samurai Cavalry",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 3,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-komainu",
+      "name": "Komainu",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "2",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": null,
+      "max": 3,
+      "rules": [
+        "r5",
+        "r6"
+      ],
+      "noItems": true
+    },
+    {
+      "id": "unit-tengu",
+      "name": "Tengu",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5",
+        "r7"
+      ],
+      "noItems": true,
+      "flying": true
+    },
+    {
+      "id": "char-shogun",
+      "name": "Shogun",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1,
+      "rules": [
+        "r8"
+      ]
+    },
+    {
+      "id": "char-daimyo",
+      "name": "Daimyo",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "char-shugenja",
+      "name": "Shugenja",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "0",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r9"
+      ],
+      "itemRoles": [
+        "antimagic"
+      ]
+    },
+    {
+      "id": "mount-tatsu",
+      "name": "Tatsu",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-shogun",
+          "char-daimyo"
+        ]
+      },
+      "rules": [
+        "r10"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "honour-and-duty",
+      "title": "Honour and Duty",
+      "summary": "A Nippon army withdraws one unit later than normal: it adds 1 to the number of lost units needed before it must withdraw (16 units normally withdraw at 8 losses, Nippon at 9).",
+      "page": 81
+    },
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Ashigaru Teppo",
+      "summary": "Black powder handguns: units hit take -1 on armour saves.",
+      "page": 81
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Bushido",
+      "summary": "Samurai cannot use initiative to evade and roll one die fewer for drive backs.",
+      "page": 81
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Mikata",
+      "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+      "page": 81
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Ninja",
+      "summary": "Shoot only 15 cm but with 360 degree vision for evading and shooting (front-edge line of sight is still needed to charge). They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first, and failed attempts may be retried. Ninja ignore dense terrain penalties and count as Gutter Runners for the Scout rules.",
+      "page": 81
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Temple Daemons",
+      "summary": "Immune to terror and cannot carry magic items. At the start of the Nippon Command phase, every such unit that has lost a stand tests on a D6 (-1 if only one stand of three remains): 0-1 removes a stand (and a joined character with the last stand is destroyed), 2-3 makes the unit confused, 4-5 does nothing unless it is confused, in which case it recovers, and a 6 returns a lost stand into formation if there is room.",
+      "page": 81
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Komainu",
+      "summary": "+1 Attack when charging an enemy in the open, like chariots and monsters. Affected by Instability and immune to terror like other Temple Daemons.",
+      "page": 82
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Tengu",
+      "summary": "Tengu fly and, unlike other monsters, are based facing the long edge like infantry. Affected by Instability and immune to terror like other Temple Daemons.",
+      "page": 82
+    },
+    {
+      "id": "r8",
+      "number": 8,
+      "title": "Shogun",
+      "summary": "If a Daimyo or Shugenja rolls a double 6 on an order, roll on the Blunder table at -1. A 'You must be crazy' result puts the -1 Command penalty on a Samurai or Samurai Cavalry unit in the order or brigade (the player chooses if several).",
+      "page": 82
+    },
+    {
+      "id": "r9",
+      "number": 9,
+      "title": "Shugenja",
+      "summary": "Anti-magic: when an enemy Wizard within 50 cm casts any spell, roll a D6; on 4+ it is dispelled. Any number of spells per turn, but each spell only once even with several Shugenja in range. He adds +1 to Daemonic Instability rolls of friendly Temple Daemon units within 20 cm and may take a Dispel scroll.",
+      "page": 82
+    },
+    {
+      "id": "r10",
+      "number": 10,
+      "title": "Tatsu",
+      "summary": "Generals and Heroes may ride a Tatsu, a Nippon dragon. It flies, causes terror and adds +2 Attacks.",
+      "page": 82
+    },
+    {
+      "id": "r11",
+      "number": 11,
+      "title": "Shrine",
+      "summary": "Only one Shrine per army, carried on a Shugenja stand. Once per battle he adds +1 to an anti-magic roll. In his own Shooting phase he may invoke the gods: on a D6 of 4+ all Nippon units within 20 cm ignore terror until the start of the Nippon player's next turn.",
+      "page": 82
+    }
+  ],
+  "items": [
+    {
+      "id": "item-shrine",
+      "name": "Shrine",
+      "kind": "upgrade",
+      "points": 30,
+      "host": [
+        {
+          "units": [
+            "char-shugenja"
+          ]
+        }
+      ],
+      "max": 1,
+      "rules": [
+        "r11"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "item-shrine",
+      "max": 1
+    }
+  ]
+}

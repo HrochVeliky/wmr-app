@@ -1,0 +1,323 @@
+{
+  "id": "chaos",
+  "name": "Chaos",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 13
+  },
+  "units": [
+    {
+      "id": "unit-chaos-warriors",
+      "name": "Chaos Warriors",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 140,
+      "min": 1,
+      "max": null
+    },
+    {
+      "id": "unit-chaos-marauders",
+      "name": "Chaos Marauders",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 1,
+      "max": null
+    },
+    {
+      "id": "unit-ogres",
+      "name": "Ogres",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 105,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-trolls",
+      "name": "Trolls",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 3,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-marauder-horsemen",
+      "name": "Marauder Horsemen",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 4
+    },
+    {
+      "id": "unit-chaos-knights",
+      "name": "Chaos Knights",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 180,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "unit-chaos-hounds",
+      "name": "Chaos Hounds",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "unit-chaos-chariots",
+      "name": "Chaos Chariots",
+      "kind": "troop",
+      "type": "chariot",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 95,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "unit-harpies",
+      "name": "Harpies",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3"
+      ],
+      "flying": true
+    },
+    {
+      "id": "unit-dragon-ogres",
+      "name": "Dragon Ogres",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "6",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 230,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-chaos-spawn",
+      "name": "Chaos Spawn",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "3/3",
+      "hits": 4,
+      "armour": 3,
+      "command": null,
+      "unitSize": "1",
+      "points": 110,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "char-general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "char-hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "char-sorcerer",
+      "name": "Sorcerer",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-chaos-dragon",
+      "name": "Chaos Dragon",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+3",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 100,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-hero",
+          "char-sorcerer"
+        ]
+      },
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "mount-chariot",
+      "name": "Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 5,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-hero",
+          "char-sorcerer"
+        ]
+      },
+      "rules": [
+        "r7"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Ogres",
+      "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+      "page": 13
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Trolls",
+      "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result.",
+      "page": 13
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Harpies",
+      "summary": "Harpies fly and are based facing the long edge like infantry. A character cannot join a Harpy unit.",
+      "page": 13
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Dragon Ogres",
+      "summary": "Dragon Ogres are immune to terror.",
+      "page": 13
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Spawn",
+      "summary": "Spawn cause terror in combat, cannot be driven back by shooting and must pursue or advance when victorious where permitted. They shoot at 15 cm with 360 degree vision (front-edge line of sight is still needed to charge). They take -1 Command unless their brigade has more non-Spawn than Spawn units; up to two Spawn can join any brigade without counting toward its size.",
+      "page": 13
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Chaos Dragon",
+      "summary": "Generals, Wizards and Heroes may ride it. It flies (rider's move 60 to 100 cm), adds +3 Attacks and makes the joined unit cause terror. Its 20 cm fire breath has 3 Attacks and works only when the rider has joined a unit and is not in combat.",
+      "page": 13
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Chariot Mount",
+      "summary": "Generals, Sorcerers and Heroes may ride a Chariot; the rider adds +1 to his Attacks.",
+      "page": 13
+    }
+  ]
+}

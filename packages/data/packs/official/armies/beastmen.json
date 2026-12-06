@@ -1,0 +1,304 @@
+{
+  "id": "beastmen",
+  "name": "Beastmen",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 71
+  },
+  "units": [
+    {
+      "id": "unit-gor",
+      "name": "Gor",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-ungor",
+      "name": "Ungor",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-bestigors",
+      "name": "Bestigors",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "unit-minotaurs",
+      "name": "Minotaurs",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 4,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-centigors",
+      "name": "Centigors",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-chaos-hounds",
+      "name": "Chaos Hounds",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": null,
+      "max": 6
+    },
+    {
+      "id": "unit-dragon-ogres",
+      "name": "Dragon Ogres",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "6",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 230,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-chaos-spawn",
+      "name": "Chaos Spawn",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "3/3",
+      "hits": 4,
+      "armour": 3,
+      "command": null,
+      "unitSize": "1",
+      "points": 110,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "unit-dragon-ogre-shaggoth",
+      "name": "Dragon Ogre Shaggoth",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 8,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 160,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "char-beastlord",
+      "name": "Beastlord",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "char-doombull",
+      "name": "Doombull",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 6,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r7"
+      ]
+    },
+    {
+      "id": "char-wargor",
+      "name": "Wargor",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "char-bray-shaman",
+      "name": "Bray Shaman",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-tuskgor-chariot",
+      "name": "Tuskgor Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 5,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-beastlord",
+          "char-wargor"
+        ]
+      },
+      "rules": [
+        "r8"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "the-thing-in-the-woods",
+      "title": "The Thing in the Woods",
+      "summary": "Beastmen infantry takes no -1 Command penalty when within woodland.",
+      "page": 71
+    },
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Gor/Ungor",
+      "summary": "Up to half the Gor units and half the Ungor units (rounded down) may be Ambushers; tell your opponent how many before the game. They are deployed in a Command phase instead of at the start: name a character, the ambushing units and a point in dense terrain or on any board edge but the enemy's, then issue an Ambush order (range ignored; distance and enemy modifiers apply, dense terrain penalties do not). On success place one stand there and form up the rest around it (brigades within a full pace; in dense terrain every stand must be at least partly inside), never within 1 cm of an enemy. The order counts as their first, failed attempts may be retried, and afterwards they act as normal units. Ungor shoot 15 cm.",
+      "page": 71
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Minotaurs",
+      "summary": "Bloodlust: they always use initiative to charge when possible (cannot be ordered instead), never evade and must pursue or advance. They are immune to terror and cannot be driven back by shooting.",
+      "page": 71
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Centigors",
+      "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge.",
+      "page": 71
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Dragon Ogres",
+      "summary": "Dragon Ogres are immune to terror.",
+      "page": 71
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Chaos Spawn",
+      "summary": "-1 Command unless the brigade has more non-Spawn than Spawn units; up to two Spawn per brigade do not count toward its size. They cause terror, cannot be driven back by shooting and must pursue or advance when victorious. They shoot 15 cm with 360 degree vision (front-edge line of sight is still needed to charge).",
+      "page": 71
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Dragon Ogre Shaggoth",
+      "summary": "Always gets its own order and cannot be brigaded, not even with other Shaggoths. With 5-7 hits at the end of a Shooting or Combat phase and out of combat it is badly hurt: hits are wiped and Hits and Attacks halve (to 4 each). It causes terror.",
+      "page": 71
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Doombull",
+      "summary": "A unit joined by a Doombull causes terror, and joined Gors, Ungors and Bestigors suffer Bloodlust like Minotaurs until the end of the following Beastmen Command phase.",
+      "page": 72
+    },
+    {
+      "id": "r8",
+      "number": 8,
+      "title": "Tuskgor Chariot",
+      "summary": "The Beastlord or Wargors may ride a Tuskgor Chariot and add +1 to their Attacks.",
+      "page": 72
+    }
+  ]
+}

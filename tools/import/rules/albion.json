@@ -1,0 +1,15 @@
+{
+  "armyRules": [],
+  "rules": {
+    "1": {"title": "Ogres", "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like."},
+    "2": {"title": "Giant", "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror."},
+    "3": {"title": "Giant Eagle", "summary": "Giant Eagles can fly."},
+    "4": {"title": "Giant Eagle Mount", "summary": "Only Druids may ride a Giant Eagle. It flies (rider's move 60 to 100 cm) and adds +2 Attacks."},
+    "5": {"title": "Chariot Mount", "summary": "Generals, Druids and Heroes may ride a Chariot and add +1 to their Attacks."},
+    "6": {"title": "Fenbeast", "summary": "Not fielded in the standard way: it appears only through the Druid's Summon Fenbeast spell. It cannot be brigaded (not even with other Fenbeasts) and never uses initiative to move. The Druid commands it at Command 8 (one better than his own 7). It moves through bogs as open terrain, makes way for friendly troops and causes terror."}
+  },
+  "attach": {"Giant Eagle": ["Druid"], "Chariot": ["General", "Hero", "Druid"]},
+  "terror": [],
+  "constraints": [],
+  "minCredits": []
+}

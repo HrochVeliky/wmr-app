@@ -1,0 +1,28 @@
+# Import všech armád – otevřené otázky (3. kolo)
+
+Data verze 2.26: 25 armád, Regiments of Renown a magické předměty. Všechna čísla stran jsou **tištěná** (strana PDF − 1). Tabulky Army Selector jsou čtené strojově z PDF (`tools/import/`), proto je dobré je při revizi namátkově porovnat s knihou.
+
+## Co je hotovo
+
+- Shrnutí všech speciálních pravidel vlastními slovy + číslo z tabulky, volitelný název a tištěná strana. Pravidla pro hru (např. infiltrace) i armádní pravidla (Undead, pravidla Beastmanů v lese…) jsou v datech a appka je ukazuje v náhledu pro hru; při sestavování armády se nehlídají.
+- Regiments of Renown se vynucují kompletně: max. 1 na 1000 b., Allies Table ověřená opticky na všech 600 buňkách, vzájemné zákazy mezi regimenty, náhrada jiné jednotky. Každý regiment zabírá jeden slot nejdražší omezené jednotky armády (u Dwarfs Rangers). Birdmen of Catrazza zabírají jednu omezenou létající jednotku o 3 stojanech (velikost podle sloupce Unit size, létání podle special rules; každá armáda, která je smí najmout, má právě jednu takovou jednotku: Araby Magic Carpets, Bretonnia Pegasus Knights, Dogs of War vlastní Birdmen, High Elves Giant Eagles, Nippon Tengu, Norse Valkyries).
+- **Magické předměty** (obecné, pravidla str. 77–78, 18 kusů): standardy, zbraně a zařízení, ceny, stupně superior/major/minor podle jednotky, podmínky nositele (General / Wizard / Runesmith, Hits, Armour, Attacks). Statistiky, na které se předmět odvolává, jsou vždy výchozí nemodifikované hodnoty (bez bonusu za zteč); u Attacks se bere první číslo (boj zblízka). Obecné předměty: nositel smí mít jen jeden a každý předmět smí být v armádě jen jednou; Orb of Majesty a Sceptre of Sovereignty ne pro Dark a High Elves. Armádní předměty se řídí jen vlastními pravidly. Magické předměty nesmí mít monstra, válečné stroje ani **létající jednotky** (úvod kapitoly Magic Items; příznak `flying` je odvozený ze special rules) a jednotky, kterým to zakazuje armádní kniha (`noItems`): Daemon Swarm, Nippon Oni, Komainu a Tengu, Norse Ulfwerener, Ogre Gnoblars, Skaven Rat Swarms, Vampire Counts Dire Wolves a Ethereal Host, Wood Elf Treeman Ancient a Branchwraith. Postavy smějí předměty nést vždy, i na létajícím mountu.
+- Armádní pravidla dovolují Tzarině, Sorcerer Lordovi a Daemon Overlordovi s Wizard Powers nést předměty omezené na Wizardy (zároveň si drží předměty pro Generála). Slann, Grey Seer a Vampire Lord jsou Wizardi. Dwarf Runesmith i Nippon Shugenja (role `antimagic`) smějí nést předměty pro „Wizard or Runesmith“ (Staff of Spellbinding, Scroll of Dispelling), ne předměty jen pro Wizardy.
+- Regiments of Renown (str. 84): hired units ani heroes nesmějí nést magické předměty; appka je u nich nenabízí a share kód je u regimentu nepřipouští. Pravidla z 84. strany („For hire“, „Led by the Hero“ s +1 útokem jednoho stojanu mimo profil, „Independent and Exclusive“) jsou v náhledu pro hru, jakmile je nějaký regiment najatý.
+- Obecné předměty jsou v balíčku (`items.json`), **armádně specifické** v souboru armády (`items`). Prefix `item-` mají obě skupiny; armádní jsou dnes jen vylepšení postav: Dwarf Anvil a Oathstone, Kislev Tzarina, Chaos Dwarf Sorcerer Lord, Nippon Shrine, Daemonic Wings, Favour of the Gods a Wizard Powers.
+- Náhled pro hru ukazuje statistiky jednotek, jejich pravidla, předměty (stupeň, cena, kdo ho nese, strana) a armádní pravidla.
+- Formát balíčku má teď schéma 2; starší sestavení appky ho odmítne s hláškou „potřebuje novější appku“ místo pádu.
+
+## A. Potřebuji rozhodnutí
+
+1. **Jednotky se 4 útoky a Battle Banner / Banner of Fortune.** Kniha: superior = „5 a více útoků při zteči“, major = „jen 3 útoky“, minor = „jen 2 útoky“. Podle tvého pravidla („statistika = výchozí hodnota“) beru superior jako 5 a více výchozích útoků. Důsledek: 29 jednotek se 4 útoky (např. Chaos Warriors, Samurai, Saurus, Orc Warriors, Ogres, Chaos Knights) a Wood Elf Waywatchers (1 útok) nemají pro tyto dva banery žádný stupeň, takže je nesmějí nést. Pump Wagon (útoky D6) také ne. Je to tak správně, nebo má superior platit i pro 4 výchozí útoky (pak by zteč 4 + 1 dala 5)?
+
+## B. Poznámky k datům
+
+- Cena předmětů se přičítá k ceně jednotky nebo postavy a appka ukazuje celkovou cenu záznamu.
+- Stránka pravidla = tištěná strana, kde pravidlo začíná (většinou stejná jako tabulka, někdy následující).
+- Starší uložené armády z testovacího buildu mají staré id (bez prefixů) a po načtení se ohlásí jako „Unknown unit“. Aplikace nebyla vydaná, proto nemigruji.
+
+## C. Dřívější nevyřízené věci (navazují po schválení tohoto PR)
+
+Souhlas/licence od WMRC, D-U-N-S a organizační účet Google Play, Expo účet + `eas init` + první preview APK, test na telefonu přes Expo Go, GitHub Pages / ochrana větve `main`, potvrzení application ID.

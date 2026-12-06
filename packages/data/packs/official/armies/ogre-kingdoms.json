@@ -1,0 +1,308 @@
+{
+  "id": "ogre-kingdoms",
+  "name": "Ogre Kingdoms",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 53
+  },
+  "units": [
+    {
+      "id": "unit-bull-ogres",
+      "name": "Bull Ogres",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 105,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-leadbelchers",
+      "name": "Leadbelchers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/2",
+      "hits": 4,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-ironguts",
+      "name": "Ironguts",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 140,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "unit-yhetees",
+      "name": "Yhetees",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 4,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-gnoblars",
+      "name": "Gnoblars",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 30,
+      "min": null,
+      "max": 4,
+      "rules": [
+        "r4"
+      ],
+      "noItems": true
+    },
+    {
+      "id": "unit-gorgers",
+      "name": "Gorgers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "unit-rhinox-riders",
+      "name": "Rhinox Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "5",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 200,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "unit-sabretusks",
+      "name": "Sabretusks",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "unit-slave-giant",
+      "name": "Slave Giant",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 8,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 135,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r7"
+      ]
+    },
+    {
+      "id": "unit-scrap-launcher",
+      "name": "Scrap Launcher",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/3",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "1",
+      "points": 75,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r8"
+      ]
+    },
+    {
+      "id": "char-tyrant",
+      "name": "Tyrant",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "char-bruiser",
+      "name": "Bruiser",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "char-butcher",
+      "name": "Butcher",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-bull-rhinox",
+      "name": "Bull Rhinox",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-tyrant",
+          "char-bruiser",
+          "char-butcher"
+        ]
+      },
+      "rules": [
+        "r9"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Bull Ogres",
+      "summary": "If Bull Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+      "page": 53
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Leadbelchers",
+      "summary": "Their cannons reach only 15 cm; the unit has 2 shooting attacks, and its hits impose -1 on armour saves.",
+      "page": 53
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Yhetees",
+      "summary": "When charging an enemy in the open they get an extra +1 Attack, like chariots and monsters. They can support and be supported only by other Yhetee units, and must pursue retreating enemies and advance into combat when able.",
+      "page": 53
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Gnoblars",
+      "summary": "May shoot as if with bows, but only 15 cm. A Gnoblar stand can be supported only by other Gnoblar stands (though it can support other infantry). Gnoblars cannot carry magic items and characters cannot join them.",
+      "page": 53
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Gorgers",
+      "summary": "Orders to Gorgers (or to a brigade with them) take -1 Command, but distance modifiers are ignored, and they can pursue any retreating enemy. They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; the standard -1 and enemy proximity apply). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first and failed attempts may be repeated. No Command penalty for dense terrain.",
+      "page": 53
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Rhinox Riders",
+      "summary": "Immune to terror, and +1 Attack when charging an enemy in the open, like chariots and monsters.",
+      "page": 53
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Slave Giant",
+      "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+      "page": 53
+    },
+    {
+      "id": "r8",
+      "number": 8,
+      "title": "Scrap Launcher",
+      "summary": "A Stone Thrower as described in the Rulebook (p.75).",
+      "page": 53
+    },
+    {
+      "id": "r9",
+      "number": 9,
+      "title": "Bull Rhinox",
+      "summary": "The Tyrant, Bruisers and Butchers may ride it. A unit joined by a character on this beast causes terror.",
+      "page": 53
+    }
+  ]
+}

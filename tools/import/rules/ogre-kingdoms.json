@@ -1,0 +1,18 @@
+{
+  "armyRules": [],
+  "rules": {
+    "1": {"title": "Bull Ogres", "summary": "If Bull Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like."},
+    "2": {"title": "Leadbelchers", "summary": "Their cannons reach only 15 cm; the unit has 2 shooting attacks, and its hits impose -1 on armour saves."},
+    "3": {"title": "Yhetees", "summary": "When charging an enemy in the open they get an extra +1 Attack, like chariots and monsters. They can support and be supported only by other Yhetee units, and must pursue retreating enemies and advance into combat when able."},
+    "4": {"title": "Gnoblars", "summary": "May shoot as if with bows, but only 15 cm. A Gnoblar stand can be supported only by other Gnoblar stands (though it can support other infantry). Gnoblars cannot carry magic items and characters cannot join them."},
+    "5": {"title": "Gorgers", "summary": "Orders to Gorgers (or to a brigade with them) take -1 Command, but distance modifiers are ignored, and they can pursue any retreating enemy. They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; the standard -1 and enemy proximity apply). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first and failed attempts may be repeated. No Command penalty for dense terrain."},
+    "6": {"title": "Rhinox Riders", "summary": "Immune to terror, and +1 Attack when charging an enemy in the open, like chariots and monsters."},
+    "7": {"title": "Slave Giant", "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror."},
+    "8": {"title": "Scrap Launcher", "summary": "A Stone Thrower as described in the Rulebook (p.75)."},
+    "9": {"title": "Bull Rhinox", "summary": "The Tyrant, Bruisers and Butchers may ride it. A unit joined by a character on this beast causes terror."}
+  },
+  "attach": {"Bull Rhinox": "*"},
+  "terror": ["Bull Rhinox"],
+  "constraints": [],
+  "minCredits": []
+}

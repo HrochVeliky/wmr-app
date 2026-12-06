@@ -1,0 +1,19 @@
+{
+  "armyRules": [
+    {"title": "The Thing in the Woods", "summary": "Beastmen infantry takes no -1 Command penalty when within woodland."}
+  ],
+  "rules": {
+    "1": {"title": "Gor/Ungor", "summary": "Up to half the Gor units and half the Ungor units (rounded down) may be Ambushers; tell your opponent how many before the game. They are deployed in a Command phase instead of at the start: name a character, the ambushing units and a point in dense terrain or on any board edge but the enemy's, then issue an Ambush order (range ignored; distance and enemy modifiers apply, dense terrain penalties do not). On success place one stand there and form up the rest around it (brigades within a full pace; in dense terrain every stand must be at least partly inside), never within 1 cm of an enemy. The order counts as their first, failed attempts may be retried, and afterwards they act as normal units. Ungor shoot 15 cm."},
+    "2": {"title": "Minotaurs", "summary": "Bloodlust: they always use initiative to charge when possible (cannot be ordered instead), never evade and must pursue or advance. They are immune to terror and cannot be driven back by shooting."},
+    "3": {"title": "Centigors", "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge."},
+    "4": {"title": "Dragon Ogres", "summary": "Dragon Ogres are immune to terror."},
+    "5": {"title": "Chaos Spawn", "summary": "-1 Command unless the brigade has more non-Spawn than Spawn units; up to two Spawn per brigade do not count toward its size. They cause terror, cannot be driven back by shooting and must pursue or advance when victorious. They shoot 15 cm with 360 degree vision (front-edge line of sight is still needed to charge)."},
+    "6": {"title": "Dragon Ogre Shaggoth", "summary": "Always gets its own order and cannot be brigaded, not even with other Shaggoths. With 5-7 hits at the end of a Shooting or Combat phase and out of combat it is badly hurt: hits are wiped and Hits and Attacks halve (to 4 each). It causes terror."},
+    "7": {"title": "Doombull", "summary": "A unit joined by a Doombull causes terror, and joined Gors, Ungors and Bestigors suffer Bloodlust like Minotaurs until the end of the following Beastmen Command phase."},
+    "8": {"title": "Tuskgor Chariot", "summary": "The Beastlord or Wargors may ride a Tuskgor Chariot and add +1 to their Attacks."}
+  },
+  "attach": {"Tuskgor Chariot": ["Beastlord", "Wargor"]},
+  "terror": [],
+  "constraints": [],
+  "minCredits": []
+}

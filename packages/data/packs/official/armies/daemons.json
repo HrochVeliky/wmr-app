@@ -1,0 +1,314 @@
+{
+  "id": "daemons",
+  "name": "Daemons",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 40
+  },
+  "units": [
+    {
+      "id": "unit-daemon-horde",
+      "name": "Daemon Horde",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": 3,
+      "max": null
+    },
+    {
+      "id": "unit-daemon-swarm",
+      "name": "Daemon Swarm",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2",
+      "hits": 4,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": null,
+      "max": 4,
+      "rules": [
+        "r1"
+      ],
+      "noItems": true
+    },
+    {
+      "id": "unit-daemon-cavalry",
+      "name": "Daemon Cavalry",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "unit-daemon-hounds",
+      "name": "Daemon Hounds",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "unit-daemon-beasts",
+      "name": "Daemon Beasts",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "5",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 200,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "unit-daemon-flyers",
+      "name": "Daemon Flyers",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r2"
+      ],
+      "flying": true
+    },
+    {
+      "id": "unit-greater-daemon",
+      "name": "Greater Daemon",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 6,
+      "armour": 4,
+      "command": null,
+      "unitSize": "1",
+      "points": 280,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3"
+      ],
+      "flying": true
+    },
+    {
+      "id": "char-daemon-overlord",
+      "name": "Daemon Overlord",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "char-daemon-lord-hero",
+      "name": "Daemon Lord Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "char-daemon-sorcerer",
+      "name": "Daemon Sorcerer",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-chariot",
+      "name": "Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 5,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-daemon-overlord",
+          "char-daemon-lord-hero",
+          "char-daemon-sorcerer"
+        ]
+      },
+      "rules": [
+        "r7"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "ignore-terror",
+      "title": "Ignore Terror",
+      "summary": "Daemon units ignore the -1 Attack penalty for fighting terrifying troops.",
+      "page": 40
+    },
+    {
+      "id": "daemonic-instability",
+      "title": "Daemonic Instability",
+      "summary": "At the start of your Command phase, before initiative moves, every Daemon unit that has lost at least one stand tests on a D6 (-1 if only one stand of three remains and no friendly Daemon Wizard is within 20 cm). On 0-1 a stand is removed (and a joined character with the last stand is destroyed), on 2-3 the unit becomes confused, on 4-5 nothing happens unless it is confused, in which case it recovers, and on 6+ the unit regains one stand placed against another stand, facing the same way, if there is room.",
+      "page": 40
+    },
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Daemon Swarms",
+      "summary": "Cannot be driven back by shooting and never roll for drive backs. A Daemon Swarm cannot carry a magic item.",
+      "page": 40
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Daemon Flyers",
+      "summary": "They fly and, unlike other monsters, are based facing the long edge like infantry.",
+      "page": 40
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Greater Daemons",
+      "summary": "They fly whatever the model looks like and cause terror. With 4-5 hits at the end of a Shooting or Combat phase and out of combat they are badly hurt: hits are wiped and Hits and Attacks halve (to 3 Hits, 4 Attacks).",
+      "page": 40
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Daemon Overlord",
+      "summary": "The General. For +25 points he gains Wizard powers and may then carry a magic item for a General or a Wizard. His command range still covers the whole battlefield.",
+      "page": 40
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Daemonic Wings",
+      "summary": "Daemon characters may be given the ability to fly (wings, hovering discs or teleporting, as the model suggests).",
+      "page": 40
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Favour of the Gods",
+      "summary": "The Daemon Overlord, Lord Heroes or Sorcerers may take it: +1 Attack and the character causes terror.",
+      "page": 40
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Chariot Mount",
+      "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks.",
+      "page": 40
+    }
+  ],
+  "items": [
+    {
+      "id": "item-daemonic-wings",
+      "name": "Daemonic Wings",
+      "kind": "upgrade",
+      "points": 10,
+      "host": [
+        {
+          "units": [
+            "char-daemon-overlord",
+            "char-daemon-lord-hero",
+            "char-daemon-sorcerer"
+          ]
+        }
+      ],
+      "max": 1,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "item-favour-of-the-gods",
+      "name": "Favour of the Gods",
+      "kind": "upgrade",
+      "points": 50,
+      "host": [
+        {
+          "units": [
+            "char-daemon-overlord",
+            "char-daemon-lord-hero",
+            "char-daemon-sorcerer"
+          ]
+        }
+      ],
+      "max": 1,
+      "attacks": "+1",
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "item-wizard-powers",
+      "name": "Wizard Powers",
+      "kind": "upgrade",
+      "points": 25,
+      "host": [
+        {
+          "units": [
+            "char-daemon-overlord"
+          ]
+        }
+      ],
+      "max": 1,
+      "grantsRoles": [
+        "wizard"
+      ],
+      "rules": [
+        "r4"
+      ]
+    }
+  ]
+}

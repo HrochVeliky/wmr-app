@@ -1,0 +1,22 @@
+{
+  "armyRules": [
+    {"title": "Honour and Duty", "summary": "A Nippon army withdraws one unit later than normal: it adds 1 to the number of lost units needed before it must withdraw (16 units normally withdraw at 8 losses, Nippon at 9)."}
+  ],
+  "rules": {
+    "1": {"title": "Ashigaru Teppo", "summary": "Black powder handguns: units hit take -1 on armour saves."},
+    "2": {"title": "Bushido", "summary": "Samurai cannot use initiative to evade and roll one die fewer for drive backs."},
+    "3": {"title": "Mikata", "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty."},
+    "4": {"title": "Ninja", "summary": "Shoot only 15 cm but with 360 degree vision for evading and shooting (front-edge line of sight is still needed to charge). They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first, and failed attempts may be retried. Ninja ignore dense terrain penalties and count as Gutter Runners for the Scout rules."},
+    "5": {"title": "Temple Daemons", "summary": "Immune to terror and cannot carry magic items. At the start of the Nippon Command phase, every such unit that has lost a stand tests on a D6 (-1 if only one stand of three remains): 0-1 removes a stand (and a joined character with the last stand is destroyed), 2-3 makes the unit confused, 4-5 does nothing unless it is confused, in which case it recovers, and a 6 returns a lost stand into formation if there is room."},
+    "6": {"title": "Komainu", "summary": "+1 Attack when charging an enemy in the open, like chariots and monsters. Affected by Instability and immune to terror like other Temple Daemons."},
+    "7": {"title": "Tengu", "summary": "Tengu fly and, unlike other monsters, are based facing the long edge like infantry. Affected by Instability and immune to terror like other Temple Daemons."},
+    "8": {"title": "Shogun", "summary": "If a Daimyo or Shugenja rolls a double 6 on an order, roll on the Blunder table at -1. A 'You must be crazy' result puts the -1 Command penalty on a Samurai or Samurai Cavalry unit in the order or brigade (the player chooses if several)."},
+    "9": {"title": "Shugenja", "summary": "Anti-magic: when an enemy Wizard within 50 cm casts any spell, roll a D6; on 4+ it is dispelled. Any number of spells per turn, but each spell only once even with several Shugenja in range. He adds +1 to Daemonic Instability rolls of friendly Temple Daemon units within 20 cm and may take a Dispel scroll."},
+    "10": {"title": "Tatsu", "summary": "Generals and Heroes may ride a Tatsu, a Nippon dragon. It flies, causes terror and adds +2 Attacks."},
+    "11": {"title": "Shrine", "summary": "Only one Shrine per army, carried on a Shugenja stand. Once per battle he adds +1 to an anti-magic roll. In his own Shooting phase he may invoke the gods: on a D6 of 4+ all Nippon units within 20 cm ignore terror until the start of the Nippon player's next turn."}
+  },
+  "attach": {"Tatsu": ["Shogun", "Daimyo"], "Shrine": ["Shugenja"]},
+  "terror": ["Tatsu"],
+  "constraints": [["absoluteMax", "Shrine", 1]],
+  "minCredits": []
+}

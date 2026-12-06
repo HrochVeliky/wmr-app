@@ -1,0 +1,16 @@
+{
+  "armyRules": [],
+  "rules": {
+    "1": {"title": "Ogres", "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like."},
+    "2": {"title": "Trolls", "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result."},
+    "3": {"title": "Harpies", "summary": "Harpies fly and are based facing the long edge like infantry. A character cannot join a Harpy unit."},
+    "4": {"title": "Dragon Ogres", "summary": "Dragon Ogres are immune to terror."},
+    "5": {"title": "Spawn", "summary": "Spawn cause terror in combat, cannot be driven back by shooting and must pursue or advance when victorious where permitted. They shoot at 15 cm with 360 degree vision (front-edge line of sight is still needed to charge). They take -1 Command unless their brigade has more non-Spawn than Spawn units; up to two Spawn can join any brigade without counting toward its size."},
+    "6": {"title": "Chaos Dragon", "summary": "Generals, Wizards and Heroes may ride it. It flies (rider's move 60 to 100 cm), adds +3 Attacks and makes the joined unit cause terror. Its 20 cm fire breath has 3 Attacks and works only when the rider has joined a unit and is not in combat."},
+    "7": {"title": "Chariot Mount", "summary": "Generals, Sorcerers and Heroes may ride a Chariot; the rider adds +1 to his Attacks."}
+  },
+  "attach": {"Chaos Dragon": ["General", "Hero", "Sorcerer"], "Chariot": ["General", "Hero", "Sorcerer"]},
+  "terror": ["Chaos Dragon"],
+  "constraints": [],
+  "minCredits": []
+}

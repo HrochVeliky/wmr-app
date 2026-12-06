@@ -1,0 +1,306 @@
+{
+  "id": "high-elves",
+  "name": "High Elves",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 19
+  },
+  "units": [
+    {
+      "id": "unit-spearmen",
+      "name": "Spearmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-archers",
+      "name": "Archers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": 1,
+      "max": null,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-silver-helms",
+      "name": "Silver Helms",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "unit-reavers",
+      "name": "Reavers",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "unit-chariots",
+      "name": "Chariots",
+      "kind": "troop",
+      "type": "chariot",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 95,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "unit-giant-eagles",
+      "name": "Giant Eagles",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r2"
+      ],
+      "flying": true
+    },
+    {
+      "id": "unit-dragon-rider",
+      "name": "Dragon Rider",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "6/3",
+      "hits": 6,
+      "armour": 4,
+      "command": null,
+      "unitSize": "1",
+      "points": 270,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3"
+      ],
+      "flying": true
+    },
+    {
+      "id": "unit-elven-bolt-thrower",
+      "name": "Elven Bolt Thrower",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/3",
+      "hits": 2,
+      "armour": null,
+      "command": null,
+      "unitSize": "2",
+      "points": 55,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "char-general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 10,
+      "unitSize": "1",
+      "points": 180,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "char-hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "char-mage",
+      "name": "Mage",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "mount-giant-eagle",
+      "name": "Giant Eagle",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 20,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-hero",
+          "char-mage"
+        ]
+      },
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "mount-dragon",
+      "name": "Dragon",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+3",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 100,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-hero",
+          "char-mage"
+        ]
+      },
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "mount-chariot",
+      "name": "Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 5,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-hero",
+          "char-mage"
+        ]
+      },
+      "rules": [
+        "r7"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Archers",
+      "summary": "High Elf archers add +1 to shooting dice, so they hit on 3+ in the open, 4+ against defended and 5+ against fortified targets.",
+      "page": 19
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Giant Eagles",
+      "summary": "Giant Eagles can fly.",
+      "page": 19
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Dragons",
+      "summary": "Dragons fly. Dragon Riders, and any unit joined by a Dragon-riding character, cause terror. With 4-5 hits at the end of a Shooting or Combat phase and out of combat, a Dragon Rider is badly hurt: hits are wiped and Hits and Attacks halve (to 3 Hits, 3/2 Attacks). Fire breath: 20 cm, 3 Attacks hitting on 4+, for Dragon Riders and for dragons ridden by a character who has joined a unit that is not in combat. Generals, Wizards and Heroes may ride a Dragon (move 60 to 100 cm, +3 Attacks).",
+      "page": 19
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Elven Bolt Thrower",
+      "summary": "Uses the Bolt Thrower rules in the Rulebook (p.75).",
+      "page": 19
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Wizard",
+      "summary": "High Elf Mages may re-roll a failed spell on any result except a 1.",
+      "page": 19
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Giant Eagle Mount",
+      "summary": "Generals, Wizards and Heroes may ride a Giant Eagle. It flies (rider's move 60 to 100 cm) and adds +2 Attacks.",
+      "page": 19
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Chariot Mount",
+      "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks.",
+      "page": 19
+    }
+  ]
+}

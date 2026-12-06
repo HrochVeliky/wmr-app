@@ -1,0 +1,300 @@
+{
+  "id": "norse",
+  "name": "Norse",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 74
+  },
+  "units": [
+    {
+      "id": "unit-bondsmen",
+      "name": "Bondsmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-huscarls",
+      "name": "Huscarls",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "id": "unit-huntsmen",
+      "name": "Huntsmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "unit-berserkers",
+      "name": "Berserkers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-ulfwerener",
+      "name": "Ulfwerener",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r2"
+      ],
+      "noItems": true
+    },
+    {
+      "id": "unit-hird-horsemen",
+      "name": "Hird Horsemen",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 4
+    },
+    {
+      "id": "unit-storm-giant",
+      "name": "Storm Giant",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 8,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 135,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-war-mammoth",
+      "name": "War Mammoth",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 10,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 180,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-valkyries",
+      "name": "Valkyries",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5"
+      ],
+      "flying": true
+    },
+    {
+      "id": "char-jarl",
+      "name": "Jarl",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "char-hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "char-shaman",
+      "name": "Shaman",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-were-kin",
+      "name": "Were Kin",
+      "kind": "mount",
+      "type": "special-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 40,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-jarl",
+          "char-hero",
+          "char-shaman"
+        ]
+      },
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "mount-horn-of-resounding",
+      "name": "Horn of Resounding",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 20,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-shaman"
+        ]
+      },
+      "rules": [
+        "r7"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Berserkers",
+      "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+      "page": 74
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Ulfwerener",
+      "summary": "Based facing the short edge like cavalry. +1 Attack when charging an enemy in the open (like monsters and chariots) and they can pursue cavalry and chariots. They can never support or be supported. Only characters with the Were Kin upgrade may join them, and they cannot carry magic items.",
+      "page": 74
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Storm Giant",
+      "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+      "page": 74
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "War Mammoth",
+      "summary": "Uses a 40 x 60 mm base (short edge front) and causes terror. In a siege it can hit troops on ramparts with its trunk like a Giant, batter a wall or gate with its tusks like a battering ram, or let one Norse infantry unit assault the wall over its back (the defenders then count as defended rather than fortified), in which case the Mammoth does nothing else. With 6-9 hits at the end of a Shooting or Combat phase and out of combat it is badly hurt: hits are wiped and Hits and Attacks halve (to 5 Hits, 4 Attacks).",
+      "page": 74
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Valkyries",
+      "summary": "Valkyries fly. They always use initiative to charge when possible (cannot be ordered instead), never evade and ignore the terror penalty.",
+      "page": 74
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Were Kin",
+      "summary": "Any Norse character may take this upgrade; it is not really a mount. The character gets +1 Attack and the joined unit causes terror. No terrain restrictions apply.",
+      "page": 74
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Horn of Resounding",
+      "summary": "A single Shaman may take this chariot upgrade for +1 Attack. Once per battle it adds +1 to all his Command checks for one turn.",
+      "page": 74
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "mount-horn-of-resounding",
+      "max": 1
+    }
+  ]
+}

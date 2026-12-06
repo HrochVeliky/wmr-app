@@ -1,0 +1,470 @@
+{
+  "id": "wood-elves",
+  "name": "Wood Elves",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 68
+  },
+  "units": [
+    {
+      "id": "unit-glade-guard",
+      "name": "Glade Guard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 65,
+      "min": 2,
+      "max": 4,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-eternal-guard",
+      "name": "Eternal Guard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "unit-wardancers",
+      "name": "Wardancers",
+      "kind": "addon",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "+1",
+      "points": 25,
+      "min": null,
+      "max": 4,
+      "armourAlt": 5,
+      "attach": {
+        "units": [
+          "unit-glade-guard",
+          "unit-eternal-guard"
+        ]
+      },
+      "rules": [
+        "r2"
+      ],
+      "notes": "Armour is the same as the unit this stand is added to (printed as 'none or X+' in the book)."
+    },
+    {
+      "id": "unit-waywatchers",
+      "name": "Waywatchers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "1/2",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "2",
+      "points": 60,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-dryads",
+      "name": "Dryads",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 1,
+      "max": null,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-treekin",
+      "name": "Treekin",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-glade-riders",
+      "name": "Glade Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "unit-wild-riders",
+      "name": "Wild Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r4",
+        "r5"
+      ]
+    },
+    {
+      "id": "unit-warhawk-riders",
+      "name": "Warhawk Riders",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6"
+      ],
+      "flying": true
+    },
+    {
+      "id": "unit-treeman",
+      "name": "Treeman",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "6",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "1",
+      "points": 130,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4",
+        "r7"
+      ]
+    },
+    {
+      "id": "char-general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 10,
+      "unitSize": "1",
+      "points": 155,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "char-noble",
+      "name": "Noble",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "char-treeman-ancient",
+      "name": "Treeman Ancient",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+3",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 130,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r8"
+      ],
+      "noItems": true
+    },
+    {
+      "id": "char-branchwraith",
+      "name": "Branchwraith",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r9"
+      ],
+      "noItems": true
+    },
+    {
+      "id": "char-spellweaver",
+      "name": "Spellweaver",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "mount-giant-stag",
+      "name": "Giant Stag",
+      "kind": "mount",
+      "type": "special-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 10,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-noble",
+          "char-spellweaver"
+        ]
+      },
+      "rules": [
+        "r10"
+      ]
+    },
+    {
+      "id": "mount-unicorn",
+      "name": "Unicorn",
+      "kind": "mount",
+      "type": "special-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 15,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-spellweaver"
+        ]
+      },
+      "rules": [
+        "r11"
+      ]
+    },
+    {
+      "id": "mount-warhawk",
+      "name": "Warhawk",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 15,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-noble",
+          "char-spellweaver"
+        ]
+      },
+      "rules": [
+        "r12"
+      ]
+    },
+    {
+      "id": "mount-forest-dragon",
+      "name": "Forest Dragon",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+3",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 100,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-general",
+          "char-noble",
+          "char-spellweaver"
+        ]
+      },
+      "rules": [
+        "r13"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "woodland-folk",
+      "title": "Woodland Folk",
+      "summary": "Wood Elf infantry takes no -1 Command penalty when within woodland.",
+      "page": 68
+    },
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Glade Guard",
+      "summary": "Add +1 to shooting dice, so they hit on 3+ in the open, 4+ against defended and 5+ against fortified targets.",
+      "page": 68
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Wardancers",
+      "summary": "Not deployed alone: any Glade Guard or Eternal Guard unit may add one Wardancers stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty and never causes command penalties or irregular formation.",
+      "page": 68
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Waywatchers",
+      "summary": "Add +1 to shooting dice and their hits count the enemy's Armour one worse. They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first, and failed attempts may be retried. No Command penalty for dense terrain.",
+      "page": 68
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Forest Spirits",
+      "summary": "Forest Spirits are immune to terror and take -1 Command when ordered by the General or a Noble.",
+      "page": 68
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Wild Riders",
+      "summary": "+1 Attack in the first round of every combat when fighting to the front.",
+      "page": 68
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Warhawk Riders",
+      "summary": "They fly. Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge.",
+      "page": 68
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Treeman",
+      "summary": "Can enter woods without a Command penalty but gets no defended status there. Causes terror.",
+      "page": 68
+    },
+    {
+      "id": "r8",
+      "number": 8,
+      "title": "Treeman Ancient",
+      "summary": "-1 Command when ordering anything but Forest Spirits. Can join only Forest Spirit units, casts the Tree Singing spell and makes the joined unit cause terror. Only one per army; no magic items.",
+      "page": 68
+    },
+    {
+      "id": "r9",
+      "number": 9,
+      "title": "Branchwraith",
+      "summary": "-1 Command when ordering anything but Forest Spirits. Can join only Forest Spirit units and casts the Tree Singing spell. No magic items.",
+      "page": 69
+    },
+    {
+      "id": "r10",
+      "number": 10,
+      "title": "Giant Stag",
+      "summary": "The General, Nobles and Spellweavers may ride a Giant Stag, which adds +1 Attack.",
+      "page": 69
+    },
+    {
+      "id": "r11",
+      "number": 11,
+      "title": "Unicorn",
+      "summary": "Only a Spellweaver may ride it: +1 Attack, and once per battle +1 to a spell casting roll, announced beforehand. Only one Unicorn per army.",
+      "page": 69
+    },
+    {
+      "id": "r12",
+      "number": 12,
+      "title": "Warhawk",
+      "summary": "The General, Nobles and Spellweavers may ride a Warhawk. It flies (rider's move 60 to 100 cm) and adds +1 Attack.",
+      "page": 69
+    },
+    {
+      "id": "r13",
+      "number": 13,
+      "title": "Forest Dragon",
+      "summary": "The General, Nobles and Spellweavers may ride one. It flies (rider's move 100 cm), adds +3 Attacks and makes the joined unit cause terror. While attached to a unit it has a 20 cm corrosive breath with 3 Attacks.",
+      "page": 69
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "mount-unicorn",
+      "max": 1
+    },
+    {
+      "kind": "absoluteMax",
+      "unit": "char-treeman-ancient",
+      "max": 1
+    }
+  ]
+}

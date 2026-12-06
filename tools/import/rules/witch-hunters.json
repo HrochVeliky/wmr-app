@@ -1,0 +1,18 @@
+{
+  "armyRules": [
+    {"title": "Chaos and Undead", "summary": "Some Witch Hunter abilities affect 'Chaos' (the Chaos, Daemons, Beastmen, Chaos Dwarfs and Skaven armies) and 'Undead' (the Tomb Kings and Vampire Counts armies, Ghouls included)."}
+  ],
+  "rules": {
+    "1": {"title": "Zealots", "summary": "+1 Attack in the first round of combat against Undead or Chaos (whoever charged). They always use initiative to charge such enemies when possible and must pursue or advance when victorious against them."},
+    "2": {"title": "Handgunners", "summary": "Enemy Armour counts one worse when shot by a handgun (3+ becomes 4+, 5+ becomes 6+, and 6+ cannot save)."},
+    "3": {"title": "Flagellants", "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty."},
+    "4": {"title": "Warhounds", "summary": "Not deployed alone: any infantry unit may add one Warhound stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty, never causes command penalties or irregular formation, and lets the unit pursue Cavalry and Chariots."},
+    "5": {"title": "Pistoliers", "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge."},
+    "6": {"title": "Cannons", "summary": "Cannon rules are in the Rulebook (p.74)."},
+    "7": {"title": "War Altar", "summary": "A Warrior Priest may ride a War Altar, which cuts his movement to 30 cm. Only one per army, and only if the army has at least one Flagellants unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling."}
+  },
+  "attach": {"War Altar": ["Warrior Priest"], "Warhounds": {"types": ["infantry"], "excludeUnits": ["Warhounds"]}},
+  "terror": [],
+  "constraints": [["absoluteMax", "War Altar", 1], ["requires", "War Altar", ["Flagellants"]]],
+  "minCredits": []
+}
