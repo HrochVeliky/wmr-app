@@ -14,8 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      # Aplikace (Expo) se tu neinstaluje – CI hlídá logiku a data. TODO: po commitnutí pnpm-lock.yaml
+      # přepnout na --frozen-lockfile a zapnout cache: pnpm.
+      - run: pnpm install --no-frozen-lockfile --filter "!@wmr/mobile"
       - name: Validate army data and generated file
         run: pnpm data:check
       - name: Typecheck
