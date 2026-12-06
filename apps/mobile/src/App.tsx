@@ -207,7 +207,7 @@ export default function App() {
     <SafeAreaView style={s.root}>
       <StatusBar style="auto" />
       <ScrollView contentContainerStyle={s.scroll}>
-        <Text style={s.h1}>WMR Army Builder</Text>
+        <Text style={s.h1}>Warmaster Revolution App</Text>
         <Text style={s.muted}>Data: {packRef(active)} ({active.channel}) · works offline</Text>
 
         {!resolved.exact && (
