@@ -6,10 +6,11 @@
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "android": {
-      "package": "org.example.wmrarmybuilder"
+      "package": "io.github.hrochveliky.wmrapp",
+      "versionCode": 1
     },
     "ios": {
-      "bundleIdentifier": "org.example.wmrarmybuilder",
+      "bundleIdentifier": "io.github.hrochveliky.wmrapp",
       "supportsTablet": true
     },
     "web": {
