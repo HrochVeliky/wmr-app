@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "skeletons",
+      "id": "unit-skeletons",
       "name": "Skeletons",
       "kind": "troop",
       "type": "infantry",
@@ -22,7 +22,7 @@
       "max": null
     },
     {
-      "id": "skeleton-bowmen",
+      "id": "unit-skeleton-bowmen",
       "name": "Skeleton Bowmen",
       "kind": "troop",
       "type": "infantry",
@@ -36,7 +36,7 @@
       "max": null
     },
     {
-      "id": "skeleton-cavalry",
+      "id": "unit-skeleton-cavalry",
       "name": "Skeleton Cavalry",
       "kind": "troop",
       "type": "cavalry",
@@ -50,7 +50,7 @@
       "max": null
     },
     {
-      "id": "skeletal-chariots",
+      "id": "unit-skeletal-chariots",
       "name": "Skeletal Chariots",
       "kind": "troop",
       "type": "chariot",
@@ -64,7 +64,7 @@
       "max": 3
     },
     {
-      "id": "carrion",
+      "id": "unit-carrion",
       "name": "Carrion",
       "kind": "troop",
       "type": "monster",
@@ -77,11 +77,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r1-carrion"
+        "r1"
       ]
     },
     {
-      "id": "bone-giant",
+      "id": "unit-bone-giant",
       "name": "Bone Giant",
       "kind": "troop",
       "type": "monster",
@@ -94,11 +94,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r2-bone-giant"
+        "r2"
       ]
     },
     {
-      "id": "sphinx",
+      "id": "unit-sphinx",
       "name": "Sphinx",
       "kind": "troop",
       "type": "monster",
@@ -111,11 +111,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r3-sphinx"
+        "r3"
       ]
     },
     {
-      "id": "skull-chukka",
+      "id": "unit-skull-chukka",
       "name": "Skull Chukka",
       "kind": "troop",
       "type": "artillery",
@@ -128,11 +128,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r4-skull-chukka"
+        "r4"
       ]
     },
     {
-      "id": "bone-thrower",
+      "id": "unit-bone-thrower",
       "name": "Bone Thrower",
       "kind": "troop",
       "type": "artillery",
@@ -145,11 +145,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-bone-thrower"
+        "r5"
       ]
     },
     {
-      "id": "tomb-king",
+      "id": "char-tomb-king",
       "name": "Tomb King",
       "kind": "character",
       "type": "general",
@@ -162,11 +162,11 @@
       "min": 1,
       "max": 1,
       "rules": [
-        "r6-tomb-king"
+        "r6"
       ]
     },
     {
-      "id": "liche-priest",
+      "id": "char-liche-priest",
       "name": "Liche Priest",
       "kind": "character",
       "type": "wizard",
@@ -180,7 +180,7 @@
       "max": 2
     },
     {
-      "id": "zombie-dragon",
+      "id": "mount-zombie-dragon",
       "name": "Zombie Dragon",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -192,18 +192,19 @@
       "points": 100,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "tomb-king",
-          "liche-priest"
+          "char-tomb-king",
+          "char-liche-priest"
         ]
       },
       "rules": [
-        "r7-zombie-dragon"
+        "r7"
       ]
     },
     {
-      "id": "liche-chariot",
+      "id": "mount-liche-chariot",
       "name": "Liche Chariot",
       "kind": "mount",
       "type": "chariot-mount",
@@ -217,55 +218,77 @@
       "max": 1,
       "attach": {
         "units": [
-          "tomb-king",
-          "liche-priest"
+          "char-tomb-king",
+          "char-liche-priest"
         ]
       },
       "rules": [
-        "r8-liche-chariot"
+        "r8"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-carrion",
+      "id": "undead",
+      "title": "Undead",
+      "summary": "Undead never act on initiative and move in the Command phase only when given orders (Carrion may also home back). They ignore the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for fighting terrifying troops, and can never become confused.",
+      "page": 10
+    },
+    {
+      "id": "r1",
+      "number": 1,
       "title": "Carrion",
-      "summary": "See Warmaster Revolution Armies, p. 11, rule 1."
+      "summary": "Carrion fly and can always return to a character by homing back at the start of the Command phase.",
+      "page": 10
     },
     {
-      "id": "r2-bone-giant",
+      "id": "r2",
+      "number": 2,
       "title": "Bone Giant",
-      "summary": "See Warmaster Revolution Armies, p. 11, rule 2."
+      "summary": "Bone Giants cause terror. Orders from a Tomb King to a Bone Giant (or to a brigade containing one) take -1 Command; a Liche Priest gives them without penalty.",
+      "page": 10
     },
     {
-      "id": "r3-sphinx",
+      "id": "r3",
+      "number": 3,
       "title": "Sphinx",
-      "summary": "See Warmaster Revolution Armies, p. 11, rule 3."
+      "summary": "Causes terror. If it holds 4-5 hits at the end of the Shooting or Combat phase and is out of combat, it counts as badly hurt: the hits are wiped and its maximum Hits and Attacks halve (to 3 and 2) for the rest of the battle.",
+      "page": 10
     },
     {
-      "id": "r4-skull-chukka",
+      "id": "r4",
+      "number": 4,
       "title": "Skull Chukka",
-      "summary": "See Warmaster Revolution Armies, p. 11, rule 4."
+      "summary": "A Stone Thrower (Rulebook p.75). A unit driven back by its hits becomes confused on a 4, 5 or 6 instead of only a 6; those dice are rolled separately from other hits.",
+      "page": 10
     },
     {
-      "id": "r5-bone-thrower",
+      "id": "r5",
+      "number": 5,
       "title": "Bone Thrower",
-      "summary": "See Warmaster Revolution Armies, p. 11, rule 5."
+      "summary": "A Bolt Thrower as described in the Rulebook (p.75).",
+      "page": 10
     },
     {
-      "id": "r6-tomb-king",
+      "id": "r6",
+      "number": 6,
       "title": "Tomb King",
-      "summary": "See Warmaster Revolution Armies, p. 11, rule 6."
+      "summary": "Once per battle he can raise the Combat Attacks of every stand in one unit within 20 cm by +1 for one Combat phase.",
+      "page": 10
     },
     {
-      "id": "r7-zombie-dragon",
+      "id": "r7",
+      "number": 7,
       "title": "Zombie Dragon",
-      "summary": "See Warmaster Revolution Armies, p. 11, rule 7."
+      "summary": "A Tomb King or Liche Priest may ride it. It flies (rider's move 60 to 100 cm), adds +3 Attacks and makes the joined unit cause terror. It also has a 20 cm corrosive breath with 3 Attacks, usable only when the rider has joined a unit and is not in combat.",
+      "page": 10
     },
     {
-      "id": "r8-liche-chariot",
+      "id": "r8",
+      "number": 8,
       "title": "Liche Chariot",
-      "summary": "See Warmaster Revolution Armies, p. 11, rule 8."
+      "summary": "A Tomb King or Liche Priest may ride it; the rider adds +1 to his Attacks.",
+      "page": 10
     }
   ]
 }

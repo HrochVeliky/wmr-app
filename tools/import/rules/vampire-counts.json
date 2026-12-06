@@ -1,0 +1,17 @@
+{
+  "armyRules": [
+    {"title": "Undead", "summary": "All units except Ghouls are Undead: they never act on initiative (so cannot make a supporting charge for Ghouls charging on initiative) and move in the Command phase only when ordered (Fell Bats may home back). They ignore the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for terrifying troops, and can never become confused. Ghouls count as ordinary mortals."}
+  ],
+  "rules": {
+    "1": {"title": "Ethereal Host", "summary": "Always hit on 4+ whether the enemy is in the open, defended or fortified (the enemy still counts as such for everything else, like charge bonuses). Cannot be driven back by shooting, causes terror and cannot carry magic items."},
+    "2": {"title": "Dire Wolves", "summary": "When charging an enemy in the open they get an extra +1 Attack, as chariots and monsters do. Dire Wolves cannot carry magic items."},
+    "3": {"title": "Fell Bats", "summary": "Fell Bats fly and may home back without an order, though they cannot use initiative. They are based on the long edge like infantry."},
+    "4": {"title": "Vampire Lords", "summary": "The General is also a sorcerer: casts spells like a Wizard and can carry a magic item for a General or a Wizard. His command range still covers the whole battlefield."},
+    "5": {"title": "Winged Nightmare", "summary": "Any character may ride one. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror."},
+    "6": {"title": "Black Coach", "summary": "A Vampire Lord or Vampire may ride in it, adding +1 to his Attacks. The joined unit causes terror."}
+  },
+  "attach": {"Winged Nightmare": "*", "Black Coach": ["Vampire Lord", "Vampire"]},
+  "terror": ["Winged Nightmare"],
+  "constraints": [],
+  "minCredits": []
+}

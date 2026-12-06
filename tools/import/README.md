@@ -5,10 +5,15 @@ Jednorázové nástroje, jak vznikla data armád z oficiálního PDF „Warmaste
 ```
 pdftotext -layout WMR_Armies2_26_PDF.pdf armies.txt
 python3 tools/import/parse_tables.py armies.txt > tables.json          # tabulky Army Selector
-python3 tools/import/build_armies.py tables.json rules_by_army.json packages/data/packs/official/armies
+python3 tools/import/build_armies.py tables.json rules_by_army.json packages/data/packs/official/armies   # 1. průchod (staré modelové id)
+python3 tools/import/migrate_v2.py . tables.json rule_pages.json sel_pages.json                              # model v2: prefixy id, pravidla, limity
 python3 tools/import/build_regiments.py tables.json tools/import/allies.json packages/data/packs/official/regiments.json
 pnpm data:build
 ```
 
-`rules_by_army.json` = text pravidel jednotlivých armád (jen k vytažení názvů pravidel); do repozitáře se nedává, protože jde o text knihy. Ruční znalosti (kdo smí nést mount, limity) jsou v `build_armies.py` (ATTACH, CONSTRAINTS, MINCREDITS); `allies.json` je tabulka spojenců z PDF.
-Pozor: přegenerování přepíše ruční úpravy v souborech armád – po prvním přijatém importu upravujte raději přímo JSON.
+- `rules/<armáda>.json` = ruční znalosti z textu knihy pro každou armádu: shrnutí pravidel **vlastními slovy**, kdo smí nést který mount/addon, limity, náhrady, hrůza (`terror`). Text knihy se do repozitáře nedává, jen naše shrnutí.
+- `allies.json` = Allies Table z tištěné strany 86 (ověřeno opticky: 600 buněk, 441× „+“, 159× „/“).
+- `rules_by_army.json`, `rule_pages.json`, `sel_pages.json` a `pages_raw.json` jsou pracovní soubory (text knihy) a do repozitáře se nedávají; vzniknou z PDF skriptem `parse_tables.py` / `pdftotext`.
+- Čísla stran jsou vždy tištěná (strana PDF − 1).
+
+Pozor: `build_armies.py` + `migrate_v2.py` přepíšou ruční úpravy v souborech armád. Po přijetí importu upravujte přímo JSON v `packages/data/packs/official/` (a případně `rules/`).

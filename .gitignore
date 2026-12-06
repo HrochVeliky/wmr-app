@@ -8,3 +8,5 @@ build/
 .env.*
 android/
 ios/
+__pycache__/
+*.pyc

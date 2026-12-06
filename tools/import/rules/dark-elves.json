@@ -1,0 +1,18 @@
+{
+  "armyRules": [],
+  "rules": {
+    "1": {"title": "Crossbowmen and Dark Riders", "summary": "Repeating crossbows: one shot per stand up to 30 cm and two per stand up to 15 cm (a three-stand unit shoots 6 Attacks at 15 cm or less, 3 beyond). Against chargers they shoot 1 Attack per stand regardless of range."},
+    "2": {"title": "Witch Elves", "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty."},
+    "3": {"title": "Cold One Knights", "summary": "+1 Attack in the first round of each combat when fighting to the front (touching the enemy in the front arc with the frontal edge or corners). They can be brigaded only with other Cold One Knights."},
+    "4": {"title": "Harpies", "summary": "Harpies fly and are based facing the long edge like infantry. A character cannot join a Harpy unit."},
+    "5": {"title": "War Hydra", "summary": "Cannot be in any brigade, not even with other Hydras, and causes terror. Fire breath: 20 cm, 2 Attacks. After a combat round, if it survives, it regenerates 1 hit suffered that round (the hit still counts for the result)."},
+    "6": {"title": "Bolt Thrower", "summary": "Dark Elf Bolt Throwers are Elven Bolt Throwers (Rulebook p.75)."},
+    "7": {"title": "General", "summary": "If a Hero or Sorceress rolls a double 6 on an order, the General must lose 1 level of Command (e.g. 10 to 9) or execute the character (removed without giving the enemy victory points). A General who blunders also loses 1 level. He can drop at most 2 levels (to 8); after that every blundering subordinate is executed and his own blunders just end the phase."},
+    "8": {"title": "Manticore", "summary": "Generals, Heroes and the Sorceress may ride one. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror."},
+    "9": {"title": "Cauldron of Blood", "summary": "A Sorceress may carry it, which reduces her movement to 30 cm. Only one per army, and only if the army has at least one Witch Elves unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling."}
+  },
+  "attach": {"Manticore": ["General", "Hero", "Sorceress"], "Chariot": "*", "Cauldron of Blood": ["Sorceress"]},
+  "terror": ["Manticore"],
+  "constraints": [["absoluteMax", "Cauldron of Blood", 1], ["requires", "Cauldron of Blood", ["Witch Elves"]]],
+  "minCredits": []
+}

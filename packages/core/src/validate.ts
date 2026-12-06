@@ -1,4 +1,4 @@
-import type { ArmyDefinition, Unit } from "@wmr/data";
+import type { ArmyDefinition, CountsAsEntry, RegimentsDefinition, RegimentUnit, Unit, UnitCategory } from "@wmr/data";
 import type { ArmyEntry, ArmyList, Issue } from "./types.ts";
 
 /**
@@ -22,8 +22,11 @@ export function entryPoints(def: ArmyDefinition, entry: ArmyEntry): number {
   return sum;
 }
 
-export function armyPoints(def: ArmyDefinition, list: ArmyList): number {
-  return list.entries.reduce((s, e) => s + entryPoints(def, e), 0);
+/** Body armády včetně najatých Regiments of Renown (jejich body jsou v jejich profilu). */
+export function armyPoints(def: ArmyDefinition, list: ArmyList, regiments?: RegimentsDefinition): number {
+  const own = list.entries.reduce((s, e) => s + entryPoints(def, e), 0);
+  const hired = (list.regiments ?? []).reduce((s, id) => s + (regiments?.units.find((u) => u.id === id)?.points ?? 0), 0);
+  return own + hired;
 }
 
 /** Smí být přívěsek `extra` přidán k jednotce `host`? */
@@ -47,7 +50,37 @@ export function countUnits(def: ArmyDefinition, list: ArmyList): Map<string, num
   return counts;
 }
 
-export function validateArmy(def: ArmyDefinition, list: ArmyList): Issue[] {
+/** Jednotky armády, které patří do kategorie z pravidel "counts as". */
+function categoryUnits(def: ArmyDefinition, category: UnitCategory): Unit[] {
+  const troop = (type: string[]) => def.units.filter((u) => u.kind === "troop" && type.includes(u.type));
+  switch (category) {
+    case "infantry":
+      return troop(["infantry"]);
+    case "shootingInfantry":
+      return troop(["infantry"]).filter((u) => u.attacks.includes("/"));
+    case "cavalryOrChariot":
+      return troop(["cavalry", "chariot"]);
+    case "artillery":
+      return troop(["artillery"]);
+    case "monster":
+      return troop(["monster"]);
+    case "hero":
+      return def.units.filter((u) => u.kind === "character" && u.type === "hero");
+    case "monstrousMountTerror":
+      return def.units.filter((u) => u.kind === "mount" && u.type === "monstrous-mount" && u.terror === true);
+  }
+}
+
+/** Které záznamy "counts as" platí pro danou armádu (záznam s `armies` nahrazuje obecné, `additional` se přidává). */
+export function effectiveCountsAs(regiment: RegimentUnit, armyId: string): CountsAsEntry[] {
+  const general = regiment.countsAs.filter((e) => !e.armies);
+  const scoped = regiment.countsAs.filter((e) => e.armies?.includes(armyId));
+  const replacing = scoped.filter((e) => !e.additional);
+  const additional = scoped.filter((e) => e.additional);
+  return [...(replacing.length ? replacing : general), ...additional];
+}
+
+export function validateArmy(def: ArmyDefinition, list: ArmyList, regimentsDef?: RegimentsDefinition): Issue[] {
   const issues: Issue[] = [];
   const units = unitMap(def);
 
@@ -57,7 +90,7 @@ export function validateArmy(def: ArmyDefinition, list: ArmyList): Issue[] {
       issues.push({ code: "UNKNOWN_UNIT", unitId: e.unit, entry: i, message: `Unknown unit "${e.unit}"` });
       return;
     }
-    const kindsSeen = new Set<string>();
+    const seen = new Set<string>();
     for (const x of e.extras ?? []) {
       const extra = units.get(x);
       if (!extra) {
@@ -67,37 +100,95 @@ export function validateArmy(def: ArmyDefinition, list: ArmyList): Issue[] {
       if ((extra.kind !== "mount" && extra.kind !== "addon") || !canAttach(extra, host)) {
         issues.push({ code: "EXTRA_NOT_ALLOWED", unitId: x, entry: i, message: `${extra.name} cannot be attached to ${host.name}` });
       }
-      if (kindsSeen.has(extra.kind)) {
-        issues.push({ code: "EXTRA_DUPLICATE_KIND", unitId: x, entry: i, message: `${host.name} already has a ${extra.kind}` });
+      // jeden nosič na postavu; přídavky se nesmí opakovat
+      const slot = extra.kind === "mount" ? "mount" : extra.id;
+      if (seen.has(slot)) {
+        issues.push({ code: "EXTRA_DUPLICATE_KIND", unitId: x, entry: i, message: `${host.name} already has ${extra.kind === "mount" ? "a mount" : extra.name}` });
       }
-      kindsSeen.add(extra.kind);
+      seen.add(slot);
     }
   });
 
-  const points = armyPoints(def, list);
+  const { tiers, ignoreMinimums } = armyTiers(list.size);
+  const counts = countUnits(def, list);
+
+  // --- Regiments of Renown
+  const hired: RegimentUnit[] = [];
+  const hiredIds = list.regiments ?? [];
+  for (const id of hiredIds) {
+    const r = regimentsDef?.units.find((u) => u.id === id);
+    if (!r) {
+      issues.push({ code: "REGIMENT_UNKNOWN", unitId: id, message: `Unknown Regiment of Renown "${id}"` });
+      continue;
+    }
+    if (hired.some((h) => h.id === id)) {
+      issues.push({ code: "REGIMENT_DUPLICATE", unitId: id, message: `${r.name} can be hired only once per army` });
+      continue;
+    }
+    hired.push(r);
+    if (!r.alliedWith.includes(def.id)) {
+      issues.push({ code: "REGIMENT_NOT_ALLOWED", unitId: id, message: `${r.name} cannot be hired by this army` });
+    }
+  }
+  const maxHired = (regimentsDef?.maxPerThousand ?? 1) * tiers;
+  if (hired.length > maxHired) {
+    issues.push({ code: "REGIMENT_LIMIT", required: maxHired, actual: hired.length, message: `At most ${maxHired} Regiments of Renown allowed (has ${hired.length})` });
+  }
+  for (const r of hired) {
+    for (const other of hired) {
+      if (r.id < other.id && (r.incompatibleWith.includes(other.id) || other.incompatibleWith.includes(r.id))) {
+        issues.push({ code: "REGIMENT_EXCLUDED", unitId: other.id, message: `${r.name} and ${other.name} cannot be hired together` });
+      }
+    }
+    for (const x of r.incompatibleArmyUnits ?? []) {
+      if (x.army === def.id && (counts.get(x.unit) ?? 0) > 0) {
+        issues.push({ code: "REGIMENT_EXCLUDED", unitId: r.id, message: `${r.name} cannot be hired together with ${units.get(x.unit)?.name ?? x.unit}` });
+      }
+    }
+  }
+
+  // "counts as": zabrané sloty omezených jednotek (jen pro kontrolu maxim)
+  const slots = new Map<string, number>();
+  const anyOfDemand = new Map<UnitCategory, RegimentUnit[]>();
+  for (const r of hired) {
+    for (const e of effectiveCountsAs(r, def.id)) {
+      if (e.rule === "unit" && e.unit && units.has(e.unit)) slots.set(e.unit, (slots.get(e.unit) ?? 0) + 1);
+      else if (e.rule === "highestLimited" && e.category) {
+        const limited = categoryUnits(def, e.category).filter((u) => u.max !== null);
+        const best = limited.reduce<Unit | undefined>((b, u) => (!b || u.points > b.points ? u : b), undefined);
+        if (best) slots.set(best.id, (slots.get(best.id) ?? 0) + 1);
+      } else if (e.rule === "anyOf" && e.category) {
+        anyOfDemand.set(e.category, [...(anyOfDemand.get(e.category) ?? []), r]);
+      }
+    }
+  }
+
+  const points = armyPoints(def, list, regimentsDef);
   if (points > list.size) {
     issues.push({ code: "OVER_POINTS", required: list.size, actual: points, message: `Army costs ${points} points, limit is ${list.size}` });
   }
 
-  const counts = countUnits(def, list);
-  const { tiers, ignoreMinimums } = armyTiers(list.size);
-
   for (const u of def.units) {
     const n = counts.get(u.id) ?? 0;
+    const taken = slots.get(u.id) ?? 0;
 
     if (u.type === "general") {
       if (n !== 1) issues.push({ code: "GENERAL_COUNT", unitId: u.id, required: 1, actual: n, message: `Army needs exactly one General (has ${n})` });
       continue;
     }
 
-    if (u.max !== null && n > u.max * tiers) {
-      issues.push({ code: "ABOVE_MAX", unitId: u.id, required: u.max * tiers, actual: n, message: `${u.name}: at most ${u.max * tiers} allowed (has ${n})` });
+    if (u.max !== null && n + taken > u.max * tiers) {
+      const hint = taken ? ` (${taken} slot${taken > 1 ? "s" : ""} used by hired Regiments of Renown)` : "";
+      issues.push({ code: "ABOVE_MAX", unitId: u.id, required: u.max * tiers, actual: n + taken, message: `${u.name}: at most ${u.max * tiers} allowed (has ${n + taken})${hint}` });
     }
 
     if (u.min !== null && !ignoreMinimums) {
       let credit = 0;
       for (const c of def.minCredits ?? []) {
-        if (c.countsTowardMinOf === u.id) credit += Math.min(counts.get(c.unit) ?? 0, c.perThousand * tiers);
+        if (c.countsTowardMinOf === u.id) {
+          const have = counts.get(c.unit) ?? 0;
+          credit += c.perThousand === null ? have : Math.min(have, c.perThousand * tiers);
+        }
       }
       if (n + credit < u.min * tiers) {
         issues.push({ code: "BELOW_MIN", unitId: u.id, required: u.min * tiers, actual: n + credit, message: `${u.name}: at least ${u.min * tiers} required (has ${n + credit})` });
@@ -105,7 +196,25 @@ export function validateArmy(def: ArmyDefinition, list: ArmyList): Issue[] {
     }
   }
 
+  // "any of": hrdina / monstrum podle volby hráče – stačí, aby zbývala volná místa u omezených jednotek
+  for (const [category, who] of anyOfDemand) {
+    const cands = categoryUnits(def, category);
+    if (cands.some((u) => u.max === null)) continue;
+    const free = cands.reduce((s, u) => s + Math.max(0, u.max! * tiers - (counts.get(u.id) ?? 0) - (slots.get(u.id) ?? 0)), 0);
+    if (cands.length && who.length > free) {
+      issues.push({ code: "REGIMENT_NO_SLOT", unitId: who[free]?.id ?? who[0]!.id, required: free, actual: who.length, message: `${who.map((r) => r.name).join(", ")}: no free ${category} slot left in the army list` });
+    }
+  }
+
   for (const c of def.constraints ?? []) {
+    if (c.kind === "combinedMax") {
+      const total = c.units.reduce((s, id) => s + (counts.get(id) ?? 0), 0);
+      if (total > c.perThousand * tiers) {
+        const names = c.units.map((id) => units.get(id)?.name ?? id).join(" + ");
+        issues.push({ code: "COMBINED_MAX", unitId: c.units[0], required: c.perThousand * tiers, actual: total, message: `${names}: at most ${c.perThousand * tiers} in total (has ${total})` });
+      }
+      continue;
+    }
     const n = counts.get(c.unit) ?? 0;
     if (c.kind === "absoluteMax" && n > c.max) {
       issues.push({ code: "ABSOLUTE_MAX", unitId: c.unit, required: c.max, actual: n, message: `${units.get(c.unit)?.name}: at most ${c.max} per army` });

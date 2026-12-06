@@ -1,0 +1,24 @@
+{
+  "armyRules": [
+    {"title": "Woodland Folk", "summary": "Wood Elf infantry takes no -1 Command penalty when within woodland."}
+  ],
+  "rules": {
+    "1": {"title": "Glade Guard", "summary": "Add +1 to shooting dice, so they hit on 3+ in the open, 4+ against defended and 5+ against fortified targets."},
+    "2": {"title": "Wardancers", "summary": "Not deployed alone: any Glade Guard or Eternal Guard unit may add one Wardancers stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty and never causes command penalties or irregular formation."},
+    "3": {"title": "Waywatchers", "summary": "Add +1 to shooting dice and their hits count the enemy's Armour one worse. They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first, and failed attempts may be retried. No Command penalty for dense terrain."},
+    "4": {"title": "Forest Spirits", "summary": "Forest Spirits are immune to terror and take -1 Command when ordered by the General or a Noble."},
+    "5": {"title": "Wild Riders", "summary": "+1 Attack in the first round of every combat when fighting to the front."},
+    "6": {"title": "Warhawk Riders", "summary": "They fly. Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge."},
+    "7": {"title": "Treeman", "summary": "Can enter woods without a Command penalty but gets no defended status there. Causes terror."},
+    "8": {"title": "Treeman Ancient", "summary": "-1 Command when ordering anything but Forest Spirits. Can join only Forest Spirit units, casts the Tree Singing spell and makes the joined unit cause terror. Only one per army; no magic items."},
+    "9": {"title": "Branchwraith", "summary": "-1 Command when ordering anything but Forest Spirits. Can join only Forest Spirit units and casts the Tree Singing spell. No magic items."},
+    "10": {"title": "Giant Stag", "summary": "The General, Nobles and Spellweavers may ride a Giant Stag, which adds +1 Attack."},
+    "11": {"title": "Unicorn", "summary": "Only a Spellweaver may ride it: +1 Attack, and once per battle +1 to a spell casting roll, announced beforehand. Only one Unicorn per army."},
+    "12": {"title": "Warhawk", "summary": "The General, Nobles and Spellweavers may ride a Warhawk. It flies (rider's move 60 to 100 cm) and adds +1 Attack."},
+    "13": {"title": "Forest Dragon", "summary": "The General, Nobles and Spellweavers may ride one. It flies (rider's move 100 cm), adds +3 Attacks and makes the joined unit cause terror. While attached to a unit it has a 20 cm corrosive breath with 3 Attacks."}
+  },
+  "attach": {"Giant Stag": ["General", "Noble", "Spellweaver"], "Unicorn": ["Spellweaver"], "Warhawk": ["General", "Noble", "Spellweaver"], "Forest Dragon": ["General", "Noble", "Spellweaver"], "Wardancers": ["Glade Guard", "Eternal Guard"]},
+  "terror": ["Forest Dragon"],
+  "constraints": [["absoluteMax", "Unicorn", 1], ["absoluteMax", "Treeman Ancient", 1]],
+  "minCredits": []
+}

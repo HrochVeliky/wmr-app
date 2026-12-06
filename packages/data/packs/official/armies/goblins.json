@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "goblins",
+      "id": "unit-goblins",
       "name": "Goblins",
       "kind": "troop",
       "type": "infantry",
@@ -21,11 +21,11 @@
       "min": 4,
       "max": null,
       "rules": [
-        "r1-goblins"
+        "r1"
       ]
     },
     {
-      "id": "squig-herd",
+      "id": "unit-squig-herd",
       "name": "Squig Herd",
       "kind": "troop",
       "type": "infantry",
@@ -39,7 +39,7 @@
       "max": null
     },
     {
-      "id": "trolls",
+      "id": "unit-trolls",
       "name": "Trolls",
       "kind": "troop",
       "type": "infantry",
@@ -52,11 +52,11 @@
       "min": null,
       "max": 4,
       "rules": [
-        "r2-trolls"
+        "r2"
       ]
     },
     {
-      "id": "wolf-riders",
+      "id": "unit-wolf-riders",
       "name": "Wolf Riders",
       "kind": "troop",
       "type": "cavalry",
@@ -69,11 +69,11 @@
       "min": 2,
       "max": null,
       "rules": [
-        "r3-wolf-riders"
+        "r3"
       ]
     },
     {
-      "id": "wolf-chariots",
+      "id": "unit-wolf-chariots",
       "name": "Wolf Chariots",
       "kind": "troop",
       "type": "chariot",
@@ -87,7 +87,7 @@
       "max": 4
     },
     {
-      "id": "pump-wagon",
+      "id": "unit-pump-wagon",
       "name": "Pump Wagon",
       "kind": "troop",
       "type": "chariot",
@@ -100,11 +100,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r4-pump-wagon"
+        "r4"
       ]
     },
     {
-      "id": "giant",
+      "id": "unit-giant",
       "name": "Giant",
       "kind": "troop",
       "type": "monster",
@@ -117,11 +117,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-giant"
+        "r5"
       ]
     },
     {
-      "id": "doom-diver",
+      "id": "unit-doom-diver",
       "name": "Doom Diver",
       "kind": "troop",
       "type": "artillery",
@@ -134,11 +134,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r6-doom-diver"
+        "r6"
       ]
     },
     {
-      "id": "spear-chukka",
+      "id": "unit-spear-chukka",
       "name": "Spear Chukka",
       "kind": "troop",
       "type": "artillery",
@@ -151,11 +151,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r7-spear-chukka"
+        "r7"
       ]
     },
     {
-      "id": "goblin-warboss",
+      "id": "char-goblin-warboss",
       "name": "Goblin Warboss",
       "kind": "character",
       "type": "general",
@@ -169,7 +169,7 @@
       "max": 1
     },
     {
-      "id": "goblin-hero",
+      "id": "char-goblin-hero",
       "name": "Goblin Hero",
       "kind": "character",
       "type": "hero",
@@ -183,7 +183,7 @@
       "max": 4
     },
     {
-      "id": "goblin-shaman",
+      "id": "char-goblin-shaman",
       "name": "Goblin Shaman",
       "kind": "character",
       "type": "wizard",
@@ -197,7 +197,7 @@
       "max": 2
     },
     {
-      "id": "chariot",
+      "id": "mount-chariot",
       "name": "Chariot",
       "kind": "mount",
       "type": "chariot-mount",
@@ -211,17 +211,17 @@
       "max": 1,
       "attach": {
         "units": [
-          "goblin-warboss",
-          "goblin-hero",
-          "goblin-shaman"
+          "char-goblin-warboss",
+          "char-goblin-hero",
+          "char-goblin-shaman"
         ]
       },
       "rules": [
-        "r8-wolf-chariot"
+        "r8"
       ]
     },
     {
-      "id": "wyvern",
+      "id": "mount-wyvern",
       "name": "Wyvern",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -233,69 +233,88 @@
       "points": 80,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "goblin-warboss",
-          "goblin-hero",
-          "goblin-shaman"
+          "char-goblin-warboss",
+          "char-goblin-hero",
+          "char-goblin-shaman"
         ]
       },
       "rules": [
-        "r9-wyvern"
+        "r9"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-goblins",
+      "id": "r1",
+      "number": 1,
       "title": "Goblins",
-      "summary": "See Warmaster Revolution Armies, p. 60, rule 1."
+      "summary": "Goblin units may shoot as if armed with bows, but only up to 15 cm. Up to two Goblin units per full 1000 points may be replaced by Squig Herd and still count toward the Goblin min/max.",
+      "page": 59
     },
     {
-      "id": "r2-trolls",
+      "id": "r2",
+      "number": 2,
       "title": "Trolls",
-      "summary": "See Warmaster Revolution Armies, p. 60, rule 2."
+      "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result.",
+      "page": 59
     },
     {
-      "id": "r3-wolf-riders",
+      "id": "r3",
+      "number": 3,
       "title": "Wolf Riders",
-      "summary": "See Warmaster Revolution Armies, p. 60, rule 3."
+      "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+      "page": 59
     },
     {
-      "id": "r4-pump-wagon",
+      "id": "r4",
+      "number": 4,
       "title": "Pump Wagon",
-      "summary": "See Warmaster Revolution Armies, p. 60, rule 4."
+      "summary": "It never moves by initiative or orders; instead it moves automatically once per Command phase 1D6 x 10 cm at any point, without interrupting orders or other moves. It gets D6 extra Attacks when charging, pursuing or advancing (D3 when charged or retreating), rolled every round. It cannot be driven back by shooting, ignores confusion, cannot be brigaded or joined by characters, gives no victory points when destroyed and never counts toward the army's break value.",
+      "page": 59
     },
     {
-      "id": "r5-giant",
+      "id": "r5",
+      "number": 5,
       "title": "Giant",
-      "summary": "See Warmaster Revolution Armies, p. 60, rule 5."
+      "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+      "page": 59
     },
     {
-      "id": "r6-doom-diver",
+      "id": "r6",
+      "number": 6,
       "title": "Doom Diver",
-      "summary": "See Warmaster Revolution Armies, p. 60, rule 6."
+      "summary": "Range 60 cm; the target may make its normal armour save. It shoots on such a high trajectory that it cannot shoot at chargers.",
+      "page": 59
     },
     {
-      "id": "r7-spear-chukka",
+      "id": "r7",
+      "number": 7,
       "title": "Spear Chukka",
-      "summary": "See Warmaster Revolution Armies, p. 60, rule 7."
+      "summary": "A Bolt Thrower (Rulebook p.75).",
+      "page": 59
     },
     {
-      "id": "r8-wolf-chariot",
+      "id": "r8",
+      "number": 8,
       "title": "Wolf Chariot",
-      "summary": "See Warmaster Revolution Armies, p. 60, rule 8."
+      "summary": "A General, Hero or Wizard may ride a Wolf Chariot and adds +1 to his Attacks.",
+      "page": 59
     },
     {
-      "id": "r9-wyvern",
+      "id": "r9",
+      "number": 9,
       "title": "Wyvern",
-      "summary": "See Warmaster Revolution Armies, p. 60, rule 9."
+      "summary": "Characters may ride a Wyvern. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+      "page": 59
     }
   ],
   "minCredits": [
     {
-      "unit": "squig-herd",
-      "countsTowardMinOf": "goblins",
+      "unit": "unit-squig-herd",
+      "countsTowardMinOf": "unit-goblins",
       "perThousand": 2
     }
   ]

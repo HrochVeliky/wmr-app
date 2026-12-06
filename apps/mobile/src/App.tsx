@@ -3,8 +3,8 @@ import { Pressable, SafeAreaView, ScrollView, Share, StyleSheet, Text, TextInput
 import { StatusBar } from "expo-status-bar";
 import { BUNDLED_PACK } from "@wmr/data";
 import type { DataPack, PackIndexEntry, Unit } from "@wmr/data";
-import { armyPoints, canAttach, encodeArmy, entryPoints, packRef, resolveArmy, validateArmy } from "@wmr/core";
-import type { ArmyList } from "@wmr/core";
+import { armyPoints, armyReference, canAttach, encodeArmy, entryPoints, packRef, resolveArmy, validateArmy } from "@wmr/core";
+import type { ArmyList, UnitCard } from "@wmr/core";
 import { exportBackup, importBackup, loadArmies, saveArmies } from "./storage.ts";
 import { packManager } from "./packs.ts";
 
@@ -32,6 +32,8 @@ export default function App() {
   const [status, setStatus] = useState("");
   // Text, který si uživatel může zobrazit, zkopírovat nebo sdílet (kód armády / záloha).
   const [output, setOutput] = useState("");
+  // "build" = sestavování armády, "play" = rychlý náhled statistik a pravidel během hry.
+  const [view, setView] = useState<"build" | "play">("build");
 
   const copyOutput = async () => {
     // Bez další závislosti: na webu schránka prohlížeče, v nativní appce se text dá označit dlouhým stiskem.
@@ -57,8 +59,15 @@ export default function App() {
   // Armáda se vždy počítá podle balíčku, ke kterému je připnutá (když je nainstalovaný).
   const resolved = useMemo(() => resolveArmy(current, installed, active), [current, installed, active]);
   const def = resolved.def ?? resolved.pack.armies[0]!;
-  const points = armyPoints(def, current);
-  const issues = useMemo(() => validateArmy(def, current), [def, current]);
+  const regimentsDef = resolved.pack.regiments;
+  const points = armyPoints(def, current, regimentsDef);
+  const issues = useMemo(() => validateArmy(def, current, regimentsDef), [def, current, regimentsDef]);
+  const reference = useMemo(() => armyReference(def, current, regimentsDef), [def, current, regimentsDef]);
+  const hireable = (regimentsDef?.units ?? []).filter((r) => r.alliedWith.includes(def.id));
+  const toggleRegiment = (id: string) => {
+    const has = current.regiments?.includes(id);
+    update({ regiments: has ? current.regiments!.filter((x) => x !== id) : [...(current.regiments ?? []), id] });
+  };
 
   const update = (patch: Partial<ArmyList>) => setCurrent((c) => ({ ...c, ...patch }));
   const addEntry = (unit: Unit) => update({ entries: [...current.entries, { unit: unit.id }] });
@@ -138,6 +147,32 @@ export default function App() {
   const extrasFor = (host: Unit) => def.units.filter((u) => (u.kind === "mount" || u.kind === "addon") && canAttach(u, host));
   const wantedAvailable = available.find((e) => packRef(e) === resolved.wanted);
 
+  if (view === "play") {
+    return (
+      <SafeAreaView style={s.root}>
+        <StatusBar style="auto" />
+        <ScrollView contentContainerStyle={s.scroll}>
+          <View style={s.row}>
+            <Text style={[s.h1, { flexGrow: 1 }]}>{current.name}</Text>
+            <Chip label="← Back to builder" onPress={() => setView("build")} />
+          </View>
+          <Text style={s.muted}>
+            {def.name} · {points}/{current.size} pts · {packRef(resolved.pack)} · works offline
+          </Text>
+          {reference.cards.length === 0 && <Text style={s.muted}>Add some units in the builder first.</Text>}
+          {reference.cards.map((c) => (
+            <StatCard key={c.id} card={c} />
+          ))}
+          {reference.armyRules.length > 0 && <Text style={s.h2}>Army rules</Text>}
+          {reference.armyRules.map((r) => (
+            <RuleBlock key={r.id} label={r.label} summary={r.summary} pageLabel={r.pageLabel} />
+          ))}
+          <Text style={s.muted}>Summaries are in our own words; the book is the authority. “p.” is the printed page number.</Text>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={s.root}>
       <StatusBar style="auto" />
@@ -163,7 +198,7 @@ export default function App() {
         <TextInput style={s.input} value={current.name} onChangeText={(name) => update({ name })} />
         <View style={s.row}>
           {resolved.pack.armies.map((a) => (
-            <Chip key={a.id} label={a.name} active={a.id === current.armyId} onPress={() => update({ armyId: a.id, entries: [] })} />
+            <Chip key={a.id} label={a.name} active={a.id === current.armyId} onPress={() => update({ armyId: a.id, entries: [], regiments: [] })} />
           ))}
         </View>
         <View style={s.row}>
@@ -201,6 +236,22 @@ export default function App() {
             </View>
           );
         })}
+
+        <Chip label="Quick reference for play →" onPress={() => setView("play")} active />
+
+        {hireable.length > 0 && (
+          <>
+            <Text style={s.h2}>Regiments of Renown ({current.regiments?.length ?? 0})</Text>
+            <Text style={s.muted}>
+              Hire up to {regimentsDef!.maxPerThousand} per full 1000 points. Only regiments your army may hire are listed (Allies Table).
+            </Text>
+            <View style={s.row}>
+              {hireable.map((r) => (
+                <Chip key={r.id} label={`${r.name} ${r.points}`} active={current.regiments?.includes(r.id)} onPress={() => toggleRegiment(r.id)} />
+              ))}
+            </View>
+          </>
+        )}
 
         <Text style={s.h2}>Add unit</Text>
         <View style={s.row}>
@@ -279,6 +330,50 @@ export default function App() {
   );
 }
 
+function StatCard({ card }: { card: UnitCard }) {
+  const cells: [string, string][] = [
+    ["Attacks", card.attacks],
+    ["Hits", card.hits],
+    ["Armour", card.armour],
+    ["Command", card.command],
+    ["Size", card.unitSize],
+    ["Points", String(card.points)],
+  ];
+  return (
+    <View style={s.card}>
+      <Text style={s.cardTitle}>
+        {card.name}
+        {card.count > 1 ? ` ×${card.count}` : ""}
+        {card.regiment ? " (Regiment of Renown)" : ""}
+      </Text>
+      <Text style={s.muted}>{card.type}</Text>
+      <View style={s.row}>
+        {cells.map(([k, v]) => (
+          <View key={k} style={s.stat}>
+            <Text style={s.statLabel}>{k}</Text>
+            <Text style={s.statValue}>{v}</Text>
+          </View>
+        ))}
+      </View>
+      {card.rules.map((r) => (
+        <RuleBlock key={r.id} label={r.label} summary={r.summary} pageLabel={r.pageLabel} />
+      ))}
+    </View>
+  );
+}
+
+function RuleBlock({ label, summary, pageLabel }: { label: string; summary: string; pageLabel?: string }) {
+  return (
+    <View style={s.rule}>
+      <Text style={s.ruleTitle}>
+        {label}
+        {pageLabel ? `  (book ${pageLabel})` : ""}
+      </Text>
+      <Text>{summary}</Text>
+    </View>
+  );
+}
+
 function Chip({ label, onPress, active }: { label: string; onPress?: () => void; active?: boolean }) {
   return (
     <Pressable onPress={onPress} style={[s.chip, active && s.chipActive]}>
@@ -305,4 +400,9 @@ const s = StyleSheet.create({
   chipActive: { backgroundColor: "#222", borderColor: "#222" },
   chipText: { color: "#222" },
   chipTextActive: { color: "#fff" },
+  stat: { alignItems: "center", minWidth: 52, borderWidth: 1, borderColor: "#ddd", borderRadius: 6, paddingVertical: 4, paddingHorizontal: 6 },
+  statLabel: { fontSize: 11, color: "#666" },
+  statValue: { fontSize: 18, fontWeight: "700" },
+  rule: { backgroundColor: "#f6f6f6", borderRadius: 6, padding: 8, gap: 2 },
+  ruleTitle: { fontWeight: "600" },
 });

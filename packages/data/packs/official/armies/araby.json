@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "spearmen",
+      "id": "unit-spearmen",
       "name": "Spearmen",
       "kind": "troop",
       "type": "infantry",
@@ -22,7 +22,7 @@
       "max": null
     },
     {
-      "id": "bowmen",
+      "id": "unit-bowmen",
       "name": "Bowmen",
       "kind": "troop",
       "type": "infantry",
@@ -36,7 +36,7 @@
       "max": null
     },
     {
-      "id": "guards",
+      "id": "unit-guards",
       "name": "Guards",
       "kind": "troop",
       "type": "infantry",
@@ -49,11 +49,11 @@
       "min": null,
       "max": 4,
       "rules": [
-        "r1-guards"
+        "r1"
       ]
     },
     {
-      "id": "knights",
+      "id": "unit-knights",
       "name": "Knights",
       "kind": "troop",
       "type": "cavalry",
@@ -67,7 +67,7 @@
       "max": null
     },
     {
-      "id": "desert-riders",
+      "id": "unit-desert-riders",
       "name": "Desert Riders",
       "kind": "troop",
       "type": "cavalry",
@@ -80,11 +80,11 @@
       "min": null,
       "max": null,
       "rules": [
-        "r2-desert-riders"
+        "r2"
       ]
     },
     {
-      "id": "camel-riders",
+      "id": "unit-camel-riders",
       "name": "Camel Riders",
       "kind": "troop",
       "type": "cavalry",
@@ -97,11 +97,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r3-camel-riders"
+        "r3"
       ]
     },
     {
-      "id": "magic-carpets",
+      "id": "unit-magic-carpets",
       "name": "Magic Carpets",
       "kind": "troop",
       "type": "cavalry",
@@ -114,11 +114,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r4-magic-carpets"
+        "r4"
       ]
     },
     {
-      "id": "elephants",
+      "id": "unit-elephants",
       "name": "Elephants",
       "kind": "troop",
       "type": "monster",
@@ -131,11 +131,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-elephants"
+        "r5"
       ]
     },
     {
-      "id": "general",
+      "id": "char-general",
       "name": "General",
       "kind": "character",
       "type": "general",
@@ -149,7 +149,7 @@
       "max": 1
     },
     {
-      "id": "hero",
+      "id": "char-hero",
       "name": "Hero",
       "kind": "character",
       "type": "hero",
@@ -163,7 +163,7 @@
       "max": 2
     },
     {
-      "id": "wizard",
+      "id": "char-wizard",
       "name": "Wizard",
       "kind": "character",
       "type": "wizard",
@@ -177,7 +177,7 @@
       "max": 1
     },
     {
-      "id": "flying-carpet",
+      "id": "mount-flying-carpet",
       "name": "Flying Carpet",
       "kind": "mount",
       "type": "chariot-mount",
@@ -191,17 +191,17 @@
       "max": 1,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "wizard"
+          "char-general",
+          "char-hero",
+          "char-wizard"
         ]
       },
       "rules": [
-        "r6-flying-carpet"
+        "r6"
       ]
     },
     {
-      "id": "elephant",
+      "id": "mount-elephant",
       "name": "Elephant",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -213,19 +213,20 @@
       "points": 65,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "wizard"
+          "char-general",
+          "char-hero",
+          "char-wizard"
         ]
       },
       "rules": [
-        "r7-elephant"
+        "r7"
       ]
     },
     {
-      "id": "djinn",
+      "id": "mount-djinn",
       "name": "Djinn",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -237,56 +238,73 @@
       "points": 90,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "wizard"
+          "char-wizard"
         ]
       },
       "rules": [
-        "r8-djinn"
+        "r8"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-guards",
+      "id": "r1",
+      "number": 1,
       "title": "Guards",
-      "summary": "See Warmaster Revolution Armies, p. 47, rule 1."
+      "summary": "The first order given to Guards each turn succeeds on a command roll of 10 or less if it comes from the General himself, with no penalties. Further orders use the General's normal value and penalties. Applies to Guards alone, not to brigades that include them.",
+      "page": 46
     },
     {
-      "id": "r2-desert-riders",
+      "id": "r2",
+      "number": 2,
       "title": "Desert Riders",
-      "summary": "See Warmaster Revolution Armies, p. 47, rule 2."
+      "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge.",
+      "page": 46
     },
     {
-      "id": "r3-camel-riders",
+      "id": "r3",
+      "number": 3,
       "title": "Camel Riders",
-      "summary": "See Warmaster Revolution Armies, p. 47, rule 3."
+      "summary": "Orders to Camel Riders ignore distance modifiers (characters still need to be in range), but every order to them or to a brigade containing them takes -1 Command.",
+      "page": 46
     },
     {
-      "id": "r4-magic-carpets",
+      "id": "r4",
+      "number": 4,
       "title": "Magic Carpets",
-      "summary": "See Warmaster Revolution Armies, p. 47, rule 4."
+      "summary": "They fly, are rated as aerial cavalry and can be pursued by any enemy type. They shoot 15 cm with 360 degree vision, but still need front-edge line of sight to charge.",
+      "page": 46
     },
     {
-      "id": "r5-elephants",
+      "id": "r5",
+      "number": 5,
       "title": "Elephants",
-      "summary": "See Warmaster Revolution Armies, p. 47, rule 5."
+      "summary": "Elephants cause terror and cannot be brigaded with cavalry. Instead of becoming confused they stampede until the end of their player's next Command phase: they cannot be ordered or use initiative, and at the start of the Command phase each rolls a D6 (1-2 toward the nearest enemy, 3-4 away from the nearest enemy, 5 toward the nearest friend, 6 away from the nearest friend), charging or bursting through whatever they meet. A stampeding Elephant that charges fights as an enemy to everyone, must pursue when winning and halts if the foe is destroyed.",
+      "page": 46
     },
     {
-      "id": "r6-flying-carpet",
+      "id": "r6",
+      "number": 6,
       "title": "Flying Carpet",
-      "summary": "See Warmaster Revolution Armies, p. 47, rule 6."
+      "summary": "Counts as a flying chariot mount.",
+      "page": 46
     },
     {
-      "id": "r7-elephant",
+      "id": "r7",
+      "number": 7,
       "title": "Elephant",
-      "summary": "See Warmaster Revolution Armies, p. 47, rule 7."
+      "summary": "A standard monster mount, except that a character riding it cannot join a friendly cavalry unit. A unit joined by the rider causes terror.",
+      "page": 46
     },
     {
-      "id": "r8-djinn",
+      "id": "r8",
+      "number": 8,
       "title": "Djinn",
-      "summary": "See Warmaster Revolution Armies, p. 47, rule 8."
+      "summary": "The Djinn turns master and Djinn into a whirlwind so the stand flies like any flying mount. A Wizard with a Djinn casts the Curse of the Djinn with +1, and the Djinn adds +2 shooting Attacks to a stand of the unit he has joined (only when joined). A unit joined by the Wizard causes terror.",
+      "page": 46
     }
   ]
 }

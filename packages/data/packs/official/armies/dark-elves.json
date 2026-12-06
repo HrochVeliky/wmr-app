@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "spearmen",
+      "id": "unit-spearmen",
       "name": "Spearmen",
       "kind": "troop",
       "type": "infantry",
@@ -22,7 +22,7 @@
       "max": null
     },
     {
-      "id": "crossbowmen",
+      "id": "unit-crossbowmen",
       "name": "Crossbowmen",
       "kind": "troop",
       "type": "infantry",
@@ -35,11 +35,11 @@
       "min": 1,
       "max": null,
       "rules": [
-        "r1-crossbowmen-and-dark-riders"
+        "r1"
       ]
     },
     {
-      "id": "witch-elves",
+      "id": "unit-witch-elves",
       "name": "Witch Elves",
       "kind": "troop",
       "type": "infantry",
@@ -52,11 +52,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r2-witch-elves"
+        "r2"
       ]
     },
     {
-      "id": "dark-riders",
+      "id": "unit-dark-riders",
       "name": "Dark Riders",
       "kind": "troop",
       "type": "cavalry",
@@ -69,11 +69,11 @@
       "min": null,
       "max": 3,
       "rules": [
-        "r1-crossbowmen-and-dark-riders"
+        "r1"
       ]
     },
     {
-      "id": "cold-one-knights",
+      "id": "unit-cold-one-knights",
       "name": "Cold One Knights",
       "kind": "troop",
       "type": "cavalry",
@@ -86,11 +86,11 @@
       "min": null,
       "max": 3,
       "rules": [
-        "r3-cold-one-knights"
+        "r3"
       ]
     },
     {
-      "id": "harpies",
+      "id": "unit-harpies",
       "name": "Harpies",
       "kind": "troop",
       "type": "monster",
@@ -103,11 +103,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r4-harpies"
+        "r4"
       ]
     },
     {
-      "id": "war-hydra",
+      "id": "unit-war-hydra",
       "name": "War Hydra",
       "kind": "troop",
       "type": "monster",
@@ -120,11 +120,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-war-hydra"
+        "r5"
       ]
     },
     {
-      "id": "bolt-thrower",
+      "id": "unit-bolt-thrower",
       "name": "Bolt Thrower",
       "kind": "troop",
       "type": "artillery",
@@ -137,11 +137,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r6-bolt-thrower"
+        "r6"
       ]
     },
     {
-      "id": "general",
+      "id": "char-general",
       "name": "General",
       "kind": "character",
       "type": "general",
@@ -154,11 +154,11 @@
       "min": 1,
       "max": 1,
       "rules": [
-        "r7-general"
+        "r7"
       ]
     },
     {
-      "id": "hero",
+      "id": "char-hero",
       "name": "Hero",
       "kind": "character",
       "type": "hero",
@@ -172,7 +172,7 @@
       "max": 1
     },
     {
-      "id": "sorceress",
+      "id": "char-sorceress",
       "name": "Sorceress",
       "kind": "character",
       "type": "wizard",
@@ -186,7 +186,7 @@
       "max": 1
     },
     {
-      "id": "manticore",
+      "id": "mount-manticore",
       "name": "Manticore",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -198,19 +198,20 @@
       "points": 80,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "sorceress"
+          "char-general",
+          "char-hero",
+          "char-sorceress"
         ]
       },
       "rules": [
-        "r8-manticore"
+        "r8"
       ]
     },
     {
-      "id": "chariot",
+      "id": "mount-chariot",
       "name": "Chariot",
       "kind": "mount",
       "type": "chariot-mount",
@@ -224,14 +225,14 @@
       "max": 1,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "sorceress"
+          "char-general",
+          "char-hero",
+          "char-sorceress"
         ]
       }
     },
     {
-      "id": "cauldron-of-blood",
+      "id": "mount-cauldron-of-blood",
       "name": "Cauldron of Blood",
       "kind": "mount",
       "type": "chariot-mount",
@@ -245,72 +246,90 @@
       "max": 1,
       "attach": {
         "units": [
-          "sorceress"
+          "char-sorceress"
         ]
       },
       "rules": [
-        "r9-cauldron-of-blood"
+        "r9"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-crossbowmen-and-dark-riders",
+      "id": "r1",
+      "number": 1,
       "title": "Crossbowmen and Dark Riders",
-      "summary": "See Warmaster Revolution Armies, p. 38, rule 1."
+      "summary": "Repeating crossbows: one shot per stand up to 30 cm and two per stand up to 15 cm (a three-stand unit shoots 6 Attacks at 15 cm or less, 3 beyond). Against chargers they shoot 1 Attack per stand regardless of range.",
+      "page": 37
     },
     {
-      "id": "r2-witch-elves",
+      "id": "r2",
+      "number": 2,
       "title": "Witch Elves",
-      "summary": "See Warmaster Revolution Armies, p. 38, rule 2."
+      "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+      "page": 37
     },
     {
-      "id": "r3-cold-one-knights",
+      "id": "r3",
+      "number": 3,
       "title": "Cold One Knights",
-      "summary": "See Warmaster Revolution Armies, p. 38, rule 3."
+      "summary": "+1 Attack in the first round of each combat when fighting to the front (touching the enemy in the front arc with the frontal edge or corners). They can be brigaded only with other Cold One Knights.",
+      "page": 37
     },
     {
-      "id": "r4-harpies",
+      "id": "r4",
+      "number": 4,
       "title": "Harpies",
-      "summary": "See Warmaster Revolution Armies, p. 38, rule 4."
+      "summary": "Harpies fly and are based facing the long edge like infantry. A character cannot join a Harpy unit.",
+      "page": 37
     },
     {
-      "id": "r5-war-hydra",
+      "id": "r5",
+      "number": 5,
       "title": "War Hydra",
-      "summary": "See Warmaster Revolution Armies, p. 38, rule 5."
+      "summary": "Cannot be in any brigade, not even with other Hydras, and causes terror. Fire breath: 20 cm, 2 Attacks. After a combat round, if it survives, it regenerates 1 hit suffered that round (the hit still counts for the result).",
+      "page": 37
     },
     {
-      "id": "r6-bolt-thrower",
+      "id": "r6",
+      "number": 6,
       "title": "Bolt Thrower",
-      "summary": "See Warmaster Revolution Armies, p. 38, rule 6."
+      "summary": "Dark Elf Bolt Throwers are Elven Bolt Throwers (Rulebook p.75).",
+      "page": 37
     },
     {
-      "id": "r7-general",
+      "id": "r7",
+      "number": 7,
       "title": "General",
-      "summary": "See Warmaster Revolution Armies, p. 38, rule 7."
+      "summary": "If a Hero or Sorceress rolls a double 6 on an order, the General must lose 1 level of Command (e.g. 10 to 9) or execute the character (removed without giving the enemy victory points). A General who blunders also loses 1 level. He can drop at most 2 levels (to 8); after that every blundering subordinate is executed and his own blunders just end the phase.",
+      "page": 37
     },
     {
-      "id": "r8-manticore",
+      "id": "r8",
+      "number": 8,
       "title": "Manticore",
-      "summary": "See Warmaster Revolution Armies, p. 38, rule 8."
+      "summary": "Generals, Heroes and the Sorceress may ride one. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+      "page": 37
     },
     {
-      "id": "r9-cauldron-of-blood",
+      "id": "r9",
+      "number": 9,
       "title": "Cauldron of Blood",
-      "summary": "See Warmaster Revolution Armies, p. 38, rule 9."
+      "summary": "A Sorceress may carry it, which reduces her movement to 30 cm. Only one per army, and only if the army has at least one Witch Elves unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling.",
+      "page": 37
     }
   ],
   "constraints": [
     {
       "kind": "absoluteMax",
-      "unit": "cauldron-of-blood",
+      "unit": "mount-cauldron-of-blood",
       "max": 1
     },
     {
       "kind": "requires",
-      "unit": "cauldron-of-blood",
+      "unit": "mount-cauldron-of-blood",
       "anyOf": [
-        "witch-elves"
+        "unit-witch-elves"
       ]
     }
   ]

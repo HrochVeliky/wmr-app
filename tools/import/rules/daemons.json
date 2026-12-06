@@ -1,0 +1,22 @@
+{
+  "armyRules": [
+    {"title": "Ignore Terror", "summary": "Daemon units ignore the -1 Attack penalty for fighting terrifying troops."},
+    {"title": "Daemonic Instability", "summary": "At the start of your Command phase, before initiative moves, every Daemon unit that has lost at least one stand tests on a D6 (-1 if only one stand of three remains and no friendly Daemon Wizard is within 20 cm). On 0-1 a stand is removed (and a joined character with the last stand is destroyed), on 2-3 the unit becomes confused, on 4-5 nothing happens unless it is confused, in which case it recovers, and on 6+ the unit regains one stand placed against another stand, facing the same way, if there is room."}
+  ],
+  "rules": {
+    "1": {"title": "Daemon Swarms", "summary": "Cannot be driven back by shooting and never roll for drive backs. A Daemon Swarm cannot carry a magic item."},
+    "2": {"title": "Daemon Flyers", "summary": "They fly and, unlike other monsters, are based facing the long edge like infantry."},
+    "3": {"title": "Greater Daemons", "summary": "They fly whatever the model looks like and cause terror. With 4-5 hits at the end of a Shooting or Combat phase and out of combat they are badly hurt: hits are wiped and Hits and Attacks halve (to 3 Hits, 4 Attacks)."},
+    "4": {"title": "Daemon Overlord", "summary": "The General. For +25 points he gains Wizard powers and may then carry a magic item for a General or a Wizard. His command range still covers the whole battlefield."},
+    "5": {"title": "Daemonic Wings", "summary": "Daemon characters may be given the ability to fly (wings, hovering discs or teleporting, as the model suggests)."},
+    "6": {"title": "Favour of the Gods", "summary": "The Daemon Overlord, Lord Heroes or Sorcerers may take it: +1 Attack and the character causes terror."},
+    "7": {"title": "Chariot Mount", "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks."}
+  },
+  "attach": {"Daemonic Wings": "*", "Favour of the Gods": "*", "Chariot": "*"},
+  "extraUnits": [
+    {"name": "Wizard Powers", "kind": "addon", "type": "upgrade", "attacks": "-", "unitSize": "-", "points": 25, "min": null, "max": 1, "attach": ["Daemon Overlord"], "rules": [4], "notes": "Not in the Army Selector table; cost and rule are given in special rule 4 (Daemon Overlord)."}
+  ],
+  "terror": [],
+  "constraints": [],
+  "minCredits": []
+}

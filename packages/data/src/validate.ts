@@ -4,6 +4,9 @@ import type { ArmyDefinition, RegimentsDefinition } from "./types.ts";
 export const PACK_SCHEMA = 1;
 
 const KINDS = ["troop", "character", "mount", "addon"];
+const CATEGORIES = ["infantry", "shootingInfantry", "cavalryOrChariot", "artillery", "hero", "monster", "monstrousMountTerror"];
+/** Povinný prefix id podle druhu: jednotky unit-, postavy char-, nosiče mount-; přídavek je unit- (k jednotce) nebo mount- (k postavě). */
+const PREFIXES: Record<string, string[]> = { troop: ["unit-"], character: ["char-"], mount: ["mount-"], addon: ["unit-", "mount-"] };
 const CHANNELS = ["stable", "experimental", "custom"];
 export const ID_RE = /^[a-z0-9-]+$/;
 export const VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9.+-]*$/;
@@ -30,6 +33,8 @@ function armyShapeErrors(a: unknown): string[] {
       for (const k of ["id", "name", "type", "attacks", "unitSize"]) if (!isStr(u[k])) e.push(`${p}.${k} must be a string`);
       if (!isStr(u.kind) || !KINDS.includes(u.kind)) e.push(`${p}.kind invalid`);
       for (const k of ["hits", "armour", "command", "min", "max"]) if (!isNumOrNull(u[k])) e.push(`${p}.${k} must be a number or null`);
+      if (u.armourAlt !== undefined && !isNumOrNull(u.armourAlt)) e.push(`${p}.armourAlt must be a number or null`);
+      if (u.terror !== undefined && typeof u.terror !== "boolean") e.push(`${p}.terror must be a boolean`);
       if (!isNum(u.points)) e.push(`${p}.points must be a number`);
       if (u.rules !== undefined && !isStrArr(u.rules)) e.push(`${p}.rules must be string[]`);
       if (u.notes !== undefined && !isStr(u.notes)) e.push(`${p}.notes must be a string`);
@@ -39,19 +44,28 @@ function armyShapeErrors(a: unknown): string[] {
       }
     });
   }
-  if (!Array.isArray(a.rules) || !a.rules.every((r: unknown) => isObj(r) && isStr(r.id) && isStr(r.title) && isStr(r.summary))) e.push("army.rules must be [{id,title,summary}]");
+  if (
+    !Array.isArray(a.rules) ||
+    !a.rules.every(
+      (r: unknown) =>
+        isObj(r) && isStr(r.id) && isStr(r.summary) && (r.title === undefined || isStr(r.title)) && (r.number === undefined || isNum(r.number)) && (r.page === undefined || isNum(r.page)),
+    )
+  )
+    e.push("army.rules must be [{id, summary, title?, number?, page?}]");
   if (a.constraints !== undefined) {
     if (!Array.isArray(a.constraints)) e.push("army.constraints must be an array");
     else
       for (const c of a.constraints as unknown[]) {
         const ok =
           isObj(c) &&
-          ((c.kind === "requires" && isStr(c.unit) && isStrArr(c.anyOf)) || (c.kind === "absoluteMax" && isStr(c.unit) && isNum(c.max)));
+          ((c.kind === "requires" && isStr(c.unit) && isStrArr(c.anyOf)) ||
+            (c.kind === "absoluteMax" && isStr(c.unit) && isNum(c.max)) ||
+            (c.kind === "combinedMax" && isStrArr(c.units) && isNum(c.perThousand)));
         if (!ok) e.push("army.constraints entry invalid");
       }
   }
   if (a.minCredits !== undefined) {
-    if (!Array.isArray(a.minCredits) || !a.minCredits.every((m: unknown) => isObj(m) && isStr(m.unit) && isStr(m.countsTowardMinOf) && isNum(m.perThousand)))
+    if (!Array.isArray(a.minCredits) || !a.minCredits.every((m: unknown) => isObj(m) && isStr(m.unit) && isStr(m.countsTowardMinOf) && isNumOrNull(m.perThousand)))
       e.push("army.minCredits invalid");
   }
   return e;
@@ -73,7 +87,8 @@ export function validateArmyDefinition(input: unknown, opts: { requireGeneral?: 
     if (ids.has(u.id)) fail(`duplicate unit id ${u.id}`);
     ids.add(u.id);
     if (!ID_RE.test(u.id)) fail(`unit id ${u.id} must match [a-z0-9-]+ (used in share codes)`);
-    if (!(u.points > 0)) fail(`${u.id}: points must be > 0`);
+    if (!(u.points >= 0)) fail(`${u.id}: points must be >= 0`);
+    if (!(PREFIXES[u.kind] ?? []).some((p) => u.id.startsWith(p))) fail(`${u.id}: id of a ${u.kind} must start with ${(PREFIXES[u.kind] ?? []).join(" or ")}`);
     if (u.min !== null && u.max !== null && u.min > u.max) fail(`${u.id}: min > max`);
     if ((u.kind === "mount" || u.kind === "addon") && !u.attach) fail(`${u.id}: mount/addon needs attach`);
   }
@@ -84,7 +99,7 @@ export function validateArmyDefinition(input: unknown, opts: { requireGeneral?: 
       if (!ids.has(t)) fail(`${u.id}: attach references unknown unit ${t}`);
   }
   for (const c of a.constraints ?? []) {
-    const refs = c.kind === "requires" ? [c.unit, ...c.anyOf] : [c.unit];
+    const refs = c.kind === "requires" ? [c.unit, ...c.anyOf] : c.kind === "combinedMax" ? c.units : [c.unit];
     for (const r of refs) if (!ids.has(r)) fail(`constraint references unknown unit ${r}`);
   }
   for (const m of a.minCredits ?? [])
@@ -108,9 +123,24 @@ export function validateRegiments(input: unknown, armies: ArmyDefinition[]): str
   const unitIds = new Set(r.units.map((u) => u.id));
   for (const u of r.units as unknown as Record<string, unknown>[]) {
     const id = String(u.id);
-    if (!isStrArr(u.alliedWith) || !isStrArr(u.incompatibleWith) || !isStr(u.countsAs)) {
-      errors.push(`regiments: ${id}: alliedWith, incompatibleWith, countsAs are required`);
+    if (!isStrArr(u.alliedWith) || !isStrArr(u.incompatibleWith) || !isStr(u.countsAsText) || !Array.isArray(u.countsAs)) {
+      errors.push(`regiments: ${id}: alliedWith, incompatibleWith, countsAs (array) and countsAsText are required`);
       continue;
+    }
+    for (const c of u.countsAs as Record<string, unknown>[]) {
+      const ok =
+        isObj(c) &&
+        (c.rule === "highestLimited" || c.rule === "anyOf"
+          ? isStr(c.category) && CATEGORIES.includes(c.category)
+          : c.rule === "unit" && isStr(c.unit) && Array.isArray(c.armies)) &&
+        (c.armies === undefined || isStrArr(c.armies)) &&
+        (c.additional === undefined || typeof c.additional === "boolean");
+      if (!ok) errors.push(`regiments: ${id}: countsAs entry invalid`);
+      else if (c.rule === "unit") {
+        const armyIds2 = (c.armies as string[]).filter((a2) => armies.some((x) => x.id === a2));
+        if (armyIds2.length !== (c.armies as string[]).length) errors.push(`regiments: ${id}: countsAs references unknown army`);
+        for (const a2 of armyIds2) if (!armies.find((x) => x.id === a2)!.units.some((x) => x.id === c.unit)) errors.push(`regiments: ${id}: countsAs unit ${String(c.unit)} not in ${a2}`);
+      }
     }
     for (const a of u.alliedWith) if (!armyIds.has(a)) errors.push(`regiments: ${id}: alliedWith references unknown army ${a}`);
     for (const x of u.incompatibleWith) if (!unitIds.has(x)) errors.push(`regiments: ${id}: incompatibleWith references unknown unit ${x}`);

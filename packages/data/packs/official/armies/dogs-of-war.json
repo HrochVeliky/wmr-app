@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "pikemen",
+      "id": "unit-pikemen",
       "name": "Pikemen",
       "kind": "troop",
       "type": "infantry",
@@ -21,11 +21,11 @@
       "min": 2,
       "max": null,
       "rules": [
-        "r1-pikemen"
+        "r1"
       ]
     },
     {
-      "id": "crossbowmen",
+      "id": "unit-crossbowmen",
       "name": "Crossbowmen",
       "kind": "troop",
       "type": "infantry",
@@ -39,7 +39,7 @@
       "max": null
     },
     {
-      "id": "handgunners",
+      "id": "unit-handgunners",
       "name": "Handgunners",
       "kind": "troop",
       "type": "infantry",
@@ -52,11 +52,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r2-handgunners"
+        "r2"
       ]
     },
     {
-      "id": "swordsmen",
+      "id": "unit-swordsmen",
       "name": "Swordsmen",
       "kind": "troop",
       "type": "infantry",
@@ -70,7 +70,7 @@
       "max": 4
     },
     {
-      "id": "ogres",
+      "id": "unit-ogres",
       "name": "Ogres",
       "kind": "troop",
       "type": "infantry",
@@ -83,11 +83,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r3-ogres"
+        "r3"
       ]
     },
     {
-      "id": "dwarfs",
+      "id": "unit-dwarfs",
       "name": "Dwarfs",
       "kind": "troop",
       "type": "infantry",
@@ -101,7 +101,7 @@
       "max": 2
     },
     {
-      "id": "marauders",
+      "id": "unit-marauders",
       "name": "Marauders",
       "kind": "troop",
       "type": "infantry",
@@ -115,7 +115,7 @@
       "max": 2
     },
     {
-      "id": "light-cavalry",
+      "id": "unit-light-cavalry",
       "name": "Light Cavalry",
       "kind": "troop",
       "type": "cavalry",
@@ -128,11 +128,11 @@
       "min": null,
       "max": 4,
       "rules": [
-        "r4-light-cavalry"
+        "r4"
       ]
     },
     {
-      "id": "knights",
+      "id": "unit-knights",
       "name": "Knights",
       "kind": "troop",
       "type": "cavalry",
@@ -146,7 +146,7 @@
       "max": 2
     },
     {
-      "id": "galloper-guns",
+      "id": "unit-galloper-guns",
       "name": "Galloper Guns",
       "kind": "troop",
       "type": "artillery",
@@ -159,11 +159,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-galloper-guns"
+        "r5"
       ]
     },
     {
-      "id": "giant",
+      "id": "unit-giant",
       "name": "Giant",
       "kind": "troop",
       "type": "monster",
@@ -176,11 +176,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r6-giants"
+        "r6"
       ]
     },
     {
-      "id": "birdmen",
+      "id": "unit-birdmen",
       "name": "Birdmen",
       "kind": "troop",
       "type": "infantry",
@@ -193,11 +193,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r7-birdmen"
+        "r7"
       ]
     },
     {
-      "id": "general",
+      "id": "char-general",
       "name": "General",
       "kind": "character",
       "type": "general",
@@ -211,7 +211,7 @@
       "max": 1
     },
     {
-      "id": "hero",
+      "id": "char-hero",
       "name": "Hero",
       "kind": "character",
       "type": "hero",
@@ -225,7 +225,7 @@
       "max": 2
     },
     {
-      "id": "paymaster",
+      "id": "char-paymaster",
       "name": "Paymaster",
       "kind": "character",
       "type": "hero",
@@ -238,11 +238,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r8-paymaster-pay-wagon"
+        "r8"
       ]
     },
     {
-      "id": "wizard",
+      "id": "char-wizard",
       "name": "Wizard",
       "kind": "character",
       "type": "wizard",
@@ -256,7 +256,7 @@
       "max": 1
     },
     {
-      "id": "griffon",
+      "id": "mount-griffon",
       "name": "Griffon",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -268,20 +268,21 @@
       "points": 80,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "paymaster",
-          "wizard"
+          "char-general",
+          "char-hero",
+          "char-paymaster",
+          "char-wizard"
         ]
       },
       "rules": [
-        "r9-griffon"
+        "r9"
       ]
     },
     {
-      "id": "pay-wagon",
+      "id": "mount-pay-wagon",
       "name": "Pay Wagon",
       "kind": "mount",
       "type": "chariot-mount",
@@ -295,59 +296,96 @@
       "max": 1,
       "attach": {
         "units": [
-          "paymaster"
+          "char-paymaster"
         ]
       },
       "rules": [
-        "r8-paymaster-pay-wagon"
+        "r8"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-pikemen",
+      "id": "r1",
+      "number": 1,
       "title": "Pikemen",
-      "summary": "See Warmaster Revolution Armies, p. 50, rule 1."
+      "summary": "Pikemen are based facing the short edge like cavalry, cannot enter dense terrain (even partially) and are defended only when fighting to the front on higher ground or behind a low obstacle. Enemies get no charge bonus charging their front, and Pikemen get none themselves. They can support and be supported only by other Pikemen; otherwise they count as infantry.",
+      "page": 49
     },
     {
-      "id": "r2-handgunners",
+      "id": "r2",
+      "number": 2,
       "title": "Handgunners",
-      "summary": "See Warmaster Revolution Armies, p. 50, rule 2."
+      "summary": "Enemy Armour counts one worse when shot by Handgunners. One Crossbowmen unit per full 1000 points may be replaced by Handgunners (paying their extra cost) and still count toward the Crossbowmen min/max, while also counting toward the Handgunners min/max.",
+      "page": 49
     },
     {
-      "id": "r3-ogres",
+      "id": "r3",
+      "number": 3,
       "title": "Ogres",
-      "summary": "See Warmaster Revolution Armies, p. 50, rule 3."
+      "summary": "An Ogre unit must use initiative to charge an enemy unit of humans (men, not Dwarfs, Elves and the like) that is within 20 cm at the start of the Command phase and can be reached. This is automatic.",
+      "page": 49
     },
     {
-      "id": "r4-light-cavalry",
+      "id": "r4",
+      "number": 4,
       "title": "Light Cavalry",
-      "summary": "See Warmaster Revolution Armies, p. 50, rule 4."
+      "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+      "page": 49
     },
     {
-      "id": "r5-galloper-guns",
+      "id": "r5",
+      "number": 5,
       "title": "Galloper Guns",
-      "summary": "See Warmaster Revolution Armies, p. 50, rule 5."
+      "summary": "Light artillery that moves 20 cm (half pace 10 cm) and uses cannon shooting rules (bounce through, no saves, reduced cover; Rulebook p.74) with a range of only 40 cm. They may shoot grapeshot at chargers as usual.",
+      "page": 49
     },
     {
-      "id": "r6-giants",
+      "id": "r6",
+      "number": 6,
       "title": "Giants",
-      "summary": "See Warmaster Revolution Armies, p. 50, rule 6."
+      "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+      "page": 49
     },
     {
-      "id": "r7-birdmen",
+      "id": "r7",
+      "number": 7,
       "title": "Birdmen",
-      "summary": "See Warmaster Revolution Armies, p. 50, rule 7."
+      "summary": "Birdmen fly and still shoot their crossbows, but can be pursued by any enemy type. They are based on the long edge like other infantry.",
+      "page": 50
     },
     {
-      "id": "r8-paymaster-pay-wagon",
+      "id": "r8",
+      "number": 8,
       "title": "Paymaster, Pay Wagon",
-      "summary": "See Warmaster Revolution Armies, p. 50, rule 8."
+      "summary": "At most one Paymaster per army, and only the Paymaster may use the Pay Wagon. With the wagon he may bribe nearby units, adding +1 to all his Command checks for a single turn.",
+      "page": 50
     },
     {
-      "id": "r9-griffon",
+      "id": "r9",
+      "number": 9,
       "title": "Griffon",
-      "summary": "See Warmaster Revolution Armies, p. 50, rule 9."
+      "summary": "Generals, Wizards and Heroes may ride a Griffon. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+      "page": 50
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "char-paymaster",
+      "max": 1
+    },
+    {
+      "kind": "absoluteMax",
+      "unit": "mount-pay-wagon",
+      "max": 1
+    }
+  ],
+  "minCredits": [
+    {
+      "unit": "unit-handgunners",
+      "countsTowardMinOf": "unit-crossbowmen",
+      "perThousand": 1
     }
   ]
 }

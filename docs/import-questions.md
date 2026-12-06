@@ -1,34 +1,49 @@
-# Import všech armád – otevřené otázky
+# Import všech armád – otevřené otázky (2. kolo)
 
-Verze dat 2.26. Importováno: 24 nových armád (Empire už byl) + Regiments of Renown (24 jednotek). Tabulky Army Selector jsou čtené strojově z PDF (`tools/import/`), proto je dobré je při revizi namátkově porovnat s knihou.
+Data verze 2.26: 25 armád + Regiments of Renown. Všechna čísla stran jsou **tištěná** (strana PDF − 1). Tabulky Army Selector jsou čtené strojově z PDF (`tools/import/`), proto je dobré je při revizi namátkově porovnat s knihou.
+
+## Co je hotovo podle tvých odpovědí
+
+- Shrnutí všech speciálních pravidel vlastními slovy (~230 pravidel) + číslo z tabulky, volitelný název a tištěná strana. Pravidlo bez názvu se zobrazí jen jako „*7“.
+- Fenbeast = volitelná jednotka s cenou 0 (validace povoluje cenu ≥ 0).
+- Stojany přidávané k jednotce (Wardancers, Skirmishers, Warhounds) mají `armour` + `armourAlt` a zobrazují se jako „-/5+“ a „-/6+“.
+- Regiments of Renown se vynucují kompletně: max. 1 na celých 1000 b., každý jen jednou, Allies Table, vzájemné zákazy, zákaz s jednotkou Dwarfs v Dogs of War, body se počítají do armády a „counts as“ zabírá sloty omezených jednotek (nejdražší omezená pěchota / střelci / jízda a vozy / dělostřelectvo, libovolný hrdina, nejdražší nosič s hrůzou u Asarnila, monstrum u Tomb Kings, Rangers u trpaslíků atd.).
+- **Allies Table jsem ověřil opticky**: ze stránky 86 jsem detekoval všech 600 buněk (24 regimentů × 25 armád; 441× „+“, 159× „/“) a porovnal s textem z PDF – 0 rozdílů.
+- ID: `unit-` jednotky, `char-` postavy, `mount-` nosiče (vozy, draci…) a přídavky k postavám (Anvil, Oathstone, Shrine…). Přídavky k jednotkám (Wardancers, Skirmishers, Warhounds, Salamander, Grail Reliquae) mají `unit-`. Starý Chariot jako jednotka × mount už nekoliduje (`unit-chariots` × `mount-chariot`).
+- Kdo smí nést který mount/addon a limity nahrazování jsou odvozené ze speciálních pravidel odkazovaných ve sloupci Special.
+- Součet limitů Earthshaker + Death Rocket (Chaos Dwarfs, „dohromady 1 na 1000 b.“), Cathay Handguns (libovolný počet za Crossbows), Dwarf Oathstone a Nippon Shrine (po 1 na celou armádu) jsou namodelované.
+- Slann Mage Palanquin (Command 0) a Leopold's Leopard Company jsou podle tebe správně.
+- Appka umí zobrazit statistiky a pravidla vybraných jednotek („Quick reference for play“).
 
 ## A. Potřebuji rozhodnutí
 
-1. **Shrnutí speciálních pravidel.** Empire a Regiments of Renown mají vlastními slovy napsaná shrnutí. U ostatních 24 armád (~190 pravidel) je zatím jen odkaz „See Warmaster Revolution Armies, p. N, rule K.“ Chceš, abych shrnutí dopsal (vlastními slovy, delší práce), nebo stačí názvy a odkazy na stránku?
-2. **Albion – Fenbeast** není v datech: tabulka neuvádí cenu a jednotka se nasazuje jen kouzlem Druida. Má se modelovat jako jednotka s cenou 0 (a povolit nulovou cenu ve validaci), nebo jako součást kouzla?
-3. **Wood Elves – Wardancers** mají v knize zbroj „0 or 5+“. Model umí jen jedno číslo, dal jsem „bez zbroje“ a poznámku. Chceš rozšířit model (např. `armour` jako seznam), nebo je to jen kosmetika?
-4. **Regiments of Renown – vynucování pravidel.** Data jsou hotová (kdo smí najmout co, vzájemné zákazy, „counts as“ jako text), ale kontrola v appce zatím neexistuje (max. 1 na 1000 bodů, každý jen jednou, zákazy, započítání do limitů typu „nejdražší omezená pěchota“). Chceš to v dalším kroku, a mají se „counts as“ zapsat strukturovaně?
-5. **Vzájemné zákazy RoR** jsem odvodil z textu „Hiring Regiments of Renown“ a udělal je symetrické. Zákaz „Dwarfs v armádě Dogs of War“ platí podle textu pro Manflyers, Ruglud's Orcs, Wolfboyz a Asarnila – prosím potvrdit, že tak je myšlen i pro Gotreka a Felixe (v textu nestojí).
-6. **ID a názvy.** Armády: `tomb-kings`, `bretonnia` (podle tabulky spojenců), `witch-hunters`… Kolize id (např. „Chariot“ jako jednotka i jako mount) řeším příponou `-mount` (`chariot-mount`). Sedí ti to jako konvence? (Id jsou součástí sdílených kódů, později se špatně mění.)
+1. **Gotrek and Felix v armádě Dogs of War.** V knize (str. 87) mají Mengil's Manflyers, Ruglud's Orcs, Oglah Khan's Wolfboyz i Asarnil zákaz „nelze najmout společně s Dwarfs v armádě Dogs of War“ (tj. s jednotkou *Dwarfs* v seznamu Dogs of War). U Gotreka a Felixe takový zákaz nestojí, jejich zákazy jsou jen proti těmto čtyřem regimentům. Udělal jsem to přesně podle textu: G&F mohou do armády Dogs of War s jednotkou Dwarfs. Je to tak záměr, nebo tam zákaz chybí? (Otázka se netýká tabulky „kdo smí najmout co“ – ta je ověřená.)
+2. **Dva regimenty a stejný slot.** Při 2000 b. smí armáda najmout dva regimenty. Pokud oba „count as highest point value limited infantry“, zabírají teď **oba tu samou** nejdražší omezenou jednotku (např. u trpaslíků dva sloty Rangers z celkových čtyř). Má druhý místo toho zabrat druhou nejdražší?
+3. **Kdo smí nést Chariot / Flying Carpet / Elephant.** U Dark Elves a Cathay (Chariot), u Araby (Flying Carpet, Elephant) pravidlo neříká, kdo je smí použít. Dal jsem všechny postavy armády (včetně Generála). Sedí to?
+4. **Ogre Kingdoms – číslo pravidla Slave Giant.** Kniha u Slave Giant tiskne pravidlo „5“, ale tabulka odkazuje na „*7“. Použil jsem 7 a jako stranu uvedl stranu tabulky (53), protože text pravidla 7 se mi nepodařilo najít. Můžeš zkontrolovat?
+5. **Daemons – Daemonic Wings + Favour of the Gods.** Teď mohou být na jedné postavě **oba najednou** (každý max. jednou). Je to správně?
+6. **Birdmen of Catrazza** „count as one flying unit with size value 3 stands“. Nevím, do jakého limitu se to počítá (žádná armáda nemá v tabulce limit na „létající jednotky“), proto Birdmen žádný slot nezabírají. Do čeho se mají počítat?
+7. **Voland's Venators, Al Muktar's, Oglah Khan's, Tichi-Huichi's** mají „counts as … cavalry or chariot; v armádě trpaslíků/Skaven jako Rangers/Gutter Runners“. Pravidlo pro trpaslíky/Skaven jsem použil **místo** obecného (jízda), ne navíc. Správně?
+8. **Slova „unit-“ vs. „mount-“ u přídavků**: pro přídavky k postavám používám `mount-` (Anvil, Oathstone, Wizard Powers, Daemonic Wings…), i když to nejsou nosiče. Je to v pořádku, nebo chceš samostatný prefix (např. `item-`)?
 
-## B. Ověřit podle knihy (odhady)
+## B. Co jsem nenamodeloval – rozepsáno
 
-7. **Kdo smí nést který mount / addon.** U těchto jsem pravidlo nenašel nebo je nejasné, dal jsem „všechny postavy“ nebo odhad:
-   - Orcs: Wyvern, Chariot – všech pět postav (včetně Goblin Hero/Shaman)
-   - Dark Elves: Chariot (v tabulce bez odkazu na pravidlo); Cathay: Chariot (stejně)
-   - Araby: Flying Carpet, Elephant (všechny postavy), Djinn (jen Wizard)
-   - Dogs of War: Griffon (všechny postavy)
-   - Wood Elves: Warhawk (General, Noble, Spellweaver)
-   - Daemons: Daemonic Wings, Favour of the Gods, Chariot (všechny postavy)
-   - Chaos Dwarfs: Great Taurus (všechny postavy), Sorcerer Lord (jen General)
-   - Kislev: Tzarina modelována jako addon na Generála; Norse: Were Kin (všechny postavy)
-8. **Limity, které jsem zakódoval odhadem:** Goblin Squig Herd = nahrazuje až 2 jednotky Goblins na 1000 b.; Cathay Handguns nahrazují „libovolný počet“ Crossbows (zadáno jako 100 na 1000 b.); Dwarf Handgunners / Chaos Dwarf Blunderbusses / Kislev Bowmen = 1 na 1000 b.
-9. **Nenamodelováno** (model to neumí): Earthshaker + Death Rocket dohromady max. 1 na 1000 b. (Chaos Dwarfs); Dwarf Oathstone a infiltrace Rangers; Cathay brigády po 6 jednotkách potřebují 2 Bannermen; magické předměty (str. 88). Nippon Shrine má v tabulce min/max „1“ – modelováno jako max 1 v celé armádě.
-10. **Chybějící názvy pravidel** (v textu PDF se nepodařilo najít): Ogre Kingdoms č. 7, Wood Elves č. 10 (Giant Stag), Norse č. 2, Nippon č. 2. V datech jsou jako „Rule N“.
-11. **Čísla stran:** `source.page` je tištěné číslo strany s tabulkou Army Selector (strana PDF − 1). U Empire je 6 (zadáno ručně dřív) – možná je potřeba sjednotit.
-12. **Lizardmen:** Slann Mage Palanquin má Command 0 (jak je v tabulce) – zkontrolovat, není-li to chyba.
-13. **Leopold's Leopard Company** se parseru ztratil (název slitý se sloupcem Type); doplněno ručně z obrázku tabulky: 3/3, zbroj 6+, 60 b., max 1, pravidlo Pikemen.
+Nic z toho teď appka nehlídá. Rozlišuji dvě věci:
 
-## C. Dřívější nevyřízené věci (beze změny)
+**B1. Pravidla hry, ne sestavování armády (nic nechybí, jen se zobrazí jako text pravidla):**
+- Dwarf Rangers: jedna jednotka na 1000 b. se smí vyslat až za hry (infiltrace).
+- Cathay „Structure and Discipline“: brigády po 6 jednotkách musí obsahovat aspoň 2 Bannermen. Nejde o výběr armády, ale o rozkazy při hře.
+→ Potřebuji jen potvrdit, že je v seznamu armády nemáš chtít kontrolovat.
 
-Souhlas/licence od WMRC, D-U-N-S a organizační účet Google Play, Expo účet a první build, ochrana větve `main`.
+**B2. Skutečně chybějící: magické předměty (tištěná str. 88, podrobně v základní knize str. 77).**
+Jsou to placené přídavky s omezením (např. „Battle Banner – jen General“, „Banner of Shielding major – jen jednotka s armour 5+“, „Ring of Magic – jen Wizard“). Teď je v datech nemáme, takže hodnota armády s předměty nebude sedět. Chceš magické předměty v builderu? Pokud ano, potřebuji vědět: smějí být např. dva stejné předměty v armádě, a chceš, aby appka hlídala podmínky („jen General“, „jen 3 Hits“)? (Regiments of Renown předměty mít nesmějí – to bych pak hlídal také.)
+
+## C. Poznámky k datům
+
+- Empire měla dříve `source.page = 6`; podle pravidla „strana PDF − 1“ je tabulka na tištěné straně 7, opraveno.
+- Stránka pravidla = tištěná strana, kde pravidlo začíná (většinou stejná jako tabulka, někdy následující).
+- Starší uložené armády z testovacího buildu mají staré id (bez prefixů) a po načtení se ohlásí jako „Unknown unit“. Aplikace nebyla vydaná, proto nemigruji.
+
+## D. Dřívější nevyřízené věci (navazuje po schválení tohoto PR)
+
+Souhlas/licence od WMRC, D-U-N-S a organizační účet Google Play, Expo účet + `eas init` + první preview APK, test na telefonu přes Expo Go, GitHub Pages / ochrana větve `main`, potvrzení application ID.

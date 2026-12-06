@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "bull-ogres",
+      "id": "unit-bull-ogres",
       "name": "Bull Ogres",
       "kind": "troop",
       "type": "infantry",
@@ -21,11 +21,11 @@
       "min": 2,
       "max": null,
       "rules": [
-        "r1-bull-ogres"
+        "r1"
       ]
     },
     {
-      "id": "leadbelchers",
+      "id": "unit-leadbelchers",
       "name": "Leadbelchers",
       "kind": "troop",
       "type": "infantry",
@@ -38,11 +38,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r2-leadbelchers"
+        "r2"
       ]
     },
     {
-      "id": "ironguts",
+      "id": "unit-ironguts",
       "name": "Ironguts",
       "kind": "troop",
       "type": "infantry",
@@ -56,7 +56,7 @@
       "max": 2
     },
     {
-      "id": "yhetees",
+      "id": "unit-yhetees",
       "name": "Yhetees",
       "kind": "troop",
       "type": "infantry",
@@ -69,11 +69,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r3-yhetees"
+        "r3"
       ]
     },
     {
-      "id": "gnoblars",
+      "id": "unit-gnoblars",
       "name": "Gnoblars",
       "kind": "troop",
       "type": "infantry",
@@ -86,11 +86,11 @@
       "min": null,
       "max": 4,
       "rules": [
-        "r4-gnoblars"
+        "r4"
       ]
     },
     {
-      "id": "gorgers",
+      "id": "unit-gorgers",
       "name": "Gorgers",
       "kind": "troop",
       "type": "infantry",
@@ -103,11 +103,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-gorgers"
+        "r5"
       ]
     },
     {
-      "id": "rhinox-riders",
+      "id": "unit-rhinox-riders",
       "name": "Rhinox Riders",
       "kind": "troop",
       "type": "cavalry",
@@ -120,11 +120,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r6-rhinox-riders"
+        "r6"
       ]
     },
     {
-      "id": "sabretusks",
+      "id": "unit-sabretusks",
       "name": "Sabretusks",
       "kind": "troop",
       "type": "cavalry",
@@ -138,7 +138,7 @@
       "max": 1
     },
     {
-      "id": "slave-giant",
+      "id": "unit-slave-giant",
       "name": "Slave Giant",
       "kind": "troop",
       "type": "monster",
@@ -151,11 +151,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r7-rule-7"
+        "r7"
       ]
     },
     {
-      "id": "scrap-launcher",
+      "id": "unit-scrap-launcher",
       "name": "Scrap Launcher",
       "kind": "troop",
       "type": "artillery",
@@ -168,11 +168,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r8-scrap-launcher"
+        "r8"
       ]
     },
     {
-      "id": "tyrant",
+      "id": "char-tyrant",
       "name": "Tyrant",
       "kind": "character",
       "type": "general",
@@ -186,7 +186,7 @@
       "max": 1
     },
     {
-      "id": "bruiser",
+      "id": "char-bruiser",
       "name": "Bruiser",
       "kind": "character",
       "type": "hero",
@@ -200,7 +200,7 @@
       "max": 1
     },
     {
-      "id": "butcher",
+      "id": "char-butcher",
       "name": "Butcher",
       "kind": "character",
       "type": "wizard",
@@ -214,7 +214,7 @@
       "max": 1
     },
     {
-      "id": "bull-rhinox",
+      "id": "mount-bull-rhinox",
       "name": "Bull Rhinox",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -226,63 +226,82 @@
       "points": 65,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "tyrant",
-          "bruiser",
-          "butcher"
+          "char-tyrant",
+          "char-bruiser",
+          "char-butcher"
         ]
       },
       "rules": [
-        "r9-bull-rhinox"
+        "r9"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-bull-ogres",
+      "id": "r1",
+      "number": 1,
       "title": "Bull Ogres",
-      "summary": "See Warmaster Revolution Armies, p. 54, rule 1."
+      "summary": "If Bull Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+      "page": 53
     },
     {
-      "id": "r2-leadbelchers",
+      "id": "r2",
+      "number": 2,
       "title": "Leadbelchers",
-      "summary": "See Warmaster Revolution Armies, p. 54, rule 2."
+      "summary": "Their cannons reach only 15 cm; the unit has 2 shooting attacks, and its hits impose -1 on armour saves.",
+      "page": 53
     },
     {
-      "id": "r3-yhetees",
+      "id": "r3",
+      "number": 3,
       "title": "Yhetees",
-      "summary": "See Warmaster Revolution Armies, p. 54, rule 3."
+      "summary": "When charging an enemy in the open they get an extra +1 Attack, like chariots and monsters. They can support and be supported only by other Yhetee units, and must pursue retreating enemies and advance into combat when able.",
+      "page": 53
     },
     {
-      "id": "r4-gnoblars",
+      "id": "r4",
+      "number": 4,
       "title": "Gnoblars",
-      "summary": "See Warmaster Revolution Armies, p. 54, rule 4."
+      "summary": "May shoot as if with bows, but only 15 cm. A Gnoblar stand can be supported only by other Gnoblar stands (though it can support other infantry). Gnoblars cannot carry magic items and characters cannot join them.",
+      "page": 53
     },
     {
-      "id": "r5-gorgers",
+      "id": "r5",
+      "number": 5,
       "title": "Gorgers",
-      "summary": "See Warmaster Revolution Armies, p. 54, rule 5."
+      "summary": "Orders to Gorgers (or to a brigade with them) take -1 Command, but distance modifiers are ignored, and they can pursue any retreating enemy. They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; the standard -1 and enemy proximity apply). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first and failed attempts may be repeated. No Command penalty for dense terrain.",
+      "page": 53
     },
     {
-      "id": "r6-rhinox-riders",
+      "id": "r6",
+      "number": 6,
       "title": "Rhinox Riders",
-      "summary": "See Warmaster Revolution Armies, p. 54, rule 6."
+      "summary": "Immune to terror, and +1 Attack when charging an enemy in the open, like chariots and monsters.",
+      "page": 53
     },
     {
-      "id": "r7-rule-7",
-      "title": "Rule 7",
-      "summary": "See Warmaster Revolution Armies, p. 54, rule 7."
+      "id": "r7",
+      "number": 7,
+      "title": "Slave Giant",
+      "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+      "page": 53
     },
     {
-      "id": "r8-scrap-launcher",
+      "id": "r8",
+      "number": 8,
       "title": "Scrap Launcher",
-      "summary": "See Warmaster Revolution Armies, p. 54, rule 8."
+      "summary": "A Stone Thrower as described in the Rulebook (p.75).",
+      "page": 53
     },
     {
-      "id": "r9-bull-rhinox",
+      "id": "r9",
+      "number": 9,
       "title": "Bull Rhinox",
-      "summary": "See Warmaster Revolution Armies, p. 54, rule 9."
+      "summary": "The Tyrant, Bruisers and Butchers may ride it. A unit joined by a character on this beast causes terror.",
+      "page": 53
     }
   ]
 }

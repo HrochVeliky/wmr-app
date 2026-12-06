@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "men-at-arms",
+      "id": "unit-men-at-arms",
       "name": "Men-at-Arms",
       "kind": "troop",
       "type": "infantry",
@@ -22,7 +22,7 @@
       "max": null
     },
     {
-      "id": "bowmen",
+      "id": "unit-bowmen",
       "name": "Bowmen",
       "kind": "troop",
       "type": "infantry",
@@ -36,7 +36,7 @@
       "max": null
     },
     {
-      "id": "peasants",
+      "id": "unit-peasants",
       "name": "Peasants",
       "kind": "troop",
       "type": "infantry",
@@ -49,11 +49,11 @@
       "min": null,
       "max": 4,
       "rules": [
-        "r1-peasants"
+        "r1"
       ]
     },
     {
-      "id": "squires",
+      "id": "unit-squires",
       "name": "Squires",
       "kind": "troop",
       "type": "cavalry",
@@ -67,7 +67,7 @@
       "max": 4
     },
     {
-      "id": "knights",
+      "id": "unit-knights",
       "name": "Knights",
       "kind": "troop",
       "type": "cavalry",
@@ -80,11 +80,11 @@
       "min": 1,
       "max": null,
       "rules": [
-        "r2-knights"
+        "r2"
       ]
     },
     {
-      "id": "grail-knights",
+      "id": "unit-grail-knights",
       "name": "Grail Knights",
       "kind": "troop",
       "type": "cavalry",
@@ -97,12 +97,12 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r2-knights",
-        "r3-grail-knights"
+        "r2",
+        "r3"
       ]
     },
     {
-      "id": "pegasus-knights",
+      "id": "unit-pegasus-knights",
       "name": "Pegasus Knights",
       "kind": "troop",
       "type": "monster",
@@ -115,12 +115,12 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r2-knights",
-        "r4-pegasus-knights"
+        "r2",
+        "r4"
       ]
     },
     {
-      "id": "trebuchet",
+      "id": "unit-trebuchet",
       "name": "Trebuchet",
       "kind": "troop",
       "type": "artillery",
@@ -133,11 +133,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-trebuchet"
+        "r5"
       ]
     },
     {
-      "id": "general",
+      "id": "char-general",
       "name": "General",
       "kind": "character",
       "type": "general",
@@ -151,7 +151,7 @@
       "max": 1
     },
     {
-      "id": "hero",
+      "id": "char-hero",
       "name": "Hero",
       "kind": "character",
       "type": "hero",
@@ -165,7 +165,7 @@
       "max": 2
     },
     {
-      "id": "enchantress",
+      "id": "char-enchantress",
       "name": "Enchantress",
       "kind": "character",
       "type": "wizard",
@@ -179,7 +179,7 @@
       "max": 1
     },
     {
-      "id": "unicorn",
+      "id": "mount-unicorn",
       "name": "Unicorn",
       "kind": "mount",
       "type": "special-mount",
@@ -193,15 +193,15 @@
       "max": 1,
       "attach": {
         "units": [
-          "enchantress"
+          "char-enchantress"
         ]
       },
       "rules": [
-        "r6-unicorn"
+        "r6"
       ]
     },
     {
-      "id": "pegasus",
+      "id": "mount-pegasus",
       "name": "Pegasus",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -213,19 +213,20 @@
       "points": 15,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "enchantress"
+          "char-general",
+          "char-hero",
+          "char-enchantress"
         ]
       },
       "rules": [
-        "r7-pegasus"
+        "r7"
       ]
     },
     {
-      "id": "hippogriff",
+      "id": "mount-hippogriff",
       "name": "Hippogriff",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -237,18 +238,19 @@
       "points": 80,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "general",
-          "hero"
+          "char-general",
+          "char-hero"
         ]
       },
       "rules": [
-        "r8-hippogriff"
+        "r8"
       ]
     },
     {
-      "id": "grail-reliquae",
+      "id": "unit-grail-reliquae",
       "name": "Grail Reliquae",
       "kind": "addon",
       "type": "special-bonus",
@@ -262,65 +264,94 @@
       "max": 1,
       "attach": {
         "units": [
-          "peasants"
+          "unit-peasants"
         ]
       },
       "rules": [
-        "r9-grail-reliquae"
+        "r9"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-peasants",
+      "id": "feudal-society",
+      "title": "Feudal Society",
+      "summary": "Bretonnia withdraws by a different count: only units of Knights, Grail Knights and Pegasus Knights are counted at the start, and the army must withdraw once half or more of those units are lost.",
+      "page": 31
+    },
+    {
+      "id": "r1",
+      "number": 1,
       "title": "Peasants",
-      "summary": "See Warmaster Revolution Armies, p. 32, rule 1."
+      "summary": "Peasants take an extra -1 Command penalty, waived if their brigade includes a non-Peasant unit. They cannot charge on initiative (but may evade), can make supporting charges and get no charge bonus.",
+      "page": 31
     },
     {
-      "id": "r2-knights",
+      "id": "r2",
+      "number": 2,
       "title": "Knights",
-      "summary": "See Warmaster Revolution Armies, p. 32, rule 2."
+      "summary": "Knights always use initiative to charge when possible (cannot be ordered instead) and never evade. They ignore the terror penalty.",
+      "page": 31
     },
     {
-      "id": "r3-grail-knights",
+      "id": "r3",
+      "number": 3,
       "title": "Grail Knights",
-      "summary": "See Warmaster Revolution Armies, p. 32, rule 3."
+      "summary": "When charging an enemy in the open, Grail Knights get an extra +1 Attack, as chariots and monsters do.",
+      "page": 31
     },
     {
-      "id": "r4-pegasus-knights",
+      "id": "r4",
+      "number": 4,
       "title": "Pegasus Knights",
-      "summary": "See Warmaster Revolution Armies, p. 32, rule 4."
+      "summary": "Pegasus Knights can fly.",
+      "page": 31
     },
     {
-      "id": "r5-trebuchet",
+      "id": "r5",
+      "number": 5,
       "title": "Trebuchet",
-      "summary": "See Warmaster Revolution Armies, p. 32, rule 5."
+      "summary": "Uses a 40 x 60 mm base (short edge front). It may move or shoot, not both in one turn, and is destroyed if driven back more than 10 cm by shooting or forced to retreat from combat; the Gerroff!!! spell does not affect it. Range 80 cm; fortified targets count as defended, defended as open, and no armour save is allowed. It cannot shoot at chargers but can shoot over friends and obstacles on lower ground. With no visible target it may shoot blind at the nearest enemy in range, hitting on 6+ always.",
+      "page": 31
     },
     {
-      "id": "r6-unicorn",
+      "id": "r6",
+      "number": 6,
       "title": "Unicorn",
-      "summary": "See Warmaster Revolution Armies, p. 32, rule 6."
+      "summary": "Only an Enchantress may ride a Unicorn; it adds +1 Attacks. Once per battle its magic gives +1 to a spell casting roll, announced before rolling.",
+      "page": 31
     },
     {
-      "id": "r7-pegasus",
+      "id": "r7",
+      "number": 7,
       "title": "Pegasus",
-      "summary": "See Warmaster Revolution Armies, p. 32, rule 7."
+      "summary": "A General, Hero or Enchantress may ride a Pegasus, gaining +1 Attack and flight.",
+      "page": 31
     },
     {
-      "id": "r8-hippogriff",
+      "id": "r8",
+      "number": 8,
       "title": "Hippogriff",
-      "summary": "See Warmaster Revolution Armies, p. 32, rule 8."
+      "summary": "A single General or Hero may ride a Hippogriff. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+      "page": 32
     },
     {
-      "id": "r9-grail-reliquae",
+      "id": "r9",
+      "number": 9,
       "title": "Grail Reliquae",
-      "summary": "See Warmaster Revolution Armies, p. 32, rule 9."
+      "summary": "Given to one Peasant unit only in the whole army. That unit and all Peasant units touching it are Grail Pilgrims while in contact: immune to terror, no Command penalty, +1 Attack (still no charge bonus in the open), must attack on initiative if possible and cannot be driven back or confused. Check contact before each action; without it they are ordinary Peasants.",
+      "page": 32
     }
   ],
   "constraints": [
     {
       "kind": "absoluteMax",
-      "unit": "grail-reliquae",
+      "unit": "mount-hippogriff",
+      "max": 1
+    },
+    {
+      "kind": "absoluteMax",
+      "unit": "unit-grail-reliquae",
       "max": 1
     }
   ]

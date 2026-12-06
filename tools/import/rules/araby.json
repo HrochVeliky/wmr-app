@@ -1,0 +1,17 @@
+{
+  "armyRules": [],
+  "rules": {
+    "1": {"title": "Guards", "summary": "The first order given to Guards each turn succeeds on a command roll of 10 or less if it comes from the General himself, with no penalties. Further orders use the General's normal value and penalties. Applies to Guards alone, not to brigades that include them."},
+    "2": {"title": "Desert Riders", "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge."},
+    "3": {"title": "Camel Riders", "summary": "Orders to Camel Riders ignore distance modifiers (characters still need to be in range), but every order to them or to a brigade containing them takes -1 Command."},
+    "4": {"title": "Magic Carpets", "summary": "They fly, are rated as aerial cavalry and can be pursued by any enemy type. They shoot 15 cm with 360 degree vision, but still need front-edge line of sight to charge."},
+    "5": {"title": "Elephants", "summary": "Elephants cause terror and cannot be brigaded with cavalry. Instead of becoming confused they stampede until the end of their player's next Command phase: they cannot be ordered or use initiative, and at the start of the Command phase each rolls a D6 (1-2 toward the nearest enemy, 3-4 away from the nearest enemy, 5 toward the nearest friend, 6 away from the nearest friend), charging or bursting through whatever they meet. A stampeding Elephant that charges fights as an enemy to everyone, must pursue when winning and halts if the foe is destroyed."},
+    "6": {"title": "Flying Carpet", "summary": "Counts as a flying chariot mount."},
+    "7": {"title": "Elephant", "summary": "A standard monster mount, except that a character riding it cannot join a friendly cavalry unit. A unit joined by the rider causes terror."},
+    "8": {"title": "Djinn", "summary": "The Djinn turns master and Djinn into a whirlwind so the stand flies like any flying mount. A Wizard with a Djinn casts the Curse of the Djinn with +1, and the Djinn adds +2 shooting Attacks to a stand of the unit he has joined (only when joined). A unit joined by the Wizard causes terror."}
+  },
+  "attach": {"Flying Carpet": "*", "Elephant": "*", "Djinn": ["Wizard"]},
+  "terror": ["Elephant", "Djinn"],
+  "constraints": [],
+  "minCredits": []
+}

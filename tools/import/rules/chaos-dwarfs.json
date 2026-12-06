@@ -1,0 +1,18 @@
+{
+  "armyRules": [],
+  "rules": {
+    "1": {"title": "Blunderbusses", "summary": "Range only 15 cm, with 2 shooting attacks; units hit take -1 on armour saves. One Blunderbusses unit per full 1000 points may replace a Chaos Dwarfs unit and still count toward the Chaos Dwarfs min/max (it also counts toward the Blunderbusses max)."},
+    "2": {"title": "Hobgoblins", "summary": "Hobgoblins and Hobgoblin Wolf Riders shoot only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge. They hate Orcs: they cannot brigade with Black Orcs or Orc Slaves unless a Chaos Dwarfs or Blunderbusses unit is in the brigade."},
+    "3": {"title": "Orc Slaves", "summary": "Orders to Orc Slaves take an extra -1 Command penalty, waived if they are brigaded with Black Orcs, Chaos Dwarfs or Blunderbusses."},
+    "4": {"title": "Earthshaker Cannon", "summary": "A Stone Thrower (Rulebook p.75) whose drive backs confuse on 4+ instead of 6, and units touching the victim become confused on a 6 (rolled per unit). Earthshakers and Death Rockets together are limited to 1 per 1000 points."},
+    "5": {"title": "Death Rocket", "summary": "Acts like a Stone Thrower but shoots 1D6 times per phase and hits may still be saved with -1. Rolling a 1 for the number of shots is a misfire (D6: 1 explodes, 2-3 a dud with one attack, 4-5 overshoots for D6 attacks on the first unit beyond the target, 6 gives 2D6 attacks). Earthshakers and Death Rockets together are limited to 1 per 1000 points."},
+    "6": {"title": "Bolt Thrower", "summary": "The Hobgoblin Bolt Thrower is a Bolt Thrower as in the Rulebook (p.75)."},
+    "7": {"title": "Great Taurus", "summary": "Any character may ride one. It causes terror and flies."},
+    "8": {"title": "Lammasu", "summary": "Only a Chaos Dwarf Sorcerer may ride one. It flies, and once per turn it may try to dispel one hostile spell cast on a friendly unit within 30 cm on a D6 of 4+. Only one Lammasu per army."},
+    "9": {"title": "Sorcerer Lord", "summary": "The General may be a Sorcerer Lord: he casts spells like a Wizard, may carry a Wizard's magic item and once per battle adds +1 to a spell casting roll, announced beforehand."}
+  },
+  "attach": {"Great Taurus": "*", "Lammasu": ["Sorcerer"], "Sorcerer Lord": ["General"]},
+  "terror": ["Great Taurus"],
+  "constraints": [["absoluteMax", "Lammasu", 1], ["combinedMax", ["Earthshaker Cannon", "Death Rocket"], 1]],
+  "minCredits": [["Blunderbusses", "Chaos Dwarfs", 1]]
+}

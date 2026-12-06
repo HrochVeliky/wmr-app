@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "skinks",
+      "id": "unit-skinks",
       "name": "Skinks",
       "kind": "troop",
       "type": "infantry",
@@ -21,11 +21,11 @@
       "min": 2,
       "max": null,
       "rules": [
-        "r1-skinks"
+        "r1"
       ]
     },
     {
-      "id": "saurus",
+      "id": "unit-saurus",
       "name": "Saurus",
       "kind": "troop",
       "type": "infantry",
@@ -38,11 +38,11 @@
       "min": 2,
       "max": null,
       "rules": [
-        "r2-reptilian"
+        "r2"
       ]
     },
     {
-      "id": "temple-guard",
+      "id": "unit-temple-guard",
       "name": "Temple Guard",
       "kind": "troop",
       "type": "infantry",
@@ -55,11 +55,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r2-reptilian"
+        "r2"
       ]
     },
     {
-      "id": "salamander",
+      "id": "unit-salamander",
       "name": "Salamander",
       "kind": "addon",
       "type": "infantry",
@@ -73,15 +73,15 @@
       "max": 2,
       "attach": {
         "units": [
-          "skinks"
+          "unit-skinks"
         ]
       },
       "rules": [
-        "r3-salamander"
+        "r3"
       ]
     },
     {
-      "id": "kroxigor",
+      "id": "unit-kroxigor",
       "name": "Kroxigor",
       "kind": "troop",
       "type": "infantry",
@@ -94,11 +94,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r2-reptilian"
+        "r2"
       ]
     },
     {
-      "id": "cold-one-riders",
+      "id": "unit-cold-one-riders",
       "name": "Cold One Riders",
       "kind": "troop",
       "type": "cavalry",
@@ -111,11 +111,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r2-reptilian"
+        "r2"
       ]
     },
     {
-      "id": "terradons",
+      "id": "unit-terradons",
       "name": "Terradons",
       "kind": "troop",
       "type": "monster",
@@ -128,11 +128,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r4-terradon"
+        "r4"
       ]
     },
     {
-      "id": "stegadon",
+      "id": "unit-stegadon",
       "name": "Stegadon",
       "kind": "troop",
       "type": "monster",
@@ -145,11 +145,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-stegadon"
+        "r5"
       ]
     },
     {
-      "id": "slann-mage-palanquin",
+      "id": "char-slann-mage-palanquin",
       "name": "Slann Mage Palanquin",
       "kind": "character",
       "type": "general",
@@ -162,11 +162,11 @@
       "min": 1,
       "max": 1,
       "rules": [
-        "r6-slann-mage"
+        "r6"
       ]
     },
     {
-      "id": "saurus-hero",
+      "id": "char-saurus-hero",
       "name": "Saurus Hero",
       "kind": "character",
       "type": "hero",
@@ -180,7 +180,7 @@
       "max": 1
     },
     {
-      "id": "skink-hero",
+      "id": "char-skink-hero",
       "name": "Skink Hero",
       "kind": "character",
       "type": "hero",
@@ -194,7 +194,7 @@
       "max": 3
     },
     {
-      "id": "skink-shaman",
+      "id": "char-skink-shaman",
       "name": "Skink Shaman",
       "kind": "character",
       "type": "wizard",
@@ -208,7 +208,7 @@
       "max": 1
     },
     {
-      "id": "stegadon-mount",
+      "id": "mount-stegadon",
       "name": "Stegadon",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -220,17 +220,18 @@
       "points": 90,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "slann-mage-palanquin"
+          "char-slann-mage-palanquin"
         ]
       },
       "rules": [
-        "r7-stegadon-mount"
+        "r7"
       ]
     },
     {
-      "id": "carnosaur",
+      "id": "mount-carnosaur",
       "name": "Carnosaur",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -242,56 +243,79 @@
       "points": 65,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "saurus-hero"
+          "char-saurus-hero"
         ]
       },
       "rules": [
-        "r8-carnosaur"
+        "r8"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-skinks",
+      "id": "born-in-jungle",
+      "title": "Born in Jungle",
+      "summary": "Lizardmen units take no Command penalty for dense terrain.",
+      "page": 28
+    },
+    {
+      "id": "r1",
+      "number": 1,
       "title": "Skinks",
-      "summary": "See Warmaster Revolution Armies, p. 29, rule 1."
+      "summary": "Skinks shoot only 15 cm but have 360 degree vision for evading and shooting (also at chargers). They still need front-edge line of sight to charge.",
+      "page": 28
     },
     {
-      "id": "r2-reptilian",
+      "id": "r2",
+      "number": 2,
       "title": "Reptilian",
-      "summary": "See Warmaster Revolution Armies, p. 29, rule 2."
+      "summary": "Reptilian units can be ordered only by a character within 20 cm; for a brigade, every reptilian unit must be within 20 cm of the ordering character.",
+      "page": 28
     },
     {
-      "id": "r3-salamander",
+      "id": "r3",
+      "number": 3,
       "title": "Salamander",
-      "summary": "See Warmaster Revolution Armies, p. 29, rule 3."
+      "summary": "Not deployed alone: any Skink infantry unit may add one Salamander stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty and never causes command penalties or irregular formation. The whole unit then shoots with Salamander Venom (enemy saves suffer -1). The Salamander stand has 2 shooting attacks, 15 cm range and 360 degree vision, and can shoot at chargers.",
+      "page": 28
     },
     {
-      "id": "r4-terradon",
+      "id": "r4",
+      "number": 4,
       "title": "Terradon",
-      "summary": "See Warmaster Revolution Armies, p. 29, rule 4."
+      "summary": "Terradons fly. Their riders shoot only 15 cm but with 360 degree vision (front-edge line of sight is still needed to charge).",
+      "page": 28
     },
     {
-      "id": "r5-stegadon",
+      "id": "r5",
+      "number": 5,
       "title": "Stegadon",
-      "summary": "See Warmaster Revolution Armies, p. 29, rule 5."
+      "summary": "Uses a 40 x 60 mm base (short edge front) and causes terror. It can be brigaded only with Skink units that have no Salamander (never with other Stegadons). Its crew shoots 15 cm with 360 degree vision. With 6-9 hits at the end of a Shooting or Combat phase and out of combat it is badly hurt: hits are wiped and Hits and Attacks halve (5 Hits, 5/2 Attacks).",
+      "page": 28
     },
     {
-      "id": "r6-slann-mage",
+      "id": "r6",
+      "number": 6,
       "title": "Slann Mage",
-      "summary": "See Warmaster Revolution Armies, p. 29, rule 6."
+      "summary": "The General, but he cannot give orders. Any Skink character within 20 cm can use Divine Guidance and subtract 1 from his command roll (such a roll cannot blunder; a double 6 is just a fail). If it fails, other characters who have not yet ordered that turn cannot use it and get +1 on their first order. The Slann casts spells as a Wizard, re-rolling a failure unless it was a 1, may use a Skink Shaman as the focus of a spell, and can carry a General's or Wizard's magic item.",
+      "page": 28
     },
     {
-      "id": "r7-stegadon-mount",
+      "id": "r7",
+      "number": 7,
       "title": "Stegadon Mount",
-      "summary": "See Warmaster Revolution Armies, p. 29, rule 7."
+      "summary": "Only the Slann Mage may ride a Stegadon. It adds +3 Attacks and any unit he joins causes terror.",
+      "page": 29
     },
     {
-      "id": "r8-carnosaur",
+      "id": "r8",
+      "number": 8,
       "title": "Carnosaur",
-      "summary": "See Warmaster Revolution Armies, p. 29, rule 8."
+      "summary": "Only a Saurus Hero may ride a Carnosaur; any unit he joins causes terror.",
+      "page": 29
     }
   ]
 }

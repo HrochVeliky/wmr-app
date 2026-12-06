@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "zealots",
+      "id": "unit-zealots",
       "name": "Zealots",
       "kind": "troop",
       "type": "infantry",
@@ -21,11 +21,11 @@
       "min": 3,
       "max": null,
       "rules": [
-        "r1-zealots"
+        "r1"
       ]
     },
     {
-      "id": "halberdiers",
+      "id": "unit-halberdiers",
       "name": "Halberdiers",
       "kind": "troop",
       "type": "infantry",
@@ -39,7 +39,7 @@
       "max": 4
     },
     {
-      "id": "crossbowmen",
+      "id": "unit-crossbowmen",
       "name": "Crossbowmen",
       "kind": "troop",
       "type": "infantry",
@@ -53,7 +53,7 @@
       "max": 2
     },
     {
-      "id": "handgunners",
+      "id": "unit-handgunners",
       "name": "Handgunners",
       "kind": "troop",
       "type": "infantry",
@@ -66,11 +66,11 @@
       "min": null,
       "max": 4,
       "rules": [
-        "r2-handgunners"
+        "r2"
       ]
     },
     {
-      "id": "flagellants",
+      "id": "unit-flagellants",
       "name": "Flagellants",
       "kind": "troop",
       "type": "infantry",
@@ -83,11 +83,11 @@
       "min": null,
       "max": 4,
       "rules": [
-        "r3-flagellants"
+        "r3"
       ]
     },
     {
-      "id": "warhounds",
+      "id": "unit-warhounds",
       "name": "Warhounds",
       "kind": "addon",
       "type": "infantry",
@@ -99,20 +99,22 @@
       "points": 20,
       "min": null,
       "max": null,
+      "armourAlt": 6,
       "attach": {
         "types": [
           "infantry"
         ],
         "excludeUnits": [
-          "warhounds"
+          "unit-warhounds"
         ]
       },
       "rules": [
-        "r4-warhounds"
-      ]
+        "r4"
+      ],
+      "notes": "Armour is the same as the unit this stand is added to (printed as 'none or X+' in the book)."
     },
     {
-      "id": "knights",
+      "id": "unit-knights",
       "name": "Knights",
       "kind": "troop",
       "type": "cavalry",
@@ -126,7 +128,7 @@
       "max": 1
     },
     {
-      "id": "pistoliers",
+      "id": "unit-pistoliers",
       "name": "Pistoliers",
       "kind": "troop",
       "type": "cavalry",
@@ -139,11 +141,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-pistoliers"
+        "r5"
       ]
     },
     {
-      "id": "cannon",
+      "id": "unit-cannon",
       "name": "Cannon",
       "kind": "troop",
       "type": "artillery",
@@ -156,11 +158,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r6-cannons"
+        "r6"
       ]
     },
     {
-      "id": "general",
+      "id": "char-general",
       "name": "General",
       "kind": "character",
       "type": "general",
@@ -174,7 +176,7 @@
       "max": 1
     },
     {
-      "id": "hero",
+      "id": "char-hero",
       "name": "Hero",
       "kind": "character",
       "type": "hero",
@@ -188,7 +190,7 @@
       "max": 2
     },
     {
-      "id": "warrior-priest",
+      "id": "char-warrior-priest",
       "name": "Warrior Priest",
       "kind": "character",
       "type": "wizard",
@@ -202,7 +204,7 @@
       "max": 1
     },
     {
-      "id": "war-altar",
+      "id": "mount-war-altar",
       "name": "War Altar",
       "kind": "mount",
       "type": "chariot-mount",
@@ -216,62 +218,82 @@
       "max": 1,
       "attach": {
         "units": [
-          "warrior-priest"
+          "char-warrior-priest"
         ]
       },
       "rules": [
-        "r7-war-altar"
+        "r7"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-zealots",
+      "id": "chaos-and-undead",
+      "title": "Chaos and Undead",
+      "summary": "Some Witch Hunter abilities affect 'Chaos' (the Chaos, Daemons, Beastmen, Chaos Dwarfs and Skaven armies) and 'Undead' (the Tomb Kings and Vampire Counts armies, Ghouls included).",
+      "page": 62
+    },
+    {
+      "id": "r1",
+      "number": 1,
       "title": "Zealots",
-      "summary": "See Warmaster Revolution Armies, p. 63, rule 1."
+      "summary": "+1 Attack in the first round of combat against Undead or Chaos (whoever charged). They always use initiative to charge such enemies when possible and must pursue or advance when victorious against them.",
+      "page": 62
     },
     {
-      "id": "r2-handgunners",
+      "id": "r2",
+      "number": 2,
       "title": "Handgunners",
-      "summary": "See Warmaster Revolution Armies, p. 63, rule 2."
+      "summary": "Enemy Armour counts one worse when shot by a handgun (3+ becomes 4+, 5+ becomes 6+, and 6+ cannot save).",
+      "page": 62
     },
     {
-      "id": "r3-flagellants",
+      "id": "r3",
+      "number": 3,
       "title": "Flagellants",
-      "summary": "See Warmaster Revolution Armies, p. 63, rule 3."
+      "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+      "page": 62
     },
     {
-      "id": "r4-warhounds",
+      "id": "r4",
+      "number": 4,
       "title": "Warhounds",
-      "summary": "See Warmaster Revolution Armies, p. 63, rule 4."
+      "summary": "Not deployed alone: any infantry unit may add one Warhound stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty, never causes command penalties or irregular formation, and lets the unit pursue Cavalry and Chariots.",
+      "page": 62
     },
     {
-      "id": "r5-pistoliers",
+      "id": "r5",
+      "number": 5,
       "title": "Pistoliers",
-      "summary": "See Warmaster Revolution Armies, p. 63, rule 5."
+      "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+      "page": 62
     },
     {
-      "id": "r6-cannons",
+      "id": "r6",
+      "number": 6,
       "title": "Cannons",
-      "summary": "See Warmaster Revolution Armies, p. 63, rule 6."
+      "summary": "Cannon rules are in the Rulebook (p.74).",
+      "page": 62
     },
     {
-      "id": "r7-war-altar",
+      "id": "r7",
+      "number": 7,
       "title": "War Altar",
-      "summary": "See Warmaster Revolution Armies, p. 63, rule 7."
+      "summary": "A Warrior Priest may ride a War Altar, which cuts his movement to 30 cm. Only one per army, and only if the army has at least one Flagellants unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling.",
+      "page": 62
     }
   ],
   "constraints": [
     {
       "kind": "absoluteMax",
-      "unit": "war-altar",
+      "unit": "mount-war-altar",
       "max": 1
     },
     {
       "kind": "requires",
-      "unit": "war-altar",
+      "unit": "mount-war-altar",
       "anyOf": [
-        "flagellants"
+        "unit-flagellants"
       ]
     }
   ]

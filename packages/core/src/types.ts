@@ -13,6 +13,8 @@ export interface ArmyList {
   size: number;
   name: string;
   entries: ArmyEntry[];
+  /** Najaté Regiments of Renown (id z `regiments` datového balíčku). */
+  regiments?: string[];
 }
 
 export type IssueCode =
@@ -24,7 +26,14 @@ export type IssueCode =
   | "ABOVE_MAX"
   | "GENERAL_COUNT"
   | "ABSOLUTE_MAX"
-  | "REQUIRES";
+  | "REQUIRES"
+  | "COMBINED_MAX"
+  | "REGIMENT_UNKNOWN"
+  | "REGIMENT_NOT_ALLOWED"
+  | "REGIMENT_DUPLICATE"
+  | "REGIMENT_LIMIT"
+  | "REGIMENT_EXCLUDED"
+  | "REGIMENT_NO_SLOT";
 
 export interface Issue {
   code: IssueCode;

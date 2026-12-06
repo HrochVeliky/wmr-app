@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "skeletons",
+      "id": "unit-skeletons",
       "name": "Skeletons",
       "kind": "troop",
       "type": "infantry",
@@ -22,7 +22,7 @@
       "max": null
     },
     {
-      "id": "zombies",
+      "id": "unit-zombies",
       "name": "Zombies",
       "kind": "troop",
       "type": "infantry",
@@ -36,7 +36,7 @@
       "max": null
     },
     {
-      "id": "ghouls",
+      "id": "unit-ghouls",
       "name": "Ghouls",
       "kind": "troop",
       "type": "infantry",
@@ -50,7 +50,7 @@
       "max": null
     },
     {
-      "id": "grave-guard",
+      "id": "unit-grave-guard",
       "name": "Grave Guard",
       "kind": "troop",
       "type": "infantry",
@@ -64,7 +64,7 @@
       "max": 4
     },
     {
-      "id": "ethereal-host",
+      "id": "unit-ethereal-host",
       "name": "Ethereal Host",
       "kind": "troop",
       "type": "infantry",
@@ -77,11 +77,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r1-ethereal-host"
+        "r1"
       ]
     },
     {
-      "id": "black-knights",
+      "id": "unit-black-knights",
       "name": "Black Knights",
       "kind": "troop",
       "type": "cavalry",
@@ -95,7 +95,7 @@
       "max": 4
     },
     {
-      "id": "dire-wolves",
+      "id": "unit-dire-wolves",
       "name": "Dire Wolves",
       "kind": "troop",
       "type": "cavalry",
@@ -108,11 +108,11 @@
       "min": null,
       "max": 4,
       "rules": [
-        "r2-dire-wolves"
+        "r2"
       ]
     },
     {
-      "id": "fell-bats",
+      "id": "unit-fell-bats",
       "name": "Fell Bats",
       "kind": "troop",
       "type": "monster",
@@ -125,11 +125,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r3-fell-bats"
+        "r3"
       ]
     },
     {
-      "id": "vampire-lord",
+      "id": "char-vampire-lord",
       "name": "Vampire Lord",
       "kind": "character",
       "type": "general",
@@ -142,11 +142,11 @@
       "min": 1,
       "max": 1,
       "rules": [
-        "r4-vampire-lords"
+        "r4"
       ]
     },
     {
-      "id": "vampire",
+      "id": "char-vampire",
       "name": "Vampire",
       "kind": "character",
       "type": "hero",
@@ -160,7 +160,7 @@
       "max": 2
     },
     {
-      "id": "necromancer",
+      "id": "char-necromancer",
       "name": "Necromancer",
       "kind": "character",
       "type": "wizard",
@@ -174,7 +174,7 @@
       "max": 1
     },
     {
-      "id": "winged-nightmare",
+      "id": "mount-winged-nightmare",
       "name": "Winged Nightmare",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -186,19 +186,20 @@
       "points": 80,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "vampire-lord",
-          "vampire",
-          "necromancer"
+          "char-vampire-lord",
+          "char-vampire",
+          "char-necromancer"
         ]
       },
       "rules": [
-        "r5-winged-nightmare"
+        "r5"
       ]
     },
     {
-      "id": "black-coach",
+      "id": "mount-black-coach",
       "name": "Black Coach",
       "kind": "mount",
       "type": "chariot-mount",
@@ -212,45 +213,63 @@
       "max": 1,
       "attach": {
         "units": [
-          "vampire-lord",
-          "vampire"
+          "char-vampire-lord",
+          "char-vampire"
         ]
       },
       "rules": [
-        "r6-black-coach"
+        "r6"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-ethereal-host",
+      "id": "undead",
+      "title": "Undead",
+      "summary": "All units except Ghouls are Undead: they never act on initiative (so cannot make a supporting charge for Ghouls charging on initiative) and move in the Command phase only when ordered (Fell Bats may home back). They ignore the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for terrifying troops, and can never become confused. Ghouls count as ordinary mortals.",
+      "page": 43
+    },
+    {
+      "id": "r1",
+      "number": 1,
       "title": "Ethereal Host",
-      "summary": "See Warmaster Revolution Armies, p. 44, rule 1."
+      "summary": "Always hit on 4+ whether the enemy is in the open, defended or fortified (the enemy still counts as such for everything else, like charge bonuses). Cannot be driven back by shooting, causes terror and cannot carry magic items.",
+      "page": 43
     },
     {
-      "id": "r2-dire-wolves",
+      "id": "r2",
+      "number": 2,
       "title": "Dire Wolves",
-      "summary": "See Warmaster Revolution Armies, p. 44, rule 2."
+      "summary": "When charging an enemy in the open they get an extra +1 Attack, as chariots and monsters do. Dire Wolves cannot carry magic items.",
+      "page": 43
     },
     {
-      "id": "r3-fell-bats",
+      "id": "r3",
+      "number": 3,
       "title": "Fell Bats",
-      "summary": "See Warmaster Revolution Armies, p. 44, rule 3."
+      "summary": "Fell Bats fly and may home back without an order, though they cannot use initiative. They are based on the long edge like infantry.",
+      "page": 43
     },
     {
-      "id": "r4-vampire-lords",
+      "id": "r4",
+      "number": 4,
       "title": "Vampire Lords",
-      "summary": "See Warmaster Revolution Armies, p. 44, rule 4."
+      "summary": "The General is also a sorcerer: casts spells like a Wizard and can carry a magic item for a General or a Wizard. His command range still covers the whole battlefield.",
+      "page": 43
     },
     {
-      "id": "r5-winged-nightmare",
+      "id": "r5",
+      "number": 5,
       "title": "Winged Nightmare",
-      "summary": "See Warmaster Revolution Armies, p. 44, rule 5."
+      "summary": "Any character may ride one. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+      "page": 43
     },
     {
-      "id": "r6-black-coach",
+      "id": "r6",
+      "number": 6,
       "title": "Black Coach",
-      "summary": "See Warmaster Revolution Armies, p. 44, rule 6."
+      "summary": "A Vampire Lord or Vampire may ride in it, adding +1 to his Attacks. The joined unit causes terror.",
+      "page": 43
     }
   ]
 }

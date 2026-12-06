@@ -28,6 +28,11 @@ export interface Unit {
   hits: number | null;
   /** Hodnota zbroje N+ (např. 6 = 6+). null = bez zbroje. */
   armour: number | null;
+  /**
+   * Druhá hodnota zbroje u stojanů, které se přidávají k jiné jednotce a v knize mají "0 or 6+"
+   * (Skirmishers, Warhounds, Wardancers). Zobrazuje se jako "-/6+" (viz formatArmour v @wmr/core).
+   */
+  armourAlt?: number | null;
   command: number | null;
   /** Počet stojanů: "3", případně "+1" u přídavků. */
   unitSize: string;
@@ -37,6 +42,8 @@ export interface Unit {
   min: number | null;
   max: number | null;
   attach?: AttachRule;
+  /** Nosič (mount), jehož jezdec/jednotka působí hrůzu ("causes terror") – potřebuje se u Regiments of Renown (Asarnil). */
+  terror?: boolean;
   /** Odkazy na id speciálních pravidel armády (ArmyDefinition.rules). */
   rules?: string[];
   notes?: string;
@@ -44,21 +51,29 @@ export interface Unit {
 
 export interface SpecialRule {
   id: string;
-  title: string;
+  /** Číslo pravidla ze sloupce Special (např. 8 = "*8"); armádní pravidla bez čísla ho nemají. */
+  number?: number;
+  /** Název pravidla; některá pravidla v knize název nemají. */
+  title?: string;
   /** Stručné shrnutí vlastními slovy; plné znění je v knize. */
   summary: string;
+  /** Tištěné číslo strany v knize, kde pravidlo je (ne číslo strany v PDF). */
+  page?: number;
 }
 
 /** Armádní omezení nad rámec min/max. */
 export type Constraint =
   | { kind: "requires"; unit: string; anyOf: string[] }
-  | { kind: "absoluteMax"; unit: string; max: number };
+  | { kind: "absoluteMax"; unit: string; max: number }
+  /** Součet výskytů všech uvedených jednotek smí být nejvýše perThousand na celých 1000 bodů (např. Earthshaker + Death Rocket). */
+  | { kind: "combinedMax"; units: string[]; perThousand: number };
 
 /** Jednotka X se může započítat do minima jednotky Y (např. Handgunners místo Crossbowmen). */
 export interface MinCredit {
   unit: string;
   countsTowardMinOf: string;
-  perThousand: number;
+  /** Kolik jednotek na celých 1000 bodů se smí započítat; null = libovolný počet. */
+  perThousand: number | null;
 }
 
 export interface ArmyDefinition {
@@ -79,8 +94,27 @@ export interface RegimentUnit extends Unit {
   incompatibleWith: string[];
   /** Zakázané jednotky konkrétních armád (např. Dwarfs v armádě Dogs of War). */
   incompatibleArmyUnits?: { army: string; unit: string }[];
-  /** Kam se jednotka započítává do limitů armády (vlastními slovy; vynucení v aplikaci zatím není). */
-  countsAs: string;
+  /** Do jakého limitu armády se jednotka započítává (strojově, vynucuje se ve validateArmy). */
+  countsAs: CountsAsEntry[];
+  /** Totéž vlastními slovy pro zobrazení. */
+  countsAsText: string;
+}
+
+export type UnitCategory = "infantry" | "shootingInfantry" | "cavalryOrChariot" | "artillery" | "hero" | "monster" | "monstrousMountTerror";
+
+/**
+ * Jedno pravidlo "counts as":
+ * - highestLimited: zabere místo u omezené jednotky s nejvyšší cenou v dané kategorii (žádná omezená = nic neomezuje),
+ * - anyOf: zabere místo u libovolné omezené jednotky kategorie podle volby hráče,
+ * - unit: zabere místo u konkrétní jednotky.
+ * Záznam s `armies` platí jen pro tyto armády a nahrazuje obecné záznamy; s `additional` je navíc k nim.
+ */
+export interface CountsAsEntry {
+  rule: "highestLimited" | "anyOf" | "unit";
+  category?: UnitCategory;
+  unit?: string;
+  armies?: string[];
+  additional?: boolean;
 }
 
 /** Rozšíření Regiments of Renown: pravidla najímání + jednotky. */

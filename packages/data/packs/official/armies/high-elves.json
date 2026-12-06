@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "spearmen",
+      "id": "unit-spearmen",
       "name": "Spearmen",
       "kind": "troop",
       "type": "infantry",
@@ -22,7 +22,7 @@
       "max": null
     },
     {
-      "id": "archers",
+      "id": "unit-archers",
       "name": "Archers",
       "kind": "troop",
       "type": "infantry",
@@ -35,11 +35,11 @@
       "min": 1,
       "max": null,
       "rules": [
-        "r1-archers"
+        "r1"
       ]
     },
     {
-      "id": "silver-helms",
+      "id": "unit-silver-helms",
       "name": "Silver Helms",
       "kind": "troop",
       "type": "cavalry",
@@ -53,7 +53,7 @@
       "max": 3
     },
     {
-      "id": "reavers",
+      "id": "unit-reavers",
       "name": "Reavers",
       "kind": "troop",
       "type": "cavalry",
@@ -67,7 +67,7 @@
       "max": 3
     },
     {
-      "id": "chariots",
+      "id": "unit-chariots",
       "name": "Chariots",
       "kind": "troop",
       "type": "chariot",
@@ -81,7 +81,7 @@
       "max": 3
     },
     {
-      "id": "giant-eagles",
+      "id": "unit-giant-eagles",
       "name": "Giant Eagles",
       "kind": "troop",
       "type": "monster",
@@ -94,11 +94,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r2-giant-eagles"
+        "r2"
       ]
     },
     {
-      "id": "dragon-rider",
+      "id": "unit-dragon-rider",
       "name": "Dragon Rider",
       "kind": "troop",
       "type": "monster",
@@ -111,11 +111,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r3-dragons"
+        "r3"
       ]
     },
     {
-      "id": "elven-bolt-thrower",
+      "id": "unit-elven-bolt-thrower",
       "name": "Elven Bolt Thrower",
       "kind": "troop",
       "type": "artillery",
@@ -128,11 +128,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r4-elven-bolt-thrower"
+        "r4"
       ]
     },
     {
-      "id": "general",
+      "id": "char-general",
       "name": "General",
       "kind": "character",
       "type": "general",
@@ -146,7 +146,7 @@
       "max": 1
     },
     {
-      "id": "hero",
+      "id": "char-hero",
       "name": "Hero",
       "kind": "character",
       "type": "hero",
@@ -160,7 +160,7 @@
       "max": 1
     },
     {
-      "id": "mage",
+      "id": "char-mage",
       "name": "Mage",
       "kind": "character",
       "type": "wizard",
@@ -173,11 +173,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-wizard"
+        "r5"
       ]
     },
     {
-      "id": "giant-eagle",
+      "id": "mount-giant-eagle",
       "name": "Giant Eagle",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -191,17 +191,17 @@
       "max": 1,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "mage"
+          "char-general",
+          "char-hero",
+          "char-mage"
         ]
       },
       "rules": [
-        "r6-giant-eagle-mount"
+        "r6"
       ]
     },
     {
-      "id": "dragon",
+      "id": "mount-dragon",
       "name": "Dragon",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -213,19 +213,20 @@
       "points": 100,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "mage"
+          "char-general",
+          "char-hero",
+          "char-mage"
         ]
       },
       "rules": [
-        "r3-dragons"
+        "r3"
       ]
     },
     {
-      "id": "chariot",
+      "id": "mount-chariot",
       "name": "Chariot",
       "kind": "mount",
       "type": "chariot-mount",
@@ -239,51 +240,65 @@
       "max": 1,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "mage"
+          "char-general",
+          "char-hero",
+          "char-mage"
         ]
       },
       "rules": [
-        "r7-chariot-mount"
+        "r7"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-archers",
+      "id": "r1",
+      "number": 1,
       "title": "Archers",
-      "summary": "See Warmaster Revolution Armies, p. 20, rule 1."
+      "summary": "High Elf archers add +1 to shooting dice, so they hit on 3+ in the open, 4+ against defended and 5+ against fortified targets.",
+      "page": 19
     },
     {
-      "id": "r2-giant-eagles",
+      "id": "r2",
+      "number": 2,
       "title": "Giant Eagles",
-      "summary": "See Warmaster Revolution Armies, p. 20, rule 2."
+      "summary": "Giant Eagles can fly.",
+      "page": 19
     },
     {
-      "id": "r3-dragons",
+      "id": "r3",
+      "number": 3,
       "title": "Dragons",
-      "summary": "See Warmaster Revolution Armies, p. 20, rule 3."
+      "summary": "Dragons fly. Dragon Riders, and any unit joined by a Dragon-riding character, cause terror. With 4-5 hits at the end of a Shooting or Combat phase and out of combat, a Dragon Rider is badly hurt: hits are wiped and Hits and Attacks halve (to 3 Hits, 3/2 Attacks). Fire breath: 20 cm, 3 Attacks hitting on 4+, for Dragon Riders and for dragons ridden by a character who has joined a unit that is not in combat. Generals, Wizards and Heroes may ride a Dragon (move 60 to 100 cm, +3 Attacks).",
+      "page": 19
     },
     {
-      "id": "r4-elven-bolt-thrower",
+      "id": "r4",
+      "number": 4,
       "title": "Elven Bolt Thrower",
-      "summary": "See Warmaster Revolution Armies, p. 20, rule 4."
+      "summary": "Uses the Bolt Thrower rules in the Rulebook (p.75).",
+      "page": 19
     },
     {
-      "id": "r5-wizard",
+      "id": "r5",
+      "number": 5,
       "title": "Wizard",
-      "summary": "See Warmaster Revolution Armies, p. 20, rule 5."
+      "summary": "High Elf Mages may re-roll a failed spell on any result except a 1.",
+      "page": 19
     },
     {
-      "id": "r6-giant-eagle-mount",
+      "id": "r6",
+      "number": 6,
       "title": "Giant Eagle Mount",
-      "summary": "See Warmaster Revolution Armies, p. 20, rule 6."
+      "summary": "Generals, Wizards and Heroes may ride a Giant Eagle. It flies (rider's move 60 to 100 cm) and adds +2 Attacks.",
+      "page": 19
     },
     {
-      "id": "r7-chariot-mount",
+      "id": "r7",
+      "number": 7,
       "title": "Chariot Mount",
-      "summary": "See Warmaster Revolution Armies, p. 20, rule 7."
+      "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks.",
+      "page": 19
     }
   ]
 }

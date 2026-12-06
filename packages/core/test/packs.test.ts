@@ -70,7 +70,7 @@ async function server(packs: DataPack[], tweak?: (e: PackIndexEntry, text: strin
 
 const experimental: DataPack = (() => {
   const empire = structuredClone(BUNDLED_PACK.armies.find((a) => a.id === "empire")!);
-  empire.units.find((u) => u.id === "knights")!.points = 105; // pokusná změna bodů
+  empire.units.find((u) => u.id === "unit-knights")!.points = 105; // pokusná změna bodů
   return mergePack(
     { schema: 1, id: "wmr-experimental", name: "Experimental", channel: "experimental", version: "2.27-exp.1" },
     [empire],
@@ -121,11 +121,11 @@ test("install → activate → switch back; data really changes", async () => {
 
   await m.activate("wmr-experimental@2.27-exp.1");
   assert.equal(packRef(await m.getActive()), "wmr-experimental@2.27-exp.1");
-  const knights = (await m.getActive()).armies.find((a) => a.id === "empire")!.units.find((u) => u.id === "knights")!;
+  const knights = (await m.getActive()).armies.find((a) => a.id === "empire")!.units.find((u) => u.id === "unit-knights")!;
   assert.equal(knights.points, 105);
 
   await m.activate("wmr-official@2.26");
-  const stable = (await m.getActive()).armies.find((a) => a.id === "empire")!.units.find((u) => u.id === "knights")!;
+  const stable = (await m.getActive()).armies.find((a) => a.id === "empire")!.units.find((u) => u.id === "unit-knights")!;
   assert.equal(stable.points, 110);
 });
 
@@ -224,7 +224,7 @@ test("saved armies stay pinned to the pack they were built with", async () => {
     pack: "wmr-official@2.26",
     size: 1000,
     name: "Old army",
-    entries: [{ unit: "general" }, { unit: "halberdiers" }, { unit: "halberdiers" }, { unit: "crossbowmen" }, { unit: "crossbowmen" }, { unit: "knights" }],
+    entries: [{ unit: "char-general" }, { unit: "unit-halberdiers" }, { unit: "unit-halberdiers" }, { unit: "unit-crossbowmen" }, { unit: "unit-crossbowmen" }, { unit: "unit-knights" }],
   };
   // nainstalovat a aktivovat novou verzi – stará armáda se pořád počítá podle staré
   const { available } = await m.checkForUpdates();
@@ -237,7 +237,7 @@ test("saved armies stay pinned to the pack they were built with", async () => {
 });
 
 test("army pinned to a pack that is not installed falls back to the active pack and says so", async () => {
-  const list = decodeArmy("WMR1:empire:wmr-official@9.99:1000:Friend:general,halberdiers*2,crossbowmen*2");
+  const list = decodeArmy("WMR1:empire:wmr-official@9.99:1000:Friend:char-general,unit-halberdiers*2,unit-crossbowmen*2");
   const r = resolveArmy(list, [BUNDLED_PACK], BUNDLED_PACK);
   assert.equal(r.exact, false);
   assert.equal(r.wanted, "wmr-official@9.99");

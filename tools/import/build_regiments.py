@@ -16,25 +16,36 @@ def slug(s): return re.sub(r"[^a-z0-9]+", "-", norm(s).lower().replace("'", ""))
 def num(s):
     s = s.strip(); return None if s in ("", "-") else int(re.sub(r"[^\d]", "", s))
 
-LIM_INF = "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing."
-SHOOT_INF = "Counts as one unit of the army's highest-point-value limited shooting infantry type; if the army has none, hiring restricts nothing."
-TK = " In a Tomb Kings army it counts as one monster unit."
-CAV = "Counts as one unit of the army's highest-point-value limited cavalry or chariot type."
+INF_TK = [{"rule": "highestLimited", "category": "infantry"},
+          {"rule": "anyOf", "category": "monster", "armies": ["tomb-kings"], "additional": True}]
+SHOOT = [{"rule": "highestLimited", "category": "shootingInfantry"}]
+CAV = [{"rule": "highestLimited", "category": "cavalryOrChariot"},
+       {"rule": "unit", "unit": "unit-chariots", "armies": ["high-elves"]}]  # příklad v knize: Voland's ve High Elf armádě = Chariots
+RANGERS = {"rule": "unit", "unit": "unit-rangers", "armies": ["dwarfs"]}
+GUTTER = {"rule": "unit", "unit": "unit-gutter-runners", "armies": ["skaven"]}
+HERO = [{"rule": "anyOf", "category": "hero"}]
+T_INF = "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing."
+T_TK = " In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
+T_SHOOT = "Takes the place of the army's highest-point-value limited shooting infantry unit; if there is none, hiring restricts nothing."
+T_CAV = "Takes the place of the army's highest-point-value limited cavalry or chariot unit."
 COUNTS = {
-    "Mengil's Manflyers": LIM_INF + TK, "Bearmen of Urslo": LIM_INF + TK, "Pirazzo's Lost Legion": LIM_INF + TK,
-    "Alcatani Fellowship": LIM_INF + TK, "Marksmen of Miragliano": SHOOT_INF, "Ricco's Republican Guard": LIM_INF + TK,
-    "Leopold's Leopard Company": LIM_INF + TK, "Braganza's Besiegers": LIM_INF + TK, "Lumpin Croop's Cocks": SHOOT_INF,
-    "Vespero's Vendetta": "Hiring restricts no other units.", "Anakonda's Amazons": "Hiring restricts no other units.",
-    "The Cursed Company": LIM_INF, "Ruglud's Armoured Orcs": LIM_INF + TK, "Long Drong's Slayer Pirates": LIM_INF + TK,
-    "Golgfag's Mercenary Ogres": LIM_INF + TK,
-    "Bronzino's Galloper Guns": "Counts as one unit of the army's highest-point-value artillery type.",
-    "Voland's Venators": CAV + " Counts as one Rangers unit in a Dwarfs army and one Gutter Runners unit in a Skaven army.",
-    "Birdmen of Catrazza": "Counts as one flying unit of three stands.",
-    "Al Muktar's Desert Dogs": CAV + " Counts as one Rangers unit in a Dwarfs army and one Gutter Runners unit in a Skaven army.",
-    "Oglah Khan's Wolfboyz": CAV + " Counts as one Gutter Runners unit in a Skaven army.",
-    "Tichi-Huichi's Raiders": CAV + " Counts as one Rangers unit in a Dwarfs army.",
-    "Asarnil The Dragonlord": "Counts as one Hero of any type and as one limited Monstrous Mount (the highest-point-value one) that causes terror.",
-    "Gotrek and Felix": "Counts as one Hero of any type.", "The Witch Hunters": "Counts as one Hero of any type.",
+    "Mengil's Manflyers": (INF_TK, T_INF + T_TK), "Bearmen of Urslo": (INF_TK, T_INF + T_TK),
+    "Pirazzo's Lost Legion": (INF_TK, T_INF + T_TK), "Alcatani Fellowship": (INF_TK, T_INF + T_TK),
+    "Marksmen of Miragliano": (SHOOT, T_SHOOT), "Ricco's Republican Guard": (INF_TK, T_INF + T_TK),
+    "Leopold's Leopard Company": (INF_TK, T_INF + T_TK), "Braganza's Besiegers": (INF_TK, T_INF + T_TK),
+    "Lumpin Croop's Cocks": (SHOOT, T_SHOOT), "Vespero's Vendetta": ([], "Hiring restricts no other units."),
+    "Anakonda's Amazons": ([], "Hiring restricts no other units."),
+    "The Cursed Company": (INF_TK[:1], T_INF), "Ruglud's Armoured Orcs": (INF_TK, T_INF + T_TK),
+    "Long Drong's Slayer Pirates": (INF_TK, T_INF + T_TK), "Golgfag's Mercenary Ogres": (INF_TK, T_INF + T_TK),
+    "Bronzino's Galloper Guns": ([{"rule": "highestLimited", "category": "artillery"}], "Takes the place of the army's highest-point-value artillery unit."),
+    "Voland's Venators": (CAV + [RANGERS, GUTTER], T_CAV + " In a Dwarfs army it counts as a Rangers unit, in a Skaven army as a Gutter Runners unit."),
+    "Birdmen of Catrazza": ([], "Counts as a flying unit of size 3 stands; it takes no slot from other units."),
+    "Al Muktar's Desert Dogs": (CAV + [RANGERS, GUTTER], T_CAV + " In a Dwarfs army it counts as a Rangers unit, in a Skaven army as a Gutter Runners unit."),
+    "Oglah Khan's Wolfboyz": (CAV + [GUTTER], T_CAV + " In a Skaven army it counts as a Gutter Runners unit."),
+    "Tichi-Huichi's Raiders": (CAV + [RANGERS], T_CAV + " In a Dwarfs army it counts as a Rangers unit."),
+    "Asarnil The Dragonlord": (HERO + [{"rule": "highestLimited", "category": "monstrousMountTerror"}], "Takes the place of one Hero of any type and of the army's highest-point-value limited Monstrous Mount that causes terror."),
+    "Gotrek and Felix": (HERO, "Takes the place of one Hero of any type."),
+    "The Witch Hunters": (HERO, "Takes the place of one Hero of any type."),
 }
 # dvojice, které nelze najmout společně (symetricky), podle textu "Hiring Regiments of Renown"
 PAIRS = [("Pirazzo's Lost Legion", "Tichi-Huichi's Raiders"), ("The Cursed Company", "The Witch Hunters"),
@@ -46,24 +57,23 @@ PAIRS = [("Pirazzo's Lost Legion", "Tichi-Huichi's Raiders"), ("The Cursed Compa
 # zakázané jednotky "Dwarfs" v armádě Dogs of War
 NO_DOW_DWARFS = ["Mengil's Manflyers", "Ruglud's Armoured Orcs", "Oglah Khan's Wolfboyz", "Asarnil The Dragonlord"]
 
-RULES = [
-    ("for-hire", "For hire", "An army may hire at most one Regiment of Renown per full 1000 points, only those allowed by the Allies Table. A hired unit counts toward the per-1000 limit of the unit type given in its hiring entry."),
-    ("led-by-the-hero", "Led by the Hero", "Regiments cost 10 points more than the equivalent standard unit (already included in the listed cost) and one stand gets +1 Attack in total. Regiments and their heroes cannot carry magic items."),
-    ("independent-and-exclusive", "Independent and Exclusive", "Hired units ignore the army's racial rules, good and bad, and cannot be targeted or helped by friendly spells. They order and brigade normally but roll Blunders separately from the rest of the army. Each regiment can be hired once per army; if both players hire the same one, a die roll for fun decides who has the 'authentic' unit."),
-    ("pikemen", "Pikemen", "Based facing the short edge like cavalry, cannot enter dense terrain, get no charge bonus and give none to enemies charging their front, and can only be supported by other Pikemen."),
-    ("dense-terrain", "Dense Terrain", "The unit suffers no Command penalty for dense terrain."),
-    ("throwing-weapons", "Throwing weapons", "Short-range shooting (15 cm) with 360 degree vision for evading and shooting; the unit still needs line of sight from its front edge to charge."),
-    ("undead", "Undead", "Never acts on initiative, ignores the -1 Command penalty for nearby enemies and the combat penalty for fighting terrifying troops, and cannot be confused."),
-    ("repeating-crossbows", "Repeating crossbows", "Shoots twice at up to 15 cm and once up to 30 cm; against chargers each stand shoots once regardless of range."),
-    ("pistols", "Pistols", "Short-range shooting (15 cm) with 360 degree vision; still needs line of sight from its front edge to charge."),
-    ("ogres", "Ogres", "If an Ogre unit could charge an enemy human unit on initiative at the start of the Command phase, it must do so (not against Dwarfs, Elves and the like)."),
-    ("light-cavalry", "Light Cavalry", "Short-range shooting (15 cm) with 360 degree vision; still needs line of sight from its front edge to charge."),
-    ("birdmen", "Birdmen", "Fly and still shoot with crossbows, but can be pursued by any enemy type; based facing the long edge like infantry."),
-    ("galloper-guns", "Galloper Guns", "Light artillery with cannon rules: move 20 cm, range 40 cm, and shooting at chargers with grapeshot as normal."),
-    ("dragons", "Dragons", "Asarnil's dragon flies (move 100 cm), adds +3 Attacks (already in his profile), breathes fire when attached to a unit not in combat, and causes terror."),
+RULES = [  # (id, title, summary, number, page); číslo None = armádní pravidlo Regiments
+    ("for-hire", "For hire", "An army may hire at most one Regiment of Renown per full 1000 points, chosen as the Allies Table allows. Each hired unit uses up a slot of the unit type named in its hiring entry.", None, 84),
+    ("led-by-the-hero", "Led by the Hero", "Regiments (artillery and heroes included) cost 10 points more than the matching standard units; the extra points are already in the listed cost. One stand also gets +1 Attack in total (not per stand), which is not in the profile. Hired units and heroes cannot carry magic items.", None, 84),
+    ("independent-and-exclusive", "Independent and Exclusive", "Regiments ignore the racial rules of the army they join, good and bad. They are ordered and brigaded without penalties, but a blunder is rolled separately for them when they are brigaded with ordinary troops. Friendly Wizards cannot target them and they gain nothing from friendly spells or effects, area effects included. Each regiment can appear only once per army; if both players hire the same one, a die roll for fun decides who has the authentic one.", None, 84),
+    ("pikemen", "Pikemen", "Based facing the short edge like cavalry, cannot enter dense terrain (even partially) and are defended only when fighting to the front on higher ground or behind a low obstacle. Enemies get no charge bonus charging their front, and Pikemen get none themselves. They can support and be supported only by other Pikemen; otherwise they count as infantry.", 1, 85),
+    ("dense-terrain", "Dense Terrain", "No Command penalty for dense terrain.", 2, 85),
+    ("throwing-weapons", "Throwing weapons", "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.", 3, 85),
+    ("undead", "Undead", "Never acts on initiative and moves in the Command phase only when ordered. Ignores the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for fighting terrifying troops, and can never become confused.", 4, 85),
+    ("repeating-crossbows", "Repeating crossbows", "Shoots once at up to 30 cm and twice at up to 15 cm (a three-stand unit has 6 Attacks within 15 cm, 3 beyond). Against chargers it shoots 1 Attack per stand regardless of range.", 5, 85),
+    ("pistols", "Pistols", "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.", 6, 85),
+    ("ogres", "Ogres", "If an Ogre unit could use initiative to charge an enemy unit of humans at the start of the Command phase, it must do so automatically (not against Dwarfs, Elves and the like).", 7, 85),
+    ("light-cavalry", "Light Cavalry", "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.", 8, 85),
+    ("birdmen", "Birdmen", "Birdmen fly and still shoot their crossbows, but can be pursued by any enemy type. They are based on the long edge like other infantry.", 9, 85),
+    ("galloper-guns", "Galloper Guns", "Light artillery that moves 20 cm and uses the cannon shooting rules (bounce through, no saves, reduced cover) with a range of only 40 cm. They may shoot grapeshot at chargers as usual.", 10, 85),
+    ("dragons", "Dragons", "Asarnil rides a Dragon: it flies (rider's move 100 cm) and its +3 Attacks are already in his profile. It breathes fire (20 cm, 3 Attacks) if he has joined a unit that is not in combat, and Asarnil causes terror.", 11, 85),
 ]
-RULE_OF = {1: "pikemen", 2: "dense-terrain", 3: "throwing-weapons", 4: "undead", 5: "repeating-crossbows", 6: "pistols",
-           7: "ogres", 8: "light-cavalry", 9: "birdmen", 10: "galloper-guns", 11: "dragons"}
+RULE_OF = {r[3]: r[0] for r in RULES if r[3]}
 
 def main(tables_p, allies_p, out_p):
     tables = json.load(open(tables_p, encoding="utf8"))
@@ -77,7 +87,7 @@ def main(tables_p, allies_p, out_p):
     for army, units in allies.items():
         for u in units:
             allied.setdefault(norm(u), []).append(ARMY_IDS[army])
-    ids = {r["name"]: slug(r["name"]) for r in rows}
+    ids = {r["name"]: ("char-" if r["type"] == "Hero" else "unit-") + slug(r["name"]) for r in rows}
     inc = {r["name"]: set() for r in rows}
     for a, b in PAIRS:
         inc[a].add(ids[b]); inc[b].add(ids[a])
@@ -96,11 +106,11 @@ def main(tables_p, allies_p, out_p):
         u["alliedWith"] = sorted(allied.get(n, []))
         u["incompatibleWith"] = sorted(inc[n])
         if n in NO_DOW_DWARFS:
-            u["incompatibleArmyUnits"] = [{"army": "dogs-of-war", "unit": "dwarfs"}]
-        u["countsAs"] = COUNTS[n]
+            u["incompatibleArmyUnits"] = [{"army": "dogs-of-war", "unit": "unit-dwarfs"}]
+        u["countsAs"], u["countsAsText"] = COUNTS[n]
         units.append(u)
     out = {"source": {"book": "Warmaster Revolution Armies", "version": "2.26", "page": 84}, "maxPerThousand": 1,
-           "units": units, "rules": [{"id": i, "title": t, "summary": s} for i, t, s in RULES]}
+           "units": units, "rules": [dict({"id": i, "title": ti, "summary": s}, **({"number": n} if n else {}), page=pg) for i, ti, s, n, pg in RULES]}
     json.dump(out, open(out_p, "w", encoding="utf8"), indent=2, ensure_ascii=False)
     open(out_p, "a").write("\n")
 

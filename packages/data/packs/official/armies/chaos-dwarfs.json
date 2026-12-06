@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "chaos-dwarfs",
+      "id": "unit-chaos-dwarfs",
       "name": "Chaos Dwarfs",
       "kind": "troop",
       "type": "infantry",
@@ -22,7 +22,7 @@
       "max": 4
     },
     {
-      "id": "blunderbusses",
+      "id": "unit-blunderbusses",
       "name": "Blunderbusses",
       "kind": "troop",
       "type": "infantry",
@@ -35,11 +35,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r1-blunderbusses"
+        "r1"
       ]
     },
     {
-      "id": "hobgoblins",
+      "id": "unit-hobgoblins",
       "name": "Hobgoblins",
       "kind": "troop",
       "type": "infantry",
@@ -52,11 +52,11 @@
       "min": null,
       "max": null,
       "rules": [
-        "r2-hobgoblins"
+        "r2"
       ]
     },
     {
-      "id": "black-orcs",
+      "id": "unit-black-orcs",
       "name": "Black Orcs",
       "kind": "troop",
       "type": "infantry",
@@ -70,7 +70,7 @@
       "max": 1
     },
     {
-      "id": "orc-slaves",
+      "id": "unit-orc-slaves",
       "name": "Orc Slaves",
       "kind": "troop",
       "type": "infantry",
@@ -83,11 +83,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r3-orc-slaves"
+        "r3"
       ]
     },
     {
-      "id": "hobgoblin-wolf-riders",
+      "id": "unit-hobgoblin-wolf-riders",
       "name": "Hobgoblin Wolf Riders",
       "kind": "troop",
       "type": "cavalry",
@@ -100,11 +100,11 @@
       "min": null,
       "max": null,
       "rules": [
-        "r2-hobgoblins"
+        "r2"
       ]
     },
     {
-      "id": "bull-centaurs",
+      "id": "unit-bull-centaurs",
       "name": "Bull Centaurs",
       "kind": "troop",
       "type": "cavalry",
@@ -118,7 +118,7 @@
       "max": 2
     },
     {
-      "id": "earthshaker-cannon",
+      "id": "unit-earthshaker-cannon",
       "name": "Earthshaker Cannon",
       "kind": "troop",
       "type": "artillery",
@@ -131,11 +131,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r4-earthshaker-cannon"
+        "r4"
       ]
     },
     {
-      "id": "death-rocket",
+      "id": "unit-death-rocket",
       "name": "Death Rocket",
       "kind": "troop",
       "type": "artillery",
@@ -148,11 +148,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-death-rocket"
+        "r5"
       ]
     },
     {
-      "id": "bolt-thrower",
+      "id": "unit-bolt-thrower",
       "name": "Bolt Thrower",
       "kind": "troop",
       "type": "artillery",
@@ -165,11 +165,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r6-bolt-thrower"
+        "r6"
       ]
     },
     {
-      "id": "general",
+      "id": "char-general",
       "name": "General",
       "kind": "character",
       "type": "general",
@@ -183,7 +183,7 @@
       "max": 1
     },
     {
-      "id": "hero",
+      "id": "char-hero",
       "name": "Hero",
       "kind": "character",
       "type": "hero",
@@ -197,7 +197,7 @@
       "max": 1
     },
     {
-      "id": "sorcerer",
+      "id": "char-sorcerer",
       "name": "Sorcerer",
       "kind": "character",
       "type": "wizard",
@@ -211,7 +211,7 @@
       "max": 1
     },
     {
-      "id": "great-taurus",
+      "id": "mount-great-taurus",
       "name": "Great Taurus",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -223,19 +223,20 @@
       "points": 80,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "sorcerer"
+          "char-general",
+          "char-hero",
+          "char-sorcerer"
         ]
       },
       "rules": [
-        "r7-great-taurus"
+        "r7"
       ]
     },
     {
-      "id": "lammasu",
+      "id": "mount-lammasu",
       "name": "Lammasu",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -249,15 +250,15 @@
       "max": 1,
       "attach": {
         "units": [
-          "sorcerer"
+          "char-sorcerer"
         ]
       },
       "rules": [
-        "r8-lammasu"
+        "r8"
       ]
     },
     {
-      "id": "sorcerer-lord",
+      "id": "mount-sorcerer-lord",
       "name": "Sorcerer Lord",
       "kind": "addon",
       "type": "special-bonus",
@@ -271,65 +272,98 @@
       "max": 1,
       "attach": {
         "units": [
-          "general"
+          "char-general"
         ]
       },
       "rules": [
-        "r9-sorcerer-lord"
+        "r9"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-blunderbusses",
+      "id": "r1",
+      "number": 1,
       "title": "Blunderbusses",
-      "summary": "See Warmaster Revolution Armies, p. 66, rule 1."
+      "summary": "Range only 15 cm, with 2 shooting attacks; units hit take -1 on armour saves. One Blunderbusses unit per full 1000 points may replace a Chaos Dwarfs unit and still count toward the Chaos Dwarfs min/max (it also counts toward the Blunderbusses max).",
+      "page": 65
     },
     {
-      "id": "r2-hobgoblins",
+      "id": "r2",
+      "number": 2,
       "title": "Hobgoblins",
-      "summary": "See Warmaster Revolution Armies, p. 66, rule 2."
+      "summary": "Hobgoblins and Hobgoblin Wolf Riders shoot only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge. They hate Orcs: they cannot brigade with Black Orcs or Orc Slaves unless a Chaos Dwarfs or Blunderbusses unit is in the brigade.",
+      "page": 65
     },
     {
-      "id": "r3-orc-slaves",
+      "id": "r3",
+      "number": 3,
       "title": "Orc Slaves",
-      "summary": "See Warmaster Revolution Armies, p. 66, rule 3."
+      "summary": "Orders to Orc Slaves take an extra -1 Command penalty, waived if they are brigaded with Black Orcs, Chaos Dwarfs or Blunderbusses.",
+      "page": 65
     },
     {
-      "id": "r4-earthshaker-cannon",
+      "id": "r4",
+      "number": 4,
       "title": "Earthshaker Cannon",
-      "summary": "See Warmaster Revolution Armies, p. 66, rule 4."
+      "summary": "A Stone Thrower (Rulebook p.75) whose drive backs confuse on 4+ instead of 6, and units touching the victim become confused on a 6 (rolled per unit). Earthshakers and Death Rockets together are limited to 1 per 1000 points.",
+      "page": 65
     },
     {
-      "id": "r5-death-rocket",
+      "id": "r5",
+      "number": 5,
       "title": "Death Rocket",
-      "summary": "See Warmaster Revolution Armies, p. 66, rule 5."
+      "summary": "Acts like a Stone Thrower but shoots 1D6 times per phase and hits may still be saved with -1. Rolling a 1 for the number of shots is a misfire (D6: 1 explodes, 2-3 a dud with one attack, 4-5 overshoots for D6 attacks on the first unit beyond the target, 6 gives 2D6 attacks). Earthshakers and Death Rockets together are limited to 1 per 1000 points.",
+      "page": 65
     },
     {
-      "id": "r6-bolt-thrower",
+      "id": "r6",
+      "number": 6,
       "title": "Bolt Thrower",
-      "summary": "See Warmaster Revolution Armies, p. 66, rule 6."
+      "summary": "The Hobgoblin Bolt Thrower is a Bolt Thrower as in the Rulebook (p.75).",
+      "page": 65
     },
     {
-      "id": "r7-great-taurus",
+      "id": "r7",
+      "number": 7,
       "title": "Great Taurus",
-      "summary": "See Warmaster Revolution Armies, p. 66, rule 7."
+      "summary": "Any character may ride one. It causes terror and flies.",
+      "page": 65
     },
     {
-      "id": "r8-lammasu",
+      "id": "r8",
+      "number": 8,
       "title": "Lammasu",
-      "summary": "See Warmaster Revolution Armies, p. 66, rule 8."
+      "summary": "Only a Chaos Dwarf Sorcerer may ride one. It flies, and once per turn it may try to dispel one hostile spell cast on a friendly unit within 30 cm on a D6 of 4+. Only one Lammasu per army.",
+      "page": 65
     },
     {
-      "id": "r9-sorcerer-lord",
+      "id": "r9",
+      "number": 9,
       "title": "Sorcerer Lord",
-      "summary": "See Warmaster Revolution Armies, p. 66, rule 9."
+      "summary": "The General may be a Sorcerer Lord: he casts spells like a Wizard, may carry a Wizard's magic item and once per battle adds +1 to a spell casting roll, announced beforehand.",
+      "page": 65
     }
   ],
   "minCredits": [
     {
-      "unit": "blunderbusses",
-      "countsTowardMinOf": "chaos-dwarfs",
+      "unit": "unit-blunderbusses",
+      "countsTowardMinOf": "unit-chaos-dwarfs",
+      "perThousand": 1
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "mount-lammasu",
+      "max": 1
+    },
+    {
+      "kind": "combinedMax",
+      "units": [
+        "unit-earthshaker-cannon",
+        "unit-death-rocket"
+      ],
       "perThousand": 1
     }
   ]

@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "warriors",
+      "id": "unit-warriors",
       "name": "Warriors",
       "kind": "troop",
       "type": "infantry",
@@ -22,7 +22,7 @@
       "max": null
     },
     {
-      "id": "miners",
+      "id": "unit-miners",
       "name": "Miners",
       "kind": "troop",
       "type": "infantry",
@@ -36,7 +36,7 @@
       "max": 2
     },
     {
-      "id": "handgunners",
+      "id": "unit-handgunners",
       "name": "Handgunners",
       "kind": "troop",
       "type": "infantry",
@@ -49,11 +49,11 @@
       "min": null,
       "max": null,
       "rules": [
-        "r1-handgunners"
+        "r1"
       ]
     },
     {
-      "id": "rangers",
+      "id": "unit-rangers",
       "name": "Rangers",
       "kind": "troop",
       "type": "infantry",
@@ -66,11 +66,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r2-rangers"
+        "r2"
       ]
     },
     {
-      "id": "troll-slayers",
+      "id": "unit-troll-slayers",
       "name": "Troll Slayers",
       "kind": "troop",
       "type": "infantry",
@@ -83,11 +83,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r3-troll-slayers"
+        "r3"
       ]
     },
     {
-      "id": "cannon",
+      "id": "unit-cannon",
       "name": "Cannon",
       "kind": "troop",
       "type": "artillery",
@@ -100,11 +100,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r4-cannons"
+        "r4"
       ]
     },
     {
-      "id": "flame-cannon",
+      "id": "unit-flame-cannon",
       "name": "Flame Cannon",
       "kind": "troop",
       "type": "artillery",
@@ -117,11 +117,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r5-flame-cannon"
+        "r5"
       ]
     },
     {
-      "id": "gyrocopter",
+      "id": "unit-gyrocopter",
       "name": "Gyrocopter",
       "kind": "troop",
       "type": "machine",
@@ -134,11 +134,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r6-gyrocopter"
+        "r6"
       ]
     },
     {
-      "id": "general",
+      "id": "char-general",
       "name": "General",
       "kind": "character",
       "type": "general",
@@ -152,7 +152,7 @@
       "max": 1
     },
     {
-      "id": "hero",
+      "id": "char-hero",
       "name": "Hero",
       "kind": "character",
       "type": "hero",
@@ -165,11 +165,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r7-hero"
+        "r7"
       ]
     },
     {
-      "id": "runesmith",
+      "id": "char-runesmith",
       "name": "Runesmith",
       "kind": "character",
       "type": "hero",
@@ -182,11 +182,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r8-runesmith"
+        "r8"
       ]
     },
     {
-      "id": "anvil",
+      "id": "mount-anvil",
       "name": "Anvil",
       "kind": "addon",
       "type": "special-bonus",
@@ -200,72 +200,118 @@
       "max": 1,
       "attach": {
         "units": [
-          "runesmith"
+          "char-runesmith"
         ]
       },
       "rules": [
-        "r9-anvil"
+        "r9"
       ]
+    },
+    {
+      "id": "mount-oathstone",
+      "name": "Oathstone",
+      "kind": "addon",
+      "type": "upgrade",
+      "attacks": "-",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 15,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-hero"
+        ]
+      },
+      "rules": [
+        "r7"
+      ],
+      "notes": "Not in the Army Selector table; cost and rule are given in special rule 7 (Hero)."
     }
   ],
   "rules": [
     {
-      "id": "r1-handgunners",
+      "id": "r1",
+      "number": 1,
       "title": "Handgunners",
-      "summary": "See Warmaster Revolution Armies, p. 23, rule 1."
+      "summary": "Handguns pierce armour easily: enemy Armour counts one worse when shot by them. One Handgunners unit per full 1000 points may replace a Warriors unit and still count toward the Warriors min/max (it also counts toward the Handgunners max).",
+      "page": 22
     },
     {
-      "id": "r2-rangers",
+      "id": "r2",
+      "number": 2,
       "title": "Rangers",
-      "summary": "See Warmaster Revolution Armies, p. 23, rule 2."
+      "summary": "One Rangers unit per full 1000 points may skip deployment and infiltrate later: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; on success place the unit there, not touching enemies, and the order counts as its first. If it fails, try again later. Rangers ignore the -1 Command penalty for dense terrain and can pursue any type of retreating enemy.",
+      "page": 22
     },
     {
-      "id": "r3-troll-slayers",
+      "id": "r3",
+      "number": 3,
       "title": "Troll Slayers",
-      "summary": "See Warmaster Revolution Armies, p. 23, rule 3."
+      "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. Cannot be driven back by shooting, must pursue or advance when victorious, ignore the terror penalty and add +1 Attack against Monsters. If any stand survives, the enemy gets the unit's full points as victory points; if the unit is destroyed nobody scores for it (it still counts as a Dwarf loss for withdrawal).",
+      "page": 22
     },
     {
-      "id": "r4-cannons",
+      "id": "r4",
+      "number": 4,
       "title": "Cannons",
-      "summary": "See Warmaster Revolution Armies, p. 23, rule 4."
+      "summary": "Full Cannon rules are in the Rulebook (p.74).",
+      "page": 22
     },
     {
-      "id": "r5-flame-cannon",
+      "id": "r5",
+      "number": 5,
       "title": "Flame Cannon",
-      "summary": "See Warmaster Revolution Armies, p. 23, rule 5."
+      "summary": "Range 30 cm and 2D6 Attacks. Rolling a double causes a misfire: it explodes with no attacks, explodes after 4+2D6 attacks, shoots 6 attacks and then only 1D6 in future, fails to shoot this turn, shoots 10 attacks, or shoots 12+D6 attacks (doubles 1 to 6 in that order). It may shoot at chargers normally.",
+      "page": 22
     },
     {
-      "id": "r6-gyrocopter",
+      "id": "r6",
+      "number": 6,
       "title": "Gyrocopter",
-      "summary": "See Warmaster Revolution Armies, p. 23, rule 6."
+      "summary": "A flying machine that is always a single unit, gets individual orders, cannot be brigaded and cannot be joined by a character. Its light gun counts enemy Armour as one worse. It has 360 degree vision for evading and shooting but needs front-edge line of sight to charge.",
+      "page": 22
     },
     {
-      "id": "r7-hero",
+      "id": "r7",
+      "number": 7,
       "title": "Hero",
-      "summary": "See Warmaster Revolution Armies, p. 23, rule 7."
+      "summary": "One Hero in the army may carry an Oathstone for +15 points. Once per game it inspires the unit he has joined (not Troll Slayers): the Hero and unit get +1 Attack per stand and are immune to terror until the end of the Combat phase.",
+      "page": 23
     },
     {
-      "id": "r8-runesmith",
+      "id": "r8",
+      "number": 8,
       "title": "Runesmith",
-      "summary": "See Warmaster Revolution Armies, p. 23, rule 8."
+      "summary": "Not a Wizard, but can anti-magic: when an enemy Wizard within 50 cm casts any spell, roll a D6; on 4+ the spell is dispelled. Any number of spells per turn, but each spell can be challenged only once even with several Runesmiths in range.",
+      "page": 23
     },
     {
-      "id": "r9-anvil",
+      "id": "r9",
+      "number": 9,
       "title": "Anvil",
-      "summary": "See Warmaster Revolution Armies, p. 23, rule 9."
+      "summary": "Only one Anvil per army, carried on a Runesmith stand. Once per battle that Runesmith adds +1 to an anti-magic roll. In his own Shooting phase he may strike the Anvil: on a D6 of 4+ all Dwarf units within 20 cm ignore terror until the start of the Dwarf player's next turn.",
+      "page": 23
     }
   ],
   "constraints": [
     {
       "kind": "absoluteMax",
-      "unit": "anvil",
+      "unit": "mount-anvil",
+      "max": 1
+    },
+    {
+      "kind": "absoluteMax",
+      "unit": "mount-oathstone",
       "max": 1
     }
   ],
   "minCredits": [
     {
-      "unit": "handgunners",
-      "countsTowardMinOf": "warriors",
+      "unit": "unit-handgunners",
+      "countsTowardMinOf": "unit-warriors",
       "perThousand": 1
     }
   ]

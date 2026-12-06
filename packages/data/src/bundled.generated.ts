@@ -18,7 +18,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "warriors",
+          "id": "unit-warriors",
           "name": "Warriors",
           "kind": "troop",
           "type": "infantry",
@@ -32,7 +32,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "slingers",
+          "id": "unit-slingers",
           "name": "Slingers",
           "kind": "troop",
           "type": "infantry",
@@ -46,7 +46,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 6
         },
         {
-          "id": "ogres",
+          "id": "unit-ogres",
           "name": "Ogres",
           "kind": "troop",
           "type": "infantry",
@@ -59,11 +59,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r1-ogres"
+            "r1"
           ]
         },
         {
-          "id": "wolfhounds",
+          "id": "unit-wolfhounds",
           "name": "Wolfhounds",
           "kind": "troop",
           "type": "cavalry",
@@ -77,7 +77,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 6
         },
         {
-          "id": "riders",
+          "id": "unit-riders",
           "name": "Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -91,7 +91,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "chariots",
+          "id": "unit-chariots",
           "name": "Chariots",
           "kind": "troop",
           "type": "chariot",
@@ -105,7 +105,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "giant",
+          "id": "unit-giant",
           "name": "Giant",
           "kind": "troop",
           "type": "monster",
@@ -118,11 +118,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r2-giant"
+            "r2"
           ]
         },
         {
-          "id": "giant-eagles",
+          "id": "unit-giant-eagles",
           "name": "Giant Eagles",
           "kind": "troop",
           "type": "monster",
@@ -135,11 +135,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r3-giant-eagle"
+            "r3"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -153,7 +153,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -167,7 +167,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "druid",
+          "id": "char-druid",
           "name": "Druid",
           "kind": "character",
           "type": "wizard",
@@ -181,7 +181,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "giant-eagle",
+          "id": "mount-giant-eagle",
           "name": "Giant Eagle",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -195,15 +195,15 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "druid"
+              "char-druid"
             ]
           },
           "rules": [
-            "r4-giant-eagle-mount"
+            "r4"
           ]
         },
         {
-          "id": "chariot",
+          "id": "mount-chariot",
           "name": "Chariot",
           "kind": "mount",
           "type": "chariot-mount",
@@ -217,46 +217,76 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "druid"
+              "char-general",
+              "char-hero",
+              "char-druid"
             ]
           },
           "rules": [
-            "r5-chariot-mount"
+            "r5"
           ]
+        },
+        {
+          "id": "unit-fenbeast",
+          "name": "Fenbeast",
+          "kind": "troop",
+          "type": "monster",
+          "attacks": "6",
+          "hits": 4,
+          "armour": 5,
+          "command": null,
+          "unitSize": "1",
+          "points": 0,
+          "min": null,
+          "max": 1,
+          "rules": [
+            "r6"
+          ],
+          "notes": "Cannot be fielded in the standard way: it appears only through the Druid's Summon Fenbeast spell, so it costs no points."
         }
       ],
       "rules": [
         {
-          "id": "r1-ogres",
+          "id": "r1",
+          "number": 1,
           "title": "Ogres",
-          "summary": "See Warmaster Revolution Armies, p. 57, rule 1."
+          "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+          "page": 56
         },
         {
-          "id": "r2-giant",
+          "id": "r2",
+          "number": 2,
           "title": "Giant",
-          "summary": "See Warmaster Revolution Armies, p. 57, rule 2."
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 56
         },
         {
-          "id": "r3-giant-eagle",
+          "id": "r3",
+          "number": 3,
           "title": "Giant Eagle",
-          "summary": "See Warmaster Revolution Armies, p. 57, rule 3."
+          "summary": "Giant Eagles can fly.",
+          "page": 56
         },
         {
-          "id": "r4-giant-eagle-mount",
+          "id": "r4",
+          "number": 4,
           "title": "Giant Eagle Mount",
-          "summary": "See Warmaster Revolution Armies, p. 57, rule 4."
+          "summary": "Only Druids may ride a Giant Eagle. It flies (rider's move 60 to 100 cm) and adds +2 Attacks.",
+          "page": 56
         },
         {
-          "id": "r5-chariot-mount",
+          "id": "r5",
+          "number": 5,
           "title": "Chariot Mount",
-          "summary": "See Warmaster Revolution Armies, p. 57, rule 5."
+          "summary": "Generals, Druids and Heroes may ride a Chariot and add +1 to their Attacks.",
+          "page": 56
         },
         {
-          "id": "r6-fenbeast",
+          "id": "r6",
+          "number": 6,
           "title": "Fenbeast",
-          "summary": "See Warmaster Revolution Armies, p. 57, rule 6."
+          "summary": "Not fielded in the standard way: it appears only through the Druid's Summon Fenbeast spell. It cannot be brigaded (not even with other Fenbeasts) and never uses initiative to move. The Druid commands it at Command 8 (one better than his own 7). It moves through bogs as open terrain, makes way for friendly troops and causes terror.",
+          "page": 56
         }
       ]
     },
@@ -270,7 +300,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "spearmen",
+          "id": "unit-spearmen",
           "name": "Spearmen",
           "kind": "troop",
           "type": "infantry",
@@ -284,7 +314,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "bowmen",
+          "id": "unit-bowmen",
           "name": "Bowmen",
           "kind": "troop",
           "type": "infantry",
@@ -298,7 +328,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "guards",
+          "id": "unit-guards",
           "name": "Guards",
           "kind": "troop",
           "type": "infantry",
@@ -311,11 +341,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 4,
           "rules": [
-            "r1-guards"
+            "r1"
           ]
         },
         {
-          "id": "knights",
+          "id": "unit-knights",
           "name": "Knights",
           "kind": "troop",
           "type": "cavalry",
@@ -329,7 +359,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "desert-riders",
+          "id": "unit-desert-riders",
           "name": "Desert Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -342,11 +372,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": null,
           "rules": [
-            "r2-desert-riders"
+            "r2"
           ]
         },
         {
-          "id": "camel-riders",
+          "id": "unit-camel-riders",
           "name": "Camel Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -359,11 +389,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r3-camel-riders"
+            "r3"
           ]
         },
         {
-          "id": "magic-carpets",
+          "id": "unit-magic-carpets",
           "name": "Magic Carpets",
           "kind": "troop",
           "type": "cavalry",
@@ -376,11 +406,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-magic-carpets"
+            "r4"
           ]
         },
         {
-          "id": "elephants",
+          "id": "unit-elephants",
           "name": "Elephants",
           "kind": "troop",
           "type": "monster",
@@ -393,11 +423,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-elephants"
+            "r5"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -411,7 +441,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -425,7 +455,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "wizard",
+          "id": "char-wizard",
           "name": "Wizard",
           "kind": "character",
           "type": "wizard",
@@ -439,7 +469,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "flying-carpet",
+          "id": "mount-flying-carpet",
           "name": "Flying Carpet",
           "kind": "mount",
           "type": "chariot-mount",
@@ -453,17 +483,17 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "wizard"
+              "char-general",
+              "char-hero",
+              "char-wizard"
             ]
           },
           "rules": [
-            "r6-flying-carpet"
+            "r6"
           ]
         },
         {
-          "id": "elephant",
+          "id": "mount-elephant",
           "name": "Elephant",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -475,19 +505,20 @@ export const BUNDLED_PACK: DataPack = {
           "points": 65,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "wizard"
+              "char-general",
+              "char-hero",
+              "char-wizard"
             ]
           },
           "rules": [
-            "r7-elephant"
+            "r7"
           ]
         },
         {
-          "id": "djinn",
+          "id": "mount-djinn",
           "name": "Djinn",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -499,56 +530,73 @@ export const BUNDLED_PACK: DataPack = {
           "points": 90,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "wizard"
+              "char-wizard"
             ]
           },
           "rules": [
-            "r8-djinn"
+            "r8"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-guards",
+          "id": "r1",
+          "number": 1,
           "title": "Guards",
-          "summary": "See Warmaster Revolution Armies, p. 47, rule 1."
+          "summary": "The first order given to Guards each turn succeeds on a command roll of 10 or less if it comes from the General himself, with no penalties. Further orders use the General's normal value and penalties. Applies to Guards alone, not to brigades that include them.",
+          "page": 46
         },
         {
-          "id": "r2-desert-riders",
+          "id": "r2",
+          "number": 2,
           "title": "Desert Riders",
-          "summary": "See Warmaster Revolution Armies, p. 47, rule 2."
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge.",
+          "page": 46
         },
         {
-          "id": "r3-camel-riders",
+          "id": "r3",
+          "number": 3,
           "title": "Camel Riders",
-          "summary": "See Warmaster Revolution Armies, p. 47, rule 3."
+          "summary": "Orders to Camel Riders ignore distance modifiers (characters still need to be in range), but every order to them or to a brigade containing them takes -1 Command.",
+          "page": 46
         },
         {
-          "id": "r4-magic-carpets",
+          "id": "r4",
+          "number": 4,
           "title": "Magic Carpets",
-          "summary": "See Warmaster Revolution Armies, p. 47, rule 4."
+          "summary": "They fly, are rated as aerial cavalry and can be pursued by any enemy type. They shoot 15 cm with 360 degree vision, but still need front-edge line of sight to charge.",
+          "page": 46
         },
         {
-          "id": "r5-elephants",
+          "id": "r5",
+          "number": 5,
           "title": "Elephants",
-          "summary": "See Warmaster Revolution Armies, p. 47, rule 5."
+          "summary": "Elephants cause terror and cannot be brigaded with cavalry. Instead of becoming confused they stampede until the end of their player's next Command phase: they cannot be ordered or use initiative, and at the start of the Command phase each rolls a D6 (1-2 toward the nearest enemy, 3-4 away from the nearest enemy, 5 toward the nearest friend, 6 away from the nearest friend), charging or bursting through whatever they meet. A stampeding Elephant that charges fights as an enemy to everyone, must pursue when winning and halts if the foe is destroyed.",
+          "page": 46
         },
         {
-          "id": "r6-flying-carpet",
+          "id": "r6",
+          "number": 6,
           "title": "Flying Carpet",
-          "summary": "See Warmaster Revolution Armies, p. 47, rule 6."
+          "summary": "Counts as a flying chariot mount.",
+          "page": 46
         },
         {
-          "id": "r7-elephant",
+          "id": "r7",
+          "number": 7,
           "title": "Elephant",
-          "summary": "See Warmaster Revolution Armies, p. 47, rule 7."
+          "summary": "A standard monster mount, except that a character riding it cannot join a friendly cavalry unit. A unit joined by the rider causes terror.",
+          "page": 46
         },
         {
-          "id": "r8-djinn",
+          "id": "r8",
+          "number": 8,
           "title": "Djinn",
-          "summary": "See Warmaster Revolution Armies, p. 47, rule 8."
+          "summary": "The Djinn turns master and Djinn into a whirlwind so the stand flies like any flying mount. A Wizard with a Djinn casts the Curse of the Djinn with +1, and the Djinn adds +2 shooting Attacks to a stand of the unit he has joined (only when joined). A unit joined by the Wizard causes terror.",
+          "page": 46
         }
       ]
     },
@@ -562,7 +610,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "gor",
+          "id": "unit-gor",
           "name": "Gor",
           "kind": "troop",
           "type": "infantry",
@@ -575,11 +623,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": null,
           "rules": [
-            "r1-gor-ungor"
+            "r1"
           ]
         },
         {
-          "id": "ungor",
+          "id": "unit-ungor",
           "name": "Ungor",
           "kind": "troop",
           "type": "infantry",
@@ -592,11 +640,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": null,
           "rules": [
-            "r1-gor-ungor"
+            "r1"
           ]
         },
         {
-          "id": "bestigors",
+          "id": "unit-bestigors",
           "name": "Bestigors",
           "kind": "troop",
           "type": "infantry",
@@ -610,7 +658,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "minotaurs",
+          "id": "unit-minotaurs",
           "name": "Minotaurs",
           "kind": "troop",
           "type": "infantry",
@@ -623,11 +671,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r2-minotaurs"
+            "r2"
           ]
         },
         {
-          "id": "centigors",
+          "id": "unit-centigors",
           "name": "Centigors",
           "kind": "troop",
           "type": "cavalry",
@@ -640,11 +688,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r3-centigors"
+            "r3"
           ]
         },
         {
-          "id": "chaos-hounds",
+          "id": "unit-chaos-hounds",
           "name": "Chaos Hounds",
           "kind": "troop",
           "type": "cavalry",
@@ -658,7 +706,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 6
         },
         {
-          "id": "dragon-ogres",
+          "id": "unit-dragon-ogres",
           "name": "Dragon Ogres",
           "kind": "troop",
           "type": "monster",
@@ -671,11 +719,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-dragon-ogres"
+            "r4"
           ]
         },
         {
-          "id": "chaos-spawn",
+          "id": "unit-chaos-spawn",
           "name": "Chaos Spawn",
           "kind": "troop",
           "type": "monster",
@@ -688,11 +736,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r5-chaos-spawn"
+            "r5"
           ]
         },
         {
-          "id": "dragon-ogre-shaggoth",
+          "id": "unit-dragon-ogre-shaggoth",
           "name": "Dragon Ogre Shaggoth",
           "kind": "troop",
           "type": "monster",
@@ -705,11 +753,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-dragon-ogre-shaggoth"
+            "r6"
           ]
         },
         {
-          "id": "beastlord",
+          "id": "char-beastlord",
           "name": "Beastlord",
           "kind": "character",
           "type": "general",
@@ -723,7 +771,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "doombull",
+          "id": "char-doombull",
           "name": "Doombull",
           "kind": "character",
           "type": "hero",
@@ -736,11 +784,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r7-doombull"
+            "r7"
           ]
         },
         {
-          "id": "wargor",
+          "id": "char-wargor",
           "name": "Wargor",
           "kind": "character",
           "type": "hero",
@@ -754,7 +802,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "bray-shaman",
+          "id": "char-bray-shaman",
           "name": "Bray Shaman",
           "kind": "character",
           "type": "wizard",
@@ -768,7 +816,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "tuskgor-chariot",
+          "id": "mount-tuskgor-chariot",
           "name": "Tuskgor Chariot",
           "kind": "mount",
           "type": "chariot-mount",
@@ -782,55 +830,77 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "beastlord",
-              "wargor"
+              "char-beastlord",
+              "char-wargor"
             ]
           },
           "rules": [
-            "r8-tuskgor-chariot"
+            "r8"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-gor-ungor",
+          "id": "the-thing-in-the-woods",
+          "title": "The Thing in the Woods",
+          "summary": "Beastmen infantry takes no -1 Command penalty when within woodland.",
+          "page": 71
+        },
+        {
+          "id": "r1",
+          "number": 1,
           "title": "Gor/Ungor",
-          "summary": "See Warmaster Revolution Armies, p. 72, rule 1."
+          "summary": "Up to half the Gor units and half the Ungor units (rounded down) may be Ambushers; tell your opponent how many before the game. They are deployed in a Command phase instead of at the start: name a character, the ambushing units and a point in dense terrain or on any board edge but the enemy's, then issue an Ambush order (range ignored; distance and enemy modifiers apply, dense terrain penalties do not). On success place one stand there and form up the rest around it (brigades within a full pace; in dense terrain every stand must be at least partly inside), never within 1 cm of an enemy. The order counts as their first, failed attempts may be retried, and afterwards they act as normal units. Ungor shoot 15 cm.",
+          "page": 71
         },
         {
-          "id": "r2-minotaurs",
+          "id": "r2",
+          "number": 2,
           "title": "Minotaurs",
-          "summary": "See Warmaster Revolution Armies, p. 72, rule 2."
+          "summary": "Bloodlust: they always use initiative to charge when possible (cannot be ordered instead), never evade and must pursue or advance. They are immune to terror and cannot be driven back by shooting.",
+          "page": 71
         },
         {
-          "id": "r3-centigors",
+          "id": "r3",
+          "number": 3,
           "title": "Centigors",
-          "summary": "See Warmaster Revolution Armies, p. 72, rule 3."
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge.",
+          "page": 71
         },
         {
-          "id": "r4-dragon-ogres",
+          "id": "r4",
+          "number": 4,
           "title": "Dragon Ogres",
-          "summary": "See Warmaster Revolution Armies, p. 72, rule 4."
+          "summary": "Dragon Ogres are immune to terror.",
+          "page": 71
         },
         {
-          "id": "r5-chaos-spawn",
+          "id": "r5",
+          "number": 5,
           "title": "Chaos Spawn",
-          "summary": "See Warmaster Revolution Armies, p. 72, rule 5."
+          "summary": "-1 Command unless the brigade has more non-Spawn than Spawn units; up to two Spawn per brigade do not count toward its size. They cause terror, cannot be driven back by shooting and must pursue or advance when victorious. They shoot 15 cm with 360 degree vision (front-edge line of sight is still needed to charge).",
+          "page": 71
         },
         {
-          "id": "r6-dragon-ogre-shaggoth",
+          "id": "r6",
+          "number": 6,
           "title": "Dragon Ogre Shaggoth",
-          "summary": "See Warmaster Revolution Armies, p. 72, rule 6."
+          "summary": "Always gets its own order and cannot be brigaded, not even with other Shaggoths. With 5-7 hits at the end of a Shooting or Combat phase and out of combat it is badly hurt: hits are wiped and Hits and Attacks halve (to 4 each). It causes terror.",
+          "page": 71
         },
         {
-          "id": "r7-doombull",
+          "id": "r7",
+          "number": 7,
           "title": "Doombull",
-          "summary": "See Warmaster Revolution Armies, p. 72, rule 7."
+          "summary": "A unit joined by a Doombull causes terror, and joined Gors, Ungors and Bestigors suffer Bloodlust like Minotaurs until the end of the following Beastmen Command phase.",
+          "page": 72
         },
         {
-          "id": "r8-tuskgor-chariot",
+          "id": "r8",
+          "number": 8,
           "title": "Tuskgor Chariot",
-          "summary": "See Warmaster Revolution Armies, p. 72, rule 8."
+          "summary": "The Beastlord or Wargors may ride a Tuskgor Chariot and add +1 to their Attacks.",
+          "page": 72
         }
       ]
     },
@@ -844,7 +914,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "men-at-arms",
+          "id": "unit-men-at-arms",
           "name": "Men-at-Arms",
           "kind": "troop",
           "type": "infantry",
@@ -858,7 +928,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "bowmen",
+          "id": "unit-bowmen",
           "name": "Bowmen",
           "kind": "troop",
           "type": "infantry",
@@ -872,7 +942,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "peasants",
+          "id": "unit-peasants",
           "name": "Peasants",
           "kind": "troop",
           "type": "infantry",
@@ -885,11 +955,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 4,
           "rules": [
-            "r1-peasants"
+            "r1"
           ]
         },
         {
-          "id": "squires",
+          "id": "unit-squires",
           "name": "Squires",
           "kind": "troop",
           "type": "cavalry",
@@ -903,7 +973,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "knights",
+          "id": "unit-knights",
           "name": "Knights",
           "kind": "troop",
           "type": "cavalry",
@@ -916,11 +986,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": null,
           "rules": [
-            "r2-knights"
+            "r2"
           ]
         },
         {
-          "id": "grail-knights",
+          "id": "unit-grail-knights",
           "name": "Grail Knights",
           "kind": "troop",
           "type": "cavalry",
@@ -933,12 +1003,12 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r2-knights",
-            "r3-grail-knights"
+            "r2",
+            "r3"
           ]
         },
         {
-          "id": "pegasus-knights",
+          "id": "unit-pegasus-knights",
           "name": "Pegasus Knights",
           "kind": "troop",
           "type": "monster",
@@ -951,12 +1021,12 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r2-knights",
-            "r4-pegasus-knights"
+            "r2",
+            "r4"
           ]
         },
         {
-          "id": "trebuchet",
+          "id": "unit-trebuchet",
           "name": "Trebuchet",
           "kind": "troop",
           "type": "artillery",
@@ -969,11 +1039,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-trebuchet"
+            "r5"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -987,7 +1057,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -1001,7 +1071,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "enchantress",
+          "id": "char-enchantress",
           "name": "Enchantress",
           "kind": "character",
           "type": "wizard",
@@ -1015,7 +1085,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "unicorn",
+          "id": "mount-unicorn",
           "name": "Unicorn",
           "kind": "mount",
           "type": "special-mount",
@@ -1029,15 +1099,15 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "enchantress"
+              "char-enchantress"
             ]
           },
           "rules": [
-            "r6-unicorn"
+            "r6"
           ]
         },
         {
-          "id": "pegasus",
+          "id": "mount-pegasus",
           "name": "Pegasus",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -1049,19 +1119,20 @@ export const BUNDLED_PACK: DataPack = {
           "points": 15,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "enchantress"
+              "char-general",
+              "char-hero",
+              "char-enchantress"
             ]
           },
           "rules": [
-            "r7-pegasus"
+            "r7"
           ]
         },
         {
-          "id": "hippogriff",
+          "id": "mount-hippogriff",
           "name": "Hippogriff",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -1073,18 +1144,19 @@ export const BUNDLED_PACK: DataPack = {
           "points": 80,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "general",
-              "hero"
+              "char-general",
+              "char-hero"
             ]
           },
           "rules": [
-            "r8-hippogriff"
+            "r8"
           ]
         },
         {
-          "id": "grail-reliquae",
+          "id": "unit-grail-reliquae",
           "name": "Grail Reliquae",
           "kind": "addon",
           "type": "special-bonus",
@@ -1098,65 +1170,94 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "peasants"
+              "unit-peasants"
             ]
           },
           "rules": [
-            "r9-grail-reliquae"
+            "r9"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-peasants",
+          "id": "feudal-society",
+          "title": "Feudal Society",
+          "summary": "Bretonnia withdraws by a different count: only units of Knights, Grail Knights and Pegasus Knights are counted at the start, and the army must withdraw once half or more of those units are lost.",
+          "page": 31
+        },
+        {
+          "id": "r1",
+          "number": 1,
           "title": "Peasants",
-          "summary": "See Warmaster Revolution Armies, p. 32, rule 1."
+          "summary": "Peasants take an extra -1 Command penalty, waived if their brigade includes a non-Peasant unit. They cannot charge on initiative (but may evade), can make supporting charges and get no charge bonus.",
+          "page": 31
         },
         {
-          "id": "r2-knights",
+          "id": "r2",
+          "number": 2,
           "title": "Knights",
-          "summary": "See Warmaster Revolution Armies, p. 32, rule 2."
+          "summary": "Knights always use initiative to charge when possible (cannot be ordered instead) and never evade. They ignore the terror penalty.",
+          "page": 31
         },
         {
-          "id": "r3-grail-knights",
+          "id": "r3",
+          "number": 3,
           "title": "Grail Knights",
-          "summary": "See Warmaster Revolution Armies, p. 32, rule 3."
+          "summary": "When charging an enemy in the open, Grail Knights get an extra +1 Attack, as chariots and monsters do.",
+          "page": 31
         },
         {
-          "id": "r4-pegasus-knights",
+          "id": "r4",
+          "number": 4,
           "title": "Pegasus Knights",
-          "summary": "See Warmaster Revolution Armies, p. 32, rule 4."
+          "summary": "Pegasus Knights can fly.",
+          "page": 31
         },
         {
-          "id": "r5-trebuchet",
+          "id": "r5",
+          "number": 5,
           "title": "Trebuchet",
-          "summary": "See Warmaster Revolution Armies, p. 32, rule 5."
+          "summary": "Uses a 40 x 60 mm base (short edge front). It may move or shoot, not both in one turn, and is destroyed if driven back more than 10 cm by shooting or forced to retreat from combat; the Gerroff!!! spell does not affect it. Range 80 cm; fortified targets count as defended, defended as open, and no armour save is allowed. It cannot shoot at chargers but can shoot over friends and obstacles on lower ground. With no visible target it may shoot blind at the nearest enemy in range, hitting on 6+ always.",
+          "page": 31
         },
         {
-          "id": "r6-unicorn",
+          "id": "r6",
+          "number": 6,
           "title": "Unicorn",
-          "summary": "See Warmaster Revolution Armies, p. 32, rule 6."
+          "summary": "Only an Enchantress may ride a Unicorn; it adds +1 Attacks. Once per battle its magic gives +1 to a spell casting roll, announced before rolling.",
+          "page": 31
         },
         {
-          "id": "r7-pegasus",
+          "id": "r7",
+          "number": 7,
           "title": "Pegasus",
-          "summary": "See Warmaster Revolution Armies, p. 32, rule 7."
+          "summary": "A General, Hero or Enchantress may ride a Pegasus, gaining +1 Attack and flight.",
+          "page": 31
         },
         {
-          "id": "r8-hippogriff",
+          "id": "r8",
+          "number": 8,
           "title": "Hippogriff",
-          "summary": "See Warmaster Revolution Armies, p. 32, rule 8."
+          "summary": "A single General or Hero may ride a Hippogriff. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 32
         },
         {
-          "id": "r9-grail-reliquae",
+          "id": "r9",
+          "number": 9,
           "title": "Grail Reliquae",
-          "summary": "See Warmaster Revolution Armies, p. 32, rule 9."
+          "summary": "Given to one Peasant unit only in the whole army. That unit and all Peasant units touching it are Grail Pilgrims while in contact: immune to terror, no Command penalty, +1 Attack (still no charge bonus in the open), must attack on initiative if possible and cannot be driven back or confused. Check contact before each action; without it they are ordinary Peasants.",
+          "page": 32
         }
       ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "grail-reliquae",
+          "unit": "mount-hippogriff",
+          "max": 1
+        },
+        {
+          "kind": "absoluteMax",
+          "unit": "unit-grail-reliquae",
           "max": 1
         }
       ]
@@ -1171,7 +1272,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "bannermen",
+          "id": "unit-bannermen",
           "name": "Bannermen",
           "kind": "troop",
           "type": "infantry",
@@ -1185,7 +1286,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "crossbows",
+          "id": "unit-crossbows",
           "name": "Crossbows",
           "kind": "troop",
           "type": "infantry",
@@ -1199,7 +1300,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "handguns",
+          "id": "unit-handguns",
           "name": "Handguns",
           "kind": "troop",
           "type": "infantry",
@@ -1212,11 +1313,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": null,
           "rules": [
-            "r1-handguns"
+            "r1"
           ]
         },
         {
-          "id": "terracotta-warriors",
+          "id": "unit-terracotta-warriors",
           "name": "Terracotta Warriors",
           "kind": "troop",
           "type": "infantry",
@@ -1229,11 +1330,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 6,
           "rules": [
-            "r2-terracotta-warriors"
+            "r2"
           ]
         },
         {
-          "id": "maneaters",
+          "id": "unit-maneaters",
           "name": "Maneaters",
           "kind": "troop",
           "type": "infantry",
@@ -1247,7 +1348,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "imperial-cavalry",
+          "id": "unit-imperial-cavalry",
           "name": "Imperial Cavalry",
           "kind": "troop",
           "type": "cavalry",
@@ -1261,7 +1362,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "hu-cavalry",
+          "id": "unit-hu-cavalry",
           "name": "Hu Cavalry",
           "kind": "troop",
           "type": "cavalry",
@@ -1274,11 +1375,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 3,
           "rules": [
-            "r3-hu-cavalry"
+            "r3"
           ]
         },
         {
-          "id": "rocket-launcher",
+          "id": "unit-rocket-launcher",
           "name": "Rocket Launcher",
           "kind": "troop",
           "type": "artillery",
@@ -1291,11 +1392,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-rocket-launcher"
+            "r4"
           ]
         },
         {
-          "id": "triple-bows",
+          "id": "unit-triple-bows",
           "name": "Triple Bows",
           "kind": "troop",
           "type": "artillery",
@@ -1308,11 +1409,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-triple-bows"
+            "r5"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -1326,7 +1427,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -1340,7 +1441,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "sorcerer",
+          "id": "char-sorcerer",
           "name": "Sorcerer",
           "kind": "character",
           "type": "wizard",
@@ -1354,7 +1455,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "chariot",
+          "id": "mount-chariot",
           "name": "Chariot",
           "kind": "mount",
           "type": "chariot-mount",
@@ -1368,14 +1469,14 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "sorcerer"
+              "char-general",
+              "char-hero",
+              "char-sorcerer"
             ]
           }
         },
         {
-          "id": "celestial-dragon",
+          "id": "mount-celestial-dragon",
           "name": "Celestial Dragon",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -1387,17 +1488,18 @@ export const BUNDLED_PACK: DataPack = {
           "points": 100,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "sorcerer"
+              "char-sorcerer"
             ]
           },
           "rules": [
-            "r6-celestial-dragon"
+            "r6"
           ]
         },
         {
-          "id": "tiger",
+          "id": "mount-tiger",
           "name": "Tiger",
           "kind": "mount",
           "type": "special-mount",
@@ -1411,16 +1513,16 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general",
-              "hero"
+              "char-general",
+              "char-hero"
             ]
           },
           "rules": [
-            "r7-tiger"
+            "r7"
           ]
         },
         {
-          "id": "qilin",
+          "id": "mount-qilin",
           "name": "Qilin",
           "kind": "mount",
           "type": "special-mount",
@@ -1434,68 +1536,90 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "sorcerer"
+              "char-sorcerer"
             ]
           },
           "rules": [
-            "r8-qilin"
+            "r8"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-handguns",
+          "id": "structure-and-discipline",
+          "title": "Structure and Discipline",
+          "summary": "Cathay commanders may order brigades of up to 6 units instead of 4, but such a brigade must include at least 2 Bannermen units and cannot include chariots, cavalry or Terracotta Warriors.",
+          "page": 78
+        },
+        {
+          "id": "r1",
+          "number": 1,
           "title": "Handguns",
-          "summary": "See Warmaster Revolution Armies, p. 79, rule 1."
+          "summary": "Any or all Crossbows units may be replaced by Handguns and still count toward the Crossbows min/max. Units hit by Handguns take -1 on armour saves.",
+          "page": 78
         },
         {
-          "id": "r2-terracotta-warriors",
+          "id": "r2",
+          "number": 2,
           "title": "Terracotta Warriors",
-          "summary": "See Warmaster Revolution Armies, p. 79, rule 2."
+          "summary": "Undead: they cannot act on initiative, ignore terror and the enemy-within-20-cm penalty, and cannot be confused. They can only brigade with each other and support only each other. Only Sorcerers can order them, and do so with +1 Command.",
+          "page": 78
         },
         {
-          "id": "r3-hu-cavalry",
+          "id": "r3",
+          "number": 3,
           "title": "Hu Cavalry",
-          "summary": "See Warmaster Revolution Armies, p. 79, rule 3."
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+          "page": 78
         },
         {
-          "id": "r4-rocket-launcher",
+          "id": "r4",
+          "number": 4,
           "title": "Rocket Launcher",
-          "summary": "See Warmaster Revolution Armies, p. 79, rule 4."
+          "summary": "A Stone Thrower (Rulebook p.75) that shoots 1D6 times per phase with hits still saved at -1. Rolling a 1 for the number of shots is a misfire (D6: 1 explodes, 2-3 a dud with one attack, 4-5 overshoots for D6 attacks on the first unit beyond the target, 6 gives 2D6 attacks).",
+          "page": 78
         },
         {
-          "id": "r5-triple-bows",
+          "id": "r5",
+          "number": 5,
           "title": "Triple Bows",
-          "summary": "See Warmaster Revolution Armies, p. 79, rule 5."
+          "summary": "Bolt Throwers as described in the Rulebook (p.75).",
+          "page": 78
         },
         {
-          "id": "r6-celestial-dragon",
+          "id": "r6",
+          "number": 6,
           "title": "Celestial Dragon",
-          "summary": "See Warmaster Revolution Armies, p. 79, rule 6."
+          "summary": "One Sorcerer per army may become a dragon: he flies, gives orders, casts spells and causes terror. He cannot order Terracotta Warriors.",
+          "page": 78
         },
         {
-          "id": "r7-tiger",
+          "id": "r7",
+          "number": 7,
           "title": "Tiger",
-          "summary": "See Warmaster Revolution Armies, p. 79, rule 7."
+          "summary": "Tigers cannot be ridden by Sorcerers.",
+          "page": 78
         },
         {
-          "id": "r8-qilin",
+          "id": "r8",
+          "number": 8,
           "title": "Qilin",
-          "summary": "See Warmaster Revolution Armies, p. 79, rule 8."
+          "summary": "Only a Sorcerer may ride a Qilin. Once per battle its magic adds +1 to a spell casting roll, announced beforehand.",
+          "page": 78
         }
       ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "celestial-dragon",
+          "unit": "mount-celestial-dragon",
           "max": 1
         }
       ],
       "minCredits": [
         {
-          "unit": "handguns",
-          "countsTowardMinOf": "crossbows",
-          "perThousand": 100
+          "unit": "unit-handguns",
+          "countsTowardMinOf": "unit-crossbows",
+          "perThousand": null
         }
       ]
     },
@@ -1509,7 +1633,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "chaos-dwarfs",
+          "id": "unit-chaos-dwarfs",
           "name": "Chaos Dwarfs",
           "kind": "troop",
           "type": "infantry",
@@ -1523,7 +1647,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "blunderbusses",
+          "id": "unit-blunderbusses",
           "name": "Blunderbusses",
           "kind": "troop",
           "type": "infantry",
@@ -1536,11 +1660,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r1-blunderbusses"
+            "r1"
           ]
         },
         {
-          "id": "hobgoblins",
+          "id": "unit-hobgoblins",
           "name": "Hobgoblins",
           "kind": "troop",
           "type": "infantry",
@@ -1553,11 +1677,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": null,
           "rules": [
-            "r2-hobgoblins"
+            "r2"
           ]
         },
         {
-          "id": "black-orcs",
+          "id": "unit-black-orcs",
           "name": "Black Orcs",
           "kind": "troop",
           "type": "infantry",
@@ -1571,7 +1695,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "orc-slaves",
+          "id": "unit-orc-slaves",
           "name": "Orc Slaves",
           "kind": "troop",
           "type": "infantry",
@@ -1584,11 +1708,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r3-orc-slaves"
+            "r3"
           ]
         },
         {
-          "id": "hobgoblin-wolf-riders",
+          "id": "unit-hobgoblin-wolf-riders",
           "name": "Hobgoblin Wolf Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -1601,11 +1725,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": null,
           "rules": [
-            "r2-hobgoblins"
+            "r2"
           ]
         },
         {
-          "id": "bull-centaurs",
+          "id": "unit-bull-centaurs",
           "name": "Bull Centaurs",
           "kind": "troop",
           "type": "cavalry",
@@ -1619,7 +1743,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "earthshaker-cannon",
+          "id": "unit-earthshaker-cannon",
           "name": "Earthshaker Cannon",
           "kind": "troop",
           "type": "artillery",
@@ -1632,11 +1756,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-earthshaker-cannon"
+            "r4"
           ]
         },
         {
-          "id": "death-rocket",
+          "id": "unit-death-rocket",
           "name": "Death Rocket",
           "kind": "troop",
           "type": "artillery",
@@ -1649,11 +1773,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-death-rocket"
+            "r5"
           ]
         },
         {
-          "id": "bolt-thrower",
+          "id": "unit-bolt-thrower",
           "name": "Bolt Thrower",
           "kind": "troop",
           "type": "artillery",
@@ -1666,11 +1790,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-bolt-thrower"
+            "r6"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -1684,7 +1808,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -1698,7 +1822,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "sorcerer",
+          "id": "char-sorcerer",
           "name": "Sorcerer",
           "kind": "character",
           "type": "wizard",
@@ -1712,7 +1836,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "great-taurus",
+          "id": "mount-great-taurus",
           "name": "Great Taurus",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -1724,19 +1848,20 @@ export const BUNDLED_PACK: DataPack = {
           "points": 80,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "sorcerer"
+              "char-general",
+              "char-hero",
+              "char-sorcerer"
             ]
           },
           "rules": [
-            "r7-great-taurus"
+            "r7"
           ]
         },
         {
-          "id": "lammasu",
+          "id": "mount-lammasu",
           "name": "Lammasu",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -1750,15 +1875,15 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "sorcerer"
+              "char-sorcerer"
             ]
           },
           "rules": [
-            "r8-lammasu"
+            "r8"
           ]
         },
         {
-          "id": "sorcerer-lord",
+          "id": "mount-sorcerer-lord",
           "name": "Sorcerer Lord",
           "kind": "addon",
           "type": "special-bonus",
@@ -1772,65 +1897,98 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general"
+              "char-general"
             ]
           },
           "rules": [
-            "r9-sorcerer-lord"
+            "r9"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-blunderbusses",
+          "id": "r1",
+          "number": 1,
           "title": "Blunderbusses",
-          "summary": "See Warmaster Revolution Armies, p. 66, rule 1."
+          "summary": "Range only 15 cm, with 2 shooting attacks; units hit take -1 on armour saves. One Blunderbusses unit per full 1000 points may replace a Chaos Dwarfs unit and still count toward the Chaos Dwarfs min/max (it also counts toward the Blunderbusses max).",
+          "page": 65
         },
         {
-          "id": "r2-hobgoblins",
+          "id": "r2",
+          "number": 2,
           "title": "Hobgoblins",
-          "summary": "See Warmaster Revolution Armies, p. 66, rule 2."
+          "summary": "Hobgoblins and Hobgoblin Wolf Riders shoot only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge. They hate Orcs: they cannot brigade with Black Orcs or Orc Slaves unless a Chaos Dwarfs or Blunderbusses unit is in the brigade.",
+          "page": 65
         },
         {
-          "id": "r3-orc-slaves",
+          "id": "r3",
+          "number": 3,
           "title": "Orc Slaves",
-          "summary": "See Warmaster Revolution Armies, p. 66, rule 3."
+          "summary": "Orders to Orc Slaves take an extra -1 Command penalty, waived if they are brigaded with Black Orcs, Chaos Dwarfs or Blunderbusses.",
+          "page": 65
         },
         {
-          "id": "r4-earthshaker-cannon",
+          "id": "r4",
+          "number": 4,
           "title": "Earthshaker Cannon",
-          "summary": "See Warmaster Revolution Armies, p. 66, rule 4."
+          "summary": "A Stone Thrower (Rulebook p.75) whose drive backs confuse on 4+ instead of 6, and units touching the victim become confused on a 6 (rolled per unit). Earthshakers and Death Rockets together are limited to 1 per 1000 points.",
+          "page": 65
         },
         {
-          "id": "r5-death-rocket",
+          "id": "r5",
+          "number": 5,
           "title": "Death Rocket",
-          "summary": "See Warmaster Revolution Armies, p. 66, rule 5."
+          "summary": "Acts like a Stone Thrower but shoots 1D6 times per phase and hits may still be saved with -1. Rolling a 1 for the number of shots is a misfire (D6: 1 explodes, 2-3 a dud with one attack, 4-5 overshoots for D6 attacks on the first unit beyond the target, 6 gives 2D6 attacks). Earthshakers and Death Rockets together are limited to 1 per 1000 points.",
+          "page": 65
         },
         {
-          "id": "r6-bolt-thrower",
+          "id": "r6",
+          "number": 6,
           "title": "Bolt Thrower",
-          "summary": "See Warmaster Revolution Armies, p. 66, rule 6."
+          "summary": "The Hobgoblin Bolt Thrower is a Bolt Thrower as in the Rulebook (p.75).",
+          "page": 65
         },
         {
-          "id": "r7-great-taurus",
+          "id": "r7",
+          "number": 7,
           "title": "Great Taurus",
-          "summary": "See Warmaster Revolution Armies, p. 66, rule 7."
+          "summary": "Any character may ride one. It causes terror and flies.",
+          "page": 65
         },
         {
-          "id": "r8-lammasu",
+          "id": "r8",
+          "number": 8,
           "title": "Lammasu",
-          "summary": "See Warmaster Revolution Armies, p. 66, rule 8."
+          "summary": "Only a Chaos Dwarf Sorcerer may ride one. It flies, and once per turn it may try to dispel one hostile spell cast on a friendly unit within 30 cm on a D6 of 4+. Only one Lammasu per army.",
+          "page": 65
         },
         {
-          "id": "r9-sorcerer-lord",
+          "id": "r9",
+          "number": 9,
           "title": "Sorcerer Lord",
-          "summary": "See Warmaster Revolution Armies, p. 66, rule 9."
+          "summary": "The General may be a Sorcerer Lord: he casts spells like a Wizard, may carry a Wizard's magic item and once per battle adds +1 to a spell casting roll, announced beforehand.",
+          "page": 65
         }
       ],
       "minCredits": [
         {
-          "unit": "blunderbusses",
-          "countsTowardMinOf": "chaos-dwarfs",
+          "unit": "unit-blunderbusses",
+          "countsTowardMinOf": "unit-chaos-dwarfs",
+          "perThousand": 1
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-lammasu",
+          "max": 1
+        },
+        {
+          "kind": "combinedMax",
+          "units": [
+            "unit-earthshaker-cannon",
+            "unit-death-rocket"
+          ],
           "perThousand": 1
         }
       ]
@@ -1845,7 +2003,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "chaos-warriors",
+          "id": "unit-chaos-warriors",
           "name": "Chaos Warriors",
           "kind": "troop",
           "type": "infantry",
@@ -1859,7 +2017,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "chaos-marauders",
+          "id": "unit-chaos-marauders",
           "name": "Chaos Marauders",
           "kind": "troop",
           "type": "infantry",
@@ -1873,7 +2031,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "ogres",
+          "id": "unit-ogres",
           "name": "Ogres",
           "kind": "troop",
           "type": "infantry",
@@ -1886,11 +2044,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r1-ogres"
+            "r1"
           ]
         },
         {
-          "id": "trolls",
+          "id": "unit-trolls",
           "name": "Trolls",
           "kind": "troop",
           "type": "infantry",
@@ -1903,11 +2061,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 3,
           "rules": [
-            "r2-trolls"
+            "r2"
           ]
         },
         {
-          "id": "marauder-horsemen",
+          "id": "unit-marauder-horsemen",
           "name": "Marauder Horsemen",
           "kind": "troop",
           "type": "cavalry",
@@ -1921,7 +2079,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "chaos-knights",
+          "id": "unit-chaos-knights",
           "name": "Chaos Knights",
           "kind": "troop",
           "type": "cavalry",
@@ -1935,7 +2093,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "chaos-hounds",
+          "id": "unit-chaos-hounds",
           "name": "Chaos Hounds",
           "kind": "troop",
           "type": "cavalry",
@@ -1949,7 +2107,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "chaos-chariots",
+          "id": "unit-chaos-chariots",
           "name": "Chaos Chariots",
           "kind": "troop",
           "type": "chariot",
@@ -1963,7 +2121,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 3
         },
         {
-          "id": "harpies",
+          "id": "unit-harpies",
           "name": "Harpies",
           "kind": "troop",
           "type": "monster",
@@ -1976,11 +2134,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r3-harpies"
+            "r3"
           ]
         },
         {
-          "id": "dragon-ogres",
+          "id": "unit-dragon-ogres",
           "name": "Dragon Ogres",
           "kind": "troop",
           "type": "monster",
@@ -1993,11 +2151,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-dragon-ogres"
+            "r4"
           ]
         },
         {
-          "id": "chaos-spawn",
+          "id": "unit-chaos-spawn",
           "name": "Chaos Spawn",
           "kind": "troop",
           "type": "monster",
@@ -2010,11 +2168,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r5-spawn"
+            "r5"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -2028,7 +2186,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -2042,7 +2200,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "sorcerer",
+          "id": "char-sorcerer",
           "name": "Sorcerer",
           "kind": "character",
           "type": "wizard",
@@ -2056,7 +2214,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "chaos-dragon",
+          "id": "mount-chaos-dragon",
           "name": "Chaos Dragon",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -2068,19 +2226,20 @@ export const BUNDLED_PACK: DataPack = {
           "points": 100,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "sorcerer"
+              "char-general",
+              "char-hero",
+              "char-sorcerer"
             ]
           },
           "rules": [
-            "r6-chaos-dragon"
+            "r6"
           ]
         },
         {
-          "id": "chariot",
+          "id": "mount-chariot",
           "name": "Chariot",
           "kind": "mount",
           "type": "chariot-mount",
@@ -2094,51 +2253,65 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "sorcerer"
+              "char-general",
+              "char-hero",
+              "char-sorcerer"
             ]
           },
           "rules": [
-            "r7-chariot-mount"
+            "r7"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-ogres",
+          "id": "r1",
+          "number": 1,
           "title": "Ogres",
-          "summary": "See Warmaster Revolution Armies, p. 14, rule 1."
+          "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+          "page": 13
         },
         {
-          "id": "r2-trolls",
+          "id": "r2",
+          "number": 2,
           "title": "Trolls",
-          "summary": "See Warmaster Revolution Armies, p. 14, rule 2."
+          "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result.",
+          "page": 13
         },
         {
-          "id": "r3-harpies",
+          "id": "r3",
+          "number": 3,
           "title": "Harpies",
-          "summary": "See Warmaster Revolution Armies, p. 14, rule 3."
+          "summary": "Harpies fly and are based facing the long edge like infantry. A character cannot join a Harpy unit.",
+          "page": 13
         },
         {
-          "id": "r4-dragon-ogres",
+          "id": "r4",
+          "number": 4,
           "title": "Dragon Ogres",
-          "summary": "See Warmaster Revolution Armies, p. 14, rule 4."
+          "summary": "Dragon Ogres are immune to terror.",
+          "page": 13
         },
         {
-          "id": "r5-spawn",
+          "id": "r5",
+          "number": 5,
           "title": "Spawn",
-          "summary": "See Warmaster Revolution Armies, p. 14, rule 5."
+          "summary": "Spawn cause terror in combat, cannot be driven back by shooting and must pursue or advance when victorious where permitted. They shoot at 15 cm with 360 degree vision (front-edge line of sight is still needed to charge). They take -1 Command unless their brigade has more non-Spawn than Spawn units; up to two Spawn can join any brigade without counting toward its size.",
+          "page": 13
         },
         {
-          "id": "r6-chaos-dragon",
+          "id": "r6",
+          "number": 6,
           "title": "Chaos Dragon",
-          "summary": "See Warmaster Revolution Armies, p. 14, rule 6."
+          "summary": "Generals, Wizards and Heroes may ride it. It flies (rider's move 60 to 100 cm), adds +3 Attacks and makes the joined unit cause terror. Its 20 cm fire breath has 3 Attacks and works only when the rider has joined a unit and is not in combat.",
+          "page": 13
         },
         {
-          "id": "r7-chariot-mount",
+          "id": "r7",
+          "number": 7,
           "title": "Chariot Mount",
-          "summary": "See Warmaster Revolution Armies, p. 14, rule 7."
+          "summary": "Generals, Sorcerers and Heroes may ride a Chariot; the rider adds +1 to his Attacks.",
+          "page": 13
         }
       ]
     },
@@ -2152,7 +2325,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "daemon-horde",
+          "id": "unit-daemon-horde",
           "name": "Daemon Horde",
           "kind": "troop",
           "type": "infantry",
@@ -2166,7 +2339,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "daemon-swarm",
+          "id": "unit-daemon-swarm",
           "name": "Daemon Swarm",
           "kind": "troop",
           "type": "infantry",
@@ -2179,11 +2352,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 4,
           "rules": [
-            "r1-daemon-swarms"
+            "r1"
           ]
         },
         {
-          "id": "daemon-cavalry",
+          "id": "unit-daemon-cavalry",
           "name": "Daemon Cavalry",
           "kind": "troop",
           "type": "cavalry",
@@ -2197,7 +2370,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 3
         },
         {
-          "id": "daemon-hounds",
+          "id": "unit-daemon-hounds",
           "name": "Daemon Hounds",
           "kind": "troop",
           "type": "cavalry",
@@ -2211,7 +2384,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "daemon-beasts",
+          "id": "unit-daemon-beasts",
           "name": "Daemon Beasts",
           "kind": "troop",
           "type": "monster",
@@ -2225,7 +2398,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "daemon-flyers",
+          "id": "unit-daemon-flyers",
           "name": "Daemon Flyers",
           "kind": "troop",
           "type": "monster",
@@ -2238,11 +2411,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r2-daemon-flyers"
+            "r2"
           ]
         },
         {
-          "id": "greater-daemon",
+          "id": "unit-greater-daemon",
           "name": "Greater Daemon",
           "kind": "troop",
           "type": "monster",
@@ -2255,11 +2428,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r3-greater-daemons"
+            "r3"
           ]
         },
         {
-          "id": "daemon-overlord",
+          "id": "char-daemon-overlord",
           "name": "Daemon Overlord",
           "kind": "character",
           "type": "general",
@@ -2272,11 +2445,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": 1,
           "rules": [
-            "r4-daemon-overlord"
+            "r4"
           ]
         },
         {
-          "id": "daemon-lord-hero",
+          "id": "char-daemon-lord-hero",
           "name": "Daemon Lord Hero",
           "kind": "character",
           "type": "hero",
@@ -2290,7 +2463,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "daemon-sorcerer",
+          "id": "char-daemon-sorcerer",
           "name": "Daemon Sorcerer",
           "kind": "character",
           "type": "wizard",
@@ -2304,7 +2477,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "daemonic-wings",
+          "id": "mount-daemonic-wings",
           "name": "Daemonic Wings",
           "kind": "addon",
           "type": "special-bonus",
@@ -2318,17 +2491,17 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "daemon-overlord",
-              "daemon-lord-hero",
-              "daemon-sorcerer"
+              "char-daemon-overlord",
+              "char-daemon-lord-hero",
+              "char-daemon-sorcerer"
             ]
           },
           "rules": [
-            "r5-daemonic-wings"
+            "r5"
           ]
         },
         {
-          "id": "favour-of-the-gods",
+          "id": "mount-favour-of-the-gods",
           "name": "Favour of the Gods",
           "kind": "addon",
           "type": "special-bonus",
@@ -2342,17 +2515,17 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "daemon-overlord",
-              "daemon-lord-hero",
-              "daemon-sorcerer"
+              "char-daemon-overlord",
+              "char-daemon-lord-hero",
+              "char-daemon-sorcerer"
             ]
           },
           "rules": [
-            "r6-favour-of-the-gods"
+            "r6"
           ]
         },
         {
-          "id": "chariot",
+          "id": "mount-chariot",
           "name": "Chariot",
           "kind": "mount",
           "type": "chariot-mount",
@@ -2366,51 +2539,100 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "daemon-overlord",
-              "daemon-lord-hero",
-              "daemon-sorcerer"
+              "char-daemon-overlord",
+              "char-daemon-lord-hero",
+              "char-daemon-sorcerer"
             ]
           },
           "rules": [
-            "r7-chariot-mount"
+            "r7"
           ]
+        },
+        {
+          "id": "mount-wizard-powers",
+          "name": "Wizard Powers",
+          "kind": "addon",
+          "type": "upgrade",
+          "attacks": "-",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 25,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-daemon-overlord"
+            ]
+          },
+          "rules": [
+            "r4"
+          ],
+          "notes": "Not in the Army Selector table; cost and rule are given in special rule 4 (Daemon Overlord)."
         }
       ],
       "rules": [
         {
-          "id": "r1-daemon-swarms",
+          "id": "ignore-terror",
+          "title": "Ignore Terror",
+          "summary": "Daemon units ignore the -1 Attack penalty for fighting terrifying troops.",
+          "page": 40
+        },
+        {
+          "id": "daemonic-instability",
+          "title": "Daemonic Instability",
+          "summary": "At the start of your Command phase, before initiative moves, every Daemon unit that has lost at least one stand tests on a D6 (-1 if only one stand of three remains and no friendly Daemon Wizard is within 20 cm). On 0-1 a stand is removed (and a joined character with the last stand is destroyed), on 2-3 the unit becomes confused, on 4-5 nothing happens unless it is confused, in which case it recovers, and on 6+ the unit regains one stand placed against another stand, facing the same way, if there is room.",
+          "page": 40
+        },
+        {
+          "id": "r1",
+          "number": 1,
           "title": "Daemon Swarms",
-          "summary": "See Warmaster Revolution Armies, p. 41, rule 1."
+          "summary": "Cannot be driven back by shooting and never roll for drive backs. A Daemon Swarm cannot carry a magic item.",
+          "page": 40
         },
         {
-          "id": "r2-daemon-flyers",
+          "id": "r2",
+          "number": 2,
           "title": "Daemon Flyers",
-          "summary": "See Warmaster Revolution Armies, p. 41, rule 2."
+          "summary": "They fly and, unlike other monsters, are based facing the long edge like infantry.",
+          "page": 40
         },
         {
-          "id": "r3-greater-daemons",
+          "id": "r3",
+          "number": 3,
           "title": "Greater Daemons",
-          "summary": "See Warmaster Revolution Armies, p. 41, rule 3."
+          "summary": "They fly whatever the model looks like and cause terror. With 4-5 hits at the end of a Shooting or Combat phase and out of combat they are badly hurt: hits are wiped and Hits and Attacks halve (to 3 Hits, 4 Attacks).",
+          "page": 40
         },
         {
-          "id": "r4-daemon-overlord",
+          "id": "r4",
+          "number": 4,
           "title": "Daemon Overlord",
-          "summary": "See Warmaster Revolution Armies, p. 41, rule 4."
+          "summary": "The General. For +25 points he gains Wizard powers and may then carry a magic item for a General or a Wizard. His command range still covers the whole battlefield.",
+          "page": 40
         },
         {
-          "id": "r5-daemonic-wings",
+          "id": "r5",
+          "number": 5,
           "title": "Daemonic Wings",
-          "summary": "See Warmaster Revolution Armies, p. 41, rule 5."
+          "summary": "Daemon characters may be given the ability to fly (wings, hovering discs or teleporting, as the model suggests).",
+          "page": 40
         },
         {
-          "id": "r6-favour-of-the-gods",
+          "id": "r6",
+          "number": 6,
           "title": "Favour of the Gods",
-          "summary": "See Warmaster Revolution Armies, p. 41, rule 6."
+          "summary": "The Daemon Overlord, Lord Heroes or Sorcerers may take it: +1 Attack and the character causes terror.",
+          "page": 40
         },
         {
-          "id": "r7-chariot-mount",
+          "id": "r7",
+          "number": 7,
           "title": "Chariot Mount",
-          "summary": "See Warmaster Revolution Armies, p. 41, rule 7."
+          "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks.",
+          "page": 40
         }
       ]
     },
@@ -2424,7 +2646,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "spearmen",
+          "id": "unit-spearmen",
           "name": "Spearmen",
           "kind": "troop",
           "type": "infantry",
@@ -2438,7 +2660,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "crossbowmen",
+          "id": "unit-crossbowmen",
           "name": "Crossbowmen",
           "kind": "troop",
           "type": "infantry",
@@ -2451,11 +2673,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": null,
           "rules": [
-            "r1-crossbowmen-and-dark-riders"
+            "r1"
           ]
         },
         {
-          "id": "witch-elves",
+          "id": "unit-witch-elves",
           "name": "Witch Elves",
           "kind": "troop",
           "type": "infantry",
@@ -2468,11 +2690,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r2-witch-elves"
+            "r2"
           ]
         },
         {
-          "id": "dark-riders",
+          "id": "unit-dark-riders",
           "name": "Dark Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -2485,11 +2707,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 3,
           "rules": [
-            "r1-crossbowmen-and-dark-riders"
+            "r1"
           ]
         },
         {
-          "id": "cold-one-knights",
+          "id": "unit-cold-one-knights",
           "name": "Cold One Knights",
           "kind": "troop",
           "type": "cavalry",
@@ -2502,11 +2724,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 3,
           "rules": [
-            "r3-cold-one-knights"
+            "r3"
           ]
         },
         {
-          "id": "harpies",
+          "id": "unit-harpies",
           "name": "Harpies",
           "kind": "troop",
           "type": "monster",
@@ -2519,11 +2741,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-harpies"
+            "r4"
           ]
         },
         {
-          "id": "war-hydra",
+          "id": "unit-war-hydra",
           "name": "War Hydra",
           "kind": "troop",
           "type": "monster",
@@ -2536,11 +2758,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-war-hydra"
+            "r5"
           ]
         },
         {
-          "id": "bolt-thrower",
+          "id": "unit-bolt-thrower",
           "name": "Bolt Thrower",
           "kind": "troop",
           "type": "artillery",
@@ -2553,11 +2775,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-bolt-thrower"
+            "r6"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -2570,11 +2792,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": 1,
           "rules": [
-            "r7-general"
+            "r7"
           ]
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -2588,7 +2810,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "sorceress",
+          "id": "char-sorceress",
           "name": "Sorceress",
           "kind": "character",
           "type": "wizard",
@@ -2602,7 +2824,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "manticore",
+          "id": "mount-manticore",
           "name": "Manticore",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -2614,19 +2836,20 @@ export const BUNDLED_PACK: DataPack = {
           "points": 80,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "sorceress"
+              "char-general",
+              "char-hero",
+              "char-sorceress"
             ]
           },
           "rules": [
-            "r8-manticore"
+            "r8"
           ]
         },
         {
-          "id": "chariot",
+          "id": "mount-chariot",
           "name": "Chariot",
           "kind": "mount",
           "type": "chariot-mount",
@@ -2640,14 +2863,14 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "sorceress"
+              "char-general",
+              "char-hero",
+              "char-sorceress"
             ]
           }
         },
         {
-          "id": "cauldron-of-blood",
+          "id": "mount-cauldron-of-blood",
           "name": "Cauldron of Blood",
           "kind": "mount",
           "type": "chariot-mount",
@@ -2661,72 +2884,90 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "sorceress"
+              "char-sorceress"
             ]
           },
           "rules": [
-            "r9-cauldron-of-blood"
+            "r9"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-crossbowmen-and-dark-riders",
+          "id": "r1",
+          "number": 1,
           "title": "Crossbowmen and Dark Riders",
-          "summary": "See Warmaster Revolution Armies, p. 38, rule 1."
+          "summary": "Repeating crossbows: one shot per stand up to 30 cm and two per stand up to 15 cm (a three-stand unit shoots 6 Attacks at 15 cm or less, 3 beyond). Against chargers they shoot 1 Attack per stand regardless of range.",
+          "page": 37
         },
         {
-          "id": "r2-witch-elves",
+          "id": "r2",
+          "number": 2,
           "title": "Witch Elves",
-          "summary": "See Warmaster Revolution Armies, p. 38, rule 2."
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 37
         },
         {
-          "id": "r3-cold-one-knights",
+          "id": "r3",
+          "number": 3,
           "title": "Cold One Knights",
-          "summary": "See Warmaster Revolution Armies, p. 38, rule 3."
+          "summary": "+1 Attack in the first round of each combat when fighting to the front (touching the enemy in the front arc with the frontal edge or corners). They can be brigaded only with other Cold One Knights.",
+          "page": 37
         },
         {
-          "id": "r4-harpies",
+          "id": "r4",
+          "number": 4,
           "title": "Harpies",
-          "summary": "See Warmaster Revolution Armies, p. 38, rule 4."
+          "summary": "Harpies fly and are based facing the long edge like infantry. A character cannot join a Harpy unit.",
+          "page": 37
         },
         {
-          "id": "r5-war-hydra",
+          "id": "r5",
+          "number": 5,
           "title": "War Hydra",
-          "summary": "See Warmaster Revolution Armies, p. 38, rule 5."
+          "summary": "Cannot be in any brigade, not even with other Hydras, and causes terror. Fire breath: 20 cm, 2 Attacks. After a combat round, if it survives, it regenerates 1 hit suffered that round (the hit still counts for the result).",
+          "page": 37
         },
         {
-          "id": "r6-bolt-thrower",
+          "id": "r6",
+          "number": 6,
           "title": "Bolt Thrower",
-          "summary": "See Warmaster Revolution Armies, p. 38, rule 6."
+          "summary": "Dark Elf Bolt Throwers are Elven Bolt Throwers (Rulebook p.75).",
+          "page": 37
         },
         {
-          "id": "r7-general",
+          "id": "r7",
+          "number": 7,
           "title": "General",
-          "summary": "See Warmaster Revolution Armies, p. 38, rule 7."
+          "summary": "If a Hero or Sorceress rolls a double 6 on an order, the General must lose 1 level of Command (e.g. 10 to 9) or execute the character (removed without giving the enemy victory points). A General who blunders also loses 1 level. He can drop at most 2 levels (to 8); after that every blundering subordinate is executed and his own blunders just end the phase.",
+          "page": 37
         },
         {
-          "id": "r8-manticore",
+          "id": "r8",
+          "number": 8,
           "title": "Manticore",
-          "summary": "See Warmaster Revolution Armies, p. 38, rule 8."
+          "summary": "Generals, Heroes and the Sorceress may ride one. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 37
         },
         {
-          "id": "r9-cauldron-of-blood",
+          "id": "r9",
+          "number": 9,
           "title": "Cauldron of Blood",
-          "summary": "See Warmaster Revolution Armies, p. 38, rule 9."
+          "summary": "A Sorceress may carry it, which reduces her movement to 30 cm. Only one per army, and only if the army has at least one Witch Elves unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling.",
+          "page": 37
         }
       ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "cauldron-of-blood",
+          "unit": "mount-cauldron-of-blood",
           "max": 1
         },
         {
           "kind": "requires",
-          "unit": "cauldron-of-blood",
+          "unit": "mount-cauldron-of-blood",
           "anyOf": [
-            "witch-elves"
+            "unit-witch-elves"
           ]
         }
       ]
@@ -2741,7 +2982,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "pikemen",
+          "id": "unit-pikemen",
           "name": "Pikemen",
           "kind": "troop",
           "type": "infantry",
@@ -2754,11 +2995,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": null,
           "rules": [
-            "r1-pikemen"
+            "r1"
           ]
         },
         {
-          "id": "crossbowmen",
+          "id": "unit-crossbowmen",
           "name": "Crossbowmen",
           "kind": "troop",
           "type": "infantry",
@@ -2772,7 +3013,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "handgunners",
+          "id": "unit-handgunners",
           "name": "Handgunners",
           "kind": "troop",
           "type": "infantry",
@@ -2785,11 +3026,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r2-handgunners"
+            "r2"
           ]
         },
         {
-          "id": "swordsmen",
+          "id": "unit-swordsmen",
           "name": "Swordsmen",
           "kind": "troop",
           "type": "infantry",
@@ -2803,7 +3044,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "ogres",
+          "id": "unit-ogres",
           "name": "Ogres",
           "kind": "troop",
           "type": "infantry",
@@ -2816,11 +3057,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r3-ogres"
+            "r3"
           ]
         },
         {
-          "id": "dwarfs",
+          "id": "unit-dwarfs",
           "name": "Dwarfs",
           "kind": "troop",
           "type": "infantry",
@@ -2834,7 +3075,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "marauders",
+          "id": "unit-marauders",
           "name": "Marauders",
           "kind": "troop",
           "type": "infantry",
@@ -2848,7 +3089,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "light-cavalry",
+          "id": "unit-light-cavalry",
           "name": "Light Cavalry",
           "kind": "troop",
           "type": "cavalry",
@@ -2861,11 +3102,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 4,
           "rules": [
-            "r4-light-cavalry"
+            "r4"
           ]
         },
         {
-          "id": "knights",
+          "id": "unit-knights",
           "name": "Knights",
           "kind": "troop",
           "type": "cavalry",
@@ -2879,7 +3120,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "galloper-guns",
+          "id": "unit-galloper-guns",
           "name": "Galloper Guns",
           "kind": "troop",
           "type": "artillery",
@@ -2892,11 +3133,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-galloper-guns"
+            "r5"
           ]
         },
         {
-          "id": "giant",
+          "id": "unit-giant",
           "name": "Giant",
           "kind": "troop",
           "type": "monster",
@@ -2909,11 +3150,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-giants"
+            "r6"
           ]
         },
         {
-          "id": "birdmen",
+          "id": "unit-birdmen",
           "name": "Birdmen",
           "kind": "troop",
           "type": "infantry",
@@ -2926,11 +3167,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r7-birdmen"
+            "r7"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -2944,7 +3185,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -2958,7 +3199,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "paymaster",
+          "id": "char-paymaster",
           "name": "Paymaster",
           "kind": "character",
           "type": "hero",
@@ -2971,11 +3212,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r8-paymaster-pay-wagon"
+            "r8"
           ]
         },
         {
-          "id": "wizard",
+          "id": "char-wizard",
           "name": "Wizard",
           "kind": "character",
           "type": "wizard",
@@ -2989,7 +3230,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "griffon",
+          "id": "mount-griffon",
           "name": "Griffon",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -3001,20 +3242,21 @@ export const BUNDLED_PACK: DataPack = {
           "points": 80,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "paymaster",
-              "wizard"
+              "char-general",
+              "char-hero",
+              "char-paymaster",
+              "char-wizard"
             ]
           },
           "rules": [
-            "r9-griffon"
+            "r9"
           ]
         },
         {
-          "id": "pay-wagon",
+          "id": "mount-pay-wagon",
           "name": "Pay Wagon",
           "kind": "mount",
           "type": "chariot-mount",
@@ -3028,59 +3270,96 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "paymaster"
+              "char-paymaster"
             ]
           },
           "rules": [
-            "r8-paymaster-pay-wagon"
+            "r8"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-pikemen",
+          "id": "r1",
+          "number": 1,
           "title": "Pikemen",
-          "summary": "See Warmaster Revolution Armies, p. 50, rule 1."
+          "summary": "Pikemen are based facing the short edge like cavalry, cannot enter dense terrain (even partially) and are defended only when fighting to the front on higher ground or behind a low obstacle. Enemies get no charge bonus charging their front, and Pikemen get none themselves. They can support and be supported only by other Pikemen; otherwise they count as infantry.",
+          "page": 49
         },
         {
-          "id": "r2-handgunners",
+          "id": "r2",
+          "number": 2,
           "title": "Handgunners",
-          "summary": "See Warmaster Revolution Armies, p. 50, rule 2."
+          "summary": "Enemy Armour counts one worse when shot by Handgunners. One Crossbowmen unit per full 1000 points may be replaced by Handgunners (paying their extra cost) and still count toward the Crossbowmen min/max, while also counting toward the Handgunners min/max.",
+          "page": 49
         },
         {
-          "id": "r3-ogres",
+          "id": "r3",
+          "number": 3,
           "title": "Ogres",
-          "summary": "See Warmaster Revolution Armies, p. 50, rule 3."
+          "summary": "An Ogre unit must use initiative to charge an enemy unit of humans (men, not Dwarfs, Elves and the like) that is within 20 cm at the start of the Command phase and can be reached. This is automatic.",
+          "page": 49
         },
         {
-          "id": "r4-light-cavalry",
+          "id": "r4",
+          "number": 4,
           "title": "Light Cavalry",
-          "summary": "See Warmaster Revolution Armies, p. 50, rule 4."
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+          "page": 49
         },
         {
-          "id": "r5-galloper-guns",
+          "id": "r5",
+          "number": 5,
           "title": "Galloper Guns",
-          "summary": "See Warmaster Revolution Armies, p. 50, rule 5."
+          "summary": "Light artillery that moves 20 cm (half pace 10 cm) and uses cannon shooting rules (bounce through, no saves, reduced cover; Rulebook p.74) with a range of only 40 cm. They may shoot grapeshot at chargers as usual.",
+          "page": 49
         },
         {
-          "id": "r6-giants",
+          "id": "r6",
+          "number": 6,
           "title": "Giants",
-          "summary": "See Warmaster Revolution Armies, p. 50, rule 6."
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 49
         },
         {
-          "id": "r7-birdmen",
+          "id": "r7",
+          "number": 7,
           "title": "Birdmen",
-          "summary": "See Warmaster Revolution Armies, p. 50, rule 7."
+          "summary": "Birdmen fly and still shoot their crossbows, but can be pursued by any enemy type. They are based on the long edge like other infantry.",
+          "page": 50
         },
         {
-          "id": "r8-paymaster-pay-wagon",
+          "id": "r8",
+          "number": 8,
           "title": "Paymaster, Pay Wagon",
-          "summary": "See Warmaster Revolution Armies, p. 50, rule 8."
+          "summary": "At most one Paymaster per army, and only the Paymaster may use the Pay Wagon. With the wagon he may bribe nearby units, adding +1 to all his Command checks for a single turn.",
+          "page": 50
         },
         {
-          "id": "r9-griffon",
+          "id": "r9",
+          "number": 9,
           "title": "Griffon",
-          "summary": "See Warmaster Revolution Armies, p. 50, rule 9."
+          "summary": "Generals, Wizards and Heroes may ride a Griffon. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 50
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "absoluteMax",
+          "unit": "char-paymaster",
+          "max": 1
+        },
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-pay-wagon",
+          "max": 1
+        }
+      ],
+      "minCredits": [
+        {
+          "unit": "unit-handgunners",
+          "countsTowardMinOf": "unit-crossbowmen",
+          "perThousand": 1
         }
       ]
     },
@@ -3094,7 +3373,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "warriors",
+          "id": "unit-warriors",
           "name": "Warriors",
           "kind": "troop",
           "type": "infantry",
@@ -3108,7 +3387,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "miners",
+          "id": "unit-miners",
           "name": "Miners",
           "kind": "troop",
           "type": "infantry",
@@ -3122,7 +3401,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "handgunners",
+          "id": "unit-handgunners",
           "name": "Handgunners",
           "kind": "troop",
           "type": "infantry",
@@ -3135,11 +3414,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": null,
           "rules": [
-            "r1-handgunners"
+            "r1"
           ]
         },
         {
-          "id": "rangers",
+          "id": "unit-rangers",
           "name": "Rangers",
           "kind": "troop",
           "type": "infantry",
@@ -3152,11 +3431,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r2-rangers"
+            "r2"
           ]
         },
         {
-          "id": "troll-slayers",
+          "id": "unit-troll-slayers",
           "name": "Troll Slayers",
           "kind": "troop",
           "type": "infantry",
@@ -3169,11 +3448,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r3-troll-slayers"
+            "r3"
           ]
         },
         {
-          "id": "cannon",
+          "id": "unit-cannon",
           "name": "Cannon",
           "kind": "troop",
           "type": "artillery",
@@ -3186,11 +3465,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-cannons"
+            "r4"
           ]
         },
         {
-          "id": "flame-cannon",
+          "id": "unit-flame-cannon",
           "name": "Flame Cannon",
           "kind": "troop",
           "type": "artillery",
@@ -3203,11 +3482,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-flame-cannon"
+            "r5"
           ]
         },
         {
-          "id": "gyrocopter",
+          "id": "unit-gyrocopter",
           "name": "Gyrocopter",
           "kind": "troop",
           "type": "machine",
@@ -3220,11 +3499,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-gyrocopter"
+            "r6"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -3238,7 +3517,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -3251,11 +3530,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r7-hero"
+            "r7"
           ]
         },
         {
-          "id": "runesmith",
+          "id": "char-runesmith",
           "name": "Runesmith",
           "kind": "character",
           "type": "hero",
@@ -3268,11 +3547,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r8-runesmith"
+            "r8"
           ]
         },
         {
-          "id": "anvil",
+          "id": "mount-anvil",
           "name": "Anvil",
           "kind": "addon",
           "type": "special-bonus",
@@ -3286,72 +3565,118 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "runesmith"
+              "char-runesmith"
             ]
           },
           "rules": [
-            "r9-anvil"
+            "r9"
           ]
+        },
+        {
+          "id": "mount-oathstone",
+          "name": "Oathstone",
+          "kind": "addon",
+          "type": "upgrade",
+          "attacks": "-",
+          "hits": null,
+          "armour": null,
+          "command": null,
+          "unitSize": "-",
+          "points": 15,
+          "min": null,
+          "max": 1,
+          "attach": {
+            "units": [
+              "char-hero"
+            ]
+          },
+          "rules": [
+            "r7"
+          ],
+          "notes": "Not in the Army Selector table; cost and rule are given in special rule 7 (Hero)."
         }
       ],
       "rules": [
         {
-          "id": "r1-handgunners",
+          "id": "r1",
+          "number": 1,
           "title": "Handgunners",
-          "summary": "See Warmaster Revolution Armies, p. 23, rule 1."
+          "summary": "Handguns pierce armour easily: enemy Armour counts one worse when shot by them. One Handgunners unit per full 1000 points may replace a Warriors unit and still count toward the Warriors min/max (it also counts toward the Handgunners max).",
+          "page": 22
         },
         {
-          "id": "r2-rangers",
+          "id": "r2",
+          "number": 2,
           "title": "Rangers",
-          "summary": "See Warmaster Revolution Armies, p. 23, rule 2."
+          "summary": "One Rangers unit per full 1000 points may skip deployment and infiltrate later: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; on success place the unit there, not touching enemies, and the order counts as its first. If it fails, try again later. Rangers ignore the -1 Command penalty for dense terrain and can pursue any type of retreating enemy.",
+          "page": 22
         },
         {
-          "id": "r3-troll-slayers",
+          "id": "r3",
+          "number": 3,
           "title": "Troll Slayers",
-          "summary": "See Warmaster Revolution Armies, p. 23, rule 3."
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. Cannot be driven back by shooting, must pursue or advance when victorious, ignore the terror penalty and add +1 Attack against Monsters. If any stand survives, the enemy gets the unit's full points as victory points; if the unit is destroyed nobody scores for it (it still counts as a Dwarf loss for withdrawal).",
+          "page": 22
         },
         {
-          "id": "r4-cannons",
+          "id": "r4",
+          "number": 4,
           "title": "Cannons",
-          "summary": "See Warmaster Revolution Armies, p. 23, rule 4."
+          "summary": "Full Cannon rules are in the Rulebook (p.74).",
+          "page": 22
         },
         {
-          "id": "r5-flame-cannon",
+          "id": "r5",
+          "number": 5,
           "title": "Flame Cannon",
-          "summary": "See Warmaster Revolution Armies, p. 23, rule 5."
+          "summary": "Range 30 cm and 2D6 Attacks. Rolling a double causes a misfire: it explodes with no attacks, explodes after 4+2D6 attacks, shoots 6 attacks and then only 1D6 in future, fails to shoot this turn, shoots 10 attacks, or shoots 12+D6 attacks (doubles 1 to 6 in that order). It may shoot at chargers normally.",
+          "page": 22
         },
         {
-          "id": "r6-gyrocopter",
+          "id": "r6",
+          "number": 6,
           "title": "Gyrocopter",
-          "summary": "See Warmaster Revolution Armies, p. 23, rule 6."
+          "summary": "A flying machine that is always a single unit, gets individual orders, cannot be brigaded and cannot be joined by a character. Its light gun counts enemy Armour as one worse. It has 360 degree vision for evading and shooting but needs front-edge line of sight to charge.",
+          "page": 22
         },
         {
-          "id": "r7-hero",
+          "id": "r7",
+          "number": 7,
           "title": "Hero",
-          "summary": "See Warmaster Revolution Armies, p. 23, rule 7."
+          "summary": "One Hero in the army may carry an Oathstone for +15 points. Once per game it inspires the unit he has joined (not Troll Slayers): the Hero and unit get +1 Attack per stand and are immune to terror until the end of the Combat phase.",
+          "page": 23
         },
         {
-          "id": "r8-runesmith",
+          "id": "r8",
+          "number": 8,
           "title": "Runesmith",
-          "summary": "See Warmaster Revolution Armies, p. 23, rule 8."
+          "summary": "Not a Wizard, but can anti-magic: when an enemy Wizard within 50 cm casts any spell, roll a D6; on 4+ the spell is dispelled. Any number of spells per turn, but each spell can be challenged only once even with several Runesmiths in range.",
+          "page": 23
         },
         {
-          "id": "r9-anvil",
+          "id": "r9",
+          "number": 9,
           "title": "Anvil",
-          "summary": "See Warmaster Revolution Armies, p. 23, rule 9."
+          "summary": "Only one Anvil per army, carried on a Runesmith stand. Once per battle that Runesmith adds +1 to an anti-magic roll. In his own Shooting phase he may strike the Anvil: on a D6 of 4+ all Dwarf units within 20 cm ignore terror until the start of the Dwarf player's next turn.",
+          "page": 23
         }
       ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "anvil",
+          "unit": "mount-anvil",
+          "max": 1
+        },
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-oathstone",
           "max": 1
         }
       ],
       "minCredits": [
         {
-          "unit": "handgunners",
-          "countsTowardMinOf": "warriors",
+          "unit": "unit-handgunners",
+          "countsTowardMinOf": "unit-warriors",
           "perThousand": 1
         }
       ]
@@ -3362,11 +3687,11 @@ export const BUNDLED_PACK: DataPack = {
       "source": {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
-        "page": 6
+        "page": 7
       },
       "units": [
         {
-          "id": "halberdiers",
+          "id": "unit-halberdiers",
           "name": "Halberdiers",
           "kind": "troop",
           "type": "infantry",
@@ -3380,7 +3705,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "crossbowmen",
+          "id": "unit-crossbowmen",
           "name": "Crossbowmen",
           "kind": "troop",
           "type": "infantry",
@@ -3394,7 +3719,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "handgunners",
+          "id": "unit-handgunners",
           "name": "Handgunners",
           "kind": "troop",
           "type": "infantry",
@@ -3407,11 +3732,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 3,
           "rules": [
-            "handgunners"
+            "r1"
           ]
         },
         {
-          "id": "flagellants",
+          "id": "unit-flagellants",
           "name": "Flagellants",
           "kind": "troop",
           "type": "infantry",
@@ -3424,11 +3749,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "flagellants"
+            "r2"
           ]
         },
         {
-          "id": "skirmishers",
+          "id": "unit-skirmishers",
           "name": "Skirmishers",
           "kind": "addon",
           "type": "infantry",
@@ -3440,21 +3765,22 @@ export const BUNDLED_PACK: DataPack = {
           "points": 20,
           "min": null,
           "max": null,
+          "armourAlt": 6,
           "attach": {
             "types": [
               "infantry"
             ],
             "excludeUnits": [
-              "flagellants"
+              "unit-flagellants"
             ]
           },
           "rules": [
-            "skirmishers"
+            "r3"
           ],
-          "notes": "Armour is the same as the parent unit."
+          "notes": "Armour is the same as the unit this stand is added to (printed as 'none or X+' in the book)."
         },
         {
-          "id": "knights",
+          "id": "unit-knights",
           "name": "Knights",
           "kind": "troop",
           "type": "cavalry",
@@ -3468,7 +3794,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "pistoliers",
+          "id": "unit-pistoliers",
           "name": "Pistoliers",
           "kind": "troop",
           "type": "cavalry",
@@ -3481,11 +3807,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 4,
           "rules": [
-            "pistoliers"
+            "r4"
           ]
         },
         {
-          "id": "helblaster",
+          "id": "unit-helblaster",
           "name": "Helblaster",
           "kind": "troop",
           "type": "artillery",
@@ -3498,11 +3824,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "helblaster"
+            "r5"
           ]
         },
         {
-          "id": "cannon",
+          "id": "unit-cannon",
           "name": "Cannon",
           "kind": "troop",
           "type": "artillery",
@@ -3516,7 +3842,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "steam-tank",
+          "id": "unit-steam-tank",
           "name": "Steam Tank",
           "kind": "troop",
           "type": "machine",
@@ -3529,11 +3855,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "steam-tank"
+            "r6"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -3547,7 +3873,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -3561,7 +3887,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "wizard",
+          "id": "char-wizard",
           "name": "Wizard",
           "kind": "character",
           "type": "wizard",
@@ -3575,7 +3901,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "griffon",
+          "id": "mount-griffon",
           "name": "Griffon",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -3587,19 +3913,20 @@ export const BUNDLED_PACK: DataPack = {
           "points": 80,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "wizard"
+              "char-general",
+              "char-hero",
+              "char-wizard"
             ]
           },
           "rules": [
-            "griffon"
+            "r7"
           ]
         },
         {
-          "id": "war-altar",
+          "id": "mount-war-altar",
           "name": "War Altar",
           "kind": "mount",
           "type": "chariot-mount",
@@ -3613,74 +3940,90 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "wizard"
+              "char-wizard"
             ]
           },
           "rules": [
-            "war-altar"
+            "r8"
           ]
         }
       ],
       "rules": [
         {
-          "id": "handgunners",
+          "id": "r1",
+          "number": 1,
           "title": "Handgunners",
-          "summary": "Enemy armour counts one step worse against their shots (6+ cannot save). One Crossbowmen unit per full 1000 points may be replaced by Handgunners (+10 points) and still counts for the Crossbowmen minimum."
+          "summary": "Enemy Armour counts one worse when shot by a handgun (3+ becomes 4+, 5+ becomes 6+, and 6+ cannot save). One Crossbowmen unit per full 1000 points may be replaced by Handgunners (paying the 10 points extra) and still count toward the Crossbowmen min/max; it also counts toward the Handgunners min/max.",
+          "page": 7
         },
         {
-          "id": "flagellants",
+          "id": "r2",
+          "number": 2,
           "title": "Flagellants",
-          "summary": "Always charge if able, cannot be given orders instead, never evade, are not driven back by shooting, must pursue/advance after victory, and ignore the terror penalty."
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 7
         },
         {
-          "id": "skirmishers",
+          "id": "r3",
+          "number": 3,
           "title": "Skirmishers",
-          "summary": "Not deployed on their own: any infantry unit except Flagellants may add one Skirmisher stand (unit becomes 4 stands). Same armour as the parent unit; their casualties never cause command penalties and never cause irregular formation."
+          "summary": "Not deployed alone: any infantry unit except Flagellants may add one Skirmisher stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty and never causes command penalties or irregular formation.",
+          "page": 7
         },
         {
-          "id": "pistoliers",
+          "id": "r4",
+          "number": 4,
           "title": "Pistoliers",
-          "summary": "Shooting range only 15 cm, but 360° vision for evading and shooting (still needs front-edge line of sight to charge)."
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+          "page": 7
         },
         {
-          "id": "helblaster",
+          "id": "r5",
+          "number": 5,
           "title": "Helblaster",
-          "summary": "Range 30 cm, attacks fall with distance (8 / 4 / 2 at 1-10 / 11-20 / 21-30 cm). Targets count armour one worse. Rolled 1s cause fizzle, misfire or explosion."
+          "summary": "A crank-driven machine gun with 30 cm range and 8, 4 or 2 Attacks at 1-10, 11-20 and 21-30 cm. Targets count their Armour one worse. Count the 1s rolled to hit before resolving hits: one or two fizzle (attacks as normal), three is a misfire (no hits), four or more explodes and destroys the Helblaster (no hits unless it was shooting a charger, in which case 6 hits land automatically).",
+          "page": 7
         },
         {
-          "id": "steam-tank",
+          "id": "r6",
+          "number": 6,
           "title": "Steam Tank",
-          "summary": "Moves 20 cm, always its own unit and order, 360° vision, range 30 cm, enemy armour one worse versus it, always counts as defended, cannot be driven back or routed by shooting. A double six on an order triggers the Malfunction chart."
+          "summary": "A unit on its own that moves up to 20 cm, needs its own order, cannot be brigaded or joined by a character and has 360 degree vision (front-edge line of sight is still needed to charge). It shoots 30 cm at the closest target, may shoot at chargers and makes enemy Armour count one worse. It always counts as defended, cannot be driven back or routed by shooting, and a double 6 on its order triggers the Malfunction chart (D6: 1 destroyed, 2 broken down for good, 3 stuck this turn and no shooting, 4 commander slain for -1 Command from now on, 5 halts this turn, 6 steam overload with double Attacks (6) when shooting). Even a General rolls for malfunctions.",
+          "page": 7
         },
         {
-          "id": "griffon",
-          "title": "Griffon",
-          "summary": "General, Wizard or Hero may ride one: movement 100 cm, +2 Attacks, the unit causes terror."
+          "id": "r7",
+          "number": 7,
+          "title": "Griffons",
+          "summary": "Generals, Wizards and Heroes may ride a Griffon. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 8
         },
         {
-          "id": "war-altar",
+          "id": "r8",
+          "number": 8,
           "title": "War Altar",
-          "summary": "Wizard only; movement drops to 30 cm, +2 Attacks, once per battle +1 to a casting roll. Only one War Altar per army, and only if the army has at least one Flagellants unit."
+          "summary": "A Wizard may ride a War Altar, which cuts his movement to 30 cm. Only one per army, and only if the army has at least one Flagellants unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling.",
+          "page": 8
         }
       ],
       "constraints": [
         {
           "kind": "requires",
-          "unit": "war-altar",
+          "unit": "mount-war-altar",
           "anyOf": [
-            "flagellants"
+            "unit-flagellants"
           ]
         },
         {
           "kind": "absoluteMax",
-          "unit": "war-altar",
+          "unit": "mount-war-altar",
           "max": 1
         }
       ],
       "minCredits": [
         {
-          "unit": "handgunners",
-          "countsTowardMinOf": "crossbowmen",
+          "unit": "unit-handgunners",
+          "countsTowardMinOf": "unit-crossbowmen",
           "perThousand": 1
         }
       ]
@@ -3695,7 +4038,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "goblins",
+          "id": "unit-goblins",
           "name": "Goblins",
           "kind": "troop",
           "type": "infantry",
@@ -3708,11 +4051,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 4,
           "max": null,
           "rules": [
-            "r1-goblins"
+            "r1"
           ]
         },
         {
-          "id": "squig-herd",
+          "id": "unit-squig-herd",
           "name": "Squig Herd",
           "kind": "troop",
           "type": "infantry",
@@ -3726,7 +4069,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "trolls",
+          "id": "unit-trolls",
           "name": "Trolls",
           "kind": "troop",
           "type": "infantry",
@@ -3739,11 +4082,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 4,
           "rules": [
-            "r2-trolls"
+            "r2"
           ]
         },
         {
-          "id": "wolf-riders",
+          "id": "unit-wolf-riders",
           "name": "Wolf Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -3756,11 +4099,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": null,
           "rules": [
-            "r3-wolf-riders"
+            "r3"
           ]
         },
         {
-          "id": "wolf-chariots",
+          "id": "unit-wolf-chariots",
           "name": "Wolf Chariots",
           "kind": "troop",
           "type": "chariot",
@@ -3774,7 +4117,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "pump-wagon",
+          "id": "unit-pump-wagon",
           "name": "Pump Wagon",
           "kind": "troop",
           "type": "chariot",
@@ -3787,11 +4130,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r4-pump-wagon"
+            "r4"
           ]
         },
         {
-          "id": "giant",
+          "id": "unit-giant",
           "name": "Giant",
           "kind": "troop",
           "type": "monster",
@@ -3804,11 +4147,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-giant"
+            "r5"
           ]
         },
         {
-          "id": "doom-diver",
+          "id": "unit-doom-diver",
           "name": "Doom Diver",
           "kind": "troop",
           "type": "artillery",
@@ -3821,11 +4164,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-doom-diver"
+            "r6"
           ]
         },
         {
-          "id": "spear-chukka",
+          "id": "unit-spear-chukka",
           "name": "Spear Chukka",
           "kind": "troop",
           "type": "artillery",
@@ -3838,11 +4181,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r7-spear-chukka"
+            "r7"
           ]
         },
         {
-          "id": "goblin-warboss",
+          "id": "char-goblin-warboss",
           "name": "Goblin Warboss",
           "kind": "character",
           "type": "general",
@@ -3856,7 +4199,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "goblin-hero",
+          "id": "char-goblin-hero",
           "name": "Goblin Hero",
           "kind": "character",
           "type": "hero",
@@ -3870,7 +4213,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "goblin-shaman",
+          "id": "char-goblin-shaman",
           "name": "Goblin Shaman",
           "kind": "character",
           "type": "wizard",
@@ -3884,7 +4227,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "chariot",
+          "id": "mount-chariot",
           "name": "Chariot",
           "kind": "mount",
           "type": "chariot-mount",
@@ -3898,17 +4241,17 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "goblin-warboss",
-              "goblin-hero",
-              "goblin-shaman"
+              "char-goblin-warboss",
+              "char-goblin-hero",
+              "char-goblin-shaman"
             ]
           },
           "rules": [
-            "r8-wolf-chariot"
+            "r8"
           ]
         },
         {
-          "id": "wyvern",
+          "id": "mount-wyvern",
           "name": "Wyvern",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -3920,69 +4263,88 @@ export const BUNDLED_PACK: DataPack = {
           "points": 80,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "goblin-warboss",
-              "goblin-hero",
-              "goblin-shaman"
+              "char-goblin-warboss",
+              "char-goblin-hero",
+              "char-goblin-shaman"
             ]
           },
           "rules": [
-            "r9-wyvern"
+            "r9"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-goblins",
+          "id": "r1",
+          "number": 1,
           "title": "Goblins",
-          "summary": "See Warmaster Revolution Armies, p. 60, rule 1."
+          "summary": "Goblin units may shoot as if armed with bows, but only up to 15 cm. Up to two Goblin units per full 1000 points may be replaced by Squig Herd and still count toward the Goblin min/max.",
+          "page": 59
         },
         {
-          "id": "r2-trolls",
+          "id": "r2",
+          "number": 2,
           "title": "Trolls",
-          "summary": "See Warmaster Revolution Armies, p. 60, rule 2."
+          "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result.",
+          "page": 59
         },
         {
-          "id": "r3-wolf-riders",
+          "id": "r3",
+          "number": 3,
           "title": "Wolf Riders",
-          "summary": "See Warmaster Revolution Armies, p. 60, rule 3."
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+          "page": 59
         },
         {
-          "id": "r4-pump-wagon",
+          "id": "r4",
+          "number": 4,
           "title": "Pump Wagon",
-          "summary": "See Warmaster Revolution Armies, p. 60, rule 4."
+          "summary": "It never moves by initiative or orders; instead it moves automatically once per Command phase 1D6 x 10 cm at any point, without interrupting orders or other moves. It gets D6 extra Attacks when charging, pursuing or advancing (D3 when charged or retreating), rolled every round. It cannot be driven back by shooting, ignores confusion, cannot be brigaded or joined by characters, gives no victory points when destroyed and never counts toward the army's break value.",
+          "page": 59
         },
         {
-          "id": "r5-giant",
+          "id": "r5",
+          "number": 5,
           "title": "Giant",
-          "summary": "See Warmaster Revolution Armies, p. 60, rule 5."
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 59
         },
         {
-          "id": "r6-doom-diver",
+          "id": "r6",
+          "number": 6,
           "title": "Doom Diver",
-          "summary": "See Warmaster Revolution Armies, p. 60, rule 6."
+          "summary": "Range 60 cm; the target may make its normal armour save. It shoots on such a high trajectory that it cannot shoot at chargers.",
+          "page": 59
         },
         {
-          "id": "r7-spear-chukka",
+          "id": "r7",
+          "number": 7,
           "title": "Spear Chukka",
-          "summary": "See Warmaster Revolution Armies, p. 60, rule 7."
+          "summary": "A Bolt Thrower (Rulebook p.75).",
+          "page": 59
         },
         {
-          "id": "r8-wolf-chariot",
+          "id": "r8",
+          "number": 8,
           "title": "Wolf Chariot",
-          "summary": "See Warmaster Revolution Armies, p. 60, rule 8."
+          "summary": "A General, Hero or Wizard may ride a Wolf Chariot and adds +1 to his Attacks.",
+          "page": 59
         },
         {
-          "id": "r9-wyvern",
+          "id": "r9",
+          "number": 9,
           "title": "Wyvern",
-          "summary": "See Warmaster Revolution Armies, p. 60, rule 9."
+          "summary": "Characters may ride a Wyvern. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 59
         }
       ],
       "minCredits": [
         {
-          "unit": "squig-herd",
-          "countsTowardMinOf": "goblins",
+          "unit": "unit-squig-herd",
+          "countsTowardMinOf": "unit-goblins",
           "perThousand": 2
         }
       ]
@@ -3997,7 +4359,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "spearmen",
+          "id": "unit-spearmen",
           "name": "Spearmen",
           "kind": "troop",
           "type": "infantry",
@@ -4011,7 +4373,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "archers",
+          "id": "unit-archers",
           "name": "Archers",
           "kind": "troop",
           "type": "infantry",
@@ -4024,11 +4386,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": null,
           "rules": [
-            "r1-archers"
+            "r1"
           ]
         },
         {
-          "id": "silver-helms",
+          "id": "unit-silver-helms",
           "name": "Silver Helms",
           "kind": "troop",
           "type": "cavalry",
@@ -4042,7 +4404,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 3
         },
         {
-          "id": "reavers",
+          "id": "unit-reavers",
           "name": "Reavers",
           "kind": "troop",
           "type": "cavalry",
@@ -4056,7 +4418,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 3
         },
         {
-          "id": "chariots",
+          "id": "unit-chariots",
           "name": "Chariots",
           "kind": "troop",
           "type": "chariot",
@@ -4070,7 +4432,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 3
         },
         {
-          "id": "giant-eagles",
+          "id": "unit-giant-eagles",
           "name": "Giant Eagles",
           "kind": "troop",
           "type": "monster",
@@ -4083,11 +4445,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r2-giant-eagles"
+            "r2"
           ]
         },
         {
-          "id": "dragon-rider",
+          "id": "unit-dragon-rider",
           "name": "Dragon Rider",
           "kind": "troop",
           "type": "monster",
@@ -4100,11 +4462,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r3-dragons"
+            "r3"
           ]
         },
         {
-          "id": "elven-bolt-thrower",
+          "id": "unit-elven-bolt-thrower",
           "name": "Elven Bolt Thrower",
           "kind": "troop",
           "type": "artillery",
@@ -4117,11 +4479,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-elven-bolt-thrower"
+            "r4"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -4135,7 +4497,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -4149,7 +4511,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "mage",
+          "id": "char-mage",
           "name": "Mage",
           "kind": "character",
           "type": "wizard",
@@ -4162,11 +4524,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-wizard"
+            "r5"
           ]
         },
         {
-          "id": "giant-eagle",
+          "id": "mount-giant-eagle",
           "name": "Giant Eagle",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -4180,17 +4542,17 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "mage"
+              "char-general",
+              "char-hero",
+              "char-mage"
             ]
           },
           "rules": [
-            "r6-giant-eagle-mount"
+            "r6"
           ]
         },
         {
-          "id": "dragon",
+          "id": "mount-dragon",
           "name": "Dragon",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -4202,19 +4564,20 @@ export const BUNDLED_PACK: DataPack = {
           "points": 100,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "mage"
+              "char-general",
+              "char-hero",
+              "char-mage"
             ]
           },
           "rules": [
-            "r3-dragons"
+            "r3"
           ]
         },
         {
-          "id": "chariot",
+          "id": "mount-chariot",
           "name": "Chariot",
           "kind": "mount",
           "type": "chariot-mount",
@@ -4228,51 +4591,65 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "mage"
+              "char-general",
+              "char-hero",
+              "char-mage"
             ]
           },
           "rules": [
-            "r7-chariot-mount"
+            "r7"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-archers",
+          "id": "r1",
+          "number": 1,
           "title": "Archers",
-          "summary": "See Warmaster Revolution Armies, p. 20, rule 1."
+          "summary": "High Elf archers add +1 to shooting dice, so they hit on 3+ in the open, 4+ against defended and 5+ against fortified targets.",
+          "page": 19
         },
         {
-          "id": "r2-giant-eagles",
+          "id": "r2",
+          "number": 2,
           "title": "Giant Eagles",
-          "summary": "See Warmaster Revolution Armies, p. 20, rule 2."
+          "summary": "Giant Eagles can fly.",
+          "page": 19
         },
         {
-          "id": "r3-dragons",
+          "id": "r3",
+          "number": 3,
           "title": "Dragons",
-          "summary": "See Warmaster Revolution Armies, p. 20, rule 3."
+          "summary": "Dragons fly. Dragon Riders, and any unit joined by a Dragon-riding character, cause terror. With 4-5 hits at the end of a Shooting or Combat phase and out of combat, a Dragon Rider is badly hurt: hits are wiped and Hits and Attacks halve (to 3 Hits, 3/2 Attacks). Fire breath: 20 cm, 3 Attacks hitting on 4+, for Dragon Riders and for dragons ridden by a character who has joined a unit that is not in combat. Generals, Wizards and Heroes may ride a Dragon (move 60 to 100 cm, +3 Attacks).",
+          "page": 19
         },
         {
-          "id": "r4-elven-bolt-thrower",
+          "id": "r4",
+          "number": 4,
           "title": "Elven Bolt Thrower",
-          "summary": "See Warmaster Revolution Armies, p. 20, rule 4."
+          "summary": "Uses the Bolt Thrower rules in the Rulebook (p.75).",
+          "page": 19
         },
         {
-          "id": "r5-wizard",
+          "id": "r5",
+          "number": 5,
           "title": "Wizard",
-          "summary": "See Warmaster Revolution Armies, p. 20, rule 5."
+          "summary": "High Elf Mages may re-roll a failed spell on any result except a 1.",
+          "page": 19
         },
         {
-          "id": "r6-giant-eagle-mount",
+          "id": "r6",
+          "number": 6,
           "title": "Giant Eagle Mount",
-          "summary": "See Warmaster Revolution Armies, p. 20, rule 6."
+          "summary": "Generals, Wizards and Heroes may ride a Giant Eagle. It flies (rider's move 60 to 100 cm) and adds +2 Attacks.",
+          "page": 19
         },
         {
-          "id": "r7-chariot-mount",
+          "id": "r7",
+          "number": 7,
           "title": "Chariot Mount",
-          "summary": "See Warmaster Revolution Armies, p. 20, rule 7."
+          "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks.",
+          "page": 19
         }
       ]
     },
@@ -4286,7 +4663,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "winged-lancers",
+          "id": "unit-winged-lancers",
           "name": "Winged Lancers",
           "kind": "troop",
           "type": "cavalry",
@@ -4299,11 +4676,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 3,
           "rules": [
-            "r1-winged-lancers"
+            "r1"
           ]
         },
         {
-          "id": "horse-archers",
+          "id": "unit-horse-archers",
           "name": "Horse Archers",
           "kind": "troop",
           "type": "cavalry",
@@ -4316,11 +4693,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": null,
           "rules": [
-            "r2-horse-archers-cossacks"
+            "r2"
           ]
         },
         {
-          "id": "cossacks",
+          "id": "unit-cossacks",
           "name": "Cossacks",
           "kind": "troop",
           "type": "cavalry",
@@ -4333,11 +4710,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r2-horse-archers-cossacks"
+            "r2"
           ]
         },
         {
-          "id": "bowmen",
+          "id": "unit-bowmen",
           "name": "Bowmen",
           "kind": "troop",
           "type": "infantry",
@@ -4350,11 +4727,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": null,
           "rules": [
-            "r3-bowmen"
+            "r3"
           ]
         },
         {
-          "id": "red-guard",
+          "id": "unit-red-guard",
           "name": "Red Guard",
           "kind": "troop",
           "type": "infantry",
@@ -4367,11 +4744,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-red-guard"
+            "r4"
           ]
         },
         {
-          "id": "axemen",
+          "id": "unit-axemen",
           "name": "Axemen",
           "kind": "troop",
           "type": "infantry",
@@ -4385,7 +4762,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "bears",
+          "id": "unit-bears",
           "name": "Bears",
           "kind": "troop",
           "type": "infantry",
@@ -4398,11 +4775,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-bears"
+            "r5"
           ]
         },
         {
-          "id": "war-wagon",
+          "id": "unit-war-wagon",
           "name": "War Wagon",
           "kind": "troop",
           "type": "artillery",
@@ -4415,11 +4792,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-war-wagon"
+            "r6"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -4433,7 +4810,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -4447,7 +4824,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "shaman",
+          "id": "char-shaman",
           "name": "Shaman",
           "kind": "character",
           "type": "wizard",
@@ -4461,7 +4838,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "bear",
+          "id": "mount-bear",
           "name": "Bear",
           "kind": "mount",
           "type": "special-mount",
@@ -4475,17 +4852,17 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general",
-              "hero",
-              "shaman"
+              "char-general",
+              "char-hero",
+              "char-shaman"
             ]
           },
           "rules": [
-            "r7-bear-mount"
+            "r7"
           ]
         },
         {
-          "id": "yozhin",
+          "id": "mount-yozhin",
           "name": "Yozhin",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -4497,17 +4874,18 @@ export const BUNDLED_PACK: DataPack = {
           "points": 40,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "shaman"
+              "char-shaman"
             ]
           },
           "rules": [
-            "r8-yozhin"
+            "r8"
           ]
         },
         {
-          "id": "tzarina",
+          "id": "mount-tzarina",
           "name": "Tzarina",
           "kind": "addon",
           "type": "special-bonus",
@@ -4521,72 +4899,95 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general"
+              "char-general"
             ]
           },
           "rules": [
-            "r9-tzarina"
+            "r9"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-winged-lancers",
+          "id": "r1",
+          "number": 1,
           "title": "Winged Lancers",
-          "summary": "See Warmaster Revolution Armies, p. 35, rule 1."
+          "summary": "Winged Lancers get +1 Attack in the first round of every combat when fighting to the front, and are immune to terror.",
+          "page": 34
         },
         {
-          "id": "r2-horse-archers-cossacks",
+          "id": "r2",
+          "number": 2,
           "title": "Horse Archers, Cossacks",
-          "summary": "See Warmaster Revolution Armies, p. 35, rule 2."
+          "summary": "Kislevite horsemen shoot only 15 cm but have 360 degree vision for evading and shooting (also at chargers). They still need front-edge line of sight to charge.",
+          "page": 34
         },
         {
-          "id": "r3-bowmen",
+          "id": "r3",
+          "number": 3,
           "title": "Bowmen",
-          "summary": "See Warmaster Revolution Armies, p. 35, rule 3."
+          "summary": "One Bowmen unit per full 1000 points may replace an Axemen unit and still count toward the Axemen min/max.",
+          "page": 34
         },
         {
-          "id": "r4-red-guard",
+          "id": "r4",
+          "number": 4,
           "title": "Red Guard",
-          "summary": "See Warmaster Revolution Armies, p. 35, rule 4."
+          "summary": "Armed with handguns as well as axes: enemy Armour counts one worse when shot by them (3+ becomes 4+, 6+ cannot save).",
+          "page": 34
         },
         {
-          "id": "r5-bears",
+          "id": "r5",
+          "number": 5,
           "title": "Bears",
-          "summary": "See Warmaster Revolution Armies, p. 35, rule 5."
+          "summary": "Bears are infantry for rules purposes but get +1 Attack when charging enemies in the open, like monsters and chariots. They can support and be supported only by Bear units, must pursue and advance when possible, and never count as defended outside dense terrain. This applies only to Bear units, not to characters riding Bears or Shamans in Monster Bear form.",
+          "page": 34
         },
         {
-          "id": "r6-war-wagon",
+          "id": "r6",
+          "number": 6,
           "title": "War Wagon",
-          "summary": "See Warmaster Revolution Armies, p. 35, rule 6."
+          "summary": "A wagon stand plus a horse team stand, always in column (team in front) or laager (team beside the wagon). It cannot charge and moves 20 cm; moving over 5 cm means ending in column, and if one stand moves 5 cm or less it may end in laager (also as an evade). In laager it neither pursues nor retreats, is never destroyed by retreat and counts as defended. Losing the horse team leaves the wagon in laager; losing the wagon leaves the team with no armour or attacks. Kislev infantry touching a laagered wagon's short edge count as defended in the first combat round. Attacks are shared between stands: 4 melee attacks and 4 shooting attacks with 360 degree vision; enemy Armour counts one worse; cannot be driven back or routed by shooting but rolls defended drive-backs for confusion. A column wagon cannot pursue.",
+          "page": 34
         },
         {
-          "id": "r7-bear-mount",
+          "id": "r7",
+          "number": 7,
           "title": "Bear Mount",
-          "summary": "See Warmaster Revolution Armies, p. 35, rule 7."
+          "summary": "Generals, Heroes and Shamans may ride a Bear, which adds +1 Attack to the rider.",
+          "page": 35
         },
         {
-          "id": "r8-yozhin",
+          "id": "r8",
+          "number": 8,
           "title": "Yozhin",
-          "summary": "See Warmaster Revolution Armies, p. 35, rule 8."
+          "summary": "A swamp creature that hates Chaos. A single Shaman in the army may be assisted by a Yozhin, which moves freely through water, boggy and swamp terrain, adds +1 Attack and makes the joined unit cause terror.",
+          "page": 35
         },
         {
-          "id": "r9-tzarina",
+          "id": "r9",
+          "number": 9,
           "title": "Tzarina",
-          "summary": "See Warmaster Revolution Armies, p. 35, rule 9."
+          "summary": "The General may be a Tzarina, who rides a horse-drawn sled (not a chariot). She casts spells like a Wizard, may carry a Wizard's magic item and once per battle adds +1 to a spell casting roll, announced beforehand.",
+          "page": 35
         }
       ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "yozhin",
+          "unit": "mount-yozhin",
+          "max": 1
+        },
+        {
+          "kind": "absoluteMax",
+          "unit": "mount-tzarina",
           "max": 1
         }
       ],
       "minCredits": [
         {
-          "unit": "bowmen",
-          "countsTowardMinOf": "axemen",
+          "unit": "unit-bowmen",
+          "countsTowardMinOf": "unit-axemen",
           "perThousand": 1
         }
       ]
@@ -4601,7 +5002,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "skinks",
+          "id": "unit-skinks",
           "name": "Skinks",
           "kind": "troop",
           "type": "infantry",
@@ -4614,11 +5015,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": null,
           "rules": [
-            "r1-skinks"
+            "r1"
           ]
         },
         {
-          "id": "saurus",
+          "id": "unit-saurus",
           "name": "Saurus",
           "kind": "troop",
           "type": "infantry",
@@ -4631,11 +5032,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": null,
           "rules": [
-            "r2-reptilian"
+            "r2"
           ]
         },
         {
-          "id": "temple-guard",
+          "id": "unit-temple-guard",
           "name": "Temple Guard",
           "kind": "troop",
           "type": "infantry",
@@ -4648,11 +5049,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r2-reptilian"
+            "r2"
           ]
         },
         {
-          "id": "salamander",
+          "id": "unit-salamander",
           "name": "Salamander",
           "kind": "addon",
           "type": "infantry",
@@ -4666,15 +5067,15 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2,
           "attach": {
             "units": [
-              "skinks"
+              "unit-skinks"
             ]
           },
           "rules": [
-            "r3-salamander"
+            "r3"
           ]
         },
         {
-          "id": "kroxigor",
+          "id": "unit-kroxigor",
           "name": "Kroxigor",
           "kind": "troop",
           "type": "infantry",
@@ -4687,11 +5088,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r2-reptilian"
+            "r2"
           ]
         },
         {
-          "id": "cold-one-riders",
+          "id": "unit-cold-one-riders",
           "name": "Cold One Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -4704,11 +5105,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r2-reptilian"
+            "r2"
           ]
         },
         {
-          "id": "terradons",
+          "id": "unit-terradons",
           "name": "Terradons",
           "kind": "troop",
           "type": "monster",
@@ -4721,11 +5122,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-terradon"
+            "r4"
           ]
         },
         {
-          "id": "stegadon",
+          "id": "unit-stegadon",
           "name": "Stegadon",
           "kind": "troop",
           "type": "monster",
@@ -4738,11 +5139,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-stegadon"
+            "r5"
           ]
         },
         {
-          "id": "slann-mage-palanquin",
+          "id": "char-slann-mage-palanquin",
           "name": "Slann Mage Palanquin",
           "kind": "character",
           "type": "general",
@@ -4755,11 +5156,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": 1,
           "rules": [
-            "r6-slann-mage"
+            "r6"
           ]
         },
         {
-          "id": "saurus-hero",
+          "id": "char-saurus-hero",
           "name": "Saurus Hero",
           "kind": "character",
           "type": "hero",
@@ -4773,7 +5174,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "skink-hero",
+          "id": "char-skink-hero",
           "name": "Skink Hero",
           "kind": "character",
           "type": "hero",
@@ -4787,7 +5188,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 3
         },
         {
-          "id": "skink-shaman",
+          "id": "char-skink-shaman",
           "name": "Skink Shaman",
           "kind": "character",
           "type": "wizard",
@@ -4801,7 +5202,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "stegadon-mount",
+          "id": "mount-stegadon",
           "name": "Stegadon",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -4813,17 +5214,18 @@ export const BUNDLED_PACK: DataPack = {
           "points": 90,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "slann-mage-palanquin"
+              "char-slann-mage-palanquin"
             ]
           },
           "rules": [
-            "r7-stegadon-mount"
+            "r7"
           ]
         },
         {
-          "id": "carnosaur",
+          "id": "mount-carnosaur",
           "name": "Carnosaur",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -4835,56 +5237,79 @@ export const BUNDLED_PACK: DataPack = {
           "points": 65,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "saurus-hero"
+              "char-saurus-hero"
             ]
           },
           "rules": [
-            "r8-carnosaur"
+            "r8"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-skinks",
+          "id": "born-in-jungle",
+          "title": "Born in Jungle",
+          "summary": "Lizardmen units take no Command penalty for dense terrain.",
+          "page": 28
+        },
+        {
+          "id": "r1",
+          "number": 1,
           "title": "Skinks",
-          "summary": "See Warmaster Revolution Armies, p. 29, rule 1."
+          "summary": "Skinks shoot only 15 cm but have 360 degree vision for evading and shooting (also at chargers). They still need front-edge line of sight to charge.",
+          "page": 28
         },
         {
-          "id": "r2-reptilian",
+          "id": "r2",
+          "number": 2,
           "title": "Reptilian",
-          "summary": "See Warmaster Revolution Armies, p. 29, rule 2."
+          "summary": "Reptilian units can be ordered only by a character within 20 cm; for a brigade, every reptilian unit must be within 20 cm of the ordering character.",
+          "page": 28
         },
         {
-          "id": "r3-salamander",
+          "id": "r3",
+          "number": 3,
           "title": "Salamander",
-          "summary": "See Warmaster Revolution Armies, p. 29, rule 3."
+          "summary": "Not deployed alone: any Skink infantry unit may add one Salamander stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty and never causes command penalties or irregular formation. The whole unit then shoots with Salamander Venom (enemy saves suffer -1). The Salamander stand has 2 shooting attacks, 15 cm range and 360 degree vision, and can shoot at chargers.",
+          "page": 28
         },
         {
-          "id": "r4-terradon",
+          "id": "r4",
+          "number": 4,
           "title": "Terradon",
-          "summary": "See Warmaster Revolution Armies, p. 29, rule 4."
+          "summary": "Terradons fly. Their riders shoot only 15 cm but with 360 degree vision (front-edge line of sight is still needed to charge).",
+          "page": 28
         },
         {
-          "id": "r5-stegadon",
+          "id": "r5",
+          "number": 5,
           "title": "Stegadon",
-          "summary": "See Warmaster Revolution Armies, p. 29, rule 5."
+          "summary": "Uses a 40 x 60 mm base (short edge front) and causes terror. It can be brigaded only with Skink units that have no Salamander (never with other Stegadons). Its crew shoots 15 cm with 360 degree vision. With 6-9 hits at the end of a Shooting or Combat phase and out of combat it is badly hurt: hits are wiped and Hits and Attacks halve (5 Hits, 5/2 Attacks).",
+          "page": 28
         },
         {
-          "id": "r6-slann-mage",
+          "id": "r6",
+          "number": 6,
           "title": "Slann Mage",
-          "summary": "See Warmaster Revolution Armies, p. 29, rule 6."
+          "summary": "The General, but he cannot give orders. Any Skink character within 20 cm can use Divine Guidance and subtract 1 from his command roll (such a roll cannot blunder; a double 6 is just a fail). If it fails, other characters who have not yet ordered that turn cannot use it and get +1 on their first order. The Slann casts spells as a Wizard, re-rolling a failure unless it was a 1, may use a Skink Shaman as the focus of a spell, and can carry a General's or Wizard's magic item.",
+          "page": 28
         },
         {
-          "id": "r7-stegadon-mount",
+          "id": "r7",
+          "number": 7,
           "title": "Stegadon Mount",
-          "summary": "See Warmaster Revolution Armies, p. 29, rule 7."
+          "summary": "Only the Slann Mage may ride a Stegadon. It adds +3 Attacks and any unit he joins causes terror.",
+          "page": 29
         },
         {
-          "id": "r8-carnosaur",
+          "id": "r8",
+          "number": 8,
           "title": "Carnosaur",
-          "summary": "See Warmaster Revolution Armies, p. 29, rule 8."
+          "summary": "Only a Saurus Hero may ride a Carnosaur; any unit he joins causes terror.",
+          "page": 29
         }
       ]
     },
@@ -4898,7 +5323,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "ashigaru",
+          "id": "unit-ashigaru",
           "name": "Ashigaru",
           "kind": "troop",
           "type": "infantry",
@@ -4912,7 +5337,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "ashigaru-bowmen",
+          "id": "unit-ashigaru-bowmen",
           "name": "Ashigaru Bowmen",
           "kind": "troop",
           "type": "infantry",
@@ -4926,7 +5351,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "ashigaru-teppo",
+          "id": "unit-ashigaru-teppo",
           "name": "Ashigaru Teppo",
           "kind": "troop",
           "type": "infantry",
@@ -4939,11 +5364,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r1-ashigaru-teppo"
+            "r1"
           ]
         },
         {
-          "id": "samurai",
+          "id": "unit-samurai",
           "name": "Samurai",
           "kind": "troop",
           "type": "infantry",
@@ -4956,11 +5381,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": 4,
           "rules": [
-            "r2-rule-2"
+            "r2"
           ]
         },
         {
-          "id": "mikata-ronin-monks",
+          "id": "unit-mikata-ronin-monks",
           "name": "Mikata (Ronin & Monks)",
           "kind": "troop",
           "type": "infantry",
@@ -4973,11 +5398,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r3-mikata"
+            "r3"
           ]
         },
         {
-          "id": "ninja",
+          "id": "unit-ninja",
           "name": "Ninja",
           "kind": "troop",
           "type": "infantry",
@@ -4990,11 +5415,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r4-ninja"
+            "r4"
           ]
         },
         {
-          "id": "oni",
+          "id": "unit-oni",
           "name": "Oni",
           "kind": "troop",
           "type": "infantry",
@@ -5007,11 +5432,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-temple-daemons"
+            "r5"
           ]
         },
         {
-          "id": "samurai-cavalry",
+          "id": "unit-samurai-cavalry",
           "name": "Samurai Cavalry",
           "kind": "troop",
           "type": "cavalry",
@@ -5024,11 +5449,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 3,
           "rules": [
-            "r2-rule-2"
+            "r2"
           ]
         },
         {
-          "id": "komainu",
+          "id": "unit-komainu",
           "name": "Komainu",
           "kind": "troop",
           "type": "cavalry",
@@ -5041,12 +5466,12 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 3,
           "rules": [
-            "r5-temple-daemons",
-            "r6-komainu"
+            "r5",
+            "r6"
           ]
         },
         {
-          "id": "tengu",
+          "id": "unit-tengu",
           "name": "Tengu",
           "kind": "troop",
           "type": "monster",
@@ -5059,12 +5484,12 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-temple-daemons",
-            "r7-tengu"
+            "r5",
+            "r7"
           ]
         },
         {
-          "id": "shogun",
+          "id": "char-shogun",
           "name": "Shogun",
           "kind": "character",
           "type": "general",
@@ -5077,11 +5502,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": 1,
           "rules": [
-            "r8-shogun"
+            "r8"
           ]
         },
         {
-          "id": "daimyo",
+          "id": "char-daimyo",
           "name": "Daimyo",
           "kind": "character",
           "type": "hero",
@@ -5095,7 +5520,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "shugenja",
+          "id": "char-shugenja",
           "name": "Shugenja",
           "kind": "character",
           "type": "hero",
@@ -5108,11 +5533,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r9-shugenja"
+            "r9"
           ]
         },
         {
-          "id": "tatsu",
+          "id": "mount-tatsu",
           "name": "Tatsu",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -5124,18 +5549,19 @@ export const BUNDLED_PACK: DataPack = {
           "points": 80,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "shogun",
-              "daimyo"
+              "char-shogun",
+              "char-daimyo"
             ]
           },
           "rules": [
-            "r10-tatsu"
+            "r10"
           ]
         },
         {
-          "id": "shrine",
+          "id": "mount-shrine",
           "name": "Shrine",
           "kind": "addon",
           "type": "special-bonus",
@@ -5149,75 +5575,103 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "shugenja"
+              "char-shugenja"
             ]
           },
           "rules": [
-            "r11-shrine"
+            "r11"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-ashigaru-teppo",
+          "id": "honour-and-duty",
+          "title": "Honour and Duty",
+          "summary": "A Nippon army withdraws one unit later than normal: it adds 1 to the number of lost units needed before it must withdraw (16 units normally withdraw at 8 losses, Nippon at 9).",
+          "page": 81
+        },
+        {
+          "id": "r1",
+          "number": 1,
           "title": "Ashigaru Teppo",
-          "summary": "See Warmaster Revolution Armies, p. 82, rule 1."
+          "summary": "Black powder handguns: units hit take -1 on armour saves.",
+          "page": 81
         },
         {
-          "id": "r2-rule-2",
-          "title": "Rule 2",
-          "summary": "See Warmaster Revolution Armies, p. 82, rule 2."
+          "id": "r2",
+          "number": 2,
+          "title": "Bushido",
+          "summary": "Samurai cannot use initiative to evade and roll one die fewer for drive backs.",
+          "page": 81
         },
         {
-          "id": "r3-mikata",
+          "id": "r3",
+          "number": 3,
           "title": "Mikata",
-          "summary": "See Warmaster Revolution Armies, p. 82, rule 3."
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 81
         },
         {
-          "id": "r4-ninja",
+          "id": "r4",
+          "number": 4,
           "title": "Ninja",
-          "summary": "See Warmaster Revolution Armies, p. 82, rule 4."
+          "summary": "Shoot only 15 cm but with 360 degree vision for evading and shooting (front-edge line of sight is still needed to charge). They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first, and failed attempts may be retried. Ninja ignore dense terrain penalties and count as Gutter Runners for the Scout rules.",
+          "page": 81
         },
         {
-          "id": "r5-temple-daemons",
+          "id": "r5",
+          "number": 5,
           "title": "Temple Daemons",
-          "summary": "See Warmaster Revolution Armies, p. 82, rule 5."
+          "summary": "Immune to terror and cannot carry magic items. At the start of the Nippon Command phase, every such unit that has lost a stand tests on a D6 (-1 if only one stand of three remains): 0-1 removes a stand (and a joined character with the last stand is destroyed), 2-3 makes the unit confused, 4-5 does nothing unless it is confused, in which case it recovers, and a 6 returns a lost stand into formation if there is room.",
+          "page": 81
         },
         {
-          "id": "r6-komainu",
+          "id": "r6",
+          "number": 6,
           "title": "Komainu",
-          "summary": "See Warmaster Revolution Armies, p. 82, rule 6."
+          "summary": "+1 Attack when charging an enemy in the open, like chariots and monsters. Affected by Instability and immune to terror like other Temple Daemons.",
+          "page": 82
         },
         {
-          "id": "r7-tengu",
+          "id": "r7",
+          "number": 7,
           "title": "Tengu",
-          "summary": "See Warmaster Revolution Armies, p. 82, rule 7."
+          "summary": "Tengu fly and, unlike other monsters, are based facing the long edge like infantry. Affected by Instability and immune to terror like other Temple Daemons.",
+          "page": 82
         },
         {
-          "id": "r8-shogun",
+          "id": "r8",
+          "number": 8,
           "title": "Shogun",
-          "summary": "See Warmaster Revolution Armies, p. 82, rule 8."
+          "summary": "If a Daimyo or Shugenja rolls a double 6 on an order, roll on the Blunder table at -1. A 'You must be crazy' result puts the -1 Command penalty on a Samurai or Samurai Cavalry unit in the order or brigade (the player chooses if several).",
+          "page": 82
         },
         {
-          "id": "r9-shugenja",
+          "id": "r9",
+          "number": 9,
           "title": "Shugenja",
-          "summary": "See Warmaster Revolution Armies, p. 82, rule 9."
+          "summary": "Anti-magic: when an enemy Wizard within 50 cm casts any spell, roll a D6; on 4+ it is dispelled. Any number of spells per turn, but each spell only once even with several Shugenja in range. He adds +1 to Daemonic Instability rolls of friendly Temple Daemon units within 20 cm and may take a Dispel scroll.",
+          "page": 82
         },
         {
-          "id": "r10-tatsu",
+          "id": "r10",
+          "number": 10,
           "title": "Tatsu",
-          "summary": "See Warmaster Revolution Armies, p. 82, rule 10."
+          "summary": "Generals and Heroes may ride a Tatsu, a Nippon dragon. It flies, causes terror and adds +2 Attacks.",
+          "page": 82
         },
         {
-          "id": "r11-shrine",
+          "id": "r11",
+          "number": 11,
           "title": "Shrine",
-          "summary": "See Warmaster Revolution Armies, p. 82, rule 11."
+          "summary": "Only one Shrine per army, carried on a Shugenja stand. Once per battle he adds +1 to an anti-magic roll. In his own Shooting phase he may invoke the gods: on a D6 of 4+ all Nippon units within 20 cm ignore terror until the start of the Nippon player's next turn.",
+          "page": 82
         }
       ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "shrine",
+          "unit": "mount-shrine",
           "max": 1
         }
       ]
@@ -5232,7 +5686,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "bondsmen",
+          "id": "unit-bondsmen",
           "name": "Bondsmen",
           "kind": "troop",
           "type": "infantry",
@@ -5246,7 +5700,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "huscarls",
+          "id": "unit-huscarls",
           "name": "Huscarls",
           "kind": "troop",
           "type": "infantry",
@@ -5260,7 +5714,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "huntsmen",
+          "id": "unit-huntsmen",
           "name": "Huntsmen",
           "kind": "troop",
           "type": "infantry",
@@ -5274,7 +5728,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "berserkers",
+          "id": "unit-berserkers",
           "name": "Berserkers",
           "kind": "troop",
           "type": "infantry",
@@ -5287,11 +5741,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r1-berserkers"
+            "r1"
           ]
         },
         {
-          "id": "ulfwerener",
+          "id": "unit-ulfwerener",
           "name": "Ulfwerener",
           "kind": "troop",
           "type": "infantry",
@@ -5304,11 +5758,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r2-rule-2"
+            "r2"
           ]
         },
         {
-          "id": "hird-horsemen",
+          "id": "unit-hird-horsemen",
           "name": "Hird Horsemen",
           "kind": "troop",
           "type": "cavalry",
@@ -5322,7 +5776,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "storm-giant",
+          "id": "unit-storm-giant",
           "name": "Storm Giant",
           "kind": "troop",
           "type": "monster",
@@ -5335,11 +5789,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r3-storm-giant"
+            "r3"
           ]
         },
         {
-          "id": "war-mammoth",
+          "id": "unit-war-mammoth",
           "name": "War Mammoth",
           "kind": "troop",
           "type": "monster",
@@ -5352,11 +5806,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-war-mammoth"
+            "r4"
           ]
         },
         {
-          "id": "valkyries",
+          "id": "unit-valkyries",
           "name": "Valkyries",
           "kind": "troop",
           "type": "monster",
@@ -5369,11 +5823,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-valkyries"
+            "r5"
           ]
         },
         {
-          "id": "jarl",
+          "id": "char-jarl",
           "name": "Jarl",
           "kind": "character",
           "type": "general",
@@ -5387,7 +5841,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -5401,7 +5855,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "shaman",
+          "id": "char-shaman",
           "name": "Shaman",
           "kind": "character",
           "type": "wizard",
@@ -5415,7 +5869,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "were-kin",
+          "id": "mount-were-kin",
           "name": "Were Kin",
           "kind": "mount",
           "type": "special-mount",
@@ -5429,17 +5883,17 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "jarl",
-              "hero",
-              "shaman"
+              "char-jarl",
+              "char-hero",
+              "char-shaman"
             ]
           },
           "rules": [
-            "r6-were-kin"
+            "r6"
           ]
         },
         {
-          "id": "horn-of-resounding",
+          "id": "mount-horn-of-resounding",
           "name": "Horn of Resounding",
           "kind": "mount",
           "type": "chariot-mount",
@@ -5453,55 +5907,69 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "shaman"
+              "char-shaman"
             ]
           },
           "rules": [
-            "r7-horn-of-resounding"
+            "r7"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-berserkers",
+          "id": "r1",
+          "number": 1,
           "title": "Berserkers",
-          "summary": "See Warmaster Revolution Armies, p. 75, rule 1."
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 74
         },
         {
-          "id": "r2-rule-2",
-          "title": "Rule 2",
-          "summary": "See Warmaster Revolution Armies, p. 75, rule 2."
+          "id": "r2",
+          "number": 2,
+          "title": "Ulfwerener",
+          "summary": "Based facing the short edge like cavalry. +1 Attack when charging an enemy in the open (like monsters and chariots) and they can pursue cavalry and chariots. They can never support or be supported. Only characters with the Were Kin upgrade may join them, and they cannot carry magic items.",
+          "page": 74
         },
         {
-          "id": "r3-storm-giant",
+          "id": "r3",
+          "number": 3,
           "title": "Storm Giant",
-          "summary": "See Warmaster Revolution Armies, p. 75, rule 3."
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 74
         },
         {
-          "id": "r4-war-mammoth",
+          "id": "r4",
+          "number": 4,
           "title": "War Mammoth",
-          "summary": "See Warmaster Revolution Armies, p. 75, rule 4."
+          "summary": "Uses a 40 x 60 mm base (short edge front) and causes terror. In a siege it can hit troops on ramparts with its trunk like a Giant, batter a wall or gate with its tusks like a battering ram, or let one Norse infantry unit assault the wall over its back (the defenders then count as defended rather than fortified), in which case the Mammoth does nothing else. With 6-9 hits at the end of a Shooting or Combat phase and out of combat it is badly hurt: hits are wiped and Hits and Attacks halve (to 5 Hits, 4 Attacks).",
+          "page": 74
         },
         {
-          "id": "r5-valkyries",
+          "id": "r5",
+          "number": 5,
           "title": "Valkyries",
-          "summary": "See Warmaster Revolution Armies, p. 75, rule 5."
+          "summary": "Valkyries fly. They always use initiative to charge when possible (cannot be ordered instead), never evade and ignore the terror penalty.",
+          "page": 74
         },
         {
-          "id": "r6-were-kin",
+          "id": "r6",
+          "number": 6,
           "title": "Were Kin",
-          "summary": "See Warmaster Revolution Armies, p. 75, rule 6."
+          "summary": "Any Norse character may take this upgrade; it is not really a mount. The character gets +1 Attack and the joined unit causes terror. No terrain restrictions apply.",
+          "page": 74
         },
         {
-          "id": "r7-horn-of-resounding",
+          "id": "r7",
+          "number": 7,
           "title": "Horn of Resounding",
-          "summary": "See Warmaster Revolution Armies, p. 75, rule 7."
+          "summary": "A single Shaman may take this chariot upgrade for +1 Attack. Once per battle it adds +1 to all his Command checks for one turn.",
+          "page": 74
         }
       ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "horn-of-resounding",
+          "unit": "mount-horn-of-resounding",
           "max": 1
         }
       ]
@@ -5516,7 +5984,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "bull-ogres",
+          "id": "unit-bull-ogres",
           "name": "Bull Ogres",
           "kind": "troop",
           "type": "infantry",
@@ -5529,11 +5997,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": null,
           "rules": [
-            "r1-bull-ogres"
+            "r1"
           ]
         },
         {
-          "id": "leadbelchers",
+          "id": "unit-leadbelchers",
           "name": "Leadbelchers",
           "kind": "troop",
           "type": "infantry",
@@ -5546,11 +6014,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r2-leadbelchers"
+            "r2"
           ]
         },
         {
-          "id": "ironguts",
+          "id": "unit-ironguts",
           "name": "Ironguts",
           "kind": "troop",
           "type": "infantry",
@@ -5564,7 +6032,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "yhetees",
+          "id": "unit-yhetees",
           "name": "Yhetees",
           "kind": "troop",
           "type": "infantry",
@@ -5577,11 +6045,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r3-yhetees"
+            "r3"
           ]
         },
         {
-          "id": "gnoblars",
+          "id": "unit-gnoblars",
           "name": "Gnoblars",
           "kind": "troop",
           "type": "infantry",
@@ -5594,11 +6062,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 4,
           "rules": [
-            "r4-gnoblars"
+            "r4"
           ]
         },
         {
-          "id": "gorgers",
+          "id": "unit-gorgers",
           "name": "Gorgers",
           "kind": "troop",
           "type": "infantry",
@@ -5611,11 +6079,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-gorgers"
+            "r5"
           ]
         },
         {
-          "id": "rhinox-riders",
+          "id": "unit-rhinox-riders",
           "name": "Rhinox Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -5628,11 +6096,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-rhinox-riders"
+            "r6"
           ]
         },
         {
-          "id": "sabretusks",
+          "id": "unit-sabretusks",
           "name": "Sabretusks",
           "kind": "troop",
           "type": "cavalry",
@@ -5646,7 +6114,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "slave-giant",
+          "id": "unit-slave-giant",
           "name": "Slave Giant",
           "kind": "troop",
           "type": "monster",
@@ -5659,11 +6127,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r7-rule-7"
+            "r7"
           ]
         },
         {
-          "id": "scrap-launcher",
+          "id": "unit-scrap-launcher",
           "name": "Scrap Launcher",
           "kind": "troop",
           "type": "artillery",
@@ -5676,11 +6144,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r8-scrap-launcher"
+            "r8"
           ]
         },
         {
-          "id": "tyrant",
+          "id": "char-tyrant",
           "name": "Tyrant",
           "kind": "character",
           "type": "general",
@@ -5694,7 +6162,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "bruiser",
+          "id": "char-bruiser",
           "name": "Bruiser",
           "kind": "character",
           "type": "hero",
@@ -5708,7 +6176,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "butcher",
+          "id": "char-butcher",
           "name": "Butcher",
           "kind": "character",
           "type": "wizard",
@@ -5722,7 +6190,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "bull-rhinox",
+          "id": "mount-bull-rhinox",
           "name": "Bull Rhinox",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -5734,63 +6202,82 @@ export const BUNDLED_PACK: DataPack = {
           "points": 65,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "tyrant",
-              "bruiser",
-              "butcher"
+              "char-tyrant",
+              "char-bruiser",
+              "char-butcher"
             ]
           },
           "rules": [
-            "r9-bull-rhinox"
+            "r9"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-bull-ogres",
+          "id": "r1",
+          "number": 1,
           "title": "Bull Ogres",
-          "summary": "See Warmaster Revolution Armies, p. 54, rule 1."
+          "summary": "If Bull Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+          "page": 53
         },
         {
-          "id": "r2-leadbelchers",
+          "id": "r2",
+          "number": 2,
           "title": "Leadbelchers",
-          "summary": "See Warmaster Revolution Armies, p. 54, rule 2."
+          "summary": "Their cannons reach only 15 cm; the unit has 2 shooting attacks, and its hits impose -1 on armour saves.",
+          "page": 53
         },
         {
-          "id": "r3-yhetees",
+          "id": "r3",
+          "number": 3,
           "title": "Yhetees",
-          "summary": "See Warmaster Revolution Armies, p. 54, rule 3."
+          "summary": "When charging an enemy in the open they get an extra +1 Attack, like chariots and monsters. They can support and be supported only by other Yhetee units, and must pursue retreating enemies and advance into combat when able.",
+          "page": 53
         },
         {
-          "id": "r4-gnoblars",
+          "id": "r4",
+          "number": 4,
           "title": "Gnoblars",
-          "summary": "See Warmaster Revolution Armies, p. 54, rule 4."
+          "summary": "May shoot as if with bows, but only 15 cm. A Gnoblar stand can be supported only by other Gnoblar stands (though it can support other infantry). Gnoblars cannot carry magic items and characters cannot join them.",
+          "page": 53
         },
         {
-          "id": "r5-gorgers",
+          "id": "r5",
+          "number": 5,
           "title": "Gorgers",
-          "summary": "See Warmaster Revolution Armies, p. 54, rule 5."
+          "summary": "Orders to Gorgers (or to a brigade with them) take -1 Command, but distance modifiers are ignored, and they can pursue any retreating enemy. They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; the standard -1 and enemy proximity apply). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first and failed attempts may be repeated. No Command penalty for dense terrain.",
+          "page": 53
         },
         {
-          "id": "r6-rhinox-riders",
+          "id": "r6",
+          "number": 6,
           "title": "Rhinox Riders",
-          "summary": "See Warmaster Revolution Armies, p. 54, rule 6."
+          "summary": "Immune to terror, and +1 Attack when charging an enemy in the open, like chariots and monsters.",
+          "page": 53
         },
         {
-          "id": "r7-rule-7",
-          "title": "Rule 7",
-          "summary": "See Warmaster Revolution Armies, p. 54, rule 7."
+          "id": "r7",
+          "number": 7,
+          "title": "Slave Giant",
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 53
         },
         {
-          "id": "r8-scrap-launcher",
+          "id": "r8",
+          "number": 8,
           "title": "Scrap Launcher",
-          "summary": "See Warmaster Revolution Armies, p. 54, rule 8."
+          "summary": "A Stone Thrower as described in the Rulebook (p.75).",
+          "page": 53
         },
         {
-          "id": "r9-bull-rhinox",
+          "id": "r9",
+          "number": 9,
           "title": "Bull Rhinox",
-          "summary": "See Warmaster Revolution Armies, p. 54, rule 9."
+          "summary": "The Tyrant, Bruisers and Butchers may ride it. A unit joined by a character on this beast causes terror.",
+          "page": 53
         }
       ]
     },
@@ -5804,7 +6291,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "orc-warriors",
+          "id": "unit-orc-warriors",
           "name": "Orc Warriors",
           "kind": "troop",
           "type": "infantry",
@@ -5818,7 +6305,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "goblins",
+          "id": "unit-goblins",
           "name": "Goblins",
           "kind": "troop",
           "type": "infantry",
@@ -5831,11 +6318,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": null,
           "rules": [
-            "r1-goblins"
+            "r1"
           ]
         },
         {
-          "id": "black-orcs",
+          "id": "unit-black-orcs",
           "name": "Black Orcs",
           "kind": "troop",
           "type": "infantry",
@@ -5849,7 +6336,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "trolls",
+          "id": "unit-trolls",
           "name": "Trolls",
           "kind": "troop",
           "type": "infantry",
@@ -5862,11 +6349,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 3,
           "rules": [
-            "r2-trolls"
+            "r2"
           ]
         },
         {
-          "id": "ogres",
+          "id": "unit-ogres",
           "name": "Ogres",
           "kind": "troop",
           "type": "infantry",
@@ -5879,11 +6366,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r3-ogres"
+            "r3"
           ]
         },
         {
-          "id": "boar-riders",
+          "id": "unit-boar-riders",
           "name": "Boar Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -5897,7 +6384,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "wolf-riders",
+          "id": "unit-wolf-riders",
           "name": "Wolf Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -5910,11 +6397,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": null,
           "rules": [
-            "r4-wolf-riders"
+            "r4"
           ]
         },
         {
-          "id": "wolf-chariots",
+          "id": "unit-wolf-chariots",
           "name": "Wolf Chariots",
           "kind": "troop",
           "type": "chariot",
@@ -5928,7 +6415,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 3
         },
         {
-          "id": "giant",
+          "id": "unit-giant",
           "name": "Giant",
           "kind": "troop",
           "type": "monster",
@@ -5941,11 +6428,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-giants"
+            "r5"
           ]
         },
         {
-          "id": "rock-lobber",
+          "id": "unit-rock-lobber",
           "name": "Rock Lobber",
           "kind": "troop",
           "type": "artillery",
@@ -5958,11 +6445,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-rock-lobber"
+            "r6"
           ]
         },
         {
-          "id": "orc-general",
+          "id": "char-orc-general",
           "name": "Orc General",
           "kind": "character",
           "type": "general",
@@ -5975,11 +6462,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": 1,
           "rules": [
-            "r7-orc-general"
+            "r7"
           ]
         },
         {
-          "id": "orc-hero",
+          "id": "char-orc-hero",
           "name": "Orc Hero",
           "kind": "character",
           "type": "hero",
@@ -5993,7 +6480,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "orc-shaman",
+          "id": "char-orc-shaman",
           "name": "Orc Shaman",
           "kind": "character",
           "type": "wizard",
@@ -6007,7 +6494,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "goblin-hero",
+          "id": "char-goblin-hero",
           "name": "Goblin Hero",
           "kind": "character",
           "type": "hero",
@@ -6021,7 +6508,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "goblin-shaman",
+          "id": "char-goblin-shaman",
           "name": "Goblin Shaman",
           "kind": "character",
           "type": "wizard",
@@ -6035,7 +6522,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "wyvern",
+          "id": "mount-wyvern",
           "name": "Wyvern",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -6047,21 +6534,22 @@ export const BUNDLED_PACK: DataPack = {
           "points": 80,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "orc-general",
-              "orc-hero",
-              "orc-shaman",
-              "goblin-hero",
-              "goblin-shaman"
+              "char-orc-general",
+              "char-orc-hero",
+              "char-orc-shaman",
+              "char-goblin-hero",
+              "char-goblin-shaman"
             ]
           },
           "rules": [
-            "r8-wyverns"
+            "r8"
           ]
         },
         {
-          "id": "chariot",
+          "id": "mount-chariot",
           "name": "Chariot",
           "kind": "mount",
           "type": "chariot-mount",
@@ -6075,63 +6563,81 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "orc-general",
-              "orc-hero",
-              "orc-shaman",
-              "goblin-hero",
-              "goblin-shaman"
+              "char-orc-general",
+              "char-orc-hero",
+              "char-orc-shaman",
+              "char-goblin-hero",
+              "char-goblin-shaman"
             ]
           },
           "rules": [
-            "r9-chariots"
+            "r9"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-goblins",
+          "id": "r1",
+          "number": 1,
           "title": "Goblins",
-          "summary": "See Warmaster Revolution Armies, p. 17, rule 1."
+          "summary": "Goblin units may shoot as if armed with bows, but only up to 15 cm.",
+          "page": 16
         },
         {
-          "id": "r2-trolls",
+          "id": "r2",
+          "number": 2,
           "title": "Trolls",
-          "summary": "See Warmaster Revolution Armies, p. 17, rule 2."
+          "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result.",
+          "page": 16
         },
         {
-          "id": "r3-ogres",
+          "id": "r3",
+          "number": 3,
           "title": "Ogres",
-          "summary": "See Warmaster Revolution Armies, p. 17, rule 3."
+          "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+          "page": 16
         },
         {
-          "id": "r4-wolf-riders",
+          "id": "r4",
+          "number": 4,
           "title": "Wolf Riders",
-          "summary": "See Warmaster Revolution Armies, p. 17, rule 4."
+          "summary": "Shooting range is only 15 cm. They have 360 degree vision for evading and shooting (even at chargers), but still need front-edge line of sight to charge.",
+          "page": 16
         },
         {
-          "id": "r5-giants",
+          "id": "r5",
+          "number": 5,
           "title": "Giants",
-          "summary": "See Warmaster Revolution Armies, p. 17, rule 5."
+          "summary": "Giants always get their own order and can only be brigaded with other Giants. A failed order means rolling on the Giant Goes Wild chart (blunders are ignored). With 5-7 hits at the end of a Shooting or Combat phase and out of combat, a Giant is badly hurt: hits are wiped and its Hits and Attacks halve (to 4 each). Giants cause terror.",
+          "page": 16
         },
         {
-          "id": "r6-rock-lobber",
+          "id": "r6",
+          "number": 6,
           "title": "Rock Lobber",
-          "summary": "See Warmaster Revolution Armies, p. 17, rule 6."
+          "summary": "A Stone Thrower as described in the Rulebook (p.75).",
+          "page": 16
         },
         {
-          "id": "r7-orc-general",
+          "id": "r7",
+          "number": 7,
           "title": "Orc General",
-          "summary": "See Warmaster Revolution Armies, p. 17, rule 7."
+          "summary": "Once per game, at any time in the Command phase, he ignores the Command penalty for an enemy within 20 cm of a unit for the rest of that phase.",
+          "page": 16
         },
         {
-          "id": "r8-wyverns",
+          "id": "r8",
+          "number": 8,
           "title": "Wyverns",
-          "summary": "See Warmaster Revolution Armies, p. 17, rule 8."
+          "summary": "Generals, Wizards and Heroes may ride one. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 16
         },
         {
-          "id": "r9-chariots",
+          "id": "r9",
+          "number": 9,
           "title": "Chariots",
-          "summary": "See Warmaster Revolution Armies, p. 17, rule 9."
+          "summary": "A General, Wizard or Hero may ride a Chariot and adds +1 to his Attacks.",
+          "page": 16
         }
       ]
     },
@@ -6145,7 +6651,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "clanrats",
+          "id": "unit-clanrats",
           "name": "Clanrats",
           "kind": "troop",
           "type": "infantry",
@@ -6159,7 +6665,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "stormvermin",
+          "id": "unit-stormvermin",
           "name": "Stormvermin",
           "kind": "troop",
           "type": "infantry",
@@ -6173,7 +6679,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "jezzails",
+          "id": "unit-jezzails",
           "name": "Jezzails",
           "kind": "troop",
           "type": "infantry",
@@ -6186,11 +6692,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r1-jezzails"
+            "r1"
           ]
         },
         {
-          "id": "plague-monks",
+          "id": "unit-plague-monks",
           "name": "Plague Monks",
           "kind": "troop",
           "type": "infantry",
@@ -6203,11 +6709,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r2-plague-monks"
+            "r2"
           ]
         },
         {
-          "id": "rat-swarms",
+          "id": "unit-rat-swarms",
           "name": "Rat Swarms",
           "kind": "troop",
           "type": "infantry",
@@ -6220,11 +6726,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": null,
           "rules": [
-            "r3-rat-swarms"
+            "r3"
           ]
         },
         {
-          "id": "gutter-runners",
+          "id": "unit-gutter-runners",
           "name": "Gutter Runners",
           "kind": "troop",
           "type": "infantry",
@@ -6237,11 +6743,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r4-gutter-runners"
+            "r4"
           ]
         },
         {
-          "id": "rat-ogres",
+          "id": "unit-rat-ogres",
           "name": "Rat Ogres",
           "kind": "troop",
           "type": "infantry",
@@ -6255,7 +6761,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "warp-lightning-cannon",
+          "id": "unit-warp-lightning-cannon",
           "name": "Warp Lightning Cannon",
           "kind": "troop",
           "type": "artillery",
@@ -6268,11 +6774,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-warp-lightning-cannon"
+            "r5"
           ]
         },
         {
-          "id": "doom-wheel",
+          "id": "unit-doom-wheel",
           "name": "Doom Wheel",
           "kind": "troop",
           "type": "machine",
@@ -6285,11 +6791,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-doom-wheel"
+            "r6"
           ]
         },
         {
-          "id": "grey-seer",
+          "id": "char-grey-seer",
           "name": "Grey Seer",
           "kind": "character",
           "type": "general",
@@ -6302,11 +6808,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": 1,
           "rules": [
-            "r7-grey-seer"
+            "r7"
           ]
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -6320,7 +6826,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "warlock",
+          "id": "char-warlock",
           "name": "Warlock",
           "kind": "character",
           "type": "wizard",
@@ -6334,7 +6840,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "screaming-bell",
+          "id": "unit-screaming-bell",
           "name": "Screaming Bell",
           "kind": "troop",
           "type": "machine",
@@ -6347,11 +6853,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r8-screaming-bell"
+            "r8"
           ]
         },
         {
-          "id": "rat-ogre-bodyguard",
+          "id": "mount-rat-ogre-bodyguard",
           "name": "Rat Ogre Bodyguard",
           "kind": "mount",
           "type": "special-mount",
@@ -6365,67 +6871,103 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "grey-seer",
-              "hero",
-              "warlock"
+              "char-grey-seer",
+              "char-hero",
+              "char-warlock"
             ]
           },
           "rules": [
-            "r9-rat-ogre-bodyguard"
+            "r9"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-jezzails",
+          "id": "strength-in-numbers",
+          "title": "Strength in Numbers",
+          "summary": "Skaven brigades may be of any size; the usual four-unit maximum does not apply.",
+          "page": 25
+        },
+        {
+          "id": "vermintide",
+          "title": "Vermintide",
+          "summary": "A Skaven unit that wins a combat round may pursue any retreating enemy regardless of troop type (artillery too, and even flyers, cavalry and chariots), though terrain and fortified status still limit pursuit.",
+          "page": 25
+        },
+        {
+          "id": "under-the-lash",
+          "title": "Under the Lash",
+          "summary": "All Skaven characters, Generals included, have a Command range of only 20 cm.",
+          "page": 25
+        },
+        {
+          "id": "r1",
+          "number": 1,
           "title": "Jezzails",
-          "summary": "See Warmaster Revolution Armies, p. 26, rule 1."
+          "summary": "Enemy Armour counts one worse when shot by Jezzails (3+ becomes 4+, 5+ becomes 6+, and 6+ cannot save).",
+          "page": 25
         },
         {
-          "id": "r2-plague-monks",
+          "id": "r2",
+          "number": 2,
           "title": "Plague Monks",
-          "summary": "See Warmaster Revolution Armies, p. 26, rule 2."
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 25
         },
         {
-          "id": "r3-rat-swarms",
+          "id": "r3",
+          "number": 3,
           "title": "Rat Swarms",
-          "summary": "See Warmaster Revolution Armies, p. 26, rule 3."
+          "summary": "Cannot be driven back by shooting. A Rat Swarm stand can only be supported by other Rat Swarm stands (though it can support other infantry) and cannot carry magic items.",
+          "page": 25
         },
         {
-          "id": "r4-gutter-runners",
+          "id": "r4",
+          "number": 4,
           "title": "Gutter Runners",
-          "summary": "See Warmaster Revolution Armies, p. 26, rule 4."
+          "summary": "They shoot as if with bows, but only 15 cm, with 360 degree vision (front-edge line of sight is still needed to charge). They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first, and characters ignore Under the Lash when ordering them. Failed attempts may be retried. No Command penalty for dense terrain.",
+          "page": 25
         },
         {
-          "id": "r5-warp-lightning-cannon",
+          "id": "r5",
+          "number": 5,
           "title": "Warp Lightning Cannon",
-          "summary": "See Warmaster Revolution Armies, p. 26, rule 5."
+          "summary": "Follows the Elven Bolt Thrower rules (Rulebook p.75) but moves 20 cm (half pace 10 cm). Rolling double 1s to hit makes the unit confused, including when it stands and shoots.",
+          "page": 25
         },
         {
-          "id": "r6-doom-wheel",
+          "id": "r6",
+          "number": 6,
           "title": "Doom Wheel",
-          "summary": "See Warmaster Revolution Armies, p. 26, rule 6."
+          "summary": "When it charges targets in the open it gains D6 extra Attacks on top of the normal charge bonus (charging only, not pursuits, advances or when charged). Moves 20 cm and causes terror.",
+          "page": 26
         },
         {
-          "id": "r7-grey-seer",
+          "id": "r7",
+          "number": 7,
           "title": "Grey Seer",
-          "summary": "See Warmaster Revolution Armies, p. 26, rule 7."
+          "summary": "The army's General. Uses Skaven magic like a Warlock and can carry a magic item meant for either a General or a Wizard.",
+          "page": 26
         },
         {
-          "id": "r8-screaming-bell",
+          "id": "r8",
+          "number": 8,
           "title": "Screaming Bell",
-          "summary": "See Warmaster Revolution Armies, p. 26, rule 8."
+          "summary": "Uses a 40 x 60 mm base (short edge front) and cannot move alone: it moves 20 cm only in the Command phase as part of a brigade with infantry. It cannot be driven back by shooting and is destroyed if forced to retreat. It can pursue, advance or fall back only while touching Skaven infantry. Skaven units touching it ignore terror; Skaven Heroes and Warlocks within 30 cm get +1 Command, enemy characters within 30 cm get -1. Maximum one per army.",
+          "page": 26
         },
         {
-          "id": "r9-rat-ogre-bodyguard",
+          "id": "r9",
+          "number": 9,
           "title": "Rat Ogre Bodyguard",
-          "summary": "See Warmaster Revolution Armies, p. 26, rule 9."
+          "summary": "The Grey Seer, Heroes and Warlocks may have a Rat Ogre Bodyguard, which adds +1 to the character's Attacks.",
+          "page": 26
         }
       ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "screaming-bell",
+          "unit": "unit-screaming-bell",
           "max": 1
         }
       ]
@@ -6440,7 +6982,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "skeletons",
+          "id": "unit-skeletons",
           "name": "Skeletons",
           "kind": "troop",
           "type": "infantry",
@@ -6454,7 +6996,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "skeleton-bowmen",
+          "id": "unit-skeleton-bowmen",
           "name": "Skeleton Bowmen",
           "kind": "troop",
           "type": "infantry",
@@ -6468,7 +7010,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "skeleton-cavalry",
+          "id": "unit-skeleton-cavalry",
           "name": "Skeleton Cavalry",
           "kind": "troop",
           "type": "cavalry",
@@ -6482,7 +7024,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "skeletal-chariots",
+          "id": "unit-skeletal-chariots",
           "name": "Skeletal Chariots",
           "kind": "troop",
           "type": "chariot",
@@ -6496,7 +7038,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 3
         },
         {
-          "id": "carrion",
+          "id": "unit-carrion",
           "name": "Carrion",
           "kind": "troop",
           "type": "monster",
@@ -6509,11 +7051,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r1-carrion"
+            "r1"
           ]
         },
         {
-          "id": "bone-giant",
+          "id": "unit-bone-giant",
           "name": "Bone Giant",
           "kind": "troop",
           "type": "monster",
@@ -6526,11 +7068,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r2-bone-giant"
+            "r2"
           ]
         },
         {
-          "id": "sphinx",
+          "id": "unit-sphinx",
           "name": "Sphinx",
           "kind": "troop",
           "type": "monster",
@@ -6543,11 +7085,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r3-sphinx"
+            "r3"
           ]
         },
         {
-          "id": "skull-chukka",
+          "id": "unit-skull-chukka",
           "name": "Skull Chukka",
           "kind": "troop",
           "type": "artillery",
@@ -6560,11 +7102,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-skull-chukka"
+            "r4"
           ]
         },
         {
-          "id": "bone-thrower",
+          "id": "unit-bone-thrower",
           "name": "Bone Thrower",
           "kind": "troop",
           "type": "artillery",
@@ -6577,11 +7119,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-bone-thrower"
+            "r5"
           ]
         },
         {
-          "id": "tomb-king",
+          "id": "char-tomb-king",
           "name": "Tomb King",
           "kind": "character",
           "type": "general",
@@ -6594,11 +7136,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": 1,
           "rules": [
-            "r6-tomb-king"
+            "r6"
           ]
         },
         {
-          "id": "liche-priest",
+          "id": "char-liche-priest",
           "name": "Liche Priest",
           "kind": "character",
           "type": "wizard",
@@ -6612,7 +7154,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "zombie-dragon",
+          "id": "mount-zombie-dragon",
           "name": "Zombie Dragon",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -6624,18 +7166,19 @@ export const BUNDLED_PACK: DataPack = {
           "points": 100,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "tomb-king",
-              "liche-priest"
+              "char-tomb-king",
+              "char-liche-priest"
             ]
           },
           "rules": [
-            "r7-zombie-dragon"
+            "r7"
           ]
         },
         {
-          "id": "liche-chariot",
+          "id": "mount-liche-chariot",
           "name": "Liche Chariot",
           "kind": "mount",
           "type": "chariot-mount",
@@ -6649,55 +7192,77 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "tomb-king",
-              "liche-priest"
+              "char-tomb-king",
+              "char-liche-priest"
             ]
           },
           "rules": [
-            "r8-liche-chariot"
+            "r8"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-carrion",
+          "id": "undead",
+          "title": "Undead",
+          "summary": "Undead never act on initiative and move in the Command phase only when given orders (Carrion may also home back). They ignore the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for fighting terrifying troops, and can never become confused.",
+          "page": 10
+        },
+        {
+          "id": "r1",
+          "number": 1,
           "title": "Carrion",
-          "summary": "See Warmaster Revolution Armies, p. 11, rule 1."
+          "summary": "Carrion fly and can always return to a character by homing back at the start of the Command phase.",
+          "page": 10
         },
         {
-          "id": "r2-bone-giant",
+          "id": "r2",
+          "number": 2,
           "title": "Bone Giant",
-          "summary": "See Warmaster Revolution Armies, p. 11, rule 2."
+          "summary": "Bone Giants cause terror. Orders from a Tomb King to a Bone Giant (or to a brigade containing one) take -1 Command; a Liche Priest gives them without penalty.",
+          "page": 10
         },
         {
-          "id": "r3-sphinx",
+          "id": "r3",
+          "number": 3,
           "title": "Sphinx",
-          "summary": "See Warmaster Revolution Armies, p. 11, rule 3."
+          "summary": "Causes terror. If it holds 4-5 hits at the end of the Shooting or Combat phase and is out of combat, it counts as badly hurt: the hits are wiped and its maximum Hits and Attacks halve (to 3 and 2) for the rest of the battle.",
+          "page": 10
         },
         {
-          "id": "r4-skull-chukka",
+          "id": "r4",
+          "number": 4,
           "title": "Skull Chukka",
-          "summary": "See Warmaster Revolution Armies, p. 11, rule 4."
+          "summary": "A Stone Thrower (Rulebook p.75). A unit driven back by its hits becomes confused on a 4, 5 or 6 instead of only a 6; those dice are rolled separately from other hits.",
+          "page": 10
         },
         {
-          "id": "r5-bone-thrower",
+          "id": "r5",
+          "number": 5,
           "title": "Bone Thrower",
-          "summary": "See Warmaster Revolution Armies, p. 11, rule 5."
+          "summary": "A Bolt Thrower as described in the Rulebook (p.75).",
+          "page": 10
         },
         {
-          "id": "r6-tomb-king",
+          "id": "r6",
+          "number": 6,
           "title": "Tomb King",
-          "summary": "See Warmaster Revolution Armies, p. 11, rule 6."
+          "summary": "Once per battle he can raise the Combat Attacks of every stand in one unit within 20 cm by +1 for one Combat phase.",
+          "page": 10
         },
         {
-          "id": "r7-zombie-dragon",
+          "id": "r7",
+          "number": 7,
           "title": "Zombie Dragon",
-          "summary": "See Warmaster Revolution Armies, p. 11, rule 7."
+          "summary": "A Tomb King or Liche Priest may ride it. It flies (rider's move 60 to 100 cm), adds +3 Attacks and makes the joined unit cause terror. It also has a 20 cm corrosive breath with 3 Attacks, usable only when the rider has joined a unit and is not in combat.",
+          "page": 10
         },
         {
-          "id": "r8-liche-chariot",
+          "id": "r8",
+          "number": 8,
           "title": "Liche Chariot",
-          "summary": "See Warmaster Revolution Armies, p. 11, rule 8."
+          "summary": "A Tomb King or Liche Priest may ride it; the rider adds +1 to his Attacks.",
+          "page": 10
         }
       ]
     },
@@ -6711,7 +7276,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "skeletons",
+          "id": "unit-skeletons",
           "name": "Skeletons",
           "kind": "troop",
           "type": "infantry",
@@ -6725,7 +7290,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "zombies",
+          "id": "unit-zombies",
           "name": "Zombies",
           "kind": "troop",
           "type": "infantry",
@@ -6739,7 +7304,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "ghouls",
+          "id": "unit-ghouls",
           "name": "Ghouls",
           "kind": "troop",
           "type": "infantry",
@@ -6753,7 +7318,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": null
         },
         {
-          "id": "grave-guard",
+          "id": "unit-grave-guard",
           "name": "Grave Guard",
           "kind": "troop",
           "type": "infantry",
@@ -6767,7 +7332,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "ethereal-host",
+          "id": "unit-ethereal-host",
           "name": "Ethereal Host",
           "kind": "troop",
           "type": "infantry",
@@ -6780,11 +7345,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r1-ethereal-host"
+            "r1"
           ]
         },
         {
-          "id": "black-knights",
+          "id": "unit-black-knights",
           "name": "Black Knights",
           "kind": "troop",
           "type": "cavalry",
@@ -6798,7 +7363,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "dire-wolves",
+          "id": "unit-dire-wolves",
           "name": "Dire Wolves",
           "kind": "troop",
           "type": "cavalry",
@@ -6811,11 +7376,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 4,
           "rules": [
-            "r2-dire-wolves"
+            "r2"
           ]
         },
         {
-          "id": "fell-bats",
+          "id": "unit-fell-bats",
           "name": "Fell Bats",
           "kind": "troop",
           "type": "monster",
@@ -6828,11 +7393,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r3-fell-bats"
+            "r3"
           ]
         },
         {
-          "id": "vampire-lord",
+          "id": "char-vampire-lord",
           "name": "Vampire Lord",
           "kind": "character",
           "type": "general",
@@ -6845,11 +7410,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": 1,
           "rules": [
-            "r4-vampire-lords"
+            "r4"
           ]
         },
         {
-          "id": "vampire",
+          "id": "char-vampire",
           "name": "Vampire",
           "kind": "character",
           "type": "hero",
@@ -6863,7 +7428,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "necromancer",
+          "id": "char-necromancer",
           "name": "Necromancer",
           "kind": "character",
           "type": "wizard",
@@ -6877,7 +7442,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "winged-nightmare",
+          "id": "mount-winged-nightmare",
           "name": "Winged Nightmare",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -6889,19 +7454,20 @@ export const BUNDLED_PACK: DataPack = {
           "points": 80,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "vampire-lord",
-              "vampire",
-              "necromancer"
+              "char-vampire-lord",
+              "char-vampire",
+              "char-necromancer"
             ]
           },
           "rules": [
-            "r5-winged-nightmare"
+            "r5"
           ]
         },
         {
-          "id": "black-coach",
+          "id": "mount-black-coach",
           "name": "Black Coach",
           "kind": "mount",
           "type": "chariot-mount",
@@ -6915,45 +7481,63 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "vampire-lord",
-              "vampire"
+              "char-vampire-lord",
+              "char-vampire"
             ]
           },
           "rules": [
-            "r6-black-coach"
+            "r6"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-ethereal-host",
+          "id": "undead",
+          "title": "Undead",
+          "summary": "All units except Ghouls are Undead: they never act on initiative (so cannot make a supporting charge for Ghouls charging on initiative) and move in the Command phase only when ordered (Fell Bats may home back). They ignore the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for terrifying troops, and can never become confused. Ghouls count as ordinary mortals.",
+          "page": 43
+        },
+        {
+          "id": "r1",
+          "number": 1,
           "title": "Ethereal Host",
-          "summary": "See Warmaster Revolution Armies, p. 44, rule 1."
+          "summary": "Always hit on 4+ whether the enemy is in the open, defended or fortified (the enemy still counts as such for everything else, like charge bonuses). Cannot be driven back by shooting, causes terror and cannot carry magic items.",
+          "page": 43
         },
         {
-          "id": "r2-dire-wolves",
+          "id": "r2",
+          "number": 2,
           "title": "Dire Wolves",
-          "summary": "See Warmaster Revolution Armies, p. 44, rule 2."
+          "summary": "When charging an enemy in the open they get an extra +1 Attack, as chariots and monsters do. Dire Wolves cannot carry magic items.",
+          "page": 43
         },
         {
-          "id": "r3-fell-bats",
+          "id": "r3",
+          "number": 3,
           "title": "Fell Bats",
-          "summary": "See Warmaster Revolution Armies, p. 44, rule 3."
+          "summary": "Fell Bats fly and may home back without an order, though they cannot use initiative. They are based on the long edge like infantry.",
+          "page": 43
         },
         {
-          "id": "r4-vampire-lords",
+          "id": "r4",
+          "number": 4,
           "title": "Vampire Lords",
-          "summary": "See Warmaster Revolution Armies, p. 44, rule 4."
+          "summary": "The General is also a sorcerer: casts spells like a Wizard and can carry a magic item for a General or a Wizard. His command range still covers the whole battlefield.",
+          "page": 43
         },
         {
-          "id": "r5-winged-nightmare",
+          "id": "r5",
+          "number": 5,
           "title": "Winged Nightmare",
-          "summary": "See Warmaster Revolution Armies, p. 44, rule 5."
+          "summary": "Any character may ride one. It flies (rider's move 100 cm), adds +2 Attacks and makes the joined unit cause terror.",
+          "page": 43
         },
         {
-          "id": "r6-black-coach",
+          "id": "r6",
+          "number": 6,
           "title": "Black Coach",
-          "summary": "See Warmaster Revolution Armies, p. 44, rule 6."
+          "summary": "A Vampire Lord or Vampire may ride in it, adding +1 to his Attacks. The joined unit causes terror.",
+          "page": 43
         }
       ]
     },
@@ -6967,7 +7551,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "zealots",
+          "id": "unit-zealots",
           "name": "Zealots",
           "kind": "troop",
           "type": "infantry",
@@ -6980,11 +7564,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 3,
           "max": null,
           "rules": [
-            "r1-zealots"
+            "r1"
           ]
         },
         {
-          "id": "halberdiers",
+          "id": "unit-halberdiers",
           "name": "Halberdiers",
           "kind": "troop",
           "type": "infantry",
@@ -6998,7 +7582,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4
         },
         {
-          "id": "crossbowmen",
+          "id": "unit-crossbowmen",
           "name": "Crossbowmen",
           "kind": "troop",
           "type": "infantry",
@@ -7012,7 +7596,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "handgunners",
+          "id": "unit-handgunners",
           "name": "Handgunners",
           "kind": "troop",
           "type": "infantry",
@@ -7025,11 +7609,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 4,
           "rules": [
-            "r2-handgunners"
+            "r2"
           ]
         },
         {
-          "id": "flagellants",
+          "id": "unit-flagellants",
           "name": "Flagellants",
           "kind": "troop",
           "type": "infantry",
@@ -7042,11 +7626,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 4,
           "rules": [
-            "r3-flagellants"
+            "r3"
           ]
         },
         {
-          "id": "warhounds",
+          "id": "unit-warhounds",
           "name": "Warhounds",
           "kind": "addon",
           "type": "infantry",
@@ -7058,20 +7642,22 @@ export const BUNDLED_PACK: DataPack = {
           "points": 20,
           "min": null,
           "max": null,
+          "armourAlt": 6,
           "attach": {
             "types": [
               "infantry"
             ],
             "excludeUnits": [
-              "warhounds"
+              "unit-warhounds"
             ]
           },
           "rules": [
-            "r4-warhounds"
-          ]
+            "r4"
+          ],
+          "notes": "Armour is the same as the unit this stand is added to (printed as 'none or X+' in the book)."
         },
         {
-          "id": "knights",
+          "id": "unit-knights",
           "name": "Knights",
           "kind": "troop",
           "type": "cavalry",
@@ -7085,7 +7671,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "pistoliers",
+          "id": "unit-pistoliers",
           "name": "Pistoliers",
           "kind": "troop",
           "type": "cavalry",
@@ -7098,11 +7684,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r5-pistoliers"
+            "r5"
           ]
         },
         {
-          "id": "cannon",
+          "id": "unit-cannon",
           "name": "Cannon",
           "kind": "troop",
           "type": "artillery",
@@ -7115,11 +7701,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-cannons"
+            "r6"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -7133,7 +7719,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "hero",
+          "id": "char-hero",
           "name": "Hero",
           "kind": "character",
           "type": "hero",
@@ -7147,7 +7733,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2
         },
         {
-          "id": "warrior-priest",
+          "id": "char-warrior-priest",
           "name": "Warrior Priest",
           "kind": "character",
           "type": "wizard",
@@ -7161,7 +7747,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "war-altar",
+          "id": "mount-war-altar",
           "name": "War Altar",
           "kind": "mount",
           "type": "chariot-mount",
@@ -7175,62 +7761,82 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "warrior-priest"
+              "char-warrior-priest"
             ]
           },
           "rules": [
-            "r7-war-altar"
+            "r7"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-zealots",
+          "id": "chaos-and-undead",
+          "title": "Chaos and Undead",
+          "summary": "Some Witch Hunter abilities affect 'Chaos' (the Chaos, Daemons, Beastmen, Chaos Dwarfs and Skaven armies) and 'Undead' (the Tomb Kings and Vampire Counts armies, Ghouls included).",
+          "page": 62
+        },
+        {
+          "id": "r1",
+          "number": 1,
           "title": "Zealots",
-          "summary": "See Warmaster Revolution Armies, p. 63, rule 1."
+          "summary": "+1 Attack in the first round of combat against Undead or Chaos (whoever charged). They always use initiative to charge such enemies when possible and must pursue or advance when victorious against them.",
+          "page": 62
         },
         {
-          "id": "r2-handgunners",
+          "id": "r2",
+          "number": 2,
           "title": "Handgunners",
-          "summary": "See Warmaster Revolution Armies, p. 63, rule 2."
+          "summary": "Enemy Armour counts one worse when shot by a handgun (3+ becomes 4+, 5+ becomes 6+, and 6+ cannot save).",
+          "page": 62
         },
         {
-          "id": "r3-flagellants",
+          "id": "r3",
+          "number": 3,
           "title": "Flagellants",
-          "summary": "See Warmaster Revolution Armies, p. 63, rule 3."
+          "summary": "They always use initiative to charge when possible (cannot be ordered instead) and never evade. They cannot be driven back by shooting, must pursue or advance when victorious and ignore the terror penalty.",
+          "page": 62
         },
         {
-          "id": "r4-warhounds",
+          "id": "r4",
+          "number": 4,
           "title": "Warhounds",
-          "summary": "See Warmaster Revolution Armies, p. 63, rule 4."
+          "summary": "Not deployed alone: any infantry unit may add one Warhound stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty, never causes command penalties or irregular formation, and lets the unit pursue Cavalry and Chariots.",
+          "page": 62
         },
         {
-          "id": "r5-pistoliers",
+          "id": "r5",
+          "number": 5,
           "title": "Pistoliers",
-          "summary": "See Warmaster Revolution Armies, p. 63, rule 5."
+          "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). Front-edge line of sight is still needed to charge.",
+          "page": 62
         },
         {
-          "id": "r6-cannons",
+          "id": "r6",
+          "number": 6,
           "title": "Cannons",
-          "summary": "See Warmaster Revolution Armies, p. 63, rule 6."
+          "summary": "Cannon rules are in the Rulebook (p.74).",
+          "page": 62
         },
         {
-          "id": "r7-war-altar",
+          "id": "r7",
+          "number": 7,
           "title": "War Altar",
-          "summary": "See Warmaster Revolution Armies, p. 63, rule 7."
+          "summary": "A Warrior Priest may ride a War Altar, which cuts his movement to 30 cm. Only one per army, and only if the army has at least one Flagellants unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling.",
+          "page": 62
         }
       ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "war-altar",
+          "unit": "mount-war-altar",
           "max": 1
         },
         {
           "kind": "requires",
-          "unit": "war-altar",
+          "unit": "mount-war-altar",
           "anyOf": [
-            "flagellants"
+            "unit-flagellants"
           ]
         }
       ]
@@ -7245,7 +7851,7 @@ export const BUNDLED_PACK: DataPack = {
       },
       "units": [
         {
-          "id": "glade-guard",
+          "id": "unit-glade-guard",
           "name": "Glade Guard",
           "kind": "troop",
           "type": "infantry",
@@ -7258,11 +7864,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 2,
           "max": 4,
           "rules": [
-            "r1-glade-guard"
+            "r1"
           ]
         },
         {
-          "id": "eternal-guard",
+          "id": "unit-eternal-guard",
           "name": "Eternal Guard",
           "kind": "troop",
           "type": "infantry",
@@ -7276,7 +7882,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 3
         },
         {
-          "id": "wardancers",
+          "id": "unit-wardancers",
           "name": "Wardancers",
           "kind": "addon",
           "type": "infantry",
@@ -7288,19 +7894,20 @@ export const BUNDLED_PACK: DataPack = {
           "points": 25,
           "min": null,
           "max": 4,
+          "armourAlt": 5,
           "attach": {
             "units": [
-              "glade-guard",
-              "eternal-guard"
+              "unit-glade-guard",
+              "unit-eternal-guard"
             ]
           },
           "rules": [
-            "r2-wardancers"
+            "r2"
           ],
-          "notes": "Table prints armour as '0 or 5+'; modelled as no armour. Added to a Glade Guard or Eternal Guard unit."
+          "notes": "Armour is the same as the unit this stand is added to (printed as 'none or X+' in the book)."
         },
         {
-          "id": "waywatchers",
+          "id": "unit-waywatchers",
           "name": "Waywatchers",
           "kind": "troop",
           "type": "infantry",
@@ -7313,11 +7920,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r3-waywatchers"
+            "r3"
           ]
         },
         {
-          "id": "dryads",
+          "id": "unit-dryads",
           "name": "Dryads",
           "kind": "troop",
           "type": "infantry",
@@ -7330,11 +7937,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": 1,
           "max": null,
           "rules": [
-            "r4-forest-spirits"
+            "r4"
           ]
         },
         {
-          "id": "treekin",
+          "id": "unit-treekin",
           "name": "Treekin",
           "kind": "troop",
           "type": "infantry",
@@ -7347,11 +7954,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r4-forest-spirits"
+            "r4"
           ]
         },
         {
-          "id": "glade-riders",
+          "id": "unit-glade-riders",
           "name": "Glade Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -7365,7 +7972,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 3
         },
         {
-          "id": "wild-riders",
+          "id": "unit-wild-riders",
           "name": "Wild Riders",
           "kind": "troop",
           "type": "cavalry",
@@ -7378,12 +7985,12 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 2,
           "rules": [
-            "r4-forest-spirits",
-            "r5-wild-riders"
+            "r4",
+            "r5"
           ]
         },
         {
-          "id": "warhawk-riders",
+          "id": "unit-warhawk-riders",
           "name": "Warhawk Riders",
           "kind": "troop",
           "type": "monster",
@@ -7396,11 +8003,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r6-warhawk-riders"
+            "r6"
           ]
         },
         {
-          "id": "treeman",
+          "id": "unit-treeman",
           "name": "Treeman",
           "kind": "troop",
           "type": "monster",
@@ -7413,12 +8020,12 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r4-forest-spirits",
-            "r7-treeman"
+            "r4",
+            "r7"
           ]
         },
         {
-          "id": "general",
+          "id": "char-general",
           "name": "General",
           "kind": "character",
           "type": "general",
@@ -7432,7 +8039,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "noble",
+          "id": "char-noble",
           "name": "Noble",
           "kind": "character",
           "type": "hero",
@@ -7446,7 +8053,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "treeman-ancient",
+          "id": "char-treeman-ancient",
           "name": "Treeman Ancient",
           "kind": "character",
           "type": "hero",
@@ -7459,11 +8066,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r8-treeman-ancient"
+            "r8"
           ]
         },
         {
-          "id": "branchwraith",
+          "id": "char-branchwraith",
           "name": "Branchwraith",
           "kind": "character",
           "type": "hero",
@@ -7476,11 +8083,11 @@ export const BUNDLED_PACK: DataPack = {
           "min": null,
           "max": 1,
           "rules": [
-            "r9-branchwraith"
+            "r9"
           ]
         },
         {
-          "id": "spellweaver",
+          "id": "char-spellweaver",
           "name": "Spellweaver",
           "kind": "character",
           "type": "wizard",
@@ -7494,7 +8101,7 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "giant-stag",
+          "id": "mount-giant-stag",
           "name": "Giant Stag",
           "kind": "mount",
           "type": "special-mount",
@@ -7508,17 +8115,17 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general",
-              "noble",
-              "spellweaver"
+              "char-general",
+              "char-noble",
+              "char-spellweaver"
             ]
           },
           "rules": [
-            "r10-rule-10"
+            "r10"
           ]
         },
         {
-          "id": "unicorn",
+          "id": "mount-unicorn",
           "name": "Unicorn",
           "kind": "mount",
           "type": "special-mount",
@@ -7532,15 +8139,15 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "spellweaver"
+              "char-spellweaver"
             ]
           },
           "rules": [
-            "r11-unicorn"
+            "r11"
           ]
         },
         {
-          "id": "warhawk",
+          "id": "mount-warhawk",
           "name": "Warhawk",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -7554,17 +8161,17 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "attach": {
             "units": [
-              "general",
-              "noble",
-              "spellweaver"
+              "char-general",
+              "char-noble",
+              "char-spellweaver"
             ]
           },
           "rules": [
-            "r12-warhawk"
+            "r12"
           ]
         },
         {
-          "id": "forest-dragon",
+          "id": "mount-forest-dragon",
           "name": "Forest Dragon",
           "kind": "mount",
           "type": "monstrous-mount",
@@ -7576,89 +8183,127 @@ export const BUNDLED_PACK: DataPack = {
           "points": 100,
           "min": null,
           "max": 1,
+          "terror": true,
           "attach": {
             "units": [
-              "general",
-              "noble",
-              "spellweaver"
+              "char-general",
+              "char-noble",
+              "char-spellweaver"
             ]
           },
           "rules": [
-            "r13-forest-dragon"
+            "r13"
           ]
         }
       ],
       "rules": [
         {
-          "id": "r1-glade-guard",
+          "id": "woodland-folk",
+          "title": "Woodland Folk",
+          "summary": "Wood Elf infantry takes no -1 Command penalty when within woodland.",
+          "page": 68
+        },
+        {
+          "id": "r1",
+          "number": 1,
           "title": "Glade Guard",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 1."
+          "summary": "Add +1 to shooting dice, so they hit on 3+ in the open, 4+ against defended and 5+ against fortified targets.",
+          "page": 68
         },
         {
-          "id": "r2-wardancers",
+          "id": "r2",
+          "number": 2,
           "title": "Wardancers",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 2."
+          "summary": "Not deployed alone: any Glade Guard or Eternal Guard unit may add one Wardancers stand (unit becomes 4 stands). It has the unit's Armour, fights as part of it, can be taken as a casualty and never causes command penalties or irregular formation.",
+          "page": 68
         },
         {
-          "id": "r3-waywatchers",
+          "id": "r3",
+          "number": 3,
           "title": "Waywatchers",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 3."
+          "summary": "Add +1 to shooting dice and their hits count the enemy's Armour one worse. They need not deploy: name a point and issue an infiltration order from any character (range covers the whole table; distance and enemy modifiers apply, dense terrain penalties do not). The point must be in dense terrain on the table or on a base edge other than the enemy's own; place the unit there, not touching enemies. The order counts as its first, and failed attempts may be retried. No Command penalty for dense terrain.",
+          "page": 68
         },
         {
-          "id": "r4-forest-spirits",
+          "id": "r4",
+          "number": 4,
           "title": "Forest Spirits",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 4."
+          "summary": "Forest Spirits are immune to terror and take -1 Command when ordered by the General or a Noble.",
+          "page": 68
         },
         {
-          "id": "r5-wild-riders",
+          "id": "r5",
+          "number": 5,
           "title": "Wild Riders",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 5."
+          "summary": "+1 Attack in the first round of every combat when fighting to the front.",
+          "page": 68
         },
         {
-          "id": "r6-warhawk-riders",
+          "id": "r6",
+          "number": 6,
           "title": "Warhawk Riders",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 6."
+          "summary": "They fly. Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers); front-edge line of sight is still needed to charge.",
+          "page": 68
         },
         {
-          "id": "r7-treeman",
+          "id": "r7",
+          "number": 7,
           "title": "Treeman",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 7."
+          "summary": "Can enter woods without a Command penalty but gets no defended status there. Causes terror.",
+          "page": 68
         },
         {
-          "id": "r8-treeman-ancient",
+          "id": "r8",
+          "number": 8,
           "title": "Treeman Ancient",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 8."
+          "summary": "-1 Command when ordering anything but Forest Spirits. Can join only Forest Spirit units, casts the Tree Singing spell and makes the joined unit cause terror. Only one per army; no magic items.",
+          "page": 68
         },
         {
-          "id": "r9-branchwraith",
+          "id": "r9",
+          "number": 9,
           "title": "Branchwraith",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 9."
+          "summary": "-1 Command when ordering anything but Forest Spirits. Can join only Forest Spirit units and casts the Tree Singing spell. No magic items.",
+          "page": 69
         },
         {
-          "id": "r10-rule-10",
-          "title": "Rule 10",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 10."
+          "id": "r10",
+          "number": 10,
+          "title": "Giant Stag",
+          "summary": "The General, Nobles and Spellweavers may ride a Giant Stag, which adds +1 Attack.",
+          "page": 69
         },
         {
-          "id": "r11-unicorn",
+          "id": "r11",
+          "number": 11,
           "title": "Unicorn",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 11."
+          "summary": "Only a Spellweaver may ride it: +1 Attack, and once per battle +1 to a spell casting roll, announced beforehand. Only one Unicorn per army.",
+          "page": 69
         },
         {
-          "id": "r12-warhawk",
+          "id": "r12",
+          "number": 12,
           "title": "Warhawk",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 12."
+          "summary": "The General, Nobles and Spellweavers may ride a Warhawk. It flies (rider's move 60 to 100 cm) and adds +1 Attack.",
+          "page": 69
         },
         {
-          "id": "r13-forest-dragon",
+          "id": "r13",
+          "number": 13,
           "title": "Forest Dragon",
-          "summary": "See Warmaster Revolution Armies, p. 69, rule 13."
+          "summary": "The General, Nobles and Spellweavers may ride one. It flies (rider's move 100 cm), adds +3 Attacks and makes the joined unit cause terror. While attached to a unit it has a 20 cm corrosive breath with 3 Attacks.",
+          "page": 69
         }
       ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "unicorn",
+          "unit": "mount-unicorn",
+          "max": 1
+        },
+        {
+          "kind": "absoluteMax",
+          "unit": "char-treeman-ancient",
           "max": 1
         }
       ]
@@ -7673,7 +8318,7 @@ export const BUNDLED_PACK: DataPack = {
     "maxPerThousand": 1,
     "units": [
       {
-        "id": "pirazzos-lost-legion",
+        "id": "unit-pirazzos-lost-legion",
         "name": "Pirazzo's Lost Legion",
         "kind": "troop",
         "type": "infantry",
@@ -7715,12 +8360,26 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [
-          "tichi-huichis-raiders"
+          "unit-tichi-huichis-raiders"
         ],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing. In a Tomb Kings army it counts as one monster unit."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
       },
       {
-        "id": "alcatani-fellowship",
+        "id": "unit-alcatani-fellowship",
         "name": "Alcatani Fellowship",
         "kind": "troop",
         "type": "infantry",
@@ -7763,10 +8422,24 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing. In a Tomb Kings army it counts as one monster unit."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
       },
       {
-        "id": "riccos-republican-guard",
+        "id": "unit-riccos-republican-guard",
         "name": "Ricco's Republican Guard",
         "kind": "troop",
         "type": "infantry",
@@ -7809,10 +8482,24 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing. In a Tomb Kings army it counts as one monster unit."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
       },
       {
-        "id": "leopolds-leopard-company",
+        "id": "unit-leopolds-leopard-company",
         "name": "Leopold's Leopard Company",
         "kind": "troop",
         "type": "infantry",
@@ -7855,10 +8542,24 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing. In a Tomb Kings army it counts as one monster unit."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
       },
       {
-        "id": "marksmen-of-miragliano",
+        "id": "unit-marksmen-of-miragliano",
         "name": "Marksmen of Miragliano",
         "kind": "troop",
         "type": "infantry",
@@ -7897,10 +8598,16 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited shooting infantry type; if the army has none, hiring restricts nothing."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "shootingInfantry"
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited shooting infantry unit; if there is none, hiring restricts nothing."
       },
       {
-        "id": "braganzas-besiegers",
+        "id": "unit-braganzas-besiegers",
         "name": "Braganza's Besiegers",
         "kind": "troop",
         "type": "infantry",
@@ -7939,10 +8646,24 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing. In a Tomb Kings army it counts as one monster unit."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
       },
       {
-        "id": "lumpin-croops-cocks",
+        "id": "unit-lumpin-croops-cocks",
         "name": "Lumpin Croop's Cocks",
         "kind": "troop",
         "type": "infantry",
@@ -7985,10 +8706,16 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited shooting infantry type; if the army has none, hiring restricts nothing."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "shootingInfantry"
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited shooting infantry unit; if there is none, hiring restricts nothing."
       },
       {
-        "id": "vesperos-vendetta",
+        "id": "unit-vesperos-vendetta",
         "name": "Vespero's Vendetta",
         "kind": "troop",
         "type": "infantry",
@@ -8031,10 +8758,11 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [],
-        "countsAs": "Hiring restricts no other units."
+        "countsAs": [],
+        "countsAsText": "Hiring restricts no other units."
       },
       {
-        "id": "the-cursed-company",
+        "id": "unit-the-cursed-company",
         "name": "The Cursed Company",
         "kind": "troop",
         "type": "infantry",
@@ -8070,12 +8798,18 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [
-          "the-witch-hunters"
+          "char-the-witch-hunters"
         ],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing."
       },
       {
-        "id": "mengils-manflyers",
+        "id": "unit-mengils-manflyers",
         "name": "Mengil's Manflyers",
         "kind": "troop",
         "type": "infantry",
@@ -8111,20 +8845,34 @@ export const BUNDLED_PACK: DataPack = {
           "vampire-counts"
         ],
         "incompatibleWith": [
-          "asarnil-the-dragonlord",
-          "gotrek-and-felix",
-          "long-drongs-slayer-pirates"
+          "char-asarnil-the-dragonlord",
+          "char-gotrek-and-felix",
+          "unit-long-drongs-slayer-pirates"
         ],
         "incompatibleArmyUnits": [
           {
             "army": "dogs-of-war",
-            "unit": "dwarfs"
+            "unit": "unit-dwarfs"
           }
         ],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing. In a Tomb Kings army it counts as one monster unit."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
       },
       {
-        "id": "anakondas-amazons",
+        "id": "unit-anakondas-amazons",
         "name": "Anakonda's Amazons",
         "kind": "troop",
         "type": "infantry",
@@ -8167,10 +8915,11 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [],
-        "countsAs": "Hiring restricts no other units."
+        "countsAs": [],
+        "countsAsText": "Hiring restricts no other units."
       },
       {
-        "id": "bearmen-of-urslo",
+        "id": "unit-bearmen-of-urslo",
         "name": "Bearmen of Urslo",
         "kind": "troop",
         "type": "infantry",
@@ -8203,10 +8952,24 @@ export const BUNDLED_PACK: DataPack = {
           "vampire-counts"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing. In a Tomb Kings army it counts as one monster unit."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
       },
       {
-        "id": "rugluds-armoured-orcs",
+        "id": "unit-rugluds-armoured-orcs",
         "name": "Ruglud's Armoured Orcs",
         "kind": "troop",
         "type": "infantry",
@@ -8234,19 +8997,33 @@ export const BUNDLED_PACK: DataPack = {
           "vampire-counts"
         ],
         "incompatibleWith": [
-          "gotrek-and-felix",
-          "long-drongs-slayer-pirates"
+          "char-gotrek-and-felix",
+          "unit-long-drongs-slayer-pirates"
         ],
         "incompatibleArmyUnits": [
           {
             "army": "dogs-of-war",
-            "unit": "dwarfs"
+            "unit": "unit-dwarfs"
           }
         ],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing. In a Tomb Kings army it counts as one monster unit."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
       },
       {
-        "id": "long-drongs-slayer-pirates",
+        "id": "unit-long-drongs-slayer-pirates",
         "name": "Long Drong's Slayer Pirates",
         "kind": "troop",
         "type": "infantry",
@@ -8276,15 +9053,29 @@ export const BUNDLED_PACK: DataPack = {
           "witch-hunters"
         ],
         "incompatibleWith": [
-          "asarnil-the-dragonlord",
-          "mengils-manflyers",
-          "oglah-khans-wolfboyz",
-          "rugluds-armoured-orcs"
+          "char-asarnil-the-dragonlord",
+          "unit-mengils-manflyers",
+          "unit-oglah-khans-wolfboyz",
+          "unit-rugluds-armoured-orcs"
         ],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing. In a Tomb Kings army it counts as one monster unit."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
       },
       {
-        "id": "golgfags-mercenary-ogres",
+        "id": "unit-golgfags-mercenary-ogres",
         "name": "Golgfag's Mercenary Ogres",
         "kind": "troop",
         "type": "infantry",
@@ -8324,10 +9115,24 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited infantry type; if the army has none, hiring restricts nothing. In a Tomb Kings army it counts as one monster unit."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "infantry"
+          },
+          {
+            "rule": "anyOf",
+            "category": "monster",
+            "armies": [
+              "tomb-kings"
+            ],
+            "additional": true
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited infantry unit; if there is none, hiring restricts nothing. In a Tomb Kings army it also takes the place of any one monster type (player's choice)."
       },
       {
-        "id": "volands-venators",
+        "id": "unit-volands-venators",
         "name": "Voland's Venators",
         "kind": "troop",
         "type": "cavalry",
@@ -8367,10 +9172,37 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited cavalry or chariot type. Counts as one Rangers unit in a Dwarfs army and one Gutter Runners unit in a Skaven army."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "cavalryOrChariot"
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-chariots",
+            "armies": [
+              "high-elves"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-rangers",
+            "armies": [
+              "dwarfs"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-gutter-runners",
+            "armies": [
+              "skaven"
+            ]
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Dwarfs army it counts as a Rangers unit, in a Skaven army as a Gutter Runners unit."
       },
       {
-        "id": "al-muktars-desert-dogs",
+        "id": "unit-al-muktars-desert-dogs",
         "name": "Al Muktar's Desert Dogs",
         "kind": "troop",
         "type": "cavalry",
@@ -8411,10 +9243,37 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited cavalry or chariot type. Counts as one Rangers unit in a Dwarfs army and one Gutter Runners unit in a Skaven army."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "cavalryOrChariot"
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-chariots",
+            "armies": [
+              "high-elves"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-rangers",
+            "armies": [
+              "dwarfs"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-gutter-runners",
+            "armies": [
+              "skaven"
+            ]
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Dwarfs army it counts as a Rangers unit, in a Skaven army as a Gutter Runners unit."
       },
       {
-        "id": "oglah-khans-wolfboyz",
+        "id": "unit-oglah-khans-wolfboyz",
         "name": "Oglah Khan's Wolfboyz",
         "kind": "troop",
         "type": "cavalry",
@@ -8445,19 +9304,39 @@ export const BUNDLED_PACK: DataPack = {
           "vampire-counts"
         ],
         "incompatibleWith": [
-          "gotrek-and-felix",
-          "long-drongs-slayer-pirates"
+          "char-gotrek-and-felix",
+          "unit-long-drongs-slayer-pirates"
         ],
         "incompatibleArmyUnits": [
           {
             "army": "dogs-of-war",
-            "unit": "dwarfs"
+            "unit": "unit-dwarfs"
           }
         ],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited cavalry or chariot type. Counts as one Gutter Runners unit in a Skaven army."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "cavalryOrChariot"
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-chariots",
+            "armies": [
+              "high-elves"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-gutter-runners",
+            "armies": [
+              "skaven"
+            ]
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Skaven army it counts as a Gutter Runners unit."
       },
       {
-        "id": "tichi-huichis-raiders",
+        "id": "unit-tichi-huichis-raiders",
         "name": "Tichi-Huichi's Raiders",
         "kind": "troop",
         "type": "cavalry",
@@ -8488,12 +9367,32 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [
-          "pirazzos-lost-legion"
+          "unit-pirazzos-lost-legion"
         ],
-        "countsAs": "Counts as one unit of the army's highest-point-value limited cavalry or chariot type. Counts as one Rangers unit in a Dwarfs army."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "cavalryOrChariot"
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-chariots",
+            "armies": [
+              "high-elves"
+            ]
+          },
+          {
+            "rule": "unit",
+            "unit": "unit-rangers",
+            "armies": [
+              "dwarfs"
+            ]
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value limited cavalry or chariot unit. In a Dwarfs army it counts as a Rangers unit."
       },
       {
-        "id": "birdmen-of-catrazza",
+        "id": "unit-birdmen-of-catrazza",
         "name": "Birdmen of Catrazza",
         "kind": "troop",
         "type": "infantry",
@@ -8517,10 +9416,11 @@ export const BUNDLED_PACK: DataPack = {
           "norse"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one flying unit of three stands."
+        "countsAs": [],
+        "countsAsText": "Counts as a flying unit of size 3 stands; it takes no slot from other units."
       },
       {
-        "id": "bronzinos-galloper-guns",
+        "id": "unit-bronzinos-galloper-guns",
         "name": "Bronzino's Galloper Guns",
         "kind": "troop",
         "type": "artillery",
@@ -8551,10 +9451,16 @@ export const BUNDLED_PACK: DataPack = {
           "witch-hunters"
         ],
         "incompatibleWith": [],
-        "countsAs": "Counts as one unit of the army's highest-point-value artillery type."
+        "countsAs": [
+          {
+            "rule": "highestLimited",
+            "category": "artillery"
+          }
+        ],
+        "countsAsText": "Takes the place of the army's highest-point-value artillery unit."
       },
       {
-        "id": "asarnil-the-dragonlord",
+        "id": "char-asarnil-the-dragonlord",
         "name": "Asarnil The Dragonlord",
         "kind": "character",
         "type": "hero",
@@ -8577,20 +9483,30 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [
-          "gotrek-and-felix",
-          "long-drongs-slayer-pirates",
-          "mengils-manflyers"
+          "char-gotrek-and-felix",
+          "unit-long-drongs-slayer-pirates",
+          "unit-mengils-manflyers"
         ],
         "incompatibleArmyUnits": [
           {
             "army": "dogs-of-war",
-            "unit": "dwarfs"
+            "unit": "unit-dwarfs"
           }
         ],
-        "countsAs": "Counts as one Hero of any type and as one limited Monstrous Mount (the highest-point-value one) that causes terror."
+        "countsAs": [
+          {
+            "rule": "anyOf",
+            "category": "hero"
+          },
+          {
+            "rule": "highestLimited",
+            "category": "monstrousMountTerror"
+          }
+        ],
+        "countsAsText": "Takes the place of one Hero of any type and of the army's highest-point-value limited Monstrous Mount that causes terror."
       },
       {
-        "id": "gotrek-and-felix",
+        "id": "char-gotrek-and-felix",
         "name": "Gotrek and Felix",
         "kind": "character",
         "type": "hero",
@@ -8614,15 +9530,21 @@ export const BUNDLED_PACK: DataPack = {
           "witch-hunters"
         ],
         "incompatibleWith": [
-          "asarnil-the-dragonlord",
-          "mengils-manflyers",
-          "oglah-khans-wolfboyz",
-          "rugluds-armoured-orcs"
+          "char-asarnil-the-dragonlord",
+          "unit-mengils-manflyers",
+          "unit-oglah-khans-wolfboyz",
+          "unit-rugluds-armoured-orcs"
         ],
-        "countsAs": "Counts as one Hero of any type."
+        "countsAs": [
+          {
+            "rule": "anyOf",
+            "category": "hero"
+          }
+        ],
+        "countsAsText": "Takes the place of one Hero of any type."
       },
       {
-        "id": "the-witch-hunters",
+        "id": "char-the-witch-hunters",
         "name": "The Witch Hunters",
         "kind": "character",
         "type": "hero",
@@ -8648,81 +9570,112 @@ export const BUNDLED_PACK: DataPack = {
           "wood-elves"
         ],
         "incompatibleWith": [
-          "the-cursed-company"
+          "unit-the-cursed-company"
         ],
-        "countsAs": "Counts as one Hero of any type."
+        "countsAs": [
+          {
+            "rule": "anyOf",
+            "category": "hero"
+          }
+        ],
+        "countsAsText": "Takes the place of one Hero of any type."
       }
     ],
     "rules": [
       {
         "id": "for-hire",
         "title": "For hire",
-        "summary": "An army may hire at most one Regiment of Renown per full 1000 points, only those allowed by the Allies Table. A hired unit counts toward the per-1000 limit of the unit type given in its hiring entry."
+        "summary": "An army may hire at most one Regiment of Renown per full 1000 points, chosen as the Allies Table allows. Each hired unit uses up a slot of the unit type named in its hiring entry.",
+        "page": 84
       },
       {
         "id": "led-by-the-hero",
         "title": "Led by the Hero",
-        "summary": "Regiments cost 10 points more than the equivalent standard unit (already included in the listed cost) and one stand gets +1 Attack in total. Regiments and their heroes cannot carry magic items."
+        "summary": "Regiments (artillery and heroes included) cost 10 points more than the matching standard units; the extra points are already in the listed cost. One stand also gets +1 Attack in total (not per stand), which is not in the profile. Hired units and heroes cannot carry magic items.",
+        "page": 84
       },
       {
         "id": "independent-and-exclusive",
         "title": "Independent and Exclusive",
-        "summary": "Hired units ignore the army's racial rules, good and bad, and cannot be targeted or helped by friendly spells. They order and brigade normally but roll Blunders separately from the rest of the army. Each regiment can be hired once per army; if both players hire the same one, a die roll for fun decides who has the 'authentic' unit."
+        "summary": "Regiments ignore the racial rules of the army they join, good and bad. They are ordered and brigaded without penalties, but a blunder is rolled separately for them when they are brigaded with ordinary troops. Friendly Wizards cannot target them and they gain nothing from friendly spells or effects, area effects included. Each regiment can appear only once per army; if both players hire the same one, a die roll for fun decides who has the authentic one.",
+        "page": 84
       },
       {
         "id": "pikemen",
         "title": "Pikemen",
-        "summary": "Based facing the short edge like cavalry, cannot enter dense terrain, get no charge bonus and give none to enemies charging their front, and can only be supported by other Pikemen."
+        "summary": "Based facing the short edge like cavalry, cannot enter dense terrain (even partially) and are defended only when fighting to the front on higher ground or behind a low obstacle. Enemies get no charge bonus charging their front, and Pikemen get none themselves. They can support and be supported only by other Pikemen; otherwise they count as infantry.",
+        "number": 1,
+        "page": 85
       },
       {
         "id": "dense-terrain",
         "title": "Dense Terrain",
-        "summary": "The unit suffers no Command penalty for dense terrain."
+        "summary": "No Command penalty for dense terrain.",
+        "number": 2,
+        "page": 85
       },
       {
         "id": "throwing-weapons",
         "title": "Throwing weapons",
-        "summary": "Short-range shooting (15 cm) with 360 degree vision for evading and shooting; the unit still needs line of sight from its front edge to charge."
+        "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.",
+        "number": 3,
+        "page": 85
       },
       {
         "id": "undead",
         "title": "Undead",
-        "summary": "Never acts on initiative, ignores the -1 Command penalty for nearby enemies and the combat penalty for fighting terrifying troops, and cannot be confused."
+        "summary": "Never acts on initiative and moves in the Command phase only when ordered. Ignores the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for fighting terrifying troops, and can never become confused.",
+        "number": 4,
+        "page": 85
       },
       {
         "id": "repeating-crossbows",
         "title": "Repeating crossbows",
-        "summary": "Shoots twice at up to 15 cm and once up to 30 cm; against chargers each stand shoots once regardless of range."
+        "summary": "Shoots once at up to 30 cm and twice at up to 15 cm (a three-stand unit has 6 Attacks within 15 cm, 3 beyond). Against chargers it shoots 1 Attack per stand regardless of range.",
+        "number": 5,
+        "page": 85
       },
       {
         "id": "pistols",
         "title": "Pistols",
-        "summary": "Short-range shooting (15 cm) with 360 degree vision; still needs line of sight from its front edge to charge."
+        "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.",
+        "number": 6,
+        "page": 85
       },
       {
         "id": "ogres",
         "title": "Ogres",
-        "summary": "If an Ogre unit could charge an enemy human unit on initiative at the start of the Command phase, it must do so (not against Dwarfs, Elves and the like)."
+        "summary": "If an Ogre unit could use initiative to charge an enemy unit of humans at the start of the Command phase, it must do so automatically (not against Dwarfs, Elves and the like).",
+        "number": 7,
+        "page": 85
       },
       {
         "id": "light-cavalry",
         "title": "Light Cavalry",
-        "summary": "Short-range shooting (15 cm) with 360 degree vision; still needs line of sight from its front edge to charge."
+        "summary": "Shooting range is only 15 cm, with 360 degree vision for evading and shooting (also at chargers). The unit still needs front-edge line of sight to charge.",
+        "number": 8,
+        "page": 85
       },
       {
         "id": "birdmen",
         "title": "Birdmen",
-        "summary": "Fly and still shoot with crossbows, but can be pursued by any enemy type; based facing the long edge like infantry."
+        "summary": "Birdmen fly and still shoot their crossbows, but can be pursued by any enemy type. They are based on the long edge like other infantry.",
+        "number": 9,
+        "page": 85
       },
       {
         "id": "galloper-guns",
         "title": "Galloper Guns",
-        "summary": "Light artillery with cannon rules: move 20 cm, range 40 cm, and shooting at chargers with grapeshot as normal."
+        "summary": "Light artillery that moves 20 cm and uses the cannon shooting rules (bounce through, no saves, reduced cover) with a range of only 40 cm. They may shoot grapeshot at chargers as usual.",
+        "number": 10,
+        "page": 85
       },
       {
         "id": "dragons",
         "title": "Dragons",
-        "summary": "Asarnil's dragon flies (move 100 cm), adds +3 Attacks (already in his profile), breathes fire when attached to a unit not in combat, and causes terror."
+        "summary": "Asarnil rides a Dragon: it flies (rider's move 100 cm) and its +3 Attacks are already in his profile. It breathes fire (20 cm, 3 Attacks) if he has joined a unit that is not in combat, and Asarnil causes terror.",
+        "number": 11,
+        "page": 85
       }
     ]
   }

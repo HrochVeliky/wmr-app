@@ -1,0 +1,19 @@
+{
+  "armyRules": [
+    {"title": "Undead", "summary": "Undead never act on initiative and move in the Command phase only when given orders (Carrion may also home back). They ignore the -1 Command penalty for enemies within 20 cm and the -1 Combat penalty for fighting terrifying troops, and can never become confused."}
+  ],
+  "rules": {
+    "1": {"title": "Carrion", "summary": "Carrion fly and can always return to a character by homing back at the start of the Command phase."},
+    "2": {"title": "Bone Giant", "summary": "Bone Giants cause terror. Orders from a Tomb King to a Bone Giant (or to a brigade containing one) take -1 Command; a Liche Priest gives them without penalty."},
+    "3": {"title": "Sphinx", "summary": "Causes terror. If it holds 4-5 hits at the end of the Shooting or Combat phase and is out of combat, it counts as badly hurt: the hits are wiped and its maximum Hits and Attacks halve (to 3 and 2) for the rest of the battle."},
+    "4": {"title": "Skull Chukka", "summary": "A Stone Thrower (Rulebook p.75). A unit driven back by its hits becomes confused on a 4, 5 or 6 instead of only a 6; those dice are rolled separately from other hits."},
+    "5": {"title": "Bone Thrower", "summary": "A Bolt Thrower as described in the Rulebook (p.75)."},
+    "6": {"title": "Tomb King", "summary": "Once per battle he can raise the Combat Attacks of every stand in one unit within 20 cm by +1 for one Combat phase."},
+    "7": {"title": "Zombie Dragon", "summary": "A Tomb King or Liche Priest may ride it. It flies (rider's move 60 to 100 cm), adds +3 Attacks and makes the joined unit cause terror. It also has a 20 cm corrosive breath with 3 Attacks, usable only when the rider has joined a unit and is not in combat."},
+    "8": {"title": "Liche Chariot", "summary": "A Tomb King or Liche Priest may ride it; the rider adds +1 to his Attacks."}
+  },
+  "attach": {"Zombie Dragon": ["Tomb King", "Liche Priest"], "Liche Chariot": ["Tomb King", "Liche Priest"]},
+  "terror": ["Zombie Dragon"],
+  "constraints": [],
+  "minCredits": []
+}

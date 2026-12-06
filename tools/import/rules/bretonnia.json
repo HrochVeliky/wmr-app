@@ -1,0 +1,20 @@
+{
+  "armyRules": [
+    {"title": "Feudal Society", "summary": "Bretonnia withdraws by a different count: only units of Knights, Grail Knights and Pegasus Knights are counted at the start, and the army must withdraw once half or more of those units are lost."}
+  ],
+  "rules": {
+    "1": {"title": "Peasants", "summary": "Peasants take an extra -1 Command penalty, waived if their brigade includes a non-Peasant unit. They cannot charge on initiative (but may evade), can make supporting charges and get no charge bonus."},
+    "2": {"title": "Knights", "summary": "Knights always use initiative to charge when possible (cannot be ordered instead) and never evade. They ignore the terror penalty."},
+    "3": {"title": "Grail Knights", "summary": "When charging an enemy in the open, Grail Knights get an extra +1 Attack, as chariots and monsters do."},
+    "4": {"title": "Pegasus Knights", "summary": "Pegasus Knights can fly."},
+    "5": {"title": "Trebuchet", "summary": "Uses a 40 x 60 mm base (short edge front). It may move or shoot, not both in one turn, and is destroyed if driven back more than 10 cm by shooting or forced to retreat from combat; the Gerroff!!! spell does not affect it. Range 80 cm; fortified targets count as defended, defended as open, and no armour save is allowed. It cannot shoot at chargers but can shoot over friends and obstacles on lower ground. With no visible target it may shoot blind at the nearest enemy in range, hitting on 6+ always."},
+    "6": {"title": "Unicorn", "summary": "Only an Enchantress may ride a Unicorn; it adds +1 Attacks. Once per battle its magic gives +1 to a spell casting roll, announced before rolling."},
+    "7": {"title": "Pegasus", "summary": "A General, Hero or Enchantress may ride a Pegasus, gaining +1 Attack and flight."},
+    "8": {"title": "Hippogriff", "summary": "A single General or Hero may ride a Hippogriff. It flies (rider's move 60 to 100 cm), adds +2 Attacks and makes the joined unit cause terror."},
+    "9": {"title": "Grail Reliquae", "summary": "Given to one Peasant unit only in the whole army. That unit and all Peasant units touching it are Grail Pilgrims while in contact: immune to terror, no Command penalty, +1 Attack (still no charge bonus in the open), must attack on initiative if possible and cannot be driven back or confused. Check contact before each action; without it they are ordinary Peasants."}
+  },
+  "attach": {"Unicorn": ["Enchantress"], "Pegasus": ["General", "Hero", "Enchantress"], "Hippogriff": ["General", "Hero"], "Grail Reliquae": ["@Peasants"]},
+  "terror": ["Pegasus", "Hippogriff"],
+  "constraints": [["absoluteMax", "Hippogriff", 1], ["absoluteMax", "Grail Reliquae", 1]],
+  "minCredits": []
+}

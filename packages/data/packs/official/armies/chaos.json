@@ -8,7 +8,7 @@
   },
   "units": [
     {
-      "id": "chaos-warriors",
+      "id": "unit-chaos-warriors",
       "name": "Chaos Warriors",
       "kind": "troop",
       "type": "infantry",
@@ -22,7 +22,7 @@
       "max": null
     },
     {
-      "id": "chaos-marauders",
+      "id": "unit-chaos-marauders",
       "name": "Chaos Marauders",
       "kind": "troop",
       "type": "infantry",
@@ -36,7 +36,7 @@
       "max": null
     },
     {
-      "id": "ogres",
+      "id": "unit-ogres",
       "name": "Ogres",
       "kind": "troop",
       "type": "infantry",
@@ -49,11 +49,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r1-ogres"
+        "r1"
       ]
     },
     {
-      "id": "trolls",
+      "id": "unit-trolls",
       "name": "Trolls",
       "kind": "troop",
       "type": "infantry",
@@ -66,11 +66,11 @@
       "min": null,
       "max": 3,
       "rules": [
-        "r2-trolls"
+        "r2"
       ]
     },
     {
-      "id": "marauder-horsemen",
+      "id": "unit-marauder-horsemen",
       "name": "Marauder Horsemen",
       "kind": "troop",
       "type": "cavalry",
@@ -84,7 +84,7 @@
       "max": 4
     },
     {
-      "id": "chaos-knights",
+      "id": "unit-chaos-knights",
       "name": "Chaos Knights",
       "kind": "troop",
       "type": "cavalry",
@@ -98,7 +98,7 @@
       "max": 2
     },
     {
-      "id": "chaos-hounds",
+      "id": "unit-chaos-hounds",
       "name": "Chaos Hounds",
       "kind": "troop",
       "type": "cavalry",
@@ -112,7 +112,7 @@
       "max": 2
     },
     {
-      "id": "chaos-chariots",
+      "id": "unit-chaos-chariots",
       "name": "Chaos Chariots",
       "kind": "troop",
       "type": "chariot",
@@ -126,7 +126,7 @@
       "max": 3
     },
     {
-      "id": "harpies",
+      "id": "unit-harpies",
       "name": "Harpies",
       "kind": "troop",
       "type": "monster",
@@ -139,11 +139,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r3-harpies"
+        "r3"
       ]
     },
     {
-      "id": "dragon-ogres",
+      "id": "unit-dragon-ogres",
       "name": "Dragon Ogres",
       "kind": "troop",
       "type": "monster",
@@ -156,11 +156,11 @@
       "min": null,
       "max": 1,
       "rules": [
-        "r4-dragon-ogres"
+        "r4"
       ]
     },
     {
-      "id": "chaos-spawn",
+      "id": "unit-chaos-spawn",
       "name": "Chaos Spawn",
       "kind": "troop",
       "type": "monster",
@@ -173,11 +173,11 @@
       "min": null,
       "max": 2,
       "rules": [
-        "r5-spawn"
+        "r5"
       ]
     },
     {
-      "id": "general",
+      "id": "char-general",
       "name": "General",
       "kind": "character",
       "type": "general",
@@ -191,7 +191,7 @@
       "max": 1
     },
     {
-      "id": "hero",
+      "id": "char-hero",
       "name": "Hero",
       "kind": "character",
       "type": "hero",
@@ -205,7 +205,7 @@
       "max": 1
     },
     {
-      "id": "sorcerer",
+      "id": "char-sorcerer",
       "name": "Sorcerer",
       "kind": "character",
       "type": "wizard",
@@ -219,7 +219,7 @@
       "max": 1
     },
     {
-      "id": "chaos-dragon",
+      "id": "mount-chaos-dragon",
       "name": "Chaos Dragon",
       "kind": "mount",
       "type": "monstrous-mount",
@@ -231,19 +231,20 @@
       "points": 100,
       "min": null,
       "max": 1,
+      "terror": true,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "sorcerer"
+          "char-general",
+          "char-hero",
+          "char-sorcerer"
         ]
       },
       "rules": [
-        "r6-chaos-dragon"
+        "r6"
       ]
     },
     {
-      "id": "chariot",
+      "id": "mount-chariot",
       "name": "Chariot",
       "kind": "mount",
       "type": "chariot-mount",
@@ -257,51 +258,65 @@
       "max": 1,
       "attach": {
         "units": [
-          "general",
-          "hero",
-          "sorcerer"
+          "char-general",
+          "char-hero",
+          "char-sorcerer"
         ]
       },
       "rules": [
-        "r7-chariot-mount"
+        "r7"
       ]
     }
   ],
   "rules": [
     {
-      "id": "r1-ogres",
+      "id": "r1",
+      "number": 1,
       "title": "Ogres",
-      "summary": "See Warmaster Revolution Armies, p. 14, rule 1."
+      "summary": "If Ogres could use initiative to charge an enemy unit of humans at the start of the Command phase, they must do so automatically. 'Humans' means all men, including Chaos Warriors and Marauders, but not Dwarfs, Elves and the like.",
+      "page": 13
     },
     {
-      "id": "r2-trolls",
+      "id": "r2",
+      "number": 2,
       "title": "Trolls",
-      "summary": "See Warmaster Revolution Armies, p. 14, rule 2."
+      "summary": "Command penalties for distance to a Troll unit (or its brigade) are doubled: none at 20 cm, -2 at 40 cm, -4 at 60 cm. After whole stands are removed in a combat round, Trolls regenerate one outstanding hit (only if hits remain); regenerated hits still count for the combat result.",
+      "page": 13
     },
     {
-      "id": "r3-harpies",
+      "id": "r3",
+      "number": 3,
       "title": "Harpies",
-      "summary": "See Warmaster Revolution Armies, p. 14, rule 3."
+      "summary": "Harpies fly and are based facing the long edge like infantry. A character cannot join a Harpy unit.",
+      "page": 13
     },
     {
-      "id": "r4-dragon-ogres",
+      "id": "r4",
+      "number": 4,
       "title": "Dragon Ogres",
-      "summary": "See Warmaster Revolution Armies, p. 14, rule 4."
+      "summary": "Dragon Ogres are immune to terror.",
+      "page": 13
     },
     {
-      "id": "r5-spawn",
+      "id": "r5",
+      "number": 5,
       "title": "Spawn",
-      "summary": "See Warmaster Revolution Armies, p. 14, rule 5."
+      "summary": "Spawn cause terror in combat, cannot be driven back by shooting and must pursue or advance when victorious where permitted. They shoot at 15 cm with 360 degree vision (front-edge line of sight is still needed to charge). They take -1 Command unless their brigade has more non-Spawn than Spawn units; up to two Spawn can join any brigade without counting toward its size.",
+      "page": 13
     },
     {
-      "id": "r6-chaos-dragon",
+      "id": "r6",
+      "number": 6,
       "title": "Chaos Dragon",
-      "summary": "See Warmaster Revolution Armies, p. 14, rule 6."
+      "summary": "Generals, Wizards and Heroes may ride it. It flies (rider's move 60 to 100 cm), adds +3 Attacks and makes the joined unit cause terror. Its 20 cm fire breath has 3 Attacks and works only when the rider has joined a unit and is not in combat.",
+      "page": 13
     },
     {
-      "id": "r7-chariot-mount",
+      "id": "r7",
+      "number": 7,
       "title": "Chariot Mount",
-      "summary": "See Warmaster Revolution Armies, p. 14, rule 7."
+      "summary": "Generals, Sorcerers and Heroes may ride a Chariot; the rider adds +1 to his Attacks.",
+      "page": 13
     }
   ]
 }
