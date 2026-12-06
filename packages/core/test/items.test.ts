@@ -8,6 +8,7 @@ import type { ArmyEntry, ArmyList } from "../src/index.ts";
 const ctx = BUNDLED_PACK;
 const army = (id: string) => findArmy(BUNDLED_PACK, id)!;
 const mk = (armyId: string, entries: ArmyEntry[], size = 1000): ArmyList => ({ armyId, pack: "wmr-official@2.26", size, name: "T", entries });
+const codes2 = (def: ArmyDefinition, entries: ArmyEntry[], size = 1000) => validateArmy(def, mk(def.id, entries, size), ctx).map((i) => i.code);
 const codes = (armyId: string, entries: ArmyEntry[], size = 1000) => validateArmy(army(armyId), mk(armyId, entries, size), ctx).map((i) => i.code);
 /** Může jednotka/postava `unit` v armádě `armyId` nést předmět `item` a za kolik (a v jakém stupni)? */
 const fit = (armyId: string, unit: string, item: string, others: string[] = []) => {
@@ -41,6 +42,15 @@ test("standards: only infantry, cavalry and chariot units; grade and price follo
   assert.equal(fit("empire", "unit-knights", "item-banner-of-shielding").ok, false);
   // Crossbowmen have no armour: counts as "6+ or 0"
   assert.deepEqual(fit("empire", "unit-crossbowmen", "item-banner-of-steadfastness"), { ok: true, points: 5, variant: "minor" });
+  // Statistics always mean the printed, unmodified value: a chariot with 3 Attacks gets no bonus for its charge
+  assert.deepEqual(fit("high-elves", "unit-chariots", "item-battle-banner"), { ok: true, points: 20, variant: "major" });
+  assert.deepEqual(fit("high-elves", "unit-chariots", "item-banner-of-fortune"), { ok: true, points: 10, variant: "major" });
+  // Units with 4 Attacks fall between "5 or more" and "3 only": no grade (to be confirmed, see docs/import-questions.md A1)
+  assert.equal(fit("chaos", "unit-chaos-warriors", "item-battle-banner").ok, false);
+  assert.equal(fit("chaos", "unit-chaos-warriors", "item-banner-of-fortune").ok, false);
+  assert.deepEqual(fit("chaos", "unit-chaos-warriors", "item-banner-of-steadfastness"), { ok: true, points: 15, variant: "superior" }); // 4+ Armour
+  // A random-attack unit (Pump Wagon, D6 Attacks) has no printed value either
+  assert.equal(fit("goblins", "unit-pump-wagon", "item-battle-banner").ok, false);
   // Flagellants: 5 Attacks -> superior Battle Banner and Banner of Fortune
   assert.deepEqual(fit("empire", "unit-flagellants", "item-battle-banner"), { ok: true, points: 30, variant: "superior" });
   assert.deepEqual(fit("empire", "unit-flagellants", "item-banner-of-fortune"), { ok: true, points: 15, variant: "superior" });
@@ -73,7 +83,7 @@ test("devices: General only / Wizard only, Wizard or Runesmith, Orb and Sceptre 
   assert.equal(fit("dwarfs", "char-runesmith", "item-wand-of-power").ok, false);
 });
 
-test("army rules grant item roles: Slann, Grey Seer, Vampire Lord, Tzarina, Sorcerer Lord, Wizard Powers", () => {
+test("army rules grant item roles: Slann, Grey Seer, Vampire Lord, Tzarina, Sorcerer Lord, Wizard Powers, Shugenja as Runesmith", () => {
   assert.equal(fit("lizardmen", "char-slann-mage-palanquin", "item-ring-of-magic").ok, true);
   assert.equal(fit("lizardmen", "char-slann-mage-palanquin", "item-crown-of-command").ok, true); // still a General
   assert.equal(fit("skaven", "char-grey-seer", "item-wand-of-power").ok, true);
@@ -84,9 +94,11 @@ test("army rules grant item roles: Slann, Grey Seer, Vampire Lord, Tzarina, Sorc
   assert.equal(fit("chaos-dwarfs", "char-general", "item-wand-of-power", ["item-sorcerer-lord"]).ok, true);
   assert.equal(fit("daemons", "char-daemon-overlord", "item-ring-of-magic").ok, false);
   assert.equal(fit("daemons", "char-daemon-overlord", "item-ring-of-magic", ["item-wizard-powers"]).ok, true);
-  // the book gives the Scroll only to Wizards and Dwarf Runesmiths: the Nippon Shugenja (anti-magic) is not a Wizard
-  assert.equal(fit("nippon", "char-shugenja", "item-scroll-of-dispelling").ok, false);
+  // the Nippon Shugenja (anti-magic) behaves exactly like the Dwarf Runesmith: Wizard-or-Runesmith items, but no Wizard-only items
+  assert.equal(fit("nippon", "char-shugenja", "item-scroll-of-dispelling").ok, true);
+  assert.equal(fit("nippon", "char-shugenja", "item-staff-of-spellbinding").ok, true);
   assert.equal(fit("nippon", "char-shugenja", "item-ring-of-magic").ok, false);
+  assert.equal(fit("nippon", "char-shugenja", "item-wand-of-power").ok, false);
   assert.equal(fit("nippon", "char-shugenja", "item-sword-of-might").ok, true);
 });
 
@@ -140,6 +152,9 @@ test("army-specific items: Dwarf Oathstone is a Hero upgrade, once per army, not
 test("a pack can add an army-specific magic item next to the general ones", () => {
   const empire = structuredClone(army("empire")) as ArmyDefinition;
   empire.items = [{ id: "item-test-rune", name: "Test Rune", kind: "weapon", points: 7, host: [{ kind: "character" }], summary: "x", max: 1 }];
+  // the one-item-per-host limit is for general items: an army item and one general item can share a host
+  assert.deepEqual(codes2(empire, [{ unit: "char-general" }, ...Array.from({ length: 4 }, (_, i) => ({ unit: i < 2 ? "unit-halberdiers" : "unit-crossbowmen" })), { unit: "char-hero", items: ["item-test-rune", "item-sword-of-might"] }]), []);
+  assert.ok(codes2(empire, [{ unit: "char-general", items: ["item-sword-of-might", "item-crown-of-command"] }]).includes("ITEM_LIMIT"));
   const hero = { unit: "char-hero", items: ["item-test-rune"] };
   const l = mk("empire", [{ unit: "char-general" }, ...Array.from({ length: 4 }, (_, i) => ({ unit: i < 2 ? "unit-halberdiers" : "unit-crossbowmen" })), hero, { unit: "char-hero", items: ["item-test-rune"] }]);
   const issues = validateArmy(empire, l, ctx);
@@ -200,4 +215,16 @@ test("Birdmen of Catrazza take the place of one limited flying unit of three sta
   // the flag really marks flying units with the book's rule
   assert.equal(army("high-elves").units.find((u) => u.id === "unit-giant-eagles")!.flying, true);
   assert.equal(army("high-elves").units.find((u) => u.id === "unit-dragon-rider")!.unitSize, "1");
+});
+
+test("hired Regiments of Renown cannot carry items: no items in a regiment token, none on their ids", () => {
+  const code = encodeArmy({ ...mk("empire", [{ unit: "char-general" }]), regiments: ["unit-birdmen-of-catrazza"] });
+  assert.ok(code.endsWith("@unit-birdmen-of-catrazza"));
+  assert.throws(() => decodeArmy(code.replace("@unit-birdmen-of-catrazza", "@unit-birdmen-of-catrazza+item-battle-banner")), /Invalid regiment id/);
+  // a regiment id used as an ordinary entry (to attach an item) is an unknown unit
+  const bad = mk("dogs-of-war", [{ unit: "char-general" }, { unit: "unit-birdmen-of-catrazza", items: ["item-sword-of-might"] }]);
+  assert.ok(validateArmy(army("dogs-of-war"), bad, ctx).some((i) => i.code === "UNKNOWN_UNIT"));
+  // the rule is visible in the quick reference for hired regiments
+  const ref = armyReference(army("dogs-of-war"), { ...mk("dogs-of-war", [{ unit: "char-general" }]), regiments: ["unit-birdmen-of-catrazza"] }, ctx);
+  assert.ok(ref.armyRules.some((r) => /cannot carry magic items/.test(r.summary)));
 });

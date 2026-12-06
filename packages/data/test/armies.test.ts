@@ -59,7 +59,8 @@ test("special rules mark units that cannot carry magic items, extra item roles a
     "wood-elves/char-branchwraith",
     "wood-elves/char-treeman-ancient",
   ]);
-  assert.deepEqual(unit("dwarfs", "char-runesmith").itemRoles, ["runesmith"]);
+  assert.deepEqual(unit("dwarfs", "char-runesmith").itemRoles, ["antimagic"]);
+  assert.deepEqual(unit("nippon", "char-shugenja").itemRoles, ["antimagic"]);
   assert.deepEqual(unit("lizardmen", "char-slann-mage-palanquin").itemRoles, ["wizard"]);
   assert.equal(unit("dogs-of-war", "unit-birdmen").flying, true);
   assert.equal(unit("high-elves", "unit-giant-eagles").flying, true);

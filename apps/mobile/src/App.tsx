@@ -3,7 +3,7 @@ import { Pressable, SafeAreaView, ScrollView, Share, StyleSheet, Text, TextInput
 import { StatusBar } from "expo-status-bar";
 import { BUNDLED_PACK } from "@wmr/data";
 import type { DataPack, PackIndexEntry, Unit } from "@wmr/data";
-import { armyPoints, armyReference, canAttach, eligibleItems, encodeArmy, entryPoints, packRef, resolveArmy, validateArmy } from "@wmr/core";
+import { armyPoints, armyReference, canAttach, eligibleItems, encodeArmy, entryPoints, isGeneralItem, packRef, resolveArmy, validateArmy } from "@wmr/core";
 import type { ArmyList, ItemCard, UnitCard } from "@wmr/core";
 import { exportBackup, importBackup, loadArmies, saveArmies } from "./storage.ts";
 import { packManager } from "./packs.ts";
@@ -157,8 +157,16 @@ export default function App() {
     });
   const moveToActive = () => update({ pack: packRef(active), armyId: active.armies.some((a) => a.id === current.armyId) ? current.armyId : active.armies[0]!.id });
 
-  // Id předmětů už použitých u jiného záznamu (obecný předmět smí být v armádě jen jednou) a jejich názvy.
+  // Obecný předmět smí být v armádě jen jednou a nositel smí mít jen jeden obecný předmět (armádní předměty mají vlastní pravidla).
   const usedElsewhere = (index: number, itemId: string) => current.entries.some((e, j) => j !== index && e.items?.includes(itemId));
+  const generalIds = new Set((pack.items?.items ?? []).filter((i) => isGeneralItem(def, i)).map((i) => i.id));
+  const offerItem = (index: number, itemId: string) => {
+    const entry = current.entries[index]!;
+    if (entry.items?.includes(itemId)) return true;
+    if (!generalIds.has(itemId)) return true;
+    return !usedElsewhere(index, itemId) && !(entry.items ?? []).some((x) => generalIds.has(x));
+  };
+  // Názvy předmětů pro štítky.
   const itemNames = new Map([...(def.items ?? []), ...(pack.items?.items ?? [])].map((i) => [i.id, i.name]));
 
   const hosts = def.units.filter((u) => u.kind === "troop" || u.kind === "character");
@@ -257,7 +265,7 @@ export default function App() {
               </View>
               <EntryItems
                 entry={e}
-                options={eligibleItems(def, pack, e).filter(({ item }) => e.items?.includes(item.id) || !usedElsewhere(i, item.id))}
+                options={eligibleItems(def, pack, e).filter(({ item }) => offerItem(i, item.id))}
                 names={itemNames}
                 open={itemsOpen === i}
                 onToggleOpen={() => setItemsOpen(itemsOpen === i ? null : i)}

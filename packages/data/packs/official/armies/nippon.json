@@ -223,6 +223,9 @@
       "max": 1,
       "rules": [
         "r9"
+      ],
+      "itemRoles": [
+        "antimagic"
       ]
     },
     {

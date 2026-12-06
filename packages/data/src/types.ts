@@ -50,7 +50,7 @@ export interface Unit {
   noItems?: boolean;
   /**
    * Role navíc, podle kterých postava smí nést předměty omezené na roli. Základní role plyne z `type`
-   * (general, hero, wizard); tady se přidává např. "wizard" u Slann Mage, Vampire Lord, Grey Seer nebo "runesmith" u Dwarf Runesmith.
+   * (general, hero, wizard); tady se přidává např. "wizard" u Slann Mage, Vampire Lord, Grey Seer nebo "antimagic" u Dwarf Runesmith a Nippon Shugenja (kdo se chová jako Runesmith: smí předměty pro "Wizard or Runesmith").
    */
   itemRoles?: string[];
   /** Odkazy na id speciálních pravidel armády (ArmyDefinition.rules). */
@@ -106,10 +106,10 @@ export interface HostCondition {
   hits?: number[];
   /** Hodnota zbroje jednotky (6 = 6+); null = bez zbroje. */
   armour?: (number | null)[];
-  /** Přesná hodnota útoků jednotky (první číslo ve sloupci Attacks). */
+  /** Přesná výchozí hodnota útoků v boji zblízka (první číslo ve sloupci Attacks, bez jakýchkoli bonusů, např. za zteč). */
   attacks?: number[];
-  /** Útoky při náboji aspoň tolik (útoky + 1, u vozů a monster + 2). */
-  chargeAttacksMin?: number;
+  /** Výchozí hodnota útoků v boji zblízka aspoň tolik (bez bonusů). */
+  attacksMin?: number;
 }
 
 /** Stupeň předmětu (superior / major / minor): platí první varianta, jejíž podmínka nositele sedí. */

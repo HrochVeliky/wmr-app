@@ -26,7 +26,9 @@ ITEM_ROLES = {
     "lizardmen": {"char-slann-mage-palanquin": ["wizard"]},
     "skaven": {"char-grey-seer": ["wizard"]},
     "vampire-counts": {"char-vampire-lord": ["wizard"]},
-    "dwarfs": {"char-runesmith": ["runesmith"]},
+    # role "antimagic": Dwarf Runesmith a Nippon Shugenja (anti-magic) smějí nést předměty pro Wizardy nebo Runesmithy
+    "dwarfs": {"char-runesmith": ["antimagic"]},
+    "nippon": {"char-shugenja": ["antimagic"]},
 }
 # vylepšení, po jejichž koupi postava získá roli (smí nést předměty pro Wizardy)
 GRANTS = {"item-tzarina": ["wizard"], "item-sorcerer-lord": ["wizard"], "item-wizard-powers": ["wizard"]}

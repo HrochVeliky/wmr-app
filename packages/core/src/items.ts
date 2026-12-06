@@ -15,24 +15,18 @@ export function availableItems(def: ArmyDefinition, ctx: PackExtras | undefined)
   return [...(def.items ?? []), ...general];
 }
 
-/** Obecné předměty (pack-level) platí pro všechny armády a smí být v armádě jen jednou. */
+/**
+ * Obecné předměty (z balíčku) platí pro všechny armády. Platí pro ně obecná pravidla: nositel smí nést jen
+ * jeden, každý smí být v armádě jen jednou a nesmí je mít jednotky, které magické předměty nést nesmějí.
+ * Armádně specifické předměty se řídí jen vlastními pravidly (podmínky nositele, min/max, omezení armády).
+ */
 export function isGeneralItem(def: ArmyDefinition, item: Item): boolean {
   return !def.items?.some((i) => i.id === item.id);
-}
-
-/** Magický předmět = všechno kromě armádních vylepšení (ta se do limitu "jeden předmět na nositele" nepočítají). */
-export function isMagicItem(item: Item): boolean {
-  return item.kind !== "upgrade";
 }
 
 function baseAttacks(unit: Unit): number {
   const n = parseInt(unit.attacks, 10);
   return Number.isNaN(n) ? NaN : n;
-}
-
-/** Útoky při náboji: základní bonus +1, u vozů a monster +2 (pravidla o modifikátorech útoku). */
-export function chargeAttacks(unit: Unit): number {
-  return baseAttacks(unit) + (unit.type === "chariot" || unit.type === "monster" ? 2 : 1);
 }
 
 /** Role postavy pro předměty omezené na roli: základní z typu + role navíc + role získané vylepšením. */
@@ -55,7 +49,7 @@ function matches(c: HostCondition, host: Unit, roles: Set<string>): boolean {
   if (c.hits && (host.hits === null || !c.hits.includes(host.hits))) return false;
   if (c.armour && !c.armour.some((a) => (a === null ? host.armour === null || host.armour === 0 : host.armour === a))) return false;
   if (c.attacks && !c.attacks.includes(baseAttacks(host))) return false;
-  if (c.chargeAttacksMin !== undefined && !(chargeAttacks(host) >= c.chargeAttacksMin)) return false;
+  if (c.attacksMin !== undefined && !(baseAttacks(host) >= c.attacksMin)) return false;
   return true;
 }
 
@@ -75,9 +69,9 @@ export function itemFit(def: ArmyDefinition, item: Item, host: Unit, entry: Army
   const fail = (reason: string): ItemFit => ({ ok: false, points: cheapest, reason });
   if (host.kind !== "troop" && host.kind !== "character") return fail(`${item.name} cannot be carried by ${host.name}`);
   if (item.excludeArmies?.includes(def.id)) return fail(`${item.name} cannot be used by this army`);
-  if (host.noItems && isMagicItem(item)) return fail(`${host.name} cannot carry magic items`);
+  if (host.noItems && isGeneralItem(def, item)) return fail(`${host.name} cannot carry magic items`);
   // Pravidla: magické předměty nesmí mít monstra, válečné stroje ani létající jednotky.
-  if (host.kind === "troop" && host.flying && isMagicItem(item)) return fail(`${host.name} is a flying unit and cannot carry magic items`);
+  if (host.kind === "troop" && host.flying && isGeneralItem(def, item)) return fail(`${host.name} is a flying unit and cannot carry magic items`);
   const roles = hostRoles(def, host, entry);
   if (!item.host.some((c) => matches(c, host, roles))) return fail(`${host.name} cannot carry ${item.name}`);
   if (item.variants) {

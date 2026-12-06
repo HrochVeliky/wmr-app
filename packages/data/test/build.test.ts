@@ -47,6 +47,7 @@ test("validator rejects malformed items", () => {
   assert.ok(pack((p) => { p.items!.items[0]!.id = "battle-banner"; }).some((m) => m.includes("item-")));
   assert.ok(pack((p) => { p.items!.items[0]!.host = []; }).some((m) => m.includes("host")));
   assert.ok(pack((p) => { (p.items!.items[0] as { points?: number }).points = 5; }).some((m) => m.includes("exactly one of points or variants"))); // Battle Banner has variants already
+  assert.ok(pack((p) => { (p.items!.items[0]!.variants![0]!.requires as { attacksMin?: unknown }).attacksMin = "5"; }).some((m) => m.includes("attacksMin")));
   assert.ok(pack((p) => { delete p.items!.items[0]!.summary; }).some((m) => m.includes("needs a summary")));
   assert.ok(pack((p) => { p.items!.items[0]!.excludeArmies = ["no-such-army"]; }).some((m) => m.includes("unknown army")));
   assert.ok(pack((p) => { p.items!.items[0]!.host = [{ units: ["char-nobody"] }]; }).some((m) => m.includes("unknown unit")));

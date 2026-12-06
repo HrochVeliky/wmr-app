@@ -27,7 +27,7 @@ function hostConditionErrors(c: unknown, path: string): string[] {
   for (const k of ["types", "roles", "units", "excludeUnits"]) if (c[k] !== undefined && !isStrArr(c[k])) e.push(`${path}.${k} must be string[]`);
   for (const k of ["hits", "attacks"]) if (c[k] !== undefined && !(Array.isArray(c[k]) && (c[k] as unknown[]).every(isNum))) e.push(`${path}.${k} must be number[]`);
   if (c.armour !== undefined && !(Array.isArray(c.armour) && (c.armour as unknown[]).every(isNumOrNull))) e.push(`${path}.armour must be (number|null)[]`);
-  if (c.chargeAttacksMin !== undefined && !isNum(c.chargeAttacksMin)) e.push(`${path}.chargeAttacksMin must be a number`);
+  if (c.attacksMin !== undefined && !isNum(c.attacksMin)) e.push(`${path}.attacksMin must be a number`);
   return e;
 }
 

@@ -3550,7 +3550,7 @@ export const BUNDLED_PACK: DataPack = {
             "r8"
           ],
           "itemRoles": [
-            "runesmith"
+            "antimagic"
           ]
         }
       ],
@@ -5540,6 +5540,9 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r9"
+          ],
+          "itemRoles": [
+            "antimagic"
           ]
         },
         {
@@ -9721,7 +9724,7 @@ export const BUNDLED_PACK: DataPack = {
             "label": "superior",
             "points": 30,
             "requires": {
-              "chargeAttacksMin": 5
+              "attacksMin": 5
             }
           },
           {
@@ -9871,7 +9874,7 @@ export const BUNDLED_PACK: DataPack = {
             "label": "superior",
             "points": 15,
             "requires": {
-              "chargeAttacksMin": 5
+              "attacksMin": 5
             }
           },
           {
@@ -10068,7 +10071,7 @@ export const BUNDLED_PACK: DataPack = {
             "kind": "character",
             "roles": [
               "wizard",
-              "runesmith"
+              "antimagic"
             ]
           }
         ],
@@ -10105,7 +10108,7 @@ export const BUNDLED_PACK: DataPack = {
             "kind": "character",
             "roles": [
               "wizard",
-              "runesmith"
+              "antimagic"
             ]
           }
         ],

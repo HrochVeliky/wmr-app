@@ -15,7 +15,7 @@
           "label": "superior",
           "points": 30,
           "requires": {
-            "chargeAttacksMin": 5
+            "attacksMin": 5
           }
         },
         {
@@ -165,7 +165,7 @@
           "label": "superior",
           "points": 15,
           "requires": {
-            "chargeAttacksMin": 5
+            "attacksMin": 5
           }
         },
         {
@@ -362,7 +362,7 @@
           "kind": "character",
           "roles": [
             "wizard",
-            "runesmith"
+            "antimagic"
           ]
         }
       ],
@@ -399,7 +399,7 @@
           "kind": "character",
           "roles": [
             "wizard",
-            "runesmith"
+            "antimagic"
           ]
         }
       ],

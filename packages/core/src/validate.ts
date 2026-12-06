@@ -1,5 +1,5 @@
 import type { ArmyDefinition, CountsAsEntry, RegimentUnit, Unit, UnitCategory } from "@wmr/data";
-import { entryItemPoints, findItem, isGeneralItem, isMagicItem, itemFit } from "./items.ts";
+import { entryItemPoints, findItem, isGeneralItem, itemFit } from "./items.ts";
 import type { PackExtras } from "./items.ts";
 import type { ArmyEntry, ArmyList, Issue } from "./types.ts";
 
@@ -117,12 +117,13 @@ export function validateArmy(def: ArmyDefinition, list: ArmyList, ctx?: PackExtr
     }
   });
 
-  // --- předměty: nositel, podmínky, jeden magický předmět na nositele, obecný předmět jen jednou v armádě
+  // --- předměty: nositel a podmínky; obecné předměty: jen jeden na nositele a každý jen jednou v armádě
+  // (armádní předměty se řídí vlastními pravidly: podmínky nositele a min/max)
   const maxPerHost = ctx?.items?.maxPerHost ?? 1;
   const generalSeen = new Set<string>();
   list.entries.forEach((e, i) => {
     const host = units.get(e.unit);
-    let magic = 0;
+    let general = 0;
     for (const id of e.items ?? []) {
       const item = findItem(def, ctx, id);
       if (!item) {
@@ -133,11 +134,9 @@ export function validateArmy(def: ArmyDefinition, list: ArmyList, ctx?: PackExtr
         const fit = itemFit(def, item, host, e);
         if (!fit.ok) issues.push({ code: "ITEM_NOT_ALLOWED", unitId: id, entry: i, message: fit.reason ?? `${host.name} cannot carry ${item.name}` });
       }
-      if (isMagicItem(item)) {
-        magic++;
-        if (magic === maxPerHost + 1) issues.push({ code: "ITEM_LIMIT", entry: i, required: maxPerHost, actual: magic, message: `${host?.name ?? e.unit} can carry only ${maxPerHost} magic item${maxPerHost > 1 ? "s" : ""}` });
-      }
       if (isGeneralItem(def, item)) {
+        general++;
+        if (general === maxPerHost + 1) issues.push({ code: "ITEM_LIMIT", entry: i, required: maxPerHost, actual: general, message: `${host?.name ?? e.unit} can carry only ${maxPerHost} magic item${maxPerHost > 1 ? "s" : ""}` });
         if (generalSeen.has(id)) issues.push({ code: "ITEM_DUPLICATE", unitId: id, entry: i, message: `${item.name} can appear only once in an army` });
         generalSeen.add(id);
       }
