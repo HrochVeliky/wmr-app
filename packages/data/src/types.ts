@@ -71,6 +71,27 @@ export interface ArmyDefinition {
   minCredits?: MinCredit[];
 }
 
+/** Regiment of Renown = najímaná jednotka (žoldáci), kterou smí najmout jen některé armády. */
+export interface RegimentUnit extends Unit {
+  /** Id armád, které smí tuto jednotku najmout (tabulka Allies Table). */
+  alliedWith: string[];
+  /** Id jiných Regiments of Renown, s nimiž ji nelze najmout společně (vztah je symetrický). */
+  incompatibleWith: string[];
+  /** Zakázané jednotky konkrétních armád (např. Dwarfs v armádě Dogs of War). */
+  incompatibleArmyUnits?: { army: string; unit: string }[];
+  /** Kam se jednotka započítává do limitů armády (vlastními slovy; vynucení v aplikaci zatím není). */
+  countsAs: string;
+}
+
+/** Rozšíření Regiments of Renown: pravidla najímání + jednotky. */
+export interface RegimentsDefinition {
+  source: { book: string; version: string; page: number };
+  /** Kolik Regiments smí armáda najmout na každých celých 1000 bodů. */
+  maxPerThousand: number;
+  units: RegimentUnit[];
+  rules: SpecialRule[];
+}
+
 /**
  * stable = oficiální schválená data, experimental = vývojová/testovací,
  * custom = ručně naimportovaný balíček od uživatele (nikdy není v indexu).
@@ -88,6 +109,8 @@ export interface DataPack {
   /** Např. "2.26" nebo "2.26-exp.3". Společně s id tvoří odkaz "id@version". */
   version: string;
   armies: ArmyDefinition[];
+  /** Volitelné rozšíření Regiments of Renown. */
+  regiments?: RegimentsDefinition;
 }
 
 /** Zdrojový pack.json v repozitáři (před sloučením). */

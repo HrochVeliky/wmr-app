@@ -1,0 +1,284 @@
+{
+  "id": "norse",
+  "name": "Norse",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 74
+  },
+  "units": [
+    {
+      "id": "bondsmen",
+      "name": "Bondsmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "huscarls",
+      "name": "Huscarls",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "id": "huntsmen",
+      "name": "Huntsmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "berserkers",
+      "name": "Berserkers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r1-berserkers"
+      ]
+    },
+    {
+      "id": "ulfwerener",
+      "name": "Ulfwerener",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r2-rule-2"
+      ]
+    },
+    {
+      "id": "hird-horsemen",
+      "name": "Hird Horsemen",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 4
+    },
+    {
+      "id": "storm-giant",
+      "name": "Storm Giant",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 8,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 135,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3-storm-giant"
+      ]
+    },
+    {
+      "id": "war-mammoth",
+      "name": "War Mammoth",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 10,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 180,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4-war-mammoth"
+      ]
+    },
+    {
+      "id": "valkyries",
+      "name": "Valkyries",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5-valkyries"
+      ]
+    },
+    {
+      "id": "jarl",
+      "name": "Jarl",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "shaman",
+      "name": "Shaman",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "were-kin",
+      "name": "Were Kin",
+      "kind": "mount",
+      "type": "special-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 40,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "jarl",
+          "hero",
+          "shaman"
+        ]
+      },
+      "rules": [
+        "r6-were-kin"
+      ]
+    },
+    {
+      "id": "horn-of-resounding",
+      "name": "Horn of Resounding",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 20,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "shaman"
+        ]
+      },
+      "rules": [
+        "r7-horn-of-resounding"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1-berserkers",
+      "title": "Berserkers",
+      "summary": "See Warmaster Revolution Armies, p. 75, rule 1."
+    },
+    {
+      "id": "r2-rule-2",
+      "title": "Rule 2",
+      "summary": "See Warmaster Revolution Armies, p. 75, rule 2."
+    },
+    {
+      "id": "r3-storm-giant",
+      "title": "Storm Giant",
+      "summary": "See Warmaster Revolution Armies, p. 75, rule 3."
+    },
+    {
+      "id": "r4-war-mammoth",
+      "title": "War Mammoth",
+      "summary": "See Warmaster Revolution Armies, p. 75, rule 4."
+    },
+    {
+      "id": "r5-valkyries",
+      "title": "Valkyries",
+      "summary": "See Warmaster Revolution Armies, p. 75, rule 5."
+    },
+    {
+      "id": "r6-were-kin",
+      "title": "Were Kin",
+      "summary": "See Warmaster Revolution Armies, p. 75, rule 6."
+    },
+    {
+      "id": "r7-horn-of-resounding",
+      "title": "Horn of Resounding",
+      "summary": "See Warmaster Revolution Armies, p. 75, rule 7."
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "horn-of-resounding",
+      "max": 1
+    }
+  ]
+}

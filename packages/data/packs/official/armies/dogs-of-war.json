@@ -1,0 +1,353 @@
+{
+  "id": "dogs-of-war",
+  "name": "Dogs of War",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 49
+  },
+  "units": [
+    {
+      "id": "pikemen",
+      "name": "Pikemen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 50,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r1-pikemen"
+      ]
+    },
+    {
+      "id": "crossbowmen",
+      "name": "Crossbowmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "handgunners",
+      "name": "Handgunners",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 65,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r2-handgunners"
+      ]
+    },
+    {
+      "id": "swordsmen",
+      "name": "Swordsmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": null,
+      "max": 4
+    },
+    {
+      "id": "ogres",
+      "name": "Ogres",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 105,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3-ogres"
+      ]
+    },
+    {
+      "id": "dwarfs",
+      "name": "Dwarfs",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "marauders",
+      "name": "Marauders",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "light-cavalry",
+      "name": "Light Cavalry",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": 4,
+      "rules": [
+        "r4-light-cavalry"
+      ]
+    },
+    {
+      "id": "knights",
+      "name": "Knights",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "galloper-guns",
+      "name": "Galloper Guns",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/2+ bounce",
+      "hits": 2,
+      "armour": null,
+      "command": null,
+      "unitSize": "2",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5-galloper-guns"
+      ]
+    },
+    {
+      "id": "giant",
+      "name": "Giant",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 8,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 135,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6-giants"
+      ]
+    },
+    {
+      "id": "birdmen",
+      "name": "Birdmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r7-birdmen"
+      ]
+    },
+    {
+      "id": "general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "paymaster",
+      "name": "Paymaster",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r8-paymaster-pay-wagon"
+      ]
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "griffon",
+      "name": "Griffon",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general",
+          "hero",
+          "paymaster",
+          "wizard"
+        ]
+      },
+      "rules": [
+        "r9-griffon"
+      ]
+    },
+    {
+      "id": "pay-wagon",
+      "name": "Pay Wagon",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 20,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "paymaster"
+        ]
+      },
+      "rules": [
+        "r8-paymaster-pay-wagon"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1-pikemen",
+      "title": "Pikemen",
+      "summary": "See Warmaster Revolution Armies, p. 50, rule 1."
+    },
+    {
+      "id": "r2-handgunners",
+      "title": "Handgunners",
+      "summary": "See Warmaster Revolution Armies, p. 50, rule 2."
+    },
+    {
+      "id": "r3-ogres",
+      "title": "Ogres",
+      "summary": "See Warmaster Revolution Armies, p. 50, rule 3."
+    },
+    {
+      "id": "r4-light-cavalry",
+      "title": "Light Cavalry",
+      "summary": "See Warmaster Revolution Armies, p. 50, rule 4."
+    },
+    {
+      "id": "r5-galloper-guns",
+      "title": "Galloper Guns",
+      "summary": "See Warmaster Revolution Armies, p. 50, rule 5."
+    },
+    {
+      "id": "r6-giants",
+      "title": "Giants",
+      "summary": "See Warmaster Revolution Armies, p. 50, rule 6."
+    },
+    {
+      "id": "r7-birdmen",
+      "title": "Birdmen",
+      "summary": "See Warmaster Revolution Armies, p. 50, rule 7."
+    },
+    {
+      "id": "r8-paymaster-pay-wagon",
+      "title": "Paymaster, Pay Wagon",
+      "summary": "See Warmaster Revolution Armies, p. 50, rule 8."
+    },
+    {
+      "id": "r9-griffon",
+      "title": "Griffon",
+      "summary": "See Warmaster Revolution Armies, p. 50, rule 9."
+    }
+  ]
+}

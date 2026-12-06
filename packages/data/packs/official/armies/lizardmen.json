@@ -1,0 +1,297 @@
+{
+  "id": "lizardmen",
+  "name": "Lizardmen",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 28
+  },
+  "units": [
+    {
+      "id": "skinks",
+      "name": "Skinks",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 35,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r1-skinks"
+      ]
+    },
+    {
+      "id": "saurus",
+      "name": "Saurus",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r2-reptilian"
+      ]
+    },
+    {
+      "id": "temple-guard",
+      "name": "Temple Guard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r2-reptilian"
+      ]
+    },
+    {
+      "id": "salamander",
+      "name": "Salamander",
+      "kind": "addon",
+      "type": "infantry",
+      "attacks": "2/2",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "+1",
+      "points": 20,
+      "min": null,
+      "max": 2,
+      "attach": {
+        "units": [
+          "skinks"
+        ]
+      },
+      "rules": [
+        "r3-salamander"
+      ]
+    },
+    {
+      "id": "kroxigor",
+      "name": "Kroxigor",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 135,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r2-reptilian"
+      ]
+    },
+    {
+      "id": "cold-one-riders",
+      "name": "Cold One Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 140,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r2-reptilian"
+      ]
+    },
+    {
+      "id": "terradons",
+      "name": "Terradons",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4-terradon"
+      ]
+    },
+    {
+      "id": "stegadon",
+      "name": "Stegadon",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "10/3",
+      "hits": 10,
+      "armour": 4,
+      "command": null,
+      "unitSize": "1",
+      "points": 225,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5-stegadon"
+      ]
+    },
+    {
+      "id": "slann-mage-palanquin",
+      "name": "Slann Mage Palanquin",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 0,
+      "unitSize": "1",
+      "points": 95,
+      "min": 1,
+      "max": 1,
+      "rules": [
+        "r6-slann-mage"
+      ]
+    },
+    {
+      "id": "saurus-hero",
+      "name": "Saurus Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 6,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "skink-hero",
+      "name": "Skink Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 70,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "skink-shaman",
+      "name": "Skink Shaman",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 6,
+      "unitSize": "1",
+      "points": 30,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "stegadon-mount",
+      "name": "Stegadon",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+3",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "slann-mage-palanquin"
+        ]
+      },
+      "rules": [
+        "r7-stegadon-mount"
+      ]
+    },
+    {
+      "id": "carnosaur",
+      "name": "Carnosaur",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "saurus-hero"
+        ]
+      },
+      "rules": [
+        "r8-carnosaur"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1-skinks",
+      "title": "Skinks",
+      "summary": "See Warmaster Revolution Armies, p. 29, rule 1."
+    },
+    {
+      "id": "r2-reptilian",
+      "title": "Reptilian",
+      "summary": "See Warmaster Revolution Armies, p. 29, rule 2."
+    },
+    {
+      "id": "r3-salamander",
+      "title": "Salamander",
+      "summary": "See Warmaster Revolution Armies, p. 29, rule 3."
+    },
+    {
+      "id": "r4-terradon",
+      "title": "Terradon",
+      "summary": "See Warmaster Revolution Armies, p. 29, rule 4."
+    },
+    {
+      "id": "r5-stegadon",
+      "title": "Stegadon",
+      "summary": "See Warmaster Revolution Armies, p. 29, rule 5."
+    },
+    {
+      "id": "r6-slann-mage",
+      "title": "Slann Mage",
+      "summary": "See Warmaster Revolution Armies, p. 29, rule 6."
+    },
+    {
+      "id": "r7-stegadon-mount",
+      "title": "Stegadon Mount",
+      "summary": "See Warmaster Revolution Armies, p. 29, rule 7."
+    },
+    {
+      "id": "r8-carnosaur",
+      "title": "Carnosaur",
+      "summary": "See Warmaster Revolution Armies, p. 29, rule 8."
+    }
+  ]
+}

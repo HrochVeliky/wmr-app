@@ -1,4 +1,4 @@
-import type { ArmyDefinition } from "./types.ts";
+import type { ArmyDefinition, RegimentsDefinition } from "./types.ts";
 
 /** Nejvyšší verze formátu balíčků, kterou tahle verze kódu umí číst. */
 export const PACK_SCHEMA = 1;
@@ -58,7 +58,7 @@ function armyShapeErrors(a: unknown): string[] {
 }
 
 /** Úplná kontrola jedné armády (tvar + odkazy + pravidla knihy). Vrací seznam chyb; prázdný = OK. */
-export function validateArmyDefinition(input: unknown): string[] {
+export function validateArmyDefinition(input: unknown, opts: { requireGeneral?: boolean } = {}): string[] {
   const shape = armyShapeErrors(input);
   if (shape.length) return shape.map((m) => `${isObj(input) && isStr(input.id) ? input.id : "?"}: ${m}`);
 
@@ -90,7 +90,35 @@ export function validateArmyDefinition(input: unknown): string[] {
   for (const m of a.minCredits ?? [])
     for (const r of [m.unit, m.countsTowardMinOf]) if (!ids.has(r)) fail(`minCredit references unknown unit ${r}`);
   const generals = a.units.filter((u) => u.type === "general");
-  if (generals.length !== 1) fail(`expected exactly one General entry, found ${generals.length}`);
+  if ((opts.requireGeneral ?? true) && generals.length !== 1) fail(`expected exactly one General entry, found ${generals.length}`);
+  return errors;
+}
+
+/** Kontrola Regiments of Renown (tvar jednotek jako u armády + odkazy na armády a jednotky). */
+export function validateRegiments(input: unknown, armies: ArmyDefinition[]): string[] {
+  if (!isObj(input)) return ["regiments is not an object"];
+  const r = input as Partial<RegimentsDefinition> & Record<string, unknown>;
+  const errors: string[] = [];
+  if (!isNum(r.maxPerThousand) || r.maxPerThousand < 1 || r.maxPerThousand > 10) errors.push("regiments.maxPerThousand must be 1-10");
+  const pseudo = { id: "regiments-of-renown", name: "Regiments of Renown", source: r.source, units: r.units, rules: r.rules };
+  const base = validateArmyDefinition(pseudo, { requireGeneral: false });
+  errors.push(...base.map((m) => m.replace(/^regiments-of-renown: /, "regiments: ")));
+  if (base.length || !Array.isArray(r.units)) return errors;
+  const armyIds = new Set(armies.map((a) => a.id));
+  const unitIds = new Set(r.units.map((u) => u.id));
+  for (const u of r.units as unknown as Record<string, unknown>[]) {
+    const id = String(u.id);
+    if (!isStrArr(u.alliedWith) || !isStrArr(u.incompatibleWith) || !isStr(u.countsAs)) {
+      errors.push(`regiments: ${id}: alliedWith, incompatibleWith, countsAs are required`);
+      continue;
+    }
+    for (const a of u.alliedWith) if (!armyIds.has(a)) errors.push(`regiments: ${id}: alliedWith references unknown army ${a}`);
+    for (const x of u.incompatibleWith) if (!unitIds.has(x)) errors.push(`regiments: ${id}: incompatibleWith references unknown unit ${x}`);
+    for (const x of (Array.isArray(u.incompatibleArmyUnits) ? u.incompatibleArmyUnits : []) as { army?: unknown; unit?: unknown }[]) {
+      const army = armies.find((a) => a.id === x.army);
+      if (!army || !army.units.some((v) => v.id === x.unit)) errors.push(`regiments: ${id}: incompatibleArmyUnits references unknown ${String(x.army)}/${String(x.unit)}`);
+    }
+  }
   return errors;
 }
 
@@ -116,5 +144,6 @@ export function validatePack(input: unknown): string[] {
       seen.add(a.id);
     }
   }
+  if (input.regiments !== undefined) e.push(...validateRegiments(input.regiments, input.armies as ArmyDefinition[]));
   return e;
 }

@@ -1,0 +1,315 @@
+{
+  "id": "kislev",
+  "name": "Kislev",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 34
+  },
+  "units": [
+    {
+      "id": "winged-lancers",
+      "name": "Winged Lancers",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 3,
+      "rules": [
+        "r1-winged-lancers"
+      ]
+    },
+    {
+      "id": "horse-archers",
+      "name": "Horse Archers",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r2-horse-archers-cossacks"
+      ]
+    },
+    {
+      "id": "cossacks",
+      "name": "Cossacks",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 95,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r2-horse-archers-cossacks"
+      ]
+    },
+    {
+      "id": "bowmen",
+      "name": "Bowmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": null,
+      "max": null,
+      "rules": [
+        "r3-bowmen"
+      ]
+    },
+    {
+      "id": "red-guard",
+      "name": "Red Guard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4-red-guard"
+      ]
+    },
+    {
+      "id": "axemen",
+      "name": "Axemen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "bears",
+      "name": "Bears",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 4,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5-bears"
+      ]
+    },
+    {
+      "id": "war-wagon",
+      "name": "War Wagon",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "4/4",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "1",
+      "points": 125,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6-war-wagon"
+      ]
+    },
+    {
+      "id": "general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "shaman",
+      "name": "Shaman",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "bear",
+      "name": "Bear",
+      "kind": "mount",
+      "type": "special-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 10,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general",
+          "hero",
+          "shaman"
+        ]
+      },
+      "rules": [
+        "r7-bear-mount"
+      ]
+    },
+    {
+      "id": "yozhin",
+      "name": "Yozhin",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 40,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "shaman"
+        ]
+      },
+      "rules": [
+        "r8-yozhin"
+      ]
+    },
+    {
+      "id": "tzarina",
+      "name": "Tzarina",
+      "kind": "addon",
+      "type": "special-bonus",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 25,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general"
+        ]
+      },
+      "rules": [
+        "r9-tzarina"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1-winged-lancers",
+      "title": "Winged Lancers",
+      "summary": "See Warmaster Revolution Armies, p. 35, rule 1."
+    },
+    {
+      "id": "r2-horse-archers-cossacks",
+      "title": "Horse Archers, Cossacks",
+      "summary": "See Warmaster Revolution Armies, p. 35, rule 2."
+    },
+    {
+      "id": "r3-bowmen",
+      "title": "Bowmen",
+      "summary": "See Warmaster Revolution Armies, p. 35, rule 3."
+    },
+    {
+      "id": "r4-red-guard",
+      "title": "Red Guard",
+      "summary": "See Warmaster Revolution Armies, p. 35, rule 4."
+    },
+    {
+      "id": "r5-bears",
+      "title": "Bears",
+      "summary": "See Warmaster Revolution Armies, p. 35, rule 5."
+    },
+    {
+      "id": "r6-war-wagon",
+      "title": "War Wagon",
+      "summary": "See Warmaster Revolution Armies, p. 35, rule 6."
+    },
+    {
+      "id": "r7-bear-mount",
+      "title": "Bear Mount",
+      "summary": "See Warmaster Revolution Armies, p. 35, rule 7."
+    },
+    {
+      "id": "r8-yozhin",
+      "title": "Yozhin",
+      "summary": "See Warmaster Revolution Armies, p. 35, rule 8."
+    },
+    {
+      "id": "r9-tzarina",
+      "title": "Tzarina",
+      "summary": "See Warmaster Revolution Armies, p. 35, rule 9."
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "yozhin",
+      "max": 1
+    }
+  ],
+  "minCredits": [
+    {
+      "unit": "bowmen",
+      "countsTowardMinOf": "axemen",
+      "perThousand": 1
+    }
+  ]
+}

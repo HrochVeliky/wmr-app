@@ -1,0 +1,336 @@
+{
+  "id": "chaos-dwarfs",
+  "name": "Chaos Dwarfs",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 65
+  },
+  "units": [
+    {
+      "id": "chaos-dwarfs",
+      "name": "Chaos Dwarfs",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": 2,
+      "max": 4
+    },
+    {
+      "id": "blunderbusses",
+      "name": "Blunderbusses",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/2",
+      "hits": 4,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r1-blunderbusses"
+      ]
+    },
+    {
+      "id": "hobgoblins",
+      "name": "Hobgoblins",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": null,
+      "max": null,
+      "rules": [
+        "r2-hobgoblins"
+      ]
+    },
+    {
+      "id": "black-orcs",
+      "name": "Black Orcs",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "orc-slaves",
+      "name": "Orc Slaves",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r3-orc-slaves"
+      ]
+    },
+    {
+      "id": "hobgoblin-wolf-riders",
+      "name": "Hobgoblin Wolf Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": null,
+      "rules": [
+        "r2-hobgoblins"
+      ]
+    },
+    {
+      "id": "bull-centaurs",
+      "name": "Bull Centaurs",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 140,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "earthshaker-cannon",
+      "name": "Earthshaker Cannon",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4-earthshaker-cannon"
+      ]
+    },
+    {
+      "id": "death-rocket",
+      "name": "Death Rocket",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/1D6",
+      "hits": 2,
+      "armour": 6,
+      "command": null,
+      "unitSize": "1",
+      "points": 60,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5-death-rocket"
+      ]
+    },
+    {
+      "id": "bolt-thrower",
+      "name": "Bolt Thrower",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/2+skewer",
+      "hits": 2,
+      "armour": null,
+      "command": null,
+      "unitSize": "2",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6-bolt-thrower"
+      ]
+    },
+    {
+      "id": "general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "sorcerer",
+      "name": "Sorcerer",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "great-taurus",
+      "name": "Great Taurus",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general",
+          "hero",
+          "sorcerer"
+        ]
+      },
+      "rules": [
+        "r7-great-taurus"
+      ]
+    },
+    {
+      "id": "lammasu",
+      "name": "Lammasu",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 35,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "sorcerer"
+        ]
+      },
+      "rules": [
+        "r8-lammasu"
+      ]
+    },
+    {
+      "id": "sorcerer-lord",
+      "name": "Sorcerer Lord",
+      "kind": "addon",
+      "type": "special-bonus",
+      "attacks": "-",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 25,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general"
+        ]
+      },
+      "rules": [
+        "r9-sorcerer-lord"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1-blunderbusses",
+      "title": "Blunderbusses",
+      "summary": "See Warmaster Revolution Armies, p. 66, rule 1."
+    },
+    {
+      "id": "r2-hobgoblins",
+      "title": "Hobgoblins",
+      "summary": "See Warmaster Revolution Armies, p. 66, rule 2."
+    },
+    {
+      "id": "r3-orc-slaves",
+      "title": "Orc Slaves",
+      "summary": "See Warmaster Revolution Armies, p. 66, rule 3."
+    },
+    {
+      "id": "r4-earthshaker-cannon",
+      "title": "Earthshaker Cannon",
+      "summary": "See Warmaster Revolution Armies, p. 66, rule 4."
+    },
+    {
+      "id": "r5-death-rocket",
+      "title": "Death Rocket",
+      "summary": "See Warmaster Revolution Armies, p. 66, rule 5."
+    },
+    {
+      "id": "r6-bolt-thrower",
+      "title": "Bolt Thrower",
+      "summary": "See Warmaster Revolution Armies, p. 66, rule 6."
+    },
+    {
+      "id": "r7-great-taurus",
+      "title": "Great Taurus",
+      "summary": "See Warmaster Revolution Armies, p. 66, rule 7."
+    },
+    {
+      "id": "r8-lammasu",
+      "title": "Lammasu",
+      "summary": "See Warmaster Revolution Armies, p. 66, rule 8."
+    },
+    {
+      "id": "r9-sorcerer-lord",
+      "title": "Sorcerer Lord",
+      "summary": "See Warmaster Revolution Armies, p. 66, rule 9."
+    }
+  ],
+  "minCredits": [
+    {
+      "unit": "blunderbusses",
+      "countsTowardMinOf": "chaos-dwarfs",
+      "perThousand": 1
+    }
+  ]
+}

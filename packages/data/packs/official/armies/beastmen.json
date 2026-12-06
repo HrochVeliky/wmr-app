@@ -1,0 +1,282 @@
+{
+  "id": "beastmen",
+  "name": "Beastmen",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 71
+  },
+  "units": [
+    {
+      "id": "gor",
+      "name": "Gor",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r1-gor-ungor"
+      ]
+    },
+    {
+      "id": "ungor",
+      "name": "Ungor",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": 2,
+      "max": null,
+      "rules": [
+        "r1-gor-ungor"
+      ]
+    },
+    {
+      "id": "bestigors",
+      "name": "Bestigors",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "minotaurs",
+      "name": "Minotaurs",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 4,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r2-minotaurs"
+      ]
+    },
+    {
+      "id": "centigors",
+      "name": "Centigors",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r3-centigors"
+      ]
+    },
+    {
+      "id": "chaos-hounds",
+      "name": "Chaos Hounds",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": null,
+      "max": 6
+    },
+    {
+      "id": "dragon-ogres",
+      "name": "Dragon Ogres",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "6",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 230,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4-dragon-ogres"
+      ]
+    },
+    {
+      "id": "chaos-spawn",
+      "name": "Chaos Spawn",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "3/3",
+      "hits": 4,
+      "armour": 3,
+      "command": null,
+      "unitSize": "1",
+      "points": 110,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r5-chaos-spawn"
+      ]
+    },
+    {
+      "id": "dragon-ogre-shaggoth",
+      "name": "Dragon Ogre Shaggoth",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 8,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 160,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6-dragon-ogre-shaggoth"
+      ]
+    },
+    {
+      "id": "beastlord",
+      "name": "Beastlord",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "doombull",
+      "name": "Doombull",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 6,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r7-doombull"
+      ]
+    },
+    {
+      "id": "wargor",
+      "name": "Wargor",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "bray-shaman",
+      "name": "Bray Shaman",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "tuskgor-chariot",
+      "name": "Tuskgor Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 5,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "beastlord",
+          "wargor"
+        ]
+      },
+      "rules": [
+        "r8-tuskgor-chariot"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1-gor-ungor",
+      "title": "Gor/Ungor",
+      "summary": "See Warmaster Revolution Armies, p. 72, rule 1."
+    },
+    {
+      "id": "r2-minotaurs",
+      "title": "Minotaurs",
+      "summary": "See Warmaster Revolution Armies, p. 72, rule 2."
+    },
+    {
+      "id": "r3-centigors",
+      "title": "Centigors",
+      "summary": "See Warmaster Revolution Armies, p. 72, rule 3."
+    },
+    {
+      "id": "r4-dragon-ogres",
+      "title": "Dragon Ogres",
+      "summary": "See Warmaster Revolution Armies, p. 72, rule 4."
+    },
+    {
+      "id": "r5-chaos-spawn",
+      "title": "Chaos Spawn",
+      "summary": "See Warmaster Revolution Armies, p. 72, rule 5."
+    },
+    {
+      "id": "r6-dragon-ogre-shaggoth",
+      "title": "Dragon Ogre Shaggoth",
+      "summary": "See Warmaster Revolution Armies, p. 72, rule 6."
+    },
+    {
+      "id": "r7-doombull",
+      "title": "Doombull",
+      "summary": "See Warmaster Revolution Armies, p. 72, rule 7."
+    },
+    {
+      "id": "r8-tuskgor-chariot",
+      "title": "Tuskgor Chariot",
+      "summary": "See Warmaster Revolution Armies, p. 72, rule 8."
+    }
+  ]
+}

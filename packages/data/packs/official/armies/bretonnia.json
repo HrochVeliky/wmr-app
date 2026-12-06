@@ -1,0 +1,327 @@
+{
+  "id": "bretonnia",
+  "name": "Bretonnia",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 31
+  },
+  "units": [
+    {
+      "id": "men-at-arms",
+      "name": "Men-at-Arms",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": 1,
+      "max": null
+    },
+    {
+      "id": "bowmen",
+      "name": "Bowmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "peasants",
+      "name": "Peasants",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 30,
+      "min": null,
+      "max": 4,
+      "rules": [
+        "r1-peasants"
+      ]
+    },
+    {
+      "id": "squires",
+      "name": "Squires",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "id": "knights",
+      "name": "Knights",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": 1,
+      "max": null,
+      "rules": [
+        "r2-knights"
+      ]
+    },
+    {
+      "id": "grail-knights",
+      "name": "Grail Knights",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 120,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r2-knights",
+        "r3-grail-knights"
+      ]
+    },
+    {
+      "id": "pegasus-knights",
+      "name": "Pegasus Knights",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r2-knights",
+        "r4-pegasus-knights"
+      ]
+    },
+    {
+      "id": "trebuchet",
+      "name": "Trebuchet",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/4",
+      "hits": 4,
+      "armour": null,
+      "command": null,
+      "unitSize": "1",
+      "points": 100,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5-trebuchet"
+      ]
+    },
+    {
+      "id": "general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "enchantress",
+      "name": "Enchantress",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "unicorn",
+      "name": "Unicorn",
+      "kind": "mount",
+      "type": "special-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 15,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "enchantress"
+        ]
+      },
+      "rules": [
+        "r6-unicorn"
+      ]
+    },
+    {
+      "id": "pegasus",
+      "name": "Pegasus",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 15,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general",
+          "hero",
+          "enchantress"
+        ]
+      },
+      "rules": [
+        "r7-pegasus"
+      ]
+    },
+    {
+      "id": "hippogriff",
+      "name": "Hippogriff",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general",
+          "hero"
+        ]
+      },
+      "rules": [
+        "r8-hippogriff"
+      ]
+    },
+    {
+      "id": "grail-reliquae",
+      "name": "Grail Reliquae",
+      "kind": "addon",
+      "type": "special-bonus",
+      "attacks": "-",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 60,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "peasants"
+        ]
+      },
+      "rules": [
+        "r9-grail-reliquae"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1-peasants",
+      "title": "Peasants",
+      "summary": "See Warmaster Revolution Armies, p. 32, rule 1."
+    },
+    {
+      "id": "r2-knights",
+      "title": "Knights",
+      "summary": "See Warmaster Revolution Armies, p. 32, rule 2."
+    },
+    {
+      "id": "r3-grail-knights",
+      "title": "Grail Knights",
+      "summary": "See Warmaster Revolution Armies, p. 32, rule 3."
+    },
+    {
+      "id": "r4-pegasus-knights",
+      "title": "Pegasus Knights",
+      "summary": "See Warmaster Revolution Armies, p. 32, rule 4."
+    },
+    {
+      "id": "r5-trebuchet",
+      "title": "Trebuchet",
+      "summary": "See Warmaster Revolution Armies, p. 32, rule 5."
+    },
+    {
+      "id": "r6-unicorn",
+      "title": "Unicorn",
+      "summary": "See Warmaster Revolution Armies, p. 32, rule 6."
+    },
+    {
+      "id": "r7-pegasus",
+      "title": "Pegasus",
+      "summary": "See Warmaster Revolution Armies, p. 32, rule 7."
+    },
+    {
+      "id": "r8-hippogriff",
+      "title": "Hippogriff",
+      "summary": "See Warmaster Revolution Armies, p. 32, rule 8."
+    },
+    {
+      "id": "r9-grail-reliquae",
+      "title": "Grail Reliquae",
+      "summary": "See Warmaster Revolution Armies, p. 32, rule 9."
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "grail-reliquae",
+      "max": 1
+    }
+  ]
+}

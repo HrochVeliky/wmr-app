@@ -1,0 +1,292 @@
+{
+  "id": "araby",
+  "name": "Araby",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 46
+  },
+  "units": [
+    {
+      "id": "spearmen",
+      "name": "Spearmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "bowmen",
+      "name": "Bowmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "guards",
+      "name": "Guards",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 65,
+      "min": null,
+      "max": 4,
+      "rules": [
+        "r1-guards"
+      ]
+    },
+    {
+      "id": "knights",
+      "name": "Knights",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "desert-riders",
+      "name": "Desert Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": null,
+      "rules": [
+        "r2-desert-riders"
+      ]
+    },
+    {
+      "id": "camel-riders",
+      "name": "Camel Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 100,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r3-camel-riders"
+      ]
+    },
+    {
+      "id": "magic-carpets",
+      "name": "Magic Carpets",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "1/2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4-magic-carpets"
+      ]
+    },
+    {
+      "id": "elephants",
+      "name": "Elephants",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "5",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 200,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5-elephants"
+      ]
+    },
+    {
+      "id": "general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "flying-carpet",
+      "name": "Flying Carpet",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 10,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general",
+          "hero",
+          "wizard"
+        ]
+      },
+      "rules": [
+        "r6-flying-carpet"
+      ]
+    },
+    {
+      "id": "elephant",
+      "name": "Elephant",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general",
+          "hero",
+          "wizard"
+        ]
+      },
+      "rules": [
+        "r7-elephant"
+      ]
+    },
+    {
+      "id": "djinn",
+      "name": "Djinn",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2/+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "wizard"
+        ]
+      },
+      "rules": [
+        "r8-djinn"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1-guards",
+      "title": "Guards",
+      "summary": "See Warmaster Revolution Armies, p. 47, rule 1."
+    },
+    {
+      "id": "r2-desert-riders",
+      "title": "Desert Riders",
+      "summary": "See Warmaster Revolution Armies, p. 47, rule 2."
+    },
+    {
+      "id": "r3-camel-riders",
+      "title": "Camel Riders",
+      "summary": "See Warmaster Revolution Armies, p. 47, rule 3."
+    },
+    {
+      "id": "r4-magic-carpets",
+      "title": "Magic Carpets",
+      "summary": "See Warmaster Revolution Armies, p. 47, rule 4."
+    },
+    {
+      "id": "r5-elephants",
+      "title": "Elephants",
+      "summary": "See Warmaster Revolution Armies, p. 47, rule 5."
+    },
+    {
+      "id": "r6-flying-carpet",
+      "title": "Flying Carpet",
+      "summary": "See Warmaster Revolution Armies, p. 47, rule 6."
+    },
+    {
+      "id": "r7-elephant",
+      "title": "Elephant",
+      "summary": "See Warmaster Revolution Armies, p. 47, rule 7."
+    },
+    {
+      "id": "r8-djinn",
+      "title": "Djinn",
+      "summary": "See Warmaster Revolution Armies, p. 47, rule 8."
+    }
+  ]
+}

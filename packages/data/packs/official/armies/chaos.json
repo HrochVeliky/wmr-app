@@ -1,0 +1,307 @@
+{
+  "id": "chaos",
+  "name": "Chaos",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 13
+  },
+  "units": [
+    {
+      "id": "chaos-warriors",
+      "name": "Chaos Warriors",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 140,
+      "min": 1,
+      "max": null
+    },
+    {
+      "id": "chaos-marauders",
+      "name": "Chaos Marauders",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 1,
+      "max": null
+    },
+    {
+      "id": "ogres",
+      "name": "Ogres",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 105,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r1-ogres"
+      ]
+    },
+    {
+      "id": "trolls",
+      "name": "Trolls",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 3,
+      "rules": [
+        "r2-trolls"
+      ]
+    },
+    {
+      "id": "marauder-horsemen",
+      "name": "Marauder Horsemen",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 4
+    },
+    {
+      "id": "chaos-knights",
+      "name": "Chaos Knights",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 180,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "chaos-hounds",
+      "name": "Chaos Hounds",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "chaos-chariots",
+      "name": "Chaos Chariots",
+      "kind": "troop",
+      "type": "chariot",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 95,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "harpies",
+      "name": "Harpies",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3-harpies"
+      ]
+    },
+    {
+      "id": "dragon-ogres",
+      "name": "Dragon Ogres",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "6",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 230,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4-dragon-ogres"
+      ]
+    },
+    {
+      "id": "chaos-spawn",
+      "name": "Chaos Spawn",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "3/3",
+      "hits": 4,
+      "armour": 3,
+      "command": null,
+      "unitSize": "1",
+      "points": 110,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r5-spawn"
+      ]
+    },
+    {
+      "id": "general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "sorcerer",
+      "name": "Sorcerer",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "chaos-dragon",
+      "name": "Chaos Dragon",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+3",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 100,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general",
+          "hero",
+          "sorcerer"
+        ]
+      },
+      "rules": [
+        "r6-chaos-dragon"
+      ]
+    },
+    {
+      "id": "chariot",
+      "name": "Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 5,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general",
+          "hero",
+          "sorcerer"
+        ]
+      },
+      "rules": [
+        "r7-chariot-mount"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1-ogres",
+      "title": "Ogres",
+      "summary": "See Warmaster Revolution Armies, p. 14, rule 1."
+    },
+    {
+      "id": "r2-trolls",
+      "title": "Trolls",
+      "summary": "See Warmaster Revolution Armies, p. 14, rule 2."
+    },
+    {
+      "id": "r3-harpies",
+      "title": "Harpies",
+      "summary": "See Warmaster Revolution Armies, p. 14, rule 3."
+    },
+    {
+      "id": "r4-dragon-ogres",
+      "title": "Dragon Ogres",
+      "summary": "See Warmaster Revolution Armies, p. 14, rule 4."
+    },
+    {
+      "id": "r5-spawn",
+      "title": "Spawn",
+      "summary": "See Warmaster Revolution Armies, p. 14, rule 5."
+    },
+    {
+      "id": "r6-chaos-dragon",
+      "title": "Chaos Dragon",
+      "summary": "See Warmaster Revolution Armies, p. 14, rule 6."
+    },
+    {
+      "id": "r7-chariot-mount",
+      "title": "Chariot Mount",
+      "summary": "See Warmaster Revolution Armies, p. 14, rule 7."
+    }
+  ]
+}

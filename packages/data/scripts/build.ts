@@ -1,4 +1,4 @@
-// Postaví datové balíčky z packs/<pack>/{pack.json,armies/*.json}.
+// Postaví datové balíčky z packs/<pack>/{pack.json,armies/*.json,regiments.json}.
 //   node scripts/build.ts                  přegeneruje src/bundled.generated.ts (balíček přibalený v appce)
 //   node scripts/build.ts --check          selže, když je generovaný soubor zastaralý (pro CI)
 //   node scripts/build.ts --publish <dir>  navíc zapíše <dir>/index.json a <dir>/packs/*.json (pro hosting)
@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ArmyDefinition, DataPack, PackIndex, PackSource } from "../src/types.ts";
+import type { ArmyDefinition, DataPack, PackIndex, PackSource, RegimentsDefinition } from "../src/types.ts";
 import { mergePack } from "../src/merge.ts";
 import { PACK_SCHEMA, validatePack } from "../src/validate.ts";
 
@@ -33,22 +33,24 @@ const sources = readdirSync(packsDir, { withFileTypes: true })
           .sort()
           .map((f) => readJson<ArmyDefinition>(join(armiesDir, f)))
       : [];
-    return { source, armies };
+    const regFile = join(dir, "regiments.json");
+    const regiments = existsSync(regFile) ? readJson<RegimentsDefinition>(regFile) : undefined;
+    return { source, armies, regiments };
   })
   .sort((a, b) => a.source.id.localeCompare(b.source.id));
 
 // 2) sestavit (extends jen o jednu úroveň) a zkontrolovat
 const built = new Map<string, DataPack>();
-for (const { source, armies } of sources) {
+for (const { source, armies, regiments } of sources) {
   if (source.schema > PACK_SCHEMA) errors.push(`${source.id}: schema ${source.schema} is newer than supported ${PACK_SCHEMA}`);
   let base: DataPack | undefined;
   if (source.extends) {
     const baseSrc = sources.find((s) => s.source.id === source.extends);
     if (!baseSrc) errors.push(`${source.id}: extends unknown pack ${source.extends}`);
     else if (baseSrc.source.extends) errors.push(`${source.id}: extends chains are not supported`);
-    else base = mergePack(baseSrc.source, baseSrc.armies);
+    else base = mergePack(baseSrc.source, baseSrc.armies, undefined, baseSrc.regiments);
   }
-  built.set(source.id, mergePack(source, armies, base));
+  built.set(source.id, mergePack(source, armies, base, regiments));
 }
 for (const p of built.values()) for (const m of validatePack(p)) errors.push(`${p.id}: ${m}`);
 

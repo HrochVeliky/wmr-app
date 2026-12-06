@@ -1,13 +1,15 @@
-import type { ArmyDefinition, DataPack, PackSource } from "./types.ts";
+import type { ArmyDefinition, DataPack, PackSource, RegimentsDefinition } from "./types.ts";
 
 /**
  * Sestaví balíček: armády ze základního balíčku (extends) + vlastní armády.
  * Vlastní armáda se stejným id nahradí celou základní armádu; nové id se přidá.
+ * Regiments of Renown: vlastní definice nahradí základní, jinak se převezme základní.
  */
-export function mergePack(source: PackSource, own: ArmyDefinition[], base?: DataPack): DataPack {
+export function mergePack(source: PackSource, own: ArmyDefinition[], base?: DataPack, regiments?: RegimentsDefinition): DataPack {
   const byId = new Map<string, ArmyDefinition>();
   for (const a of base?.armies ?? []) byId.set(a.id, a);
   for (const a of own) byId.set(a.id, a);
+  const reg = regiments ?? base?.regiments;
   return {
     schema: source.schema,
     id: source.id,
@@ -15,5 +17,6 @@ export function mergePack(source: PackSource, own: ArmyDefinition[], base?: Data
     channel: source.channel,
     version: source.version,
     armies: [...byId.values()],
+    ...(reg ? { regiments: reg } : {}),
   };
 }

@@ -1,0 +1,252 @@
+{
+  "id": "albion",
+  "name": "Albion",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 56
+  },
+  "units": [
+    {
+      "id": "warriors",
+      "name": "Warriors",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "slingers",
+      "name": "Slingers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": 1,
+      "max": 6
+    },
+    {
+      "id": "ogres",
+      "name": "Ogres",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 105,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r1-ogres"
+      ]
+    },
+    {
+      "id": "wolfhounds",
+      "name": "Wolfhounds",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 40,
+      "min": null,
+      "max": 6
+    },
+    {
+      "id": "riders",
+      "name": "Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 4
+    },
+    {
+      "id": "chariots",
+      "name": "Chariots",
+      "kind": "troop",
+      "type": "chariot",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 95,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "id": "giant",
+      "name": "Giant",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 8,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 135,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r2-giant"
+      ]
+    },
+    {
+      "id": "giant-eagles",
+      "name": "Giant Eagles",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 70,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3-giant-eagle"
+      ]
+    },
+    {
+      "id": "general",
+      "name": "General",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "druid",
+      "name": "Druid",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "giant-eagle",
+      "name": "Giant Eagle",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 20,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "druid"
+        ]
+      },
+      "rules": [
+        "r4-giant-eagle-mount"
+      ]
+    },
+    {
+      "id": "chariot",
+      "name": "Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 5,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "general",
+          "hero",
+          "druid"
+        ]
+      },
+      "rules": [
+        "r5-chariot-mount"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1-ogres",
+      "title": "Ogres",
+      "summary": "See Warmaster Revolution Armies, p. 57, rule 1."
+    },
+    {
+      "id": "r2-giant",
+      "title": "Giant",
+      "summary": "See Warmaster Revolution Armies, p. 57, rule 2."
+    },
+    {
+      "id": "r3-giant-eagle",
+      "title": "Giant Eagle",
+      "summary": "See Warmaster Revolution Armies, p. 57, rule 3."
+    },
+    {
+      "id": "r4-giant-eagle-mount",
+      "title": "Giant Eagle Mount",
+      "summary": "See Warmaster Revolution Armies, p. 57, rule 4."
+    },
+    {
+      "id": "r5-chariot-mount",
+      "title": "Chariot Mount",
+      "summary": "See Warmaster Revolution Armies, p. 57, rule 5."
+    },
+    {
+      "id": "r6-fenbeast",
+      "title": "Fenbeast",
+      "summary": "See Warmaster Revolution Armies, p. 57, rule 6."
+    }
+  ]
+}

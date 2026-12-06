@@ -1,0 +1,272 @@
+{
+  "id": "daemons",
+  "name": "Daemons",
+  "source": {
+    "book": "Warmaster Revolution Armies",
+    "version": "2.26",
+    "page": 40
+  },
+  "units": [
+    {
+      "id": "daemon-horde",
+      "name": "Daemon Horde",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": 3,
+      "max": null
+    },
+    {
+      "id": "daemon-swarm",
+      "name": "Daemon Swarm",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2",
+      "hits": 4,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 45,
+      "min": null,
+      "max": 4,
+      "rules": [
+        "r1-daemon-swarms"
+      ]
+    },
+    {
+      "id": "daemon-cavalry",
+      "name": "Daemon Cavalry",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 3
+    },
+    {
+      "id": "daemon-hounds",
+      "name": "Daemon Hounds",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "daemon-beasts",
+      "name": "Daemon Beasts",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "5",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 200,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "daemon-flyers",
+      "name": "Daemon Flyers",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r2-daemon-flyers"
+      ]
+    },
+    {
+      "id": "greater-daemon",
+      "name": "Greater Daemon",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "8",
+      "hits": 6,
+      "armour": 4,
+      "command": null,
+      "unitSize": "1",
+      "points": 280,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3-greater-daemons"
+      ]
+    },
+    {
+      "id": "daemon-overlord",
+      "name": "Daemon Overlord",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1,
+      "rules": [
+        "r4-daemon-overlord"
+      ]
+    },
+    {
+      "id": "daemon-lord-hero",
+      "name": "Daemon Lord Hero",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "daemon-sorcerer",
+      "name": "Daemon Sorcerer",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "daemonic-wings",
+      "name": "Daemonic Wings",
+      "kind": "addon",
+      "type": "special-bonus",
+      "attacks": "-",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 10,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "daemon-overlord",
+          "daemon-lord-hero",
+          "daemon-sorcerer"
+        ]
+      },
+      "rules": [
+        "r5-daemonic-wings"
+      ]
+    },
+    {
+      "id": "favour-of-the-gods",
+      "name": "Favour of the Gods",
+      "kind": "addon",
+      "type": "special-bonus",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 50,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "daemon-overlord",
+          "daemon-lord-hero",
+          "daemon-sorcerer"
+        ]
+      },
+      "rules": [
+        "r6-favour-of-the-gods"
+      ]
+    },
+    {
+      "id": "chariot",
+      "name": "Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 5,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "daemon-overlord",
+          "daemon-lord-hero",
+          "daemon-sorcerer"
+        ]
+      },
+      "rules": [
+        "r7-chariot-mount"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1-daemon-swarms",
+      "title": "Daemon Swarms",
+      "summary": "See Warmaster Revolution Armies, p. 41, rule 1."
+    },
+    {
+      "id": "r2-daemon-flyers",
+      "title": "Daemon Flyers",
+      "summary": "See Warmaster Revolution Armies, p. 41, rule 2."
+    },
+    {
+      "id": "r3-greater-daemons",
+      "title": "Greater Daemons",
+      "summary": "See Warmaster Revolution Armies, p. 41, rule 3."
+    },
+    {
+      "id": "r4-daemon-overlord",
+      "title": "Daemon Overlord",
+      "summary": "See Warmaster Revolution Armies, p. 41, rule 4."
+    },
+    {
+      "id": "r5-daemonic-wings",
+      "title": "Daemonic Wings",
+      "summary": "See Warmaster Revolution Armies, p. 41, rule 5."
+    },
+    {
+      "id": "r6-favour-of-the-gods",
+      "title": "Favour of the Gods",
+      "summary": "See Warmaster Revolution Armies, p. 41, rule 6."
+    },
+    {
+      "id": "r7-chariot-mount",
+      "title": "Chariot Mount",
+      "summary": "See Warmaster Revolution Armies, p. 41, rule 7."
+    }
+  ]
+}

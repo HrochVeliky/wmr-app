@@ -69,7 +69,7 @@ async function server(packs: DataPack[], tweak?: (e: PackIndexEntry, text: strin
 }
 
 const experimental: DataPack = (() => {
-  const empire = structuredClone(BUNDLED_PACK.armies[0]!);
+  const empire = structuredClone(BUNDLED_PACK.armies.find((a) => a.id === "empire")!);
   empire.units.find((u) => u.id === "knights")!.points = 105; // pokusná změna bodů
   return mergePack(
     { schema: 1, id: "wmr-experimental", name: "Experimental", channel: "experimental", version: "2.27-exp.1" },
@@ -86,12 +86,12 @@ function manager(srv: Awaited<ReturnType<typeof server>>, store = memoryStore())
 
 test("mergePack: own army replaces base army, new ids are added", () => {
   const base = BUNDLED_PACK;
-  const modified = structuredClone(base.armies[0]!);
+  const modified = structuredClone(base.armies.find((a) => a.id === "empire")!);
   modified.name = "Empire (test)";
-  const extra = structuredClone(base.armies[0]!);
+  const extra = structuredClone(base.armies.find((a) => a.id === "empire")!);
   extra.id = "new-army";
   const merged = mergePack({ schema: 1, id: "x", name: "x", channel: "experimental", version: "1" }, [modified, extra], base);
-  assert.equal(merged.armies.length, 2);
+  assert.equal(merged.armies.length, base.armies.length + 1);
   assert.equal(merged.armies.find((a) => a.id === "empire")!.name, "Empire (test)");
 });
 
@@ -121,11 +121,11 @@ test("install → activate → switch back; data really changes", async () => {
 
   await m.activate("wmr-experimental@2.27-exp.1");
   assert.equal(packRef(await m.getActive()), "wmr-experimental@2.27-exp.1");
-  const knights = (await m.getActive()).armies[0]!.units.find((u) => u.id === "knights")!;
+  const knights = (await m.getActive()).armies.find((a) => a.id === "empire")!.units.find((u) => u.id === "knights")!;
   assert.equal(knights.points, 105);
 
   await m.activate("wmr-official@2.26");
-  const stable = (await m.getActive()).armies[0]!.units.find((u) => u.id === "knights")!;
+  const stable = (await m.getActive()).armies.find((a) => a.id === "empire")!.units.find((u) => u.id === "knights")!;
   assert.equal(stable.points, 110);
 });
 
