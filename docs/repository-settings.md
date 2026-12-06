@@ -1,0 +1,25 @@
+# Repository settings
+
+## Protecting `main`
+
+Merging to `main` publishes the data packs to GitHub Pages, so `main` should only change through a pull request with green CI.
+
+The rules (`docs/main-ruleset.json`):
+
+- changes only through a pull request, with **0 required approvals** (a solo maintainer can merge their own PR);
+- the CI job `check` (validation of army data, typecheck, tests) must pass;
+- no force pushes and no deleting the branch;
+- no bypass, not even for the owner (add the Repository admin role under *Bypass list* if you ever need an emergency push).
+
+Setup (once, needs repository admin; it cannot be done through the API from the Claude Code sandbox):
+
+1. GitHub → repository **Settings → Rules → Rulesets → New ruleset → Import a ruleset**.
+2. Choose `docs/main-ruleset.json` and confirm the import.
+3. Check that *Enforcement status* is **Active** and the target is the default branch.
+
+Manual equivalent if the import is not offered (**Settings → Branches → Add classic branch protection rule**, pattern `main`):
+require a pull request before merging with 0 approvals, require status check `check`, do not allow force pushes, do not allow deletions, include administrators.
+
+## GitHub Pages
+
+**Settings → Pages → Build and deployment → Source = GitHub Actions.** The workflow `.github/workflows/publish-data.yml` deploys the packs to `https://<owner>.github.io/wmr-app/data/index.json` after each push to `main` that touches `packages/data/**`.
