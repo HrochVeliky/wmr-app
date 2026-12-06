@@ -44,6 +44,15 @@ export interface Unit {
   attach?: AttachRule;
   /** Nosič (mount), jehož jezdec/jednotka působí hrůzu ("causes terror") – potřebuje se u Regiments of Renown (Asarnil). */
   terror?: boolean;
+  /** Jednotka létá (podle jejího speciálního pravidla). Potřebuje se u Regiments of Renown (Birdmen of Catrazza). */
+  flying?: boolean;
+  /** Jednotka nesmí nést magické předměty (např. Rat Swarms, Daemon Swarm, Temple Daemons). */
+  noItems?: boolean;
+  /**
+   * Role navíc, podle kterých postava smí nést předměty omezené na roli. Základní role plyne z `type`
+   * (general, hero, wizard); tady se přidává např. "wizard" u Slann Mage, Vampire Lord, Grey Seer nebo "runesmith" u Dwarf Runesmith.
+   */
+  itemRoles?: string[];
   /** Odkazy na id speciálních pravidel armády (ArmyDefinition.rules). */
   rules?: string[];
   notes?: string;
@@ -76,12 +85,87 @@ export interface MinCredit {
   perThousand: number | null;
 }
 
+/** Druh předmětu: standard (jednotky), weapon (jednotky i postavy), device (postavy), upgrade (armádní vylepšení postavy, např. Oathstone). */
+export type ItemKind = "standard" | "weapon" | "device" | "upgrade";
+
+/**
+ * Podmínka, kterou musí splnit nositel předmětu (jednotka nebo postava). Všechna uvedená pole musí platit zároveň.
+ * Co není uvedeno, se nekontroluje.
+ */
+export interface HostCondition {
+  kind?: "troop" | "character";
+  /** Jeden z typů jednotky (Unit.type), např. infantry, cavalry, chariot. */
+  types?: string[];
+  /** Postava musí mít jednu z rolí (general, hero, wizard + Unit.itemRoles + role z vylepšení). */
+  roles?: string[];
+  /** Jedno z těchto id nositelů. */
+  units?: string[];
+  /** Nositel není žádné z těchto id. */
+  excludeUnits?: string[];
+  /** Přesný počet zásahů (Hits) jednotky. */
+  hits?: number[];
+  /** Hodnota zbroje jednotky (6 = 6+); null = bez zbroje. */
+  armour?: (number | null)[];
+  /** Přesná hodnota útoků jednotky (první číslo ve sloupci Attacks). */
+  attacks?: number[];
+  /** Útoky při náboji aspoň tolik (útoky + 1, u vozů a monster + 2). */
+  chargeAttacksMin?: number;
+}
+
+/** Stupeň předmětu (superior / major / minor): platí první varianta, jejíž podmínka nositele sedí. */
+export interface ItemVariant {
+  label: string;
+  points: number;
+  requires: HostCondition;
+}
+
+/**
+ * Předmět. Obecné magické předměty jsou v balíčku (DataPack.items) a platí pro všechny armády,
+ * armádně specifické předměty (např. Dwarf Oathstone) jsou v ArmyDefinition.items.
+ * Id vždy začíná "item-".
+ */
+export interface Item {
+  id: string;
+  name: string;
+  kind: ItemKind;
+  /** Cena; u předmětů s `variants` se cena bere z varianty. */
+  points?: number;
+  variants?: ItemVariant[];
+  /** Nositel musí vyhovět aspoň jedné z těchto podmínek. */
+  host: HostCondition[];
+  /** Armády, které předmět nesmí použít (např. Orb of Majesty u Dark Elves a High Elves). */
+  excludeArmies?: string[];
+  /** Jen armádně specifické předměty: min/max na každých celých 1000 bodů (null = bez omezení). */
+  min?: number | null;
+  max?: number | null;
+  /** Bonus k útokům tak, jak je v knize ("+1"); jen informativní. */
+  attacks?: string;
+  /** Role, které nositel získá (např. "wizard" u Tzariny), takže smí nést předměty pro Wizardy. */
+  grantsRoles?: string[];
+  /** Obecné předměty: shrnutí vlastními slovy. */
+  summary?: string;
+  /** Armádně specifické předměty: odkazy na pravidla armády (ArmyDefinition.rules). */
+  rules?: string[];
+  /** Tištěná strana v knize (u obecných předmětů v základní knize pravidel). */
+  page?: number;
+}
+
+/** Obecné magické předměty (společné pro všechny armády). */
+export interface ItemsDefinition {
+  source: { book: string; version: string; page: number };
+  /** Kolik magických předmětů smí nést jedna jednotka nebo postava (v knize 1). Armádní vylepšení (kind "upgrade") se nepočítají. */
+  maxPerHost: number;
+  items: Item[];
+}
+
 export interface ArmyDefinition {
   id: string;
   name: string;
   source: { book: string; version: string; page: number };
   units: Unit[];
   rules: SpecialRule[];
+  /** Armádně specifické předměty a vylepšení postav. */
+  items?: Item[];
   constraints?: Constraint[];
   minCredits?: MinCredit[];
 }
@@ -100,7 +184,16 @@ export interface RegimentUnit extends Unit {
   countsAsText: string;
 }
 
-export type UnitCategory = "infantry" | "shootingInfantry" | "cavalryOrChariot" | "artillery" | "hero" | "monster" | "monstrousMountTerror";
+export type UnitCategory =
+  | "infantry"
+  | "shootingInfantry"
+  | "cavalryOrChariot"
+  | "artillery"
+  | "hero"
+  | "monster"
+  | "monstrousMountTerror"
+  /** Létající jednotka o velikosti 3 stojanů (podle sloupce Unit size a pravidla letu). */
+  | "flyingOfThree";
 
 /**
  * Jedno pravidlo "counts as":
@@ -145,6 +238,8 @@ export interface DataPack {
   armies: ArmyDefinition[];
   /** Volitelné rozšíření Regiments of Renown. */
   regiments?: RegimentsDefinition;
+  /** Obecné magické předměty. */
+  items?: ItemsDefinition;
 }
 
 /** Zdrojový pack.json v repozitáři (před sloučením). */

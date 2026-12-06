@@ -1,0 +1,442 @@
+{
+  "source": {
+    "book": "Warmaster Revolution Rulebook",
+    "version": "2.1.0",
+    "page": 77
+  },
+  "maxPerHost": 1,
+  "items": [
+    {
+      "id": "item-battle-banner",
+      "name": "Battle Banner",
+      "kind": "standard",
+      "variants": [
+        {
+          "label": "superior",
+          "points": 30,
+          "requires": {
+            "chargeAttacksMin": 5
+          }
+        },
+        {
+          "label": "major",
+          "points": 20,
+          "requires": {
+            "attacks": [
+              3
+            ]
+          }
+        },
+        {
+          "label": "minor",
+          "points": 15,
+          "requires": {
+            "attacks": [
+              2
+            ]
+          }
+        }
+      ],
+      "host": [
+        {
+          "kind": "troop",
+          "types": [
+            "infantry",
+            "cavalry",
+            "chariot"
+          ]
+        }
+      ],
+      "summary": "Each stand of the unit gets +1 Attack in close combat. Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+      "page": 77
+    },
+    {
+      "id": "item-banner-of-shielding",
+      "name": "Banner of Shielding",
+      "kind": "standard",
+      "variants": [
+        {
+          "label": "major",
+          "points": 30,
+          "requires": {
+            "armour": [
+              5
+            ]
+          }
+        },
+        {
+          "label": "minor",
+          "points": 20,
+          "requires": {
+            "armour": [
+              6,
+              null
+            ]
+          }
+        }
+      ],
+      "host": [
+        {
+          "kind": "troop",
+          "types": [
+            "infantry",
+            "cavalry",
+            "chariot"
+          ]
+        }
+      ],
+      "summary": "The unit's Armour is one step better (5+ becomes 4+ and so on). Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+      "page": 77
+    },
+    {
+      "id": "item-banner-of-fortitude",
+      "name": "Banner of Fortitude",
+      "kind": "standard",
+      "points": 30,
+      "host": [
+        {
+          "kind": "troop",
+          "types": [
+            "infantry",
+            "cavalry",
+            "chariot"
+          ],
+          "hits": [
+            3
+          ]
+        }
+      ],
+      "summary": "Each stand of the unit has +1 Hit. Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+      "page": 77
+    },
+    {
+      "id": "item-banner-of-steadfastness",
+      "name": "Banner of Steadfastness",
+      "kind": "standard",
+      "variants": [
+        {
+          "label": "superior",
+          "points": 15,
+          "requires": {
+            "armour": [
+              4
+            ]
+          }
+        },
+        {
+          "label": "major",
+          "points": 10,
+          "requires": {
+            "armour": [
+              5
+            ]
+          }
+        },
+        {
+          "label": "minor",
+          "points": 5,
+          "requires": {
+            "armour": [
+              6,
+              null
+            ]
+          }
+        }
+      ],
+      "host": [
+        {
+          "kind": "troop",
+          "types": [
+            "infantry",
+            "cavalry",
+            "chariot"
+          ]
+        }
+      ],
+      "summary": "In each turn one shooting hit that gets past the unit's armour is ignored, magic hits in the Shooting phase included. Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+      "page": 77
+    },
+    {
+      "id": "item-banner-of-fortune",
+      "name": "Banner of Fortune",
+      "kind": "standard",
+      "variants": [
+        {
+          "label": "superior",
+          "points": 15,
+          "requires": {
+            "chargeAttacksMin": 5
+          }
+        },
+        {
+          "label": "major",
+          "points": 10,
+          "requires": {
+            "attacks": [
+              3
+            ]
+          }
+        },
+        {
+          "label": "minor",
+          "points": 5,
+          "requires": {
+            "attacks": [
+              2
+            ]
+          }
+        }
+      ],
+      "host": [
+        {
+          "kind": "troop",
+          "types": [
+            "infantry",
+            "cavalry",
+            "chariot"
+          ]
+        }
+      ],
+      "summary": "Once per game the player may re-roll all the unit's Attack dice in the Shooting or Combat phase, bonus attacks included. All dice must be re-rolled, even those that scored hits.",
+      "page": 77
+    },
+    {
+      "id": "item-sword-of-destruction",
+      "name": "Sword of Destruction",
+      "kind": "weapon",
+      "points": 10,
+      "host": [
+        {
+          "kind": "troop",
+          "types": [
+            "infantry",
+            "cavalry",
+            "chariot"
+          ]
+        },
+        {
+          "kind": "character"
+        }
+      ],
+      "summary": "One enemy unit touching the bearer must re-roll one successful Armour roll in each round of combat. Only one enemy unit is affected.",
+      "page": 78
+    },
+    {
+      "id": "item-sword-of-fate",
+      "name": "Sword of Fate",
+      "kind": "weapon",
+      "points": 5,
+      "host": [
+        {
+          "kind": "troop",
+          "types": [
+            "infantry",
+            "cavalry",
+            "chariot"
+          ]
+        },
+        {
+          "kind": "character"
+        }
+      ],
+      "summary": "In the first round of the unit's first combat one stand gets +1 Attack (+1 in total, not per stand). Works once per game.",
+      "page": 78
+    },
+    {
+      "id": "item-sword-of-cleaving",
+      "name": "Sword of Cleaving",
+      "kind": "weapon",
+      "points": 10,
+      "host": [
+        {
+          "kind": "troop",
+          "types": [
+            "infantry",
+            "cavalry",
+            "chariot"
+          ]
+        },
+        {
+          "kind": "character"
+        }
+      ],
+      "summary": "The unit may re-roll one unsuccessful Attack die in each round of combat.",
+      "page": 78
+    },
+    {
+      "id": "item-sword-of-might",
+      "name": "Sword of Might",
+      "kind": "weapon",
+      "points": 10,
+      "host": [
+        {
+          "kind": "troop",
+          "types": [
+            "infantry",
+            "cavalry",
+            "chariot"
+          ]
+        },
+        {
+          "kind": "character"
+        }
+      ],
+      "summary": "One stand of the unit gets +1 Attack, like a character bonus (+1 in total, not per stand).",
+      "page": 78
+    },
+    {
+      "id": "item-crown-of-command",
+      "name": "Crown of Command",
+      "kind": "device",
+      "points": 70,
+      "host": [
+        {
+          "kind": "character",
+          "roles": [
+            "general"
+          ]
+        }
+      ],
+      "summary": "The General issues his first order each turn against an unmodified Command of 10, with no penalties. If that first order fails (an 11 or 12), the Crown stops working.",
+      "page": 78
+    },
+    {
+      "id": "item-helm-of-dominion",
+      "name": "Helm of Dominion",
+      "kind": "device",
+      "points": 40,
+      "host": [
+        {
+          "kind": "character",
+          "roles": [
+            "general"
+          ]
+        }
+      ],
+      "summary": "The General has +1 Command (maximum 10) for one turn of the battle, announced at the start of that turn.",
+      "page": 78
+    },
+    {
+      "id": "item-orb-of-majesty",
+      "name": "Orb of Majesty",
+      "kind": "device",
+      "points": 30,
+      "host": [
+        {
+          "kind": "character",
+          "roles": [
+            "general"
+          ]
+        }
+      ],
+      "summary": "Once per game the General may re-roll one failed Command test of his own as if his Command were 8 (usual modifiers; the failed roll does not count as a penalty). Not usable by Dark Elf and High Elf Generals.",
+      "page": 78,
+      "excludeArmies": [
+        "dark-elves",
+        "high-elves"
+      ]
+    },
+    {
+      "id": "item-ring-of-magic",
+      "name": "Ring of Magic",
+      "kind": "device",
+      "points": 30,
+      "host": [
+        {
+          "kind": "character",
+          "roles": [
+            "wizard"
+          ]
+        }
+      ],
+      "summary": "Once per game the Wizard casts a spell on a roll of 2+. It cannot be combined with another item that gives a casting bonus.",
+      "page": 78
+    },
+    {
+      "id": "item-staff-of-spellbinding",
+      "name": "Staff of Spellbinding",
+      "kind": "device",
+      "points": 30,
+      "host": [
+        {
+          "kind": "character",
+          "roles": [
+            "wizard",
+            "runesmith"
+          ]
+        }
+      ],
+      "summary": "When an enemy Wizard fails to cast a spell, he is spellbound on a D6 of 4+ and gets -1 on all later casting rolls. The Staff stops working after its first success, so it affects only one enemy Wizard.",
+      "page": 78
+    },
+    {
+      "id": "item-sceptre-of-sovereignty",
+      "name": "Sceptre of Sovereignty",
+      "kind": "device",
+      "points": 20,
+      "host": [
+        {
+          "kind": "character",
+          "roles": [
+            "general"
+          ]
+        }
+      ],
+      "summary": "The General may ignore one double-6 blunder on an order given by himself or another character; for another character the blunder may be rolled first before deciding. Not usable by Dark Elf and High Elf Generals.",
+      "page": 78,
+      "excludeArmies": [
+        "dark-elves",
+        "high-elves"
+      ]
+    },
+    {
+      "id": "item-scroll-of-dispelling",
+      "name": "Scroll of Dispelling",
+      "kind": "device",
+      "points": 20,
+      "host": [
+        {
+          "kind": "character",
+          "roles": [
+            "wizard",
+            "runesmith"
+          ]
+        }
+      ],
+      "summary": "Once per game the bearer cancels an enemy spell that has just worked on a roll of 2+. A Runesmith may use it after a failed anti-magic roll.",
+      "page": 78
+    },
+    {
+      "id": "item-wand-of-power",
+      "name": "Wand of Power",
+      "kind": "device",
+      "points": 10,
+      "host": [
+        {
+          "kind": "character",
+          "roles": [
+            "wizard"
+          ]
+        }
+      ],
+      "summary": "Once per game the Wizard adds +1 to one casting roll, announced before rolling. A 1 still fails.",
+      "page": 78
+    },
+    {
+      "id": "item-rod-of-repetition",
+      "name": "Rod of Repetition",
+      "kind": "device",
+      "points": 10,
+      "host": [
+        {
+          "kind": "character",
+          "roles": [
+            "wizard"
+          ]
+        }
+      ],
+      "summary": "Once per game, after a spell has worked, the Wizard may immediately cast another spell (the same or a different one). With spells that already allow a bonus spell it caps casting at three spells per turn.",
+      "page": 78
+    }
+  ]
+}

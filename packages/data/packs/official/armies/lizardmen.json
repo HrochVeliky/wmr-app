@@ -129,7 +129,8 @@
       "max": 1,
       "rules": [
         "r4"
-      ]
+      ],
+      "flying": true
     },
     {
       "id": "unit-stegadon",
@@ -163,6 +164,9 @@
       "max": 1,
       "rules": [
         "r6"
+      ],
+      "itemRoles": [
+        "wizard"
       ]
     },
     {

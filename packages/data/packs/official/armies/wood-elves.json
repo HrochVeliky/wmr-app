@@ -161,7 +161,8 @@
       "max": 1,
       "rules": [
         "r6"
-      ]
+      ],
+      "flying": true
     },
     {
       "id": "unit-treeman",
@@ -224,7 +225,8 @@
       "max": 1,
       "rules": [
         "r8"
-      ]
+      ],
+      "noItems": true
     },
     {
       "id": "char-branchwraith",
@@ -241,7 +243,8 @@
       "max": 1,
       "rules": [
         "r9"
-      ]
+      ],
+      "noItems": true
     },
     {
       "id": "char-spellweaver",

@@ -169,7 +169,7 @@ test("pack whose content does not match its index entry is rejected", async () =
 });
 
 test("newer pack schema is reported as incompatible and cannot be installed", async () => {
-  const future = { ...structuredClone(experimental), schema: 2 };
+  const future = { ...structuredClone(experimental), schema: 3 };
   const srv = await server([future]);
   const { m } = manager(srv);
   const { available, incompatible } = await m.checkForUpdates();

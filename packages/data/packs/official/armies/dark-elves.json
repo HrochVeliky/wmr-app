@@ -104,7 +104,8 @@
       "max": 1,
       "rules": [
         "r4"
-      ]
+      ],
+      "flying": true
     },
     {
       "id": "unit-war-hydra",

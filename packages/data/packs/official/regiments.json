@@ -1105,8 +1105,13 @@
         "norse"
       ],
       "incompatibleWith": [],
-      "countsAs": [],
-      "countsAsText": "Counts as a flying unit of size 3 stands; it takes no slot from other units."
+      "countsAs": [
+        {
+          "rule": "anyOf",
+          "category": "flyingOfThree"
+        }
+      ],
+      "countsAsText": "Takes the place of one limited flying unit of three stands in the army (player's choice); if there is none, hiring restricts nothing."
     },
     {
       "id": "unit-bronzinos-galloper-guns",

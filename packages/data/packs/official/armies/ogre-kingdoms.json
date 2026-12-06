@@ -87,7 +87,8 @@
       "max": 4,
       "rules": [
         "r4"
-      ]
+      ],
+      "noItems": true
     },
     {
       "id": "unit-gorgers",

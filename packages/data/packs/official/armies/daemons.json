@@ -36,7 +36,8 @@
       "max": 4,
       "rules": [
         "r1"
-      ]
+      ],
+      "noItems": true
     },
     {
       "id": "unit-daemon-cavalry",
@@ -95,7 +96,8 @@
       "max": 1,
       "rules": [
         "r2"
-      ]
+      ],
+      "flying": true
     },
     {
       "id": "unit-greater-daemon",
@@ -112,7 +114,8 @@
       "max": 1,
       "rules": [
         "r3"
-      ]
+      ],
+      "flying": true
     },
     {
       "id": "char-daemon-overlord",
@@ -160,54 +163,6 @@
       "max": 1
     },
     {
-      "id": "mount-daemonic-wings",
-      "name": "Daemonic Wings",
-      "kind": "addon",
-      "type": "special-bonus",
-      "attacks": "-",
-      "hits": null,
-      "armour": null,
-      "command": null,
-      "unitSize": "-",
-      "points": 10,
-      "min": null,
-      "max": 1,
-      "attach": {
-        "units": [
-          "char-daemon-overlord",
-          "char-daemon-lord-hero",
-          "char-daemon-sorcerer"
-        ]
-      },
-      "rules": [
-        "r5"
-      ]
-    },
-    {
-      "id": "mount-favour-of-the-gods",
-      "name": "Favour of the Gods",
-      "kind": "addon",
-      "type": "special-bonus",
-      "attacks": "+1",
-      "hits": null,
-      "armour": null,
-      "command": null,
-      "unitSize": "-",
-      "points": 50,
-      "min": null,
-      "max": 1,
-      "attach": {
-        "units": [
-          "char-daemon-overlord",
-          "char-daemon-lord-hero",
-          "char-daemon-sorcerer"
-        ]
-      },
-      "rules": [
-        "r6"
-      ]
-    },
-    {
       "id": "mount-chariot",
       "name": "Chariot",
       "kind": "mount",
@@ -230,29 +185,6 @@
       "rules": [
         "r7"
       ]
-    },
-    {
-      "id": "mount-wizard-powers",
-      "name": "Wizard Powers",
-      "kind": "addon",
-      "type": "upgrade",
-      "attacks": "-",
-      "hits": null,
-      "armour": null,
-      "command": null,
-      "unitSize": "-",
-      "points": 25,
-      "min": null,
-      "max": 1,
-      "attach": {
-        "units": [
-          "char-daemon-overlord"
-        ]
-      },
-      "rules": [
-        "r4"
-      ],
-      "notes": "Not in the Army Selector table; cost and rule are given in special rule 4 (Daemon Overlord)."
     }
   ],
   "rules": [
@@ -316,6 +248,67 @@
       "title": "Chariot Mount",
       "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks.",
       "page": 40
+    }
+  ],
+  "items": [
+    {
+      "id": "item-daemonic-wings",
+      "name": "Daemonic Wings",
+      "kind": "upgrade",
+      "points": 10,
+      "host": [
+        {
+          "units": [
+            "char-daemon-overlord",
+            "char-daemon-lord-hero",
+            "char-daemon-sorcerer"
+          ]
+        }
+      ],
+      "max": 1,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "item-favour-of-the-gods",
+      "name": "Favour of the Gods",
+      "kind": "upgrade",
+      "points": 50,
+      "host": [
+        {
+          "units": [
+            "char-daemon-overlord",
+            "char-daemon-lord-hero",
+            "char-daemon-sorcerer"
+          ]
+        }
+      ],
+      "max": 1,
+      "attacks": "+1",
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "item-wizard-powers",
+      "name": "Wizard Powers",
+      "kind": "upgrade",
+      "points": 25,
+      "host": [
+        {
+          "units": [
+            "char-daemon-overlord"
+          ]
+        }
+      ],
+      "max": 1,
+      "grantsRoles": [
+        "wizard"
+      ],
+      "rules": [
+        "r4"
+      ]
     }
   ]
 }

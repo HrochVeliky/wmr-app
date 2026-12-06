@@ -95,7 +95,8 @@
       "max": 1,
       "rules": [
         "r2"
-      ]
+      ],
+      "flying": true
     },
     {
       "id": "unit-dragon-rider",
@@ -112,7 +113,8 @@
       "max": 1,
       "rules": [
         "r3"
-      ]
+      ],
+      "flying": true
     },
     {
       "id": "unit-elven-bolt-thrower",

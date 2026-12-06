@@ -19,7 +19,7 @@ test("all 25 armies are present and the pack validates", () => {
 });
 
 test("every army has exactly one General, non-negative costs and prefixed ids", () => {
-  const prefixes: Record<string, string[]> = { troop: ["unit-"], character: ["char-"], mount: ["mount-"], addon: ["unit-", "mount-"] };
+  const prefixes: Record<string, string[]> = { troop: ["unit-"], character: ["char-"], mount: ["mount-"], addon: ["unit-"] };
   for (const a of BUNDLED_PACK.armies) {
     assert.equal(a.units.filter((u) => u.type === "general").length, 1, a.id);
     for (const u of a.units) {
@@ -28,6 +28,46 @@ test("every army has exactly one General, non-negative costs and prefixed ids", 
     }
   }
   assert.equal(unit("albion", "unit-fenbeast").points, 0); // optional memory aid for the player
+  for (const a of BUNDLED_PACK.armies) for (const i of a.items ?? []) assert.ok(i.id.startsWith("item-"), `${a.id}/${i.id}`);
+});
+
+test("army upgrades of characters are army-specific items (item-), not units", () => {
+  const ids = (a: string) => (army(a).items ?? []).map((i) => i.id).sort();
+  assert.deepEqual(ids("dwarfs"), ["item-anvil", "item-oathstone"]);
+  assert.deepEqual(ids("daemons"), ["item-daemonic-wings", "item-favour-of-the-gods", "item-wizard-powers"]);
+  assert.deepEqual(ids("kislev"), ["item-tzarina"]);
+  assert.deepEqual(ids("nippon"), ["item-shrine"]);
+  assert.deepEqual(ids("chaos-dwarfs"), ["item-sorcerer-lord"]);
+  assert.ok(!army("dwarfs").units.some((u) => u.id.includes("anvil")));
+  // Tzarina / Sorcerer Lord / Wizard Powers turn the General into a Wizard for item purposes
+  for (const [a, id] of [["kislev", "item-tzarina"], ["chaos-dwarfs", "item-sorcerer-lord"], ["daemons", "item-wizard-powers"]] as const)
+    assert.deepEqual(army(a).items!.find((i) => i.id === id)!.grantsRoles, ["wizard"]);
+});
+
+test("special rules mark units that cannot carry magic items, extra item roles and flying units", () => {
+  const noItems = BUNDLED_PACK.armies.flatMap((a) => a.units.filter((u) => u.noItems).map((u) => `${a.id}/${u.id}`)).sort();
+  assert.deepEqual(noItems, [
+    "daemons/unit-daemon-swarm",
+    "nippon/unit-komainu",
+    "nippon/unit-oni",
+    "nippon/unit-tengu",
+    "norse/unit-ulfwerener",
+    "ogre-kingdoms/unit-gnoblars",
+    "skaven/unit-rat-swarms",
+    "vampire-counts/unit-dire-wolves",
+    "vampire-counts/unit-ethereal-host",
+    "wood-elves/char-branchwraith",
+    "wood-elves/char-treeman-ancient",
+  ]);
+  assert.deepEqual(unit("dwarfs", "char-runesmith").itemRoles, ["runesmith"]);
+  assert.deepEqual(unit("lizardmen", "char-slann-mage-palanquin").itemRoles, ["wizard"]);
+  assert.equal(unit("dogs-of-war", "unit-birdmen").flying, true);
+  assert.equal(unit("high-elves", "unit-giant-eagles").flying, true);
+  assert.equal(unit("empire", "unit-knights").flying, undefined);
+  // flying troop units of three stands are the candidates for Birdmen of Catrazza
+  const candidates = BUNDLED_PACK.armies.flatMap((a) => a.units.filter((u) => u.kind === "troop" && u.flying && u.unitSize === "3").map((u) => `${a.id}/${u.id}`));
+  assert.ok(candidates.includes("norse/unit-valkyries") && candidates.includes("bretonnia/unit-pegasus-knights"));
+  assert.ok(!candidates.includes("high-elves/unit-dragon-rider"));
 });
 
 test("units that are added to another unit are add-ons with an attach rule", () => {
@@ -56,8 +96,8 @@ test("army-wide limits and requirements", () => {
   assert.ok(army("skaven").constraints?.some((c) => c.kind === "absoluteMax" && c.unit === "unit-screaming-bell" && c.max === 1));
   assert.ok(army("dwarfs").minCredits?.some((m) => m.unit === "unit-handgunners" && m.countsTowardMinOf === "unit-warriors"));
   assert.ok(army("chaos-dwarfs").constraints?.some((c) => c.kind === "combinedMax" && c.units.includes("unit-earthshaker-cannon") && c.units.includes("unit-death-rocket")));
-  assert.ok(army("dwarfs").constraints?.some((c) => c.kind === "absoluteMax" && c.unit === "mount-oathstone" && c.max === 1)); // "One Hero in the army"
-  assert.ok(army("nippon").constraints?.some((c) => c.kind === "absoluteMax" && c.unit === "mount-shrine" && c.max === 1)); // "only a single Shrine"
+  assert.ok(army("dwarfs").constraints?.some((c) => c.kind === "absoluteMax" && c.unit === "item-oathstone" && c.max === 1)); // "One Hero in the army"
+  assert.ok(army("nippon").constraints?.some((c) => c.kind === "absoluteMax" && c.unit === "item-shrine" && c.max === 1)); // "only a single Shrine"
   assert.ok(army("cathay").minCredits?.some((m) => m.unit === "unit-handguns" && m.perThousand === null));
 });
 

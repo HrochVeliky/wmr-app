@@ -44,10 +44,9 @@ test("reference lists every used unit once with count, extras and their rules", 
 
 test("reference includes hired regiments with their rules and the regiments army rules", () => {
   const e = army("empire");
-  const reg = BUNDLED_PACK.regiments!;
-  const ref = armyReference(e, mk("empire", [{ unit: "char-general" }]), reg);
+    const ref = armyReference(e, mk("empire", [{ unit: "char-general" }]), BUNDLED_PACK);
   assert.equal(ref.cards.some((c) => c.regiment), false);
-  const hired = armyReference(e, mk("empire", [{ unit: "char-general" }], ["unit-pirazzos-lost-legion"]), reg);
+  const hired = armyReference(e, mk("empire", [{ unit: "char-general" }], ["unit-pirazzos-lost-legion"]), BUNDLED_PACK);
   const pirazzo = hired.cards.find((c) => c.id === "unit-pirazzos-lost-legion")!;
   assert.equal(pirazzo.regiment, true);
   assert.equal(pirazzo.rules[0]!.label, "*1 Pikemen");
@@ -56,6 +55,6 @@ test("reference includes hired regiments with their rules and the regiments army
 });
 
 test("unknown ids are skipped instead of throwing", () => {
-  const ref = armyReference(army("empire"), mk("empire", [{ unit: "unit-nope" }], ["unit-nope"]), BUNDLED_PACK.regiments);
+  const ref = armyReference(army("empire"), mk("empire", [{ unit: "unit-nope" }], ["unit-nope"]), BUNDLED_PACK);
   assert.deepEqual(ref.cards, []);
 });

@@ -84,7 +84,8 @@
       "max": null,
       "rules": [
         "r3"
-      ]
+      ],
+      "noItems": true
     },
     {
       "id": "unit-gutter-runners",
@@ -166,6 +167,9 @@
       "max": 1,
       "rules": [
         "r7"
+      ],
+      "itemRoles": [
+        "wizard"
       ]
     },
     {

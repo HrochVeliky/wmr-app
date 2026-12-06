@@ -142,17 +142,17 @@ test("share code: bad input is rejected", () => {
 
 // ---------- Regiments of Renown ----------
 
-const regiments = BUNDLED_PACK.regiments!;
+const ctx = BUNDLED_PACK; // Regiments of Renown + obecné předměty
 const armyDef = (id: string) => findArmy(BUNDLED_PACK, id)!;
 const withRegs = (l: ArmyList, ...ids: string[]): ArmyList => ({ ...l, regiments: ids });
-const rcodes = (def: typeof empire, l: ArmyList) => validateArmy(def, l, regiments).map((i) => i.code);
+const rcodes = (def: typeof empire, l: ArmyList) => validateArmy(def, l, ctx).map((i) => i.code);
 
 // Empire: General 125 + 2 Halberdiers 90 + 2 Crossbowmen 110 = 325 points
 const empireBase = (): ArmyEntry[] => [{ unit: "char-general" }, ...rep("unit-halberdiers", 2), ...rep("unit-crossbowmen", 2)];
 
 test("Regiments: points of hired units are counted", () => {
   const l = withRegs(list(1000, empireBase()), "unit-alcatani-fellowship");
-  assert.equal(armyPoints(empire, l, regiments), 325 + 60);
+  assert.equal(armyPoints(empire, l, ctx), 325 + 60);
   const over = withRegs(list(400, empireBase()), "unit-alcatani-fellowship"); // 385 <= 400
   assert.deepEqual(rcodes(empire, over), []);
   const over2 = withRegs(list(350, empireBase()), "unit-alcatani-fellowship");
@@ -178,7 +178,7 @@ test("Regiments: the Allies Table decides who may be hired", () => {
   // Lizardmen cannot hire Pirazzo's Lost Legion
   const liz = armyDef("lizardmen");
   const l = { ...list(1000, []), armyId: "lizardmen", regiments: ["unit-pirazzos-lost-legion"] };
-  assert.ok(validateArmy(liz, l, regiments).some((i) => i.code === "REGIMENT_NOT_ALLOWED"));
+  assert.ok(validateArmy(liz, l, ctx).some((i) => i.code === "REGIMENT_NOT_ALLOWED"));
 });
 
 test("Regiments: pairs that cannot be hired together", () => {
@@ -193,16 +193,16 @@ test("Regiments: Mengil's Manflyers cannot be hired next to the Dwarfs unit in a
   const dwarfsUnit = dow.units.find((u) => u.id === "unit-dwarfs")!;
   assert.ok(dwarfsUnit);
   const withDwarfs = { ...list(1000, [{ unit: "char-general" }, { unit: dwarfsUnit.id }]), armyId: "dogs-of-war", regiments: ["unit-mengils-manflyers"] };
-  assert.ok(validateArmy(dow, withDwarfs, regiments).some((i) => i.code === "REGIMENT_EXCLUDED"));
+  assert.ok(validateArmy(dow, withDwarfs, ctx).some((i) => i.code === "REGIMENT_EXCLUDED"));
   const without = { ...list(1000, [{ unit: "char-general" }]), armyId: "dogs-of-war", regiments: ["unit-mengils-manflyers"] };
-  assert.ok(!validateArmy(dow, without, regiments).some((i) => i.code === "REGIMENT_EXCLUDED"));
+  assert.ok(!validateArmy(dow, without, ctx).some((i) => i.code === "REGIMENT_EXCLUDED"));
 });
 
 test("Regiments: a hired infantry regiment takes the slot of the highest-point limited infantry", () => {
   // Empire: Flagellants (70, max 1) is the most expensive limited infantry unit
   const withFlag = list(1000, [...empireBase(), { unit: "unit-flagellants" }]);
   assert.deepEqual(rcodes(empire, withFlag), []);
-  const issues = validateArmy(empire, withRegs(withFlag, "unit-alcatani-fellowship"), regiments);
+  const issues = validateArmy(empire, withRegs(withFlag, "unit-alcatani-fellowship"), ctx);
   assert.deepEqual(issues.map((i) => [i.code, i.unitId]), [["ABOVE_MAX", "unit-flagellants"]]);
   // no Flagellants in the list: hiring still fits
   assert.deepEqual(rcodes(empire, withRegs(list(1000, empireBase()), "unit-alcatani-fellowship")), []);
@@ -211,7 +211,7 @@ test("Regiments: a hired infantry regiment takes the slot of the highest-point l
 test("Regiments: shooting infantry regiments take a limited shooting infantry slot (Handgunners in the Empire)", () => {
   const three = list(1000, [...empireBase(), ...rep("unit-handgunners", 3)]);
   assert.deepEqual(rcodes(empire, three), []);
-  const issues = validateArmy(empire, withRegs(three, "unit-marksmen-of-miragliano"), regiments);
+  const issues = validateArmy(empire, withRegs(three, "unit-marksmen-of-miragliano"), ctx);
   assert.deepEqual(issues.map((i) => [i.code, i.unitId]), [["ABOVE_MAX", "unit-handgunners"]]);
 });
 
@@ -219,12 +219,12 @@ test("Regiments: Dwarfs - Alcatani Fellowship leaves room for one Ranger instead
   const dwarfs = armyDef("dwarfs");
   const base: ArmyEntry[] = [{ unit: "char-general" }, ...rep("unit-warriors", 2)];
   const d = (entries: ArmyEntry[], ...regs: string[]): ArmyList => ({ ...list(1000, entries), armyId: "dwarfs", regiments: regs });
-  assert.deepEqual(validateArmy(dwarfs, d([...base, ...rep("unit-rangers", 2)]), regiments), []);
-  assert.deepEqual(validateArmy(dwarfs, d([...base, unitEntry("unit-rangers")], "unit-alcatani-fellowship"), regiments), []);
-  const bad = validateArmy(dwarfs, d([...base, ...rep("unit-rangers", 2)], "unit-alcatani-fellowship"), regiments);
+  assert.deepEqual(validateArmy(dwarfs, d([...base, ...rep("unit-rangers", 2)]), ctx), []);
+  assert.deepEqual(validateArmy(dwarfs, d([...base, unitEntry("unit-rangers")], "unit-alcatani-fellowship"), ctx), []);
+  const bad = validateArmy(dwarfs, d([...base, ...rep("unit-rangers", 2)], "unit-alcatani-fellowship"), ctx);
   assert.deepEqual(bad.map((i) => [i.code, i.unitId]), [["ABOVE_MAX", "unit-rangers"]]);
   // Voland's Venators counts as one Rangers unit in a Dwarf army (instead of a cavalry slot)
-  const bad2 = validateArmy(dwarfs, d([...base, ...rep("unit-rangers", 2)], "unit-volands-venators"), regiments);
+  const bad2 = validateArmy(dwarfs, d([...base, ...rep("unit-rangers", 2)], "unit-volands-venators"), ctx);
   assert.deepEqual(bad2.map((i) => [i.code, i.unitId]), [["ABOVE_MAX", "unit-rangers"]]);
 });
 
@@ -235,13 +235,13 @@ function unitEntry(unit: string): ArmyEntry {
 test("Regiments: Marksmen of Miragliano restrict nothing in an army without limited shooting infantry", () => {
   const chaos = armyDef("chaos");
   const l: ArmyList = { ...list(1000, [{ unit: "char-general" }]), armyId: "chaos", regiments: ["unit-marksmen-of-miragliano"] };
-  assert.ok(!validateArmy(chaos, l, regiments).some((i) => i.code === "ABOVE_MAX"));
+  assert.ok(!validateArmy(chaos, l, ctx).some((i) => i.code === "ABOVE_MAX"));
 });
 
 test("Regiments: Asarnil takes a Hero slot and the slot of the Monstrous Mount that causes terror", () => {
   const withGriffon = list(1000, [{ unit: "char-general", extras: ["mount-griffon"] }, ...empireBase().slice(1)]);
   assert.deepEqual(rcodes(empire, withGriffon), []);
-  const issues = validateArmy(empire, withRegs(withGriffon, "char-asarnil-the-dragonlord"), regiments);
+  const issues = validateArmy(empire, withRegs(withGriffon, "char-asarnil-the-dragonlord"), ctx);
   assert.ok(issues.some((i) => i.code === "ABOVE_MAX" && i.unitId === "mount-griffon"));
   // two Heroes (the Empire's maximum) leave no Hero slot for Asarnil
   const twoHeroes = list(1000, [...empireBase(), ...rep("char-hero", 2)]);
@@ -255,12 +255,12 @@ test("Regiments: in a Tomb Kings army an infantry regiment also uses one monster
   const base: ArmyEntry[] = [{ unit: "char-tomb-king" }, ...rep("unit-skeletons", 2), ...rep("unit-skeleton-bowmen", 2)];
   const monsters = ["unit-carrion", "unit-bone-giant", "unit-sphinx"].map((unit) => ({ unit }));
   const t = (entries: ArmyEntry[], ...regs: string[]): ArmyList => ({ ...list(1000, entries), armyId: "tomb-kings", regiments: regs });
-  assert.ok(!validateArmy(tk, t(base, "unit-alcatani-fellowship"), regiments).some((i) => i.code === "REGIMENT_NO_SLOT"));
+  assert.ok(!validateArmy(tk, t(base, "unit-alcatani-fellowship"), ctx).some((i) => i.code === "REGIMENT_NO_SLOT"));
   // all three monster types already fielded -> no monster slot left
-  const full = validateArmy(tk, t([...base, ...monsters], "unit-alcatani-fellowship"), regiments);
+  const full = validateArmy(tk, t([...base, ...monsters], "unit-alcatani-fellowship"), ctx);
   assert.ok(full.some((i) => i.code === "REGIMENT_NO_SLOT"));
   // two monster types fielded -> one is still free
-  const two = validateArmy(tk, t([...base, ...monsters.slice(0, 2)], "unit-alcatani-fellowship"), regiments);
+  const two = validateArmy(tk, t([...base, ...monsters.slice(0, 2)], "unit-alcatani-fellowship"), ctx);
   assert.ok(!two.some((i) => i.code === "REGIMENT_NO_SLOT"));
 });
 

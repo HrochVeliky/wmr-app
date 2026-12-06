@@ -118,7 +118,8 @@
       "max": 1,
       "rules": [
         "r5"
-      ]
+      ],
+      "noItems": true
     },
     {
       "id": "unit-samurai-cavalry",
@@ -153,7 +154,8 @@
       "rules": [
         "r5",
         "r6"
-      ]
+      ],
+      "noItems": true
     },
     {
       "id": "unit-tengu",
@@ -171,7 +173,9 @@
       "rules": [
         "r5",
         "r7"
-      ]
+      ],
+      "noItems": true,
+      "flying": true
     },
     {
       "id": "char-shogun",
@@ -243,28 +247,6 @@
       },
       "rules": [
         "r10"
-      ]
-    },
-    {
-      "id": "mount-shrine",
-      "name": "Shrine",
-      "kind": "addon",
-      "type": "special-bonus",
-      "attacks": "-",
-      "hits": null,
-      "armour": null,
-      "command": null,
-      "unitSize": "-",
-      "points": 30,
-      "min": null,
-      "max": 1,
-      "attach": {
-        "units": [
-          "char-shugenja"
-        ]
-      },
-      "rules": [
-        "r11"
       ]
     }
   ],
@@ -353,10 +335,29 @@
       "page": 82
     }
   ],
+  "items": [
+    {
+      "id": "item-shrine",
+      "name": "Shrine",
+      "kind": "upgrade",
+      "points": 30,
+      "host": [
+        {
+          "units": [
+            "char-shugenja"
+          ]
+        }
+      ],
+      "max": 1,
+      "rules": [
+        "r11"
+      ]
+    }
+  ],
   "constraints": [
     {
       "kind": "absoluteMax",
-      "unit": "mount-shrine",
+      "unit": "item-shrine",
       "max": 1
     }
   ]

@@ -3,8 +3,8 @@ import { Pressable, SafeAreaView, ScrollView, Share, StyleSheet, Text, TextInput
 import { StatusBar } from "expo-status-bar";
 import { BUNDLED_PACK } from "@wmr/data";
 import type { DataPack, PackIndexEntry, Unit } from "@wmr/data";
-import { armyPoints, armyReference, canAttach, encodeArmy, entryPoints, packRef, resolveArmy, validateArmy } from "@wmr/core";
-import type { ArmyList, UnitCard } from "@wmr/core";
+import { armyPoints, armyReference, canAttach, eligibleItems, encodeArmy, entryPoints, packRef, resolveArmy, validateArmy } from "@wmr/core";
+import type { ArmyList, ItemCard, UnitCard } from "@wmr/core";
 import { exportBackup, importBackup, loadArmies, saveArmies } from "./storage.ts";
 import { packManager } from "./packs.ts";
 
@@ -59,10 +59,13 @@ export default function App() {
   // Armáda se vždy počítá podle balíčku, ke kterému je připnutá (když je nainstalovaný).
   const resolved = useMemo(() => resolveArmy(current, installed, active), [current, installed, active]);
   const def = resolved.def ?? resolved.pack.armies[0]!;
-  const regimentsDef = resolved.pack.regiments;
-  const points = armyPoints(def, current, regimentsDef);
-  const issues = useMemo(() => validateArmy(def, current, regimentsDef), [def, current, regimentsDef]);
-  const reference = useMemo(() => armyReference(def, current, regimentsDef), [def, current, regimentsDef]);
+  const pack = resolved.pack;
+  const regimentsDef = pack.regiments;
+  const points = armyPoints(def, current, pack);
+  const issues = useMemo(() => validateArmy(def, current, pack), [def, current, pack]);
+  const reference = useMemo(() => armyReference(def, current, pack), [def, current, pack]);
+  // Rozbalený výběr předmětů u jednoho záznamu armády.
+  const [itemsOpen, setItemsOpen] = useState<number | null>(null);
   const hireable = (regimentsDef?.units ?? []).filter((r) => r.alliedWith.includes(def.id));
   const toggleRegiment = (id: string) => {
     const has = current.regiments?.includes(id);
@@ -79,6 +82,17 @@ export default function App() {
         const has = e.extras?.includes(extra.id);
         const extras = has ? e.extras!.filter((x) => x !== extra.id) : [...(e.extras ?? []), extra.id];
         return { ...e, extras };
+      }),
+    });
+
+  const toggleItem = (i: number, itemId: string) =>
+    update({
+      entries: current.entries.map((e, j) => {
+        if (j !== i) return e;
+        const has = e.items?.includes(itemId);
+        const items = has ? e.items!.filter((x) => x !== itemId) : [...(e.items ?? []), itemId];
+        const { items: _old, ...rest } = e;
+        return items.length ? { ...rest, items } : rest;
       }),
     });
 
@@ -143,6 +157,10 @@ export default function App() {
     });
   const moveToActive = () => update({ pack: packRef(active), armyId: active.armies.some((a) => a.id === current.armyId) ? current.armyId : active.armies[0]!.id });
 
+  // Id předmětů už použitých u jiného záznamu (obecný předmět smí být v armádě jen jednou) a jejich názvy.
+  const usedElsewhere = (index: number, itemId: string) => current.entries.some((e, j) => j !== index && e.items?.includes(itemId));
+  const itemNames = new Map([...(def.items ?? []), ...(pack.items?.items ?? [])].map((i) => [i.id, i.name]));
+
   const hosts = def.units.filter((u) => u.kind === "troop" || u.kind === "character");
   const extrasFor = (host: Unit) => def.units.filter((u) => (u.kind === "mount" || u.kind === "addon") && canAttach(u, host));
   const wantedAvailable = available.find((e) => packRef(e) === resolved.wanted);
@@ -162,6 +180,10 @@ export default function App() {
           {reference.cards.length === 0 && <Text style={s.muted}>Add some units in the builder first.</Text>}
           {reference.cards.map((c) => (
             <StatCard key={c.id} card={c} />
+          ))}
+          {reference.items.length > 0 && <Text style={s.h2}>Items</Text>}
+          {reference.items.map((it) => (
+            <ItemBlock key={it.id} item={it} />
           ))}
           {reference.armyRules.length > 0 && <Text style={s.h2}>Army rules</Text>}
           {reference.armyRules.map((r) => (
@@ -224,7 +246,7 @@ export default function App() {
             <View key={i} style={s.card}>
               <View style={s.row}>
                 <Text style={s.cardTitle}>{host?.name ?? e.unit}</Text>
-                <Text style={s.muted}>{entryPoints(def, e)} pts</Text>
+                <Text style={s.muted}>{entryPoints(def, e, pack)} pts</Text>
                 <Chip label="✕" onPress={() => removeEntry(i)} />
               </View>
               <View style={s.row}>
@@ -233,6 +255,14 @@ export default function App() {
                     <Chip key={x.id} label={`${x.name} +${x.points}`} active={e.extras?.includes(x.id)} onPress={() => toggleExtra(i, x)} />
                   ))}
               </View>
+              <EntryItems
+                entry={e}
+                options={eligibleItems(def, pack, e).filter(({ item }) => e.items?.includes(item.id) || !usedElsewhere(i, item.id))}
+                names={itemNames}
+                open={itemsOpen === i}
+                onToggleOpen={() => setItemsOpen(itemsOpen === i ? null : i)}
+                onToggleItem={(id) => toggleItem(i, id)}
+              />
             </View>
           );
         })}
@@ -356,6 +386,60 @@ function StatCard({ card }: { card: UnitCard }) {
         ))}
       </View>
       {card.rules.map((r) => (
+        <RuleBlock key={r.id} label={r.label} summary={r.summary} pageLabel={r.pageLabel} />
+      ))}
+    </View>
+  );
+}
+
+function EntryItems({
+  entry,
+  options,
+  names,
+  open,
+  onToggleOpen,
+  onToggleItem,
+}: {
+  entry: ArmyList["entries"][number];
+  options: ReturnType<typeof eligibleItems>;
+  names: Map<string, string>;
+  open: boolean;
+  onToggleOpen: () => void;
+  onToggleItem: (id: string) => void;
+}) {
+  const selected = entry.items ?? [];
+  return (
+    <View style={s.row}>
+      {selected.map((id) => {
+        const opt = options.find((o) => o.item.id === id);
+        const label = `${names.get(id) ?? id}${opt ? ` +${opt.fit.points}${opt.fit.variant ? ` (${opt.fit.variant})` : ""}` : ""}`;
+        return <Chip key={id} label={label} active onPress={() => onToggleItem(id)} />;
+      })}
+      {options.length > 0 && <Chip label={open ? "Items ▴" : "Items ▾"} onPress={onToggleOpen} />}
+      {open &&
+        options
+          .filter((o) => !selected.includes(o.item.id))
+          .map(({ item, fit }) => (
+            <Chip key={item.id} label={`${item.name} +${fit.points}${fit.variant ? ` (${fit.variant})` : ""}`} onPress={() => onToggleItem(item.id)} />
+          ))}
+    </View>
+  );
+}
+
+function ItemBlock({ item }: { item: ItemCard }) {
+  return (
+    <View style={s.card}>
+      <Text style={s.cardTitle}>
+        {item.name}
+        {item.grade ? ` (${item.grade})` : ""} · {item.points} pts
+      </Text>
+      <Text style={s.muted}>
+        {item.kind === "upgrade" ? "Army upgrade" : `Magic ${item.kind}`} · {item.carriedBy.join(", ")}
+        {item.attacks ? ` · attacks ${item.attacks}` : ""}
+        {item.pageLabel ? ` · book ${item.pageLabel}` : ""}
+      </Text>
+      {item.summary ? <Text>{item.summary}</Text> : null}
+      {item.rules.map((r) => (
         <RuleBlock key={r.id} label={r.label} summary={r.summary} pageLabel={r.pageLabel} />
       ))}
     </View>

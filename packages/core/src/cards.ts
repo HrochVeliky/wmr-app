@@ -1,4 +1,6 @@
-import type { ArmyDefinition, RegimentsDefinition, RegimentUnit, SpecialRule, Unit } from "@wmr/data";
+import type { ArmyDefinition, RegimentUnit, SpecialRule, Unit } from "@wmr/data";
+import { findItem, isGeneralItem, itemFit } from "./items.ts";
+import type { PackExtras } from "./items.ts";
 import type { ArmyList } from "./types.ts";
 
 /**
@@ -40,8 +42,29 @@ export interface UnitCard {
   regiment?: boolean;
 }
 
+export interface ItemCard {
+  id: string;
+  name: string;
+  kind: "standard" | "weapon" | "device" | "upgrade";
+  /** Stupeň předmětu (superior / major / minor), pokud ho předmět má. */
+  grade?: string;
+  /** Cena pro nositele. */
+  points: number;
+  /** Bonus k útokům u armádního vylepšení ("+1"). */
+  attacks?: string;
+  /** Shrnutí vlastními slovy: u obecných předmětů text předmětu, u armádních pravidla armády. */
+  summary?: string;
+  rules: RuleView[];
+  /** "Rulebook p. 77" u obecných předmětů, "p. 22" u armádních. */
+  pageLabel?: string;
+  /** Kdo předmět nese (názvy jednotek/postav, ve více výskytech opakovaně). */
+  carriedBy: string[];
+}
+
 export interface ArmyReference {
   cards: UnitCard[];
+  /** Předměty a vylepšení použité v armádě. */
+  items: ItemCard[];
   /** Pravidla celé armády (bez čísla), a u najatých Regiments i jejich armádní pravidla. */
   armyRules: RuleView[];
 }
@@ -94,7 +117,8 @@ export function unitCard(unit: Unit, rules: SpecialRule[], count = 1): UnitCard 
  * Náhled všech jednotek, které jsou v armádě (včetně nosičů, přídavků a najatých Regiments), bez duplicit,
  * v pořadí, v jakém se poprvé objevily.
  */
-export function armyReference(def: ArmyDefinition, list: ArmyList, regimentsDef?: RegimentsDefinition): ArmyReference {
+export function armyReference(def: ArmyDefinition, list: ArmyList, ctx?: PackExtras): ArmyReference {
+  const regimentsDef = ctx?.regiments;
   const units = new Map(def.units.map((u) => [u.id, u]));
   const counts = new Map<string, number>();
   const order: string[] = [];
@@ -117,7 +141,40 @@ export function armyReference(def: ArmyDefinition, list: ArmyList, regimentsDef?
   });
   for (const r of hired) cards.push({ ...unitCard(r, regimentsDef!.rules), regiment: true });
 
+  const itemCards = new Map<string, ItemCard>();
+  for (const e of list.entries) {
+    const host = units.get(e.unit);
+    for (const id of e.items ?? []) {
+      const item = findItem(def, ctx, id);
+      if (!item) continue;
+      const fit = host ? itemFit(def, item, host, e) : { ok: false, points: item.points ?? 0 };
+      const existing = itemCards.get(id);
+      if (existing) {
+        existing.carriedBy.push(host?.name ?? e.unit);
+        continue;
+      }
+      const general = isGeneralItem(def, item);
+      const rules = (item.rules ?? []).flatMap((rid) => {
+        const r = def.rules.find((x) => x.id === rid);
+        return r ? [ruleView(r)] : [];
+      });
+      const page = general ? item.page : (rules[0]?.page ?? undefined);
+      itemCards.set(id, {
+        id,
+        name: item.name,
+        kind: item.kind,
+        ...("variant" in fit && fit.variant ? { grade: fit.variant } : {}),
+        points: fit.points,
+        ...(item.attacks ? { attacks: item.attacks } : {}),
+        ...(item.summary ? { summary: item.summary } : {}),
+        rules,
+        ...(page !== undefined ? { pageLabel: general ? `Rulebook p. ${page}` : `p. ${page}` } : {}),
+        carriedBy: [host?.name ?? e.unit],
+      });
+    }
+  }
+
   const armyRules = def.rules.filter((r) => r.number === undefined).map(ruleView);
   if (hired.length && regimentsDef) armyRules.push(...regimentsDef.rules.filter((r) => r.number === undefined).map(ruleView));
-  return { cards, armyRules };
+  return { cards, items: [...itemCards.values()], armyRules };
 }

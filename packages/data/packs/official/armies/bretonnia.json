@@ -117,7 +117,8 @@
       "rules": [
         "r2",
         "r4"
-      ]
+      ],
+      "flying": true
     },
     {
       "id": "unit-trebuchet",

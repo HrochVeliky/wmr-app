@@ -228,28 +228,6 @@
       "rules": [
         "r8"
       ]
-    },
-    {
-      "id": "mount-tzarina",
-      "name": "Tzarina",
-      "kind": "addon",
-      "type": "special-bonus",
-      "attacks": "+0",
-      "hits": null,
-      "armour": null,
-      "command": null,
-      "unitSize": "-",
-      "points": 25,
-      "min": null,
-      "max": 1,
-      "attach": {
-        "units": [
-          "char-general"
-        ]
-      },
-      "rules": [
-        "r9"
-      ]
     }
   ],
   "rules": [
@@ -317,6 +295,29 @@
       "page": 35
     }
   ],
+  "items": [
+    {
+      "id": "item-tzarina",
+      "name": "Tzarina",
+      "kind": "upgrade",
+      "points": 25,
+      "host": [
+        {
+          "units": [
+            "char-general"
+          ]
+        }
+      ],
+      "max": 1,
+      "attacks": "+0",
+      "grantsRoles": [
+        "wizard"
+      ],
+      "rules": [
+        "r9"
+      ]
+    }
+  ],
   "constraints": [
     {
       "kind": "absoluteMax",
@@ -325,7 +326,7 @@
     },
     {
       "kind": "absoluteMax",
-      "unit": "mount-tzarina",
+      "unit": "item-tzarina",
       "max": 1
     }
   ],

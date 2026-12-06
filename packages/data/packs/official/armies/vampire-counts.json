@@ -78,7 +78,8 @@
       "max": 2,
       "rules": [
         "r1"
-      ]
+      ],
+      "noItems": true
     },
     {
       "id": "unit-black-knights",
@@ -109,7 +110,8 @@
       "max": 4,
       "rules": [
         "r2"
-      ]
+      ],
+      "noItems": true
     },
     {
       "id": "unit-fell-bats",
@@ -126,7 +128,8 @@
       "max": 1,
       "rules": [
         "r3"
-      ]
+      ],
+      "flying": true
     },
     {
       "id": "char-vampire-lord",
@@ -143,6 +146,9 @@
       "max": 1,
       "rules": [
         "r4"
+      ],
+      "itemRoles": [
+        "wizard"
       ]
     },
     {

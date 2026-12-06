@@ -135,7 +135,8 @@
       "max": 1,
       "rules": [
         "r6"
-      ]
+      ],
+      "flying": true
     },
     {
       "id": "char-general",
@@ -183,52 +184,10 @@
       "max": 1,
       "rules": [
         "r8"
-      ]
-    },
-    {
-      "id": "mount-anvil",
-      "name": "Anvil",
-      "kind": "addon",
-      "type": "special-bonus",
-      "attacks": "+1",
-      "hits": null,
-      "armour": null,
-      "command": null,
-      "unitSize": "-",
-      "points": 30,
-      "min": null,
-      "max": 1,
-      "attach": {
-        "units": [
-          "char-runesmith"
-        ]
-      },
-      "rules": [
-        "r9"
-      ]
-    },
-    {
-      "id": "mount-oathstone",
-      "name": "Oathstone",
-      "kind": "addon",
-      "type": "upgrade",
-      "attacks": "-",
-      "hits": null,
-      "armour": null,
-      "command": null,
-      "unitSize": "-",
-      "points": 15,
-      "min": null,
-      "max": 1,
-      "attach": {
-        "units": [
-          "char-hero"
-        ]
-      },
-      "rules": [
-        "r7"
       ],
-      "notes": "Not in the Army Selector table; cost and rule are given in special rule 7 (Hero)."
+      "itemRoles": [
+        "runesmith"
+      ]
     }
   ],
   "rules": [
@@ -296,15 +255,52 @@
       "page": 23
     }
   ],
+  "items": [
+    {
+      "id": "item-anvil",
+      "name": "Anvil",
+      "kind": "upgrade",
+      "points": 30,
+      "host": [
+        {
+          "units": [
+            "char-runesmith"
+          ]
+        }
+      ],
+      "max": 1,
+      "attacks": "+1",
+      "rules": [
+        "r9"
+      ]
+    },
+    {
+      "id": "item-oathstone",
+      "name": "Oathstone",
+      "kind": "upgrade",
+      "points": 15,
+      "host": [
+        {
+          "units": [
+            "char-hero"
+          ]
+        }
+      ],
+      "max": 1,
+      "rules": [
+        "r7"
+      ]
+    }
+  ],
   "constraints": [
     {
       "kind": "absoluteMax",
-      "unit": "mount-anvil",
+      "unit": "item-anvil",
       "max": 1
     },
     {
       "kind": "absoluteMax",
-      "unit": "mount-oathstone",
+      "unit": "item-oathstone",
       "max": 1
     }
   ],

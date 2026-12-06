@@ -2,7 +2,7 @@
 import type { DataPack } from "./types.ts";
 
 export const BUNDLED_PACK: DataPack = {
-  "schema": 1,
+  "schema": 2,
   "id": "wmr-official",
   "name": "Warmaster Revolution – Official armies",
   "channel": "stable",
@@ -136,7 +136,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r3"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "char-general",
@@ -407,7 +408,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r4"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "unit-elephants",
@@ -1023,7 +1025,8 @@ export const BUNDLED_PACK: DataPack = {
           "rules": [
             "r2",
             "r4"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "unit-trebuchet",
@@ -1881,28 +1884,6 @@ export const BUNDLED_PACK: DataPack = {
           "rules": [
             "r8"
           ]
-        },
-        {
-          "id": "mount-sorcerer-lord",
-          "name": "Sorcerer Lord",
-          "kind": "addon",
-          "type": "special-bonus",
-          "attacks": "-",
-          "hits": null,
-          "armour": null,
-          "command": null,
-          "unitSize": "-",
-          "points": 25,
-          "min": null,
-          "max": 1,
-          "attach": {
-            "units": [
-              "char-general"
-            ]
-          },
-          "rules": [
-            "r9"
-          ]
         }
       ],
       "rules": [
@@ -1968,6 +1949,28 @@ export const BUNDLED_PACK: DataPack = {
           "title": "Sorcerer Lord",
           "summary": "The General may be a Sorcerer Lord: he casts spells like a Wizard, may carry a Wizard's magic item and once per battle adds +1 to a spell casting roll, announced beforehand.",
           "page": 65
+        }
+      ],
+      "items": [
+        {
+          "id": "item-sorcerer-lord",
+          "name": "Sorcerer Lord",
+          "kind": "upgrade",
+          "points": 25,
+          "host": [
+            {
+              "units": [
+                "char-general"
+              ]
+            }
+          ],
+          "max": 1,
+          "grantsRoles": [
+            "wizard"
+          ],
+          "rules": [
+            "r9"
+          ]
         }
       ],
       "minCredits": [
@@ -2135,7 +2138,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r3"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "unit-dragon-ogres",
@@ -2353,7 +2357,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4,
           "rules": [
             "r1"
-          ]
+          ],
+          "noItems": true
         },
         {
           "id": "unit-daemon-cavalry",
@@ -2412,7 +2417,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r2"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "unit-greater-daemon",
@@ -2429,7 +2435,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r3"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "char-daemon-overlord",
@@ -2477,54 +2484,6 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1
         },
         {
-          "id": "mount-daemonic-wings",
-          "name": "Daemonic Wings",
-          "kind": "addon",
-          "type": "special-bonus",
-          "attacks": "-",
-          "hits": null,
-          "armour": null,
-          "command": null,
-          "unitSize": "-",
-          "points": 10,
-          "min": null,
-          "max": 1,
-          "attach": {
-            "units": [
-              "char-daemon-overlord",
-              "char-daemon-lord-hero",
-              "char-daemon-sorcerer"
-            ]
-          },
-          "rules": [
-            "r5"
-          ]
-        },
-        {
-          "id": "mount-favour-of-the-gods",
-          "name": "Favour of the Gods",
-          "kind": "addon",
-          "type": "special-bonus",
-          "attacks": "+1",
-          "hits": null,
-          "armour": null,
-          "command": null,
-          "unitSize": "-",
-          "points": 50,
-          "min": null,
-          "max": 1,
-          "attach": {
-            "units": [
-              "char-daemon-overlord",
-              "char-daemon-lord-hero",
-              "char-daemon-sorcerer"
-            ]
-          },
-          "rules": [
-            "r6"
-          ]
-        },
-        {
           "id": "mount-chariot",
           "name": "Chariot",
           "kind": "mount",
@@ -2547,29 +2506,6 @@ export const BUNDLED_PACK: DataPack = {
           "rules": [
             "r7"
           ]
-        },
-        {
-          "id": "mount-wizard-powers",
-          "name": "Wizard Powers",
-          "kind": "addon",
-          "type": "upgrade",
-          "attacks": "-",
-          "hits": null,
-          "armour": null,
-          "command": null,
-          "unitSize": "-",
-          "points": 25,
-          "min": null,
-          "max": 1,
-          "attach": {
-            "units": [
-              "char-daemon-overlord"
-            ]
-          },
-          "rules": [
-            "r4"
-          ],
-          "notes": "Not in the Army Selector table; cost and rule are given in special rule 4 (Daemon Overlord)."
         }
       ],
       "rules": [
@@ -2633,6 +2569,67 @@ export const BUNDLED_PACK: DataPack = {
           "title": "Chariot Mount",
           "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks.",
           "page": 40
+        }
+      ],
+      "items": [
+        {
+          "id": "item-daemonic-wings",
+          "name": "Daemonic Wings",
+          "kind": "upgrade",
+          "points": 10,
+          "host": [
+            {
+              "units": [
+                "char-daemon-overlord",
+                "char-daemon-lord-hero",
+                "char-daemon-sorcerer"
+              ]
+            }
+          ],
+          "max": 1,
+          "rules": [
+            "r5"
+          ]
+        },
+        {
+          "id": "item-favour-of-the-gods",
+          "name": "Favour of the Gods",
+          "kind": "upgrade",
+          "points": 50,
+          "host": [
+            {
+              "units": [
+                "char-daemon-overlord",
+                "char-daemon-lord-hero",
+                "char-daemon-sorcerer"
+              ]
+            }
+          ],
+          "max": 1,
+          "attacks": "+1",
+          "rules": [
+            "r6"
+          ]
+        },
+        {
+          "id": "item-wizard-powers",
+          "name": "Wizard Powers",
+          "kind": "upgrade",
+          "points": 25,
+          "host": [
+            {
+              "units": [
+                "char-daemon-overlord"
+              ]
+            }
+          ],
+          "max": 1,
+          "grantsRoles": [
+            "wizard"
+          ],
+          "rules": [
+            "r4"
+          ]
         }
       ]
     },
@@ -2742,7 +2739,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r4"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "unit-war-hydra",
@@ -3168,7 +3166,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r7"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "char-general",
@@ -3500,7 +3499,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r6"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "char-general",
@@ -3548,52 +3548,10 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r8"
-          ]
-        },
-        {
-          "id": "mount-anvil",
-          "name": "Anvil",
-          "kind": "addon",
-          "type": "special-bonus",
-          "attacks": "+1",
-          "hits": null,
-          "armour": null,
-          "command": null,
-          "unitSize": "-",
-          "points": 30,
-          "min": null,
-          "max": 1,
-          "attach": {
-            "units": [
-              "char-runesmith"
-            ]
-          },
-          "rules": [
-            "r9"
-          ]
-        },
-        {
-          "id": "mount-oathstone",
-          "name": "Oathstone",
-          "kind": "addon",
-          "type": "upgrade",
-          "attacks": "-",
-          "hits": null,
-          "armour": null,
-          "command": null,
-          "unitSize": "-",
-          "points": 15,
-          "min": null,
-          "max": 1,
-          "attach": {
-            "units": [
-              "char-hero"
-            ]
-          },
-          "rules": [
-            "r7"
           ],
-          "notes": "Not in the Army Selector table; cost and rule are given in special rule 7 (Hero)."
+          "itemRoles": [
+            "runesmith"
+          ]
         }
       ],
       "rules": [
@@ -3661,15 +3619,52 @@ export const BUNDLED_PACK: DataPack = {
           "page": 23
         }
       ],
+      "items": [
+        {
+          "id": "item-anvil",
+          "name": "Anvil",
+          "kind": "upgrade",
+          "points": 30,
+          "host": [
+            {
+              "units": [
+                "char-runesmith"
+              ]
+            }
+          ],
+          "max": 1,
+          "attacks": "+1",
+          "rules": [
+            "r9"
+          ]
+        },
+        {
+          "id": "item-oathstone",
+          "name": "Oathstone",
+          "kind": "upgrade",
+          "points": 15,
+          "host": [
+            {
+              "units": [
+                "char-hero"
+              ]
+            }
+          ],
+          "max": 1,
+          "rules": [
+            "r7"
+          ]
+        }
+      ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "mount-anvil",
+          "unit": "item-anvil",
           "max": 1
         },
         {
           "kind": "absoluteMax",
-          "unit": "mount-oathstone",
+          "unit": "item-oathstone",
           "max": 1
         }
       ],
@@ -4446,7 +4441,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r2"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "unit-dragon-rider",
@@ -4463,7 +4459,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r3"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "unit-elven-bolt-thrower",
@@ -4883,28 +4880,6 @@ export const BUNDLED_PACK: DataPack = {
           "rules": [
             "r8"
           ]
-        },
-        {
-          "id": "mount-tzarina",
-          "name": "Tzarina",
-          "kind": "addon",
-          "type": "special-bonus",
-          "attacks": "+0",
-          "hits": null,
-          "armour": null,
-          "command": null,
-          "unitSize": "-",
-          "points": 25,
-          "min": null,
-          "max": 1,
-          "attach": {
-            "units": [
-              "char-general"
-            ]
-          },
-          "rules": [
-            "r9"
-          ]
         }
       ],
       "rules": [
@@ -4972,6 +4947,29 @@ export const BUNDLED_PACK: DataPack = {
           "page": 35
         }
       ],
+      "items": [
+        {
+          "id": "item-tzarina",
+          "name": "Tzarina",
+          "kind": "upgrade",
+          "points": 25,
+          "host": [
+            {
+              "units": [
+                "char-general"
+              ]
+            }
+          ],
+          "max": 1,
+          "attacks": "+0",
+          "grantsRoles": [
+            "wizard"
+          ],
+          "rules": [
+            "r9"
+          ]
+        }
+      ],
       "constraints": [
         {
           "kind": "absoluteMax",
@@ -4980,7 +4978,7 @@ export const BUNDLED_PACK: DataPack = {
         },
         {
           "kind": "absoluteMax",
-          "unit": "mount-tzarina",
+          "unit": "item-tzarina",
           "max": 1
         }
       ],
@@ -5123,7 +5121,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r4"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "unit-stegadon",
@@ -5157,6 +5156,9 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r6"
+          ],
+          "itemRoles": [
+            "wizard"
           ]
         },
         {
@@ -5433,7 +5435,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r5"
-          ]
+          ],
+          "noItems": true
         },
         {
           "id": "unit-samurai-cavalry",
@@ -5468,7 +5471,8 @@ export const BUNDLED_PACK: DataPack = {
           "rules": [
             "r5",
             "r6"
-          ]
+          ],
+          "noItems": true
         },
         {
           "id": "unit-tengu",
@@ -5486,7 +5490,9 @@ export const BUNDLED_PACK: DataPack = {
           "rules": [
             "r5",
             "r7"
-          ]
+          ],
+          "noItems": true,
+          "flying": true
         },
         {
           "id": "char-shogun",
@@ -5558,28 +5564,6 @@ export const BUNDLED_PACK: DataPack = {
           },
           "rules": [
             "r10"
-          ]
-        },
-        {
-          "id": "mount-shrine",
-          "name": "Shrine",
-          "kind": "addon",
-          "type": "special-bonus",
-          "attacks": "-",
-          "hits": null,
-          "armour": null,
-          "command": null,
-          "unitSize": "-",
-          "points": 30,
-          "min": null,
-          "max": 1,
-          "attach": {
-            "units": [
-              "char-shugenja"
-            ]
-          },
-          "rules": [
-            "r11"
           ]
         }
       ],
@@ -5668,10 +5652,29 @@ export const BUNDLED_PACK: DataPack = {
           "page": 82
         }
       ],
+      "items": [
+        {
+          "id": "item-shrine",
+          "name": "Shrine",
+          "kind": "upgrade",
+          "points": 30,
+          "host": [
+            {
+              "units": [
+                "char-shugenja"
+              ]
+            }
+          ],
+          "max": 1,
+          "rules": [
+            "r11"
+          ]
+        }
+      ],
       "constraints": [
         {
           "kind": "absoluteMax",
-          "unit": "mount-shrine",
+          "unit": "item-shrine",
           "max": 1
         }
       ]
@@ -5759,7 +5762,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r2"
-          ]
+          ],
+          "noItems": true
         },
         {
           "id": "unit-hird-horsemen",
@@ -5824,7 +5828,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r5"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "char-jarl",
@@ -6063,7 +6068,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4,
           "rules": [
             "r4"
-          ]
+          ],
+          "noItems": true
         },
         {
           "id": "unit-gorgers",
@@ -6727,7 +6733,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": null,
           "rules": [
             "r3"
-          ]
+          ],
+          "noItems": true
         },
         {
           "id": "unit-gutter-runners",
@@ -6809,6 +6816,9 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r7"
+          ],
+          "itemRoles": [
+            "wizard"
           ]
         },
         {
@@ -7052,7 +7062,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r1"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "unit-bone-giant",
@@ -7346,7 +7357,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 2,
           "rules": [
             "r1"
-          ]
+          ],
+          "noItems": true
         },
         {
           "id": "unit-black-knights",
@@ -7377,7 +7389,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 4,
           "rules": [
             "r2"
-          ]
+          ],
+          "noItems": true
         },
         {
           "id": "unit-fell-bats",
@@ -7394,7 +7407,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r3"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "char-vampire-lord",
@@ -7411,6 +7425,9 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r4"
+          ],
+          "itemRoles": [
+            "wizard"
           ]
         },
         {
@@ -8004,7 +8021,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r6"
-          ]
+          ],
+          "flying": true
         },
         {
           "id": "unit-treeman",
@@ -8067,7 +8085,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r8"
-          ]
+          ],
+          "noItems": true
         },
         {
           "id": "char-branchwraith",
@@ -8084,7 +8103,8 @@ export const BUNDLED_PACK: DataPack = {
           "max": 1,
           "rules": [
             "r9"
-          ]
+          ],
+          "noItems": true
         },
         {
           "id": "char-spellweaver",
@@ -9416,8 +9436,13 @@ export const BUNDLED_PACK: DataPack = {
           "norse"
         ],
         "incompatibleWith": [],
-        "countsAs": [],
-        "countsAsText": "Counts as a flying unit of size 3 stands; it takes no slot from other units."
+        "countsAs": [
+          {
+            "rule": "anyOf",
+            "category": "flyingOfThree"
+          }
+        ],
+        "countsAsText": "Takes the place of one limited flying unit of three stands in the army (player's choice); if there is none, hiring restricts nothing."
       },
       {
         "id": "unit-bronzinos-galloper-guns",
@@ -9676,6 +9701,448 @@ export const BUNDLED_PACK: DataPack = {
         "summary": "Asarnil rides a Dragon: it flies (rider's move 100 cm) and its +3 Attacks are already in his profile. It breathes fire (20 cm, 3 Attacks) if he has joined a unit that is not in combat, and Asarnil causes terror.",
         "number": 11,
         "page": 85
+      }
+    ]
+  },
+  "items": {
+    "source": {
+      "book": "Warmaster Revolution Rulebook",
+      "version": "2.1.0",
+      "page": 77
+    },
+    "maxPerHost": 1,
+    "items": [
+      {
+        "id": "item-battle-banner",
+        "name": "Battle Banner",
+        "kind": "standard",
+        "variants": [
+          {
+            "label": "superior",
+            "points": 30,
+            "requires": {
+              "chargeAttacksMin": 5
+            }
+          },
+          {
+            "label": "major",
+            "points": 20,
+            "requires": {
+              "attacks": [
+                3
+              ]
+            }
+          },
+          {
+            "label": "minor",
+            "points": 15,
+            "requires": {
+              "attacks": [
+                2
+              ]
+            }
+          }
+        ],
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          }
+        ],
+        "summary": "Each stand of the unit gets +1 Attack in close combat. Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+        "page": 77
+      },
+      {
+        "id": "item-banner-of-shielding",
+        "name": "Banner of Shielding",
+        "kind": "standard",
+        "variants": [
+          {
+            "label": "major",
+            "points": 30,
+            "requires": {
+              "armour": [
+                5
+              ]
+            }
+          },
+          {
+            "label": "minor",
+            "points": 20,
+            "requires": {
+              "armour": [
+                6,
+                null
+              ]
+            }
+          }
+        ],
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          }
+        ],
+        "summary": "The unit's Armour is one step better (5+ becomes 4+ and so on). Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+        "page": 77
+      },
+      {
+        "id": "item-banner-of-fortitude",
+        "name": "Banner of Fortitude",
+        "kind": "standard",
+        "points": 30,
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ],
+            "hits": [
+              3
+            ]
+          }
+        ],
+        "summary": "Each stand of the unit has +1 Hit. Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+        "page": 77
+      },
+      {
+        "id": "item-banner-of-steadfastness",
+        "name": "Banner of Steadfastness",
+        "kind": "standard",
+        "variants": [
+          {
+            "label": "superior",
+            "points": 15,
+            "requires": {
+              "armour": [
+                4
+              ]
+            }
+          },
+          {
+            "label": "major",
+            "points": 10,
+            "requires": {
+              "armour": [
+                5
+              ]
+            }
+          },
+          {
+            "label": "minor",
+            "points": 5,
+            "requires": {
+              "armour": [
+                6,
+                null
+              ]
+            }
+          }
+        ],
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          }
+        ],
+        "summary": "In each turn one shooting hit that gets past the unit's armour is ignored, magic hits in the Shooting phase included. Whenever the unit loses a stand, roll a D6: on 1-3 the banner is lost.",
+        "page": 77
+      },
+      {
+        "id": "item-banner-of-fortune",
+        "name": "Banner of Fortune",
+        "kind": "standard",
+        "variants": [
+          {
+            "label": "superior",
+            "points": 15,
+            "requires": {
+              "chargeAttacksMin": 5
+            }
+          },
+          {
+            "label": "major",
+            "points": 10,
+            "requires": {
+              "attacks": [
+                3
+              ]
+            }
+          },
+          {
+            "label": "minor",
+            "points": 5,
+            "requires": {
+              "attacks": [
+                2
+              ]
+            }
+          }
+        ],
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          }
+        ],
+        "summary": "Once per game the player may re-roll all the unit's Attack dice in the Shooting or Combat phase, bonus attacks included. All dice must be re-rolled, even those that scored hits.",
+        "page": 77
+      },
+      {
+        "id": "item-sword-of-destruction",
+        "name": "Sword of Destruction",
+        "kind": "weapon",
+        "points": 10,
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          },
+          {
+            "kind": "character"
+          }
+        ],
+        "summary": "One enemy unit touching the bearer must re-roll one successful Armour roll in each round of combat. Only one enemy unit is affected.",
+        "page": 78
+      },
+      {
+        "id": "item-sword-of-fate",
+        "name": "Sword of Fate",
+        "kind": "weapon",
+        "points": 5,
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          },
+          {
+            "kind": "character"
+          }
+        ],
+        "summary": "In the first round of the unit's first combat one stand gets +1 Attack (+1 in total, not per stand). Works once per game.",
+        "page": 78
+      },
+      {
+        "id": "item-sword-of-cleaving",
+        "name": "Sword of Cleaving",
+        "kind": "weapon",
+        "points": 10,
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          },
+          {
+            "kind": "character"
+          }
+        ],
+        "summary": "The unit may re-roll one unsuccessful Attack die in each round of combat.",
+        "page": 78
+      },
+      {
+        "id": "item-sword-of-might",
+        "name": "Sword of Might",
+        "kind": "weapon",
+        "points": 10,
+        "host": [
+          {
+            "kind": "troop",
+            "types": [
+              "infantry",
+              "cavalry",
+              "chariot"
+            ]
+          },
+          {
+            "kind": "character"
+          }
+        ],
+        "summary": "One stand of the unit gets +1 Attack, like a character bonus (+1 in total, not per stand).",
+        "page": 78
+      },
+      {
+        "id": "item-crown-of-command",
+        "name": "Crown of Command",
+        "kind": "device",
+        "points": 70,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "general"
+            ]
+          }
+        ],
+        "summary": "The General issues his first order each turn against an unmodified Command of 10, with no penalties. If that first order fails (an 11 or 12), the Crown stops working.",
+        "page": 78
+      },
+      {
+        "id": "item-helm-of-dominion",
+        "name": "Helm of Dominion",
+        "kind": "device",
+        "points": 40,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "general"
+            ]
+          }
+        ],
+        "summary": "The General has +1 Command (maximum 10) for one turn of the battle, announced at the start of that turn.",
+        "page": 78
+      },
+      {
+        "id": "item-orb-of-majesty",
+        "name": "Orb of Majesty",
+        "kind": "device",
+        "points": 30,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "general"
+            ]
+          }
+        ],
+        "summary": "Once per game the General may re-roll one failed Command test of his own as if his Command were 8 (usual modifiers; the failed roll does not count as a penalty). Not usable by Dark Elf and High Elf Generals.",
+        "page": 78,
+        "excludeArmies": [
+          "dark-elves",
+          "high-elves"
+        ]
+      },
+      {
+        "id": "item-ring-of-magic",
+        "name": "Ring of Magic",
+        "kind": "device",
+        "points": 30,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "wizard"
+            ]
+          }
+        ],
+        "summary": "Once per game the Wizard casts a spell on a roll of 2+. It cannot be combined with another item that gives a casting bonus.",
+        "page": 78
+      },
+      {
+        "id": "item-staff-of-spellbinding",
+        "name": "Staff of Spellbinding",
+        "kind": "device",
+        "points": 30,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "wizard",
+              "runesmith"
+            ]
+          }
+        ],
+        "summary": "When an enemy Wizard fails to cast a spell, he is spellbound on a D6 of 4+ and gets -1 on all later casting rolls. The Staff stops working after its first success, so it affects only one enemy Wizard.",
+        "page": 78
+      },
+      {
+        "id": "item-sceptre-of-sovereignty",
+        "name": "Sceptre of Sovereignty",
+        "kind": "device",
+        "points": 20,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "general"
+            ]
+          }
+        ],
+        "summary": "The General may ignore one double-6 blunder on an order given by himself or another character; for another character the blunder may be rolled first before deciding. Not usable by Dark Elf and High Elf Generals.",
+        "page": 78,
+        "excludeArmies": [
+          "dark-elves",
+          "high-elves"
+        ]
+      },
+      {
+        "id": "item-scroll-of-dispelling",
+        "name": "Scroll of Dispelling",
+        "kind": "device",
+        "points": 20,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "wizard",
+              "runesmith"
+            ]
+          }
+        ],
+        "summary": "Once per game the bearer cancels an enemy spell that has just worked on a roll of 2+. A Runesmith may use it after a failed anti-magic roll.",
+        "page": 78
+      },
+      {
+        "id": "item-wand-of-power",
+        "name": "Wand of Power",
+        "kind": "device",
+        "points": 10,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "wizard"
+            ]
+          }
+        ],
+        "summary": "Once per game the Wizard adds +1 to one casting roll, announced before rolling. A 1 still fails.",
+        "page": 78
+      },
+      {
+        "id": "item-rod-of-repetition",
+        "name": "Rod of Repetition",
+        "kind": "device",
+        "points": 10,
+        "host": [
+          {
+            "kind": "character",
+            "roles": [
+              "wizard"
+            ]
+          }
+        ],
+        "summary": "Once per game, after a spell has worked, the Wizard may immediately cast another spell (the same or a different one). With spells that already allow a bonus spell it caps casting at three spells per turn.",
+        "page": 78
       }
     ]
   }

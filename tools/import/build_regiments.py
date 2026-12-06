@@ -39,7 +39,7 @@ COUNTS = {
     "Long Drong's Slayer Pirates": (INF_TK, T_INF + T_TK), "Golgfag's Mercenary Ogres": (INF_TK, T_INF + T_TK),
     "Bronzino's Galloper Guns": ([{"rule": "highestLimited", "category": "artillery"}], "Takes the place of the army's highest-point-value artillery unit."),
     "Voland's Venators": (CAV + [RANGERS, GUTTER], T_CAV + " In a Dwarfs army it counts as a Rangers unit, in a Skaven army as a Gutter Runners unit."),
-    "Birdmen of Catrazza": ([], "Counts as a flying unit of size 3 stands; it takes no slot from other units."),
+    "Birdmen of Catrazza": ([{"rule": "anyOf", "category": "flyingOfThree"}], "Takes the place of one limited flying unit of three stands in the army (player's choice); if there is none, hiring restricts nothing."),
     "Al Muktar's Desert Dogs": (CAV + [RANGERS, GUTTER], T_CAV + " In a Dwarfs army it counts as a Rangers unit, in a Skaven army as a Gutter Runners unit."),
     "Oglah Khan's Wolfboyz": (CAV + [GUTTER], T_CAV + " In a Skaven army it counts as a Gutter Runners unit."),
     "Tichi-Huichi's Raiders": (CAV + [RANGERS], T_CAV + " In a Dwarfs army it counts as a Rangers unit."),

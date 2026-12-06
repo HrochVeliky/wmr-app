@@ -256,28 +256,6 @@
       "rules": [
         "r8"
       ]
-    },
-    {
-      "id": "mount-sorcerer-lord",
-      "name": "Sorcerer Lord",
-      "kind": "addon",
-      "type": "special-bonus",
-      "attacks": "-",
-      "hits": null,
-      "armour": null,
-      "command": null,
-      "unitSize": "-",
-      "points": 25,
-      "min": null,
-      "max": 1,
-      "attach": {
-        "units": [
-          "char-general"
-        ]
-      },
-      "rules": [
-        "r9"
-      ]
     }
   ],
   "rules": [
@@ -343,6 +321,28 @@
       "title": "Sorcerer Lord",
       "summary": "The General may be a Sorcerer Lord: he casts spells like a Wizard, may carry a Wizard's magic item and once per battle adds +1 to a spell casting roll, announced beforehand.",
       "page": 65
+    }
+  ],
+  "items": [
+    {
+      "id": "item-sorcerer-lord",
+      "name": "Sorcerer Lord",
+      "kind": "upgrade",
+      "points": 25,
+      "host": [
+        {
+          "units": [
+            "char-general"
+          ]
+        }
+      ],
+      "max": 1,
+      "grantsRoles": [
+        "wizard"
+      ],
+      "rules": [
+        "r9"
+      ]
     }
   ],
   "minCredits": [

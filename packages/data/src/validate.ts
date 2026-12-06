@@ -1,12 +1,14 @@
-import type { ArmyDefinition, RegimentsDefinition } from "./types.ts";
+import type { ArmyDefinition, Item, ItemsDefinition, RegimentsDefinition } from "./types.ts";
 
 /** Nejvyšší verze formátu balíčků, kterou tahle verze kódu umí číst. */
-export const PACK_SCHEMA = 1;
+export const PACK_SCHEMA = 2;
 
 const KINDS = ["troop", "character", "mount", "addon"];
-const CATEGORIES = ["infantry", "shootingInfantry", "cavalryOrChariot", "artillery", "hero", "monster", "monstrousMountTerror"];
-/** Povinný prefix id podle druhu: jednotky unit-, postavy char-, nosiče mount-; přídavek je unit- (k jednotce) nebo mount- (k postavě). */
-const PREFIXES: Record<string, string[]> = { troop: ["unit-"], character: ["char-"], mount: ["mount-"], addon: ["unit-", "mount-"] };
+const CATEGORIES = ["infantry", "shootingInfantry", "cavalryOrChariot", "artillery", "hero", "monster", "monstrousMountTerror", "flyingOfThree"];
+const ITEM_KINDS = ["standard", "weapon", "device", "upgrade"];
+/** Povinný prefix id podle druhu: jednotky a jejich přídavky unit-, postavy char-, nosiče mount-; předměty a vylepšení postav item-. */
+const PREFIXES: Record<string, string[]> = { troop: ["unit-"], character: ["char-"], mount: ["mount-"], addon: ["unit-"] };
+const ITEM_PREFIX = "item-";
 const CHANNELS = ["stable", "experimental", "custom"];
 export const ID_RE = /^[a-z0-9-]+$/;
 export const VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9.+-]*$/;
@@ -16,6 +18,45 @@ const isStr = (v: unknown): v is string => typeof v === "string";
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 const isNumOrNull = (v: unknown): boolean => v === null || isNum(v);
 const isStrArr = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr);
+
+/** Tvar podmínky nositele předmětu. */
+function hostConditionErrors(c: unknown, path: string): string[] {
+  if (!isObj(c)) return [`${path} is not an object`];
+  const e: string[] = [];
+  if (c.kind !== undefined && c.kind !== "troop" && c.kind !== "character") e.push(`${path}.kind invalid`);
+  for (const k of ["types", "roles", "units", "excludeUnits"]) if (c[k] !== undefined && !isStrArr(c[k])) e.push(`${path}.${k} must be string[]`);
+  for (const k of ["hits", "attacks"]) if (c[k] !== undefined && !(Array.isArray(c[k]) && (c[k] as unknown[]).every(isNum))) e.push(`${path}.${k} must be number[]`);
+  if (c.armour !== undefined && !(Array.isArray(c.armour) && (c.armour as unknown[]).every(isNumOrNull))) e.push(`${path}.armour must be (number|null)[]`);
+  if (c.chargeAttacksMin !== undefined && !isNum(c.chargeAttacksMin)) e.push(`${path}.chargeAttacksMin must be a number`);
+  return e;
+}
+
+/** Tvar jednoho předmětu (obecného i armádního). */
+function itemShapeErrors(it: unknown, path: string): string[] {
+  if (!isObj(it)) return [`${path} is not an object`];
+  const e: string[] = [];
+  for (const k of ["id", "name"]) if (!isStr(it[k])) e.push(`${path}.${k} must be a string`);
+  if (!isStr(it.kind) || !ITEM_KINDS.includes(it.kind)) e.push(`${path}.kind invalid`);
+  const hasPoints = it.points !== undefined;
+  const hasVariants = it.variants !== undefined;
+  if (hasPoints === hasVariants) e.push(`${path} needs exactly one of points or variants`);
+  if (hasPoints && !(isNum(it.points) && it.points >= 0)) e.push(`${path}.points must be a number >= 0`);
+  if (hasVariants) {
+    if (!Array.isArray(it.variants) || it.variants.length === 0) e.push(`${path}.variants must be a non-empty array`);
+    else
+      (it.variants as unknown[]).forEach((v, i) => {
+        if (!isObj(v) || !isStr(v.label) || !isNum(v.points) || v.points < 0) e.push(`${path}.variants[${i}] needs label and points >= 0`);
+        else e.push(...hostConditionErrors(v.requires, `${path}.variants[${i}].requires`));
+      });
+  }
+  if (!Array.isArray(it.host) || it.host.length === 0) e.push(`${path}.host must be a non-empty array`);
+  else (it.host as unknown[]).forEach((h, i) => e.push(...hostConditionErrors(h, `${path}.host[${i}]`)));
+  for (const k of ["excludeArmies", "grantsRoles", "rules"]) if (it[k] !== undefined && !isStrArr(it[k])) e.push(`${path}.${k} must be string[]`);
+  for (const k of ["min", "max"]) if (it[k] !== undefined && !isNumOrNull(it[k])) e.push(`${path}.${k} must be a number or null`);
+  for (const k of ["attacks", "summary"]) if (it[k] !== undefined && !isStr(it[k])) e.push(`${path}.${k} must be a string`);
+  if (it.page !== undefined && !isNum(it.page)) e.push(`${path}.page must be a number`);
+  return e;
+}
 
 /** Tvar dat (typy polí). Data z internetu jsou nedůvěryhodná, proto nic nepředpokládáme. */
 function armyShapeErrors(a: unknown): string[] {
@@ -34,7 +75,8 @@ function armyShapeErrors(a: unknown): string[] {
       if (!isStr(u.kind) || !KINDS.includes(u.kind)) e.push(`${p}.kind invalid`);
       for (const k of ["hits", "armour", "command", "min", "max"]) if (!isNumOrNull(u[k])) e.push(`${p}.${k} must be a number or null`);
       if (u.armourAlt !== undefined && !isNumOrNull(u.armourAlt)) e.push(`${p}.armourAlt must be a number or null`);
-      if (u.terror !== undefined && typeof u.terror !== "boolean") e.push(`${p}.terror must be a boolean`);
+      for (const k of ["terror", "flying", "noItems"]) if (u[k] !== undefined && typeof u[k] !== "boolean") e.push(`${p}.${k} must be a boolean`);
+      if (u.itemRoles !== undefined && !isStrArr(u.itemRoles)) e.push(`${p}.itemRoles must be string[]`);
       if (!isNum(u.points)) e.push(`${p}.points must be a number`);
       if (u.rules !== undefined && !isStrArr(u.rules)) e.push(`${p}.rules must be string[]`);
       if (u.notes !== undefined && !isStr(u.notes)) e.push(`${p}.notes must be a string`);
@@ -52,6 +94,10 @@ function armyShapeErrors(a: unknown): string[] {
     )
   )
     e.push("army.rules must be [{id, summary, title?, number?, page?}]");
+  if (a.items !== undefined) {
+    if (!Array.isArray(a.items) || a.items.length > 100) e.push("army.items must be an array (max 100)");
+    else (a.items as unknown[]).forEach((it, i) => e.push(...itemShapeErrors(it, `items[${i}]`)));
+  }
   if (a.constraints !== undefined) {
     if (!Array.isArray(a.constraints)) e.push("army.constraints must be an array");
     else
@@ -92,7 +138,19 @@ export function validateArmyDefinition(input: unknown, opts: { requireGeneral?: 
     if (u.min !== null && u.max !== null && u.min > u.max) fail(`${u.id}: min > max`);
     if ((u.kind === "mount" || u.kind === "addon") && !u.attach) fail(`${u.id}: mount/addon needs attach`);
   }
+  const items: Item[] = a.items ?? [];
+  const itemIds = new Set<string>();
+  for (const it of items) {
+    if (ids.has(it.id) || itemIds.has(it.id)) fail(`duplicate id ${it.id}`);
+    itemIds.add(it.id);
+    if (!ID_RE.test(it.id)) fail(`item id ${it.id} must match [a-z0-9-]+ (used in share codes)`);
+    if (!it.id.startsWith(ITEM_PREFIX)) fail(`${it.id}: item id must start with ${ITEM_PREFIX}`);
+    if (it.min != null && it.max != null && it.min > it.max) fail(`${it.id}: min > max`);
+    if (!it.summary && !(it.rules && it.rules.length)) fail(`${it.id}: needs a summary or rules`);
+    for (const h of it.host) for (const x of [...(h.units ?? []), ...(h.excludeUnits ?? [])]) if (!ids.has(x)) fail(`${it.id}: host references unknown unit ${x}`);
+  }
   const ruleIds = new Set(a.rules.map((r) => r.id));
+  for (const it of items) for (const r of it.rules ?? []) if (!ruleIds.has(r)) fail(`${it.id}: unknown rule ${r}`);
   for (const u of a.units) {
     for (const r of u.rules ?? []) if (!ruleIds.has(r)) fail(`${u.id}: unknown rule ${r}`);
     for (const t of [...(u.attach?.units ?? []), ...(u.attach?.excludeUnits ?? [])])
@@ -100,7 +158,7 @@ export function validateArmyDefinition(input: unknown, opts: { requireGeneral?: 
   }
   for (const c of a.constraints ?? []) {
     const refs = c.kind === "requires" ? [c.unit, ...c.anyOf] : c.kind === "combinedMax" ? c.units : [c.unit];
-    for (const r of refs) if (!ids.has(r)) fail(`constraint references unknown unit ${r}`);
+    for (const r of refs) if (!ids.has(r) && !itemIds.has(r)) fail(`constraint references unknown unit ${r}`);
   }
   for (const m of a.minCredits ?? [])
     for (const r of [m.unit, m.countsTowardMinOf]) if (!ids.has(r)) fail(`minCredit references unknown unit ${r}`);
@@ -152,6 +210,34 @@ export function validateRegiments(input: unknown, armies: ArmyDefinition[]): str
   return errors;
 }
 
+/** Kontrola obecných magických předmětů (odkazy na armády a jednotky se hledají v celém balíčku). */
+export function validateItems(input: unknown, armies: ArmyDefinition[]): string[] {
+  if (!isObj(input)) return ["items is not an object"];
+  const r = input as Partial<ItemsDefinition> & Record<string, unknown>;
+  const e: string[] = [];
+  const src = r.source;
+  if (!isObj(src) || !isStr(src.book) || !isStr(src.version) || !isNum(src.page)) e.push("items.source needs book, version, page");
+  if (!isNum(r.maxPerHost) || r.maxPerHost < 1 || r.maxPerHost > 10) e.push("items.maxPerHost must be 1-10");
+  if (!Array.isArray(r.items) || r.items.length === 0 || r.items.length > 200) return [...e, "items.items must be a non-empty array (max 200)"];
+  const armyIds = new Set(armies.map((a) => a.id));
+  const unitIds = new Set(armies.flatMap((a) => a.units.map((u) => u.id)));
+  const seen = new Set<string>(armies.flatMap((a) => (a.items ?? []).map((i) => i.id)));
+  (r.items as unknown[]).forEach((it, i) => {
+    const shape = itemShapeErrors(it, `items.items[${i}]`);
+    e.push(...shape);
+    if (shape.length) return;
+    const item = it as Item;
+    if (!ID_RE.test(item.id) || !item.id.startsWith(ITEM_PREFIX)) e.push(`items: ${item.id}: id must match [a-z0-9-]+ and start with ${ITEM_PREFIX}`);
+    if (seen.has(item.id)) e.push(`items: duplicate id ${item.id} (also used by an army-specific item)`);
+    seen.add(item.id);
+    if (!item.summary) e.push(`items: ${item.id}: needs a summary`);
+    if (item.kind === "upgrade") e.push(`items: ${item.id}: general items cannot be upgrades (use army items)`);
+    for (const a of item.excludeArmies ?? []) if (!armyIds.has(a)) e.push(`items: ${item.id}: excludeArmies references unknown army ${a}`);
+    for (const h of item.host) for (const x of [...(h.units ?? []), ...(h.excludeUnits ?? [])]) if (!unitIds.has(x)) e.push(`items: ${item.id}: host references unknown unit ${x}`);
+  });
+  return e;
+}
+
 /** Úplná kontrola hotového balíčku (i staženého z internetu). Prázdný seznam = OK. */
 export function validatePack(input: unknown): string[] {
   if (!isObj(input)) return ["pack is not an object"];
@@ -175,5 +261,6 @@ export function validatePack(input: unknown): string[] {
     }
   }
   if (input.regiments !== undefined) e.push(...validateRegiments(input.regiments, input.armies as ArmyDefinition[]));
+  if (input.items !== undefined) e.push(...validateItems(input.items, input.armies as ArmyDefinition[]));
   return e;
 }

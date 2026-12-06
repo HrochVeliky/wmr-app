@@ -3,6 +3,8 @@ export interface ArmyEntry {
   unit: string;
   /** id nosiče a/ou přídavku (max. jeden od každého druhu). */
   extras?: string[];
+  /** id předmětů (item-…): obecné magické předměty z balíčku i armádní vylepšení. */
+  items?: string[];
 }
 
 export interface ArmyList {
@@ -33,7 +35,11 @@ export type IssueCode =
   | "REGIMENT_DUPLICATE"
   | "REGIMENT_LIMIT"
   | "REGIMENT_EXCLUDED"
-  | "REGIMENT_NO_SLOT";
+  | "REGIMENT_NO_SLOT"
+  | "ITEM_UNKNOWN"
+  | "ITEM_NOT_ALLOWED"
+  | "ITEM_LIMIT"
+  | "ITEM_DUPLICATE";
 
 export interface Issue {
   code: IssueCode;

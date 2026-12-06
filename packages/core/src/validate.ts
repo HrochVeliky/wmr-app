@@ -1,4 +1,6 @@
-import type { ArmyDefinition, CountsAsEntry, RegimentsDefinition, RegimentUnit, Unit, UnitCategory } from "@wmr/data";
+import type { ArmyDefinition, CountsAsEntry, RegimentUnit, Unit, UnitCategory } from "@wmr/data";
+import { entryItemPoints, findItem, isGeneralItem, isMagicItem, itemFit } from "./items.ts";
+import type { PackExtras } from "./items.ts";
 import type { ArmyEntry, ArmyList, Issue } from "./types.ts";
 
 /**
@@ -15,17 +17,18 @@ function unitMap(def: ArmyDefinition): Map<string, Unit> {
   return new Map(def.units.map((u) => [u.id, u]));
 }
 
-export function entryPoints(def: ArmyDefinition, entry: ArmyEntry): number {
+/** Body záznamu: jednotka + nosič/přídavky + předměty (obecné předměty potřebují `ctx`, armádní stačí definice armády). */
+export function entryPoints(def: ArmyDefinition, entry: ArmyEntry, ctx?: PackExtras): number {
   const units = unitMap(def);
   let sum = units.get(entry.unit)?.points ?? 0;
   for (const x of entry.extras ?? []) sum += units.get(x)?.points ?? 0;
-  return sum;
+  return sum + entryItemPoints(def, ctx, entry);
 }
 
-/** Body armády včetně najatých Regiments of Renown (jejich body jsou v jejich profilu). */
-export function armyPoints(def: ArmyDefinition, list: ArmyList, regiments?: RegimentsDefinition): number {
-  const own = list.entries.reduce((s, e) => s + entryPoints(def, e), 0);
-  const hired = (list.regiments ?? []).reduce((s, id) => s + (regiments?.units.find((u) => u.id === id)?.points ?? 0), 0);
+/** Body armády včetně předmětů a najatých Regiments of Renown (jejich body jsou v jejich profilu). */
+export function armyPoints(def: ArmyDefinition, list: ArmyList, ctx?: PackExtras): number {
+  const own = list.entries.reduce((s, e) => s + entryPoints(def, e, ctx), 0);
+  const hired = (list.regiments ?? []).reduce((s, id) => s + (ctx?.regiments?.units.find((u) => u.id === id)?.points ?? 0), 0);
   return own + hired;
 }
 
@@ -39,13 +42,14 @@ export function canAttach(extra: Unit, host: Unit): boolean {
   return false;
 }
 
-/** Spočítá výskyty jednotek včetně přívěsků. */
+/** Spočítá výskyty jednotek včetně přívěsků a předmětů. */
 export function countUnits(def: ArmyDefinition, list: ArmyList): Map<string, number> {
   const counts = new Map<string, number>();
   const bump = (id: string) => counts.set(id, (counts.get(id) ?? 0) + 1);
   for (const e of list.entries) {
     bump(e.unit);
     for (const x of e.extras ?? []) bump(x);
+    for (const x of e.items ?? []) bump(x);
   }
   return counts;
 }
@@ -68,6 +72,8 @@ function categoryUnits(def: ArmyDefinition, category: UnitCategory): Unit[] {
       return def.units.filter((u) => u.kind === "character" && u.type === "hero");
     case "monstrousMountTerror":
       return def.units.filter((u) => u.kind === "mount" && u.type === "monstrous-mount" && u.terror === true);
+    case "flyingOfThree":
+      return def.units.filter((u) => u.kind === "troop" && u.flying === true && u.unitSize === "3");
   }
 }
 
@@ -80,9 +86,11 @@ export function effectiveCountsAs(regiment: RegimentUnit, armyId: string): Count
   return [...(replacing.length ? replacing : general), ...additional];
 }
 
-export function validateArmy(def: ArmyDefinition, list: ArmyList, regimentsDef?: RegimentsDefinition): Issue[] {
+export function validateArmy(def: ArmyDefinition, list: ArmyList, ctx?: PackExtras): Issue[] {
+  const regimentsDef = ctx?.regiments;
   const issues: Issue[] = [];
   const units = unitMap(def);
+  const nameOf = (id: string) => units.get(id)?.name ?? def.items?.find((i) => i.id === id)?.name ?? id;
 
   list.entries.forEach((e, i) => {
     const host = units.get(e.unit);
@@ -106,6 +114,33 @@ export function validateArmy(def: ArmyDefinition, list: ArmyList, regimentsDef?:
         issues.push({ code: "EXTRA_DUPLICATE_KIND", unitId: x, entry: i, message: `${host.name} already has ${extra.kind === "mount" ? "a mount" : extra.name}` });
       }
       seen.add(slot);
+    }
+  });
+
+  // --- předměty: nositel, podmínky, jeden magický předmět na nositele, obecný předmět jen jednou v armádě
+  const maxPerHost = ctx?.items?.maxPerHost ?? 1;
+  const generalSeen = new Set<string>();
+  list.entries.forEach((e, i) => {
+    const host = units.get(e.unit);
+    let magic = 0;
+    for (const id of e.items ?? []) {
+      const item = findItem(def, ctx, id);
+      if (!item) {
+        issues.push({ code: "ITEM_UNKNOWN", unitId: id, entry: i, message: `Unknown item "${id}"` });
+        continue;
+      }
+      if (host) {
+        const fit = itemFit(def, item, host, e);
+        if (!fit.ok) issues.push({ code: "ITEM_NOT_ALLOWED", unitId: id, entry: i, message: fit.reason ?? `${host.name} cannot carry ${item.name}` });
+      }
+      if (isMagicItem(item)) {
+        magic++;
+        if (magic === maxPerHost + 1) issues.push({ code: "ITEM_LIMIT", entry: i, required: maxPerHost, actual: magic, message: `${host?.name ?? e.unit} can carry only ${maxPerHost} magic item${maxPerHost > 1 ? "s" : ""}` });
+      }
+      if (isGeneralItem(def, item)) {
+        if (generalSeen.has(id)) issues.push({ code: "ITEM_DUPLICATE", unitId: id, entry: i, message: `${item.name} can appear only once in an army` });
+        generalSeen.add(id);
+      }
     }
   });
 
@@ -163,7 +198,7 @@ export function validateArmy(def: ArmyDefinition, list: ArmyList, regimentsDef?:
     }
   }
 
-  const points = armyPoints(def, list, regimentsDef);
+  const points = armyPoints(def, list, ctx);
   if (points > list.size) {
     issues.push({ code: "OVER_POINTS", required: list.size, actual: points, message: `Army costs ${points} points, limit is ${list.size}` });
   }
@@ -196,6 +231,17 @@ export function validateArmy(def: ArmyDefinition, list: ArmyList, regimentsDef?:
     }
   }
 
+  // armádní předměty a vylepšení mají vlastní min/max na 1000 bodů
+  for (const it of def.items ?? []) {
+    const n = counts.get(it.id) ?? 0;
+    if (it.max != null && n > it.max * tiers) {
+      issues.push({ code: "ABOVE_MAX", unitId: it.id, required: it.max * tiers, actual: n, message: `${it.name}: at most ${it.max * tiers} allowed (has ${n})` });
+    }
+    if (it.min != null && !ignoreMinimums && n < it.min * tiers) {
+      issues.push({ code: "BELOW_MIN", unitId: it.id, required: it.min * tiers, actual: n, message: `${it.name}: at least ${it.min * tiers} required (has ${n})` });
+    }
+  }
+
   // "any of": hrdina / monstrum podle volby hráče – stačí, aby zbývala volná místa u omezených jednotek
   for (const [category, who] of anyOfDemand) {
     const cands = categoryUnits(def, category);
@@ -210,18 +256,18 @@ export function validateArmy(def: ArmyDefinition, list: ArmyList, regimentsDef?:
     if (c.kind === "combinedMax") {
       const total = c.units.reduce((s, id) => s + (counts.get(id) ?? 0), 0);
       if (total > c.perThousand * tiers) {
-        const names = c.units.map((id) => units.get(id)?.name ?? id).join(" + ");
+        const names = c.units.map((id) => nameOf(id)).join(" + ");
         issues.push({ code: "COMBINED_MAX", unitId: c.units[0], required: c.perThousand * tiers, actual: total, message: `${names}: at most ${c.perThousand * tiers} in total (has ${total})` });
       }
       continue;
     }
     const n = counts.get(c.unit) ?? 0;
     if (c.kind === "absoluteMax" && n > c.max) {
-      issues.push({ code: "ABSOLUTE_MAX", unitId: c.unit, required: c.max, actual: n, message: `${units.get(c.unit)?.name}: at most ${c.max} per army` });
+      issues.push({ code: "ABSOLUTE_MAX", unitId: c.unit, required: c.max, actual: n, message: `${nameOf(c.unit)}: at most ${c.max} per army` });
     }
     if (c.kind === "requires" && n > 0 && !c.anyOf.some((id) => (counts.get(id) ?? 0) > 0)) {
-      const names = c.anyOf.map((id) => units.get(id)?.name ?? id).join(" / ");
-      issues.push({ code: "REQUIRES", unitId: c.unit, message: `${units.get(c.unit)?.name} requires at least one of: ${names}` });
+      const names = c.anyOf.map((id) => nameOf(id)).join(" / ");
+      issues.push({ code: "REQUIRES", unitId: c.unit, message: `${nameOf(c.unit)} requires at least one of: ${names}` });
     }
   }
 

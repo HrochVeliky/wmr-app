@@ -81,7 +81,8 @@
       "max": 1,
       "rules": [
         "r2"
-      ]
+      ],
+      "noItems": true
     },
     {
       "id": "unit-hird-horsemen",
@@ -146,7 +147,8 @@
       "max": 1,
       "rules": [
         "r5"
-      ]
+      ],
+      "flying": true
     },
     {
       "id": "char-jarl",
