@@ -1,0 +1,67 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Crypto from "expo-crypto";
+import { BUNDLED_PACK } from "@wmr/data";
+import type { DataPack } from "@wmr/data";
+import { PackManager, packRef } from "@wmr/core";
+import type { PackStore } from "@wmr/core";
+import { PACK_INDEX_URL } from "./config.ts";
+
+/**
+ * Stažené balíčky žijí v zařízení (offline). Každý balíček je v samostatném záznamu,
+ * aby jeden velký balíček nepřekročil limit velikosti záznamu v AsyncStorage.
+ */
+const REFS_KEY = "wmr.packs.refs";
+const ACTIVE_KEY = "wmr.packs.active";
+const packKey = (ref: string) => `wmr.pack.${ref}`;
+
+async function readRefs(): Promise<string[]> {
+  try {
+    const raw = await AsyncStorage.getItem(REFS_KEY);
+    return raw ? (JSON.parse(raw) as string[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+const store: PackStore = {
+  async list() {
+    const out: DataPack[] = [];
+    for (const ref of await readRefs()) {
+      try {
+        const raw = await AsyncStorage.getItem(packKey(ref));
+        if (raw) out.push(JSON.parse(raw) as DataPack);
+      } catch {
+        // poškozený záznam přeskočíme – ostatní balíčky zůstanou použitelné
+      }
+    }
+    return out;
+  },
+  async put(pack) {
+    const ref = packRef(pack);
+    await AsyncStorage.setItem(packKey(ref), JSON.stringify(pack));
+    const refs = await readRefs();
+    if (!refs.includes(ref)) await AsyncStorage.setItem(REFS_KEY, JSON.stringify([...refs, ref]));
+  },
+  async remove(ref) {
+    await AsyncStorage.removeItem(packKey(ref));
+    await AsyncStorage.setItem(REFS_KEY, JSON.stringify((await readRefs()).filter((r) => r !== ref)));
+  },
+  async getActive() {
+    return AsyncStorage.getItem(ACTIVE_KEY);
+  },
+  async setActive(ref) {
+    await AsyncStorage.setItem(ACTIVE_KEY, ref);
+  },
+};
+
+export const packManager = new PackManager({
+  bundled: BUNDLED_PACK,
+  store,
+  indexUrl: PACK_INDEX_URL,
+  fetchText: async (url) => {
+    const res = await fetch(url, { headers: { "cache-control": "no-cache" } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.text();
+  },
+  sha256: (text) => Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, text),
+});

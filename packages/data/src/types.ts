@@ -1,0 +1,124 @@
+/**
+ * Datový model armádních listů Warmaster Revolution a datových balíčků (packs).
+ * Zdroj dat: packs/<pack>/pack.json + packs/<pack>/armies/*.json. Skript scripts/build.ts je
+ * zkontroluje, sloučí (extends) a vygeneruje jednak balíček přibalený v appce, jednak soubory
+ * pro publikaci (index.json + packs/*.json), které si appka stahuje za běhu.
+ */
+
+/** troop = samostatná jednotka, character = postava, mount = nosič postavy, addon = přídavek k jednotce (např. skirmishers) */
+export type UnitKind = "troop" | "character" | "mount" | "addon";
+
+export interface AttachRule {
+  /** Konkrétní jednotky, na které lze přívěsek přidat. */
+  units?: string[];
+  /** Typy jednotek (např. "infantry"), na které lze přívěsek přidat. */
+  types?: string[];
+  /** Výjimky (id jednotek). */
+  excludeUnits?: string[];
+}
+
+export interface Unit {
+  id: string;
+  name: string;
+  kind: UnitKind;
+  /** Typ z tabulky: infantry, cavalry, artillery, machine, general, hero, wizard, ... */
+  type: string;
+  /** Útoky tak, jak jsou v knize: "3", "3/1" (boj/střelba), "+2" (postavy). */
+  attacks: string;
+  hits: number | null;
+  /** Hodnota zbroje N+ (např. 6 = 6+). null = bez zbroje. */
+  armour: number | null;
+  command: number | null;
+  /** Počet stojanů: "3", případně "+1" u přídavků. */
+  unitSize: string;
+  /** U jednotek a postav cena; u mount/addon příplatek. */
+  points: number;
+  /** Min/max na každých celých 1000 bodů armády. null = bez omezení. */
+  min: number | null;
+  max: number | null;
+  attach?: AttachRule;
+  /** Odkazy na id speciálních pravidel armády (ArmyDefinition.rules). */
+  rules?: string[];
+  notes?: string;
+}
+
+export interface SpecialRule {
+  id: string;
+  title: string;
+  /** Stručné shrnutí vlastními slovy; plné znění je v knize. */
+  summary: string;
+}
+
+/** Armádní omezení nad rámec min/max. */
+export type Constraint =
+  | { kind: "requires"; unit: string; anyOf: string[] }
+  | { kind: "absoluteMax"; unit: string; max: number };
+
+/** Jednotka X se může započítat do minima jednotky Y (např. Handgunners místo Crossbowmen). */
+export interface MinCredit {
+  unit: string;
+  countsTowardMinOf: string;
+  perThousand: number;
+}
+
+export interface ArmyDefinition {
+  id: string;
+  name: string;
+  source: { book: string; version: string; page: number };
+  units: Unit[];
+  rules: SpecialRule[];
+  constraints?: Constraint[];
+  minCredits?: MinCredit[];
+}
+
+/**
+ * stable = oficiální schválená data, experimental = vývojová/testovací,
+ * custom = ručně naimportovaný balíček od uživatele (nikdy není v indexu).
+ */
+export type PackChannel = "stable" | "experimental" | "custom";
+
+/** Hotový (sloučený) balíček dat – to, co se stahuje, ukládá a používá. */
+export interface DataPack {
+  /** Verze formátu balíčku; appka umí jen schémata do své podporované hodnoty. */
+  schema: number;
+  /** [a-z0-9-]+, oficiální balíčky začínají "wmr-". */
+  id: string;
+  name: string;
+  channel: PackChannel;
+  /** Např. "2.26" nebo "2.26-exp.3". Společně s id tvoří odkaz "id@version". */
+  version: string;
+  armies: ArmyDefinition[];
+}
+
+/** Zdrojový pack.json v repozitáři (před sloučením). */
+export interface PackSource {
+  schema: number;
+  id: string;
+  name: string;
+  channel: PackChannel;
+  version: string;
+  /** Id jiného balíčku, jehož armády se převezmou; vlastní armády je přepíšou (podle id) nebo doplní. */
+  extends?: string;
+}
+
+/** Záznam v publikovaném index.json. */
+export interface PackIndexEntry {
+  id: string;
+  name: string;
+  channel: PackChannel;
+  version: string;
+  schema: number;
+  /** Relativní cesta k souboru balíčku vůči index.json. */
+  url: string;
+  /** SHA-256 (hex) přesného obsahu souboru balíčku. */
+  sha256: string;
+  bytes: number;
+  /** Id armád v balíčku (pro rychlý náhled bez stažení). */
+  armies: string[];
+}
+
+export interface PackIndex {
+  schema: number;
+  generatedAt: string;
+  packs: PackIndexEntry[];
+}

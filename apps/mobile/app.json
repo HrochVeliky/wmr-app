@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "WMR Army Builder",
+    "slug": "wmr-army-builder",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "org.example.wmrarmybuilder"
+    },
+    "ios": {
+      "bundleIdentifier": "org.example.wmrarmybuilder",
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "wmr-experimental",
+  "name": "Warmaster Revolution – Experimental / developmental armies",
+  "channel": "experimental",
+  "version": "2.26-exp.0",
+  "extends": "wmr-official"
+}

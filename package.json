@@ -1,0 +1,19 @@
+{
+  "name": "wmr-app",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "data:build": "pnpm --filter @wmr/data run build",
+    "data:check": "pnpm --filter @wmr/data run check"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "^5"
+  }
+}

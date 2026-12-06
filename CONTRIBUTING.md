@@ -1,0 +1,26 @@
+# Contributing
+
+## Adding or fixing an army
+
+1. Edit or add `packages/data/packs/official/armies/<army-id>.json` (model: `packages/data/src/types.ts`).
+   Experimental/developmental changes go to `packages/data/packs/experimental/armies/` – an army file there replaces
+   the official army with the same id for users of the experimental pack. Bump `version` in the pack's `pack.json`
+   when the content of a pack changes, otherwise users will not be offered the update.
+   - Unit ids: lowercase `[a-z0-9-]` only (they appear in share codes and must stay stable).
+   - `min` / `max` are per full 1000 points, exactly as printed in the book. `null` = no limit.
+   - Special rules: summarise in your own words; the book remains the authoritative text.
+   - Rules that don't fit min/max (e.g. "needs Flagellants") go to `constraints` / `minCredits`.
+2. Run `pnpm data:build && pnpm test`.
+3. Add or extend a test in `packages/core/test` for any army-specific rule.
+4. Open a PR that cites the book version and page.
+
+## Conventions
+
+- TypeScript, erasable syntax only (no enums / parameter properties), `.ts` import extensions.
+- Game logic belongs in `packages/core` (no React, no I/O). UI stays thin.
+- Never change an existing unit id; share codes depend on it. Bump the pack `version` when the data changes.
+- Saved armies and share codes are pinned to `packId@version`; old versions stay valid on devices that installed them.
+
+## Licence (TBD)
+
+Proposed: code under MIT or AGPL-3.0, data under the terms agreed with WMRC. To be decided before the first release.

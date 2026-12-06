@@ -1,0 +1,14 @@
+{
+  "name": "@wmr/data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "check": "node scripts/build.ts --check",
+    "test": "node --test \"test/*.test.ts\""
+  }
+}

@@ -1,0 +1,50 @@
+# WMR Army Builder
+
+Free, open-source, **offline-first** army builder (and later in-game helper) for the tabletop game
+[Warmaster Revolution](https://www.wm-revolution.com/). Android first, then tablets, iOS and web.
+
+> Status: early skeleton. One army (Empire) is imported; the builder validates army lists against
+> the Armies book (v2.26), shares/backs up armies as plain text codes, and can download, verify and switch
+> between data packs (stable / experimental / custom) without reinstalling the app.
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `packages/data` | Swappable **data packs** (`packs/<pack>/armies/*.json`), data model, validation, build/publish script |
+| `packages/core` | Pure TypeScript logic: army validation, points, share codes (no UI, fully tested) |
+| `apps/mobile` | Expo (React Native) app for Android / iOS / web |
+| `docs/adr` | Architecture decision records |
+
+## Getting started
+
+Fastest: open the repo in **GitHub Codespaces** (the dev container installs everything).
+
+Locally (Node >= 22.18, pnpm):
+
+```sh
+pnpm install
+pnpm data:build      # regenerate packages/data/src/bundled.generated.ts after editing packs/*
+pnpm test
+pnpm typecheck
+cd apps/mobile && npx expo install --fix && pnpm start   # first run aligns Expo package versions
+```
+
+## Data packs
+
+Data is delivered as packs published to GitHub Pages (`index.json` + `packs/*.json`). The app ships with `wmr-official`
+(works offline) and can install others (e.g. `wmr-experimental`) on demand; armies stay pinned to the pack they were
+built with. Details: [ADR 0004](docs/adr/0004-data-packs.md).
+
+## Contributing army data
+
+Official army data lives in `packages/data/packs/official/armies/<army>.json`; experimental changes go to
+`packages/data/packs/experimental/armies/`. Every change must cite the book version and page.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licensing
+
+- Code: to be chosen (see CONTRIBUTING).
+- Rules/army data and artwork belong to the Warmaster Revolution project and its contributors; the data is
+  used with the permission of the Warmaster Rules Committee (WMRC) — **permission is being confirmed**.
+  Do not add the book PDFs or artwork to this repository.
