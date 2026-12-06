@@ -59,8 +59,15 @@ export const packManager = new PackManager({
   store,
   indexUrl: PACK_INDEX_URL,
   fetchText: async (url) => {
-    const res = await fetch(url, { headers: { "cache-control": "no-cache" } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    // Žádné vlastní hlavičky: v prohlížeči by vyvolaly CORS preflight, který GitHub Pages nepodporuje.
+    // `cache: "no-cache"` jen vynutí revalidaci a preflight nevyvolá.
+    let res: Response;
+    try {
+      res = await fetch(url, { cache: "no-cache" });
+    } catch {
+      throw new Error(`Network error while fetching ${url} (offline, or blocked by the browser)`);
+    }
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
     return res.text();
   },
   sha256: (text) => Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, text),

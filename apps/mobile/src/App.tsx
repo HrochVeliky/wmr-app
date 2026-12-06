@@ -30,6 +30,19 @@ export default function App() {
   const [importText, setImportText] = useState("");
   const [packText, setPackText] = useState("");
   const [status, setStatus] = useState("");
+  // Text, který si uživatel může zobrazit, zkopírovat nebo sdílet (kód armády / záloha).
+  const [output, setOutput] = useState("");
+
+  const copyOutput = async () => {
+    // Bez další závislosti: na webu schránka prohlížeče, v nativní appce se text dá označit dlouhým stiskem.
+    const clipboard = (globalThis as { navigator?: { clipboard?: { writeText(t: string): Promise<void> } } }).navigator?.clipboard;
+    if (clipboard) {
+      await clipboard.writeText(output);
+      setStatus("Copied to clipboard.");
+    } else {
+      setStatus("Long-press the text to select and copy it.");
+    }
+  };
 
   const refreshPacks = useCallback(async () => {
     setInstalled(await packManager.installed());
@@ -199,9 +212,19 @@ export default function App() {
         <Text style={s.h2}>Save & share</Text>
         <View style={s.row}>
           <Chip label="Save" onPress={saveCurrent} />
-          <Chip label="Share code" onPress={() => Share.share({ message: encodeArmy(current) })} />
-          <Chip label="Backup all" onPress={() => Share.share({ message: exportBackup(saved) })} />
+          <Chip label="Show code" onPress={() => setOutput(encodeArmy(current))} />
+          <Chip label="Backup all" onPress={() => setOutput(exportBackup(saved))} />
         </View>
+        {output ? (
+          <View style={s.card}>
+            <TextInput style={s.input} multiline editable={false} selectTextOnFocus value={output} />
+            <View style={s.row}>
+              <Chip label="Copy" onPress={copyOutput} />
+              <Chip label="Share…" onPress={() => Share.share({ message: output })} />
+              <Chip label="Close" onPress={() => setOutput("")} />
+            </View>
+          </View>
+        ) : null}
         <TextInput style={[s.input, { minHeight: 60 }]} multiline placeholder="Paste a share code or backup here" value={importText} onChangeText={setImportText} />
         <Chip label="Import" onPress={doImport} />
 
