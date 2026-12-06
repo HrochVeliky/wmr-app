@@ -1,10 +1,11 @@
-# WMR Army Builder
+# Warmaster Revolution App
 
-Free, open-source, **offline-first** army builder (and later in-game helper) for the tabletop game
+Free, open-source, **offline-first** companion app (army builder with rules checking, quick reference for play) for the tabletop game
 [Warmaster Revolution](https://www.wm-revolution.com/). Android first, then tablets, iOS and web.
 
-> Status: early skeleton. One army (Empire) is imported; the builder validates army lists against
-> the Armies book (v2.26), shares/backs up armies as plain text codes, and can download, verify and switch
+> Status: early version. All 25 armies, the Regiments of Renown and the magic items are imported (Armies book v2.26);
+> the builder validates army lists against the books, shows a quick reference (stats, special rules, items) for play,
+> shares/backs up armies as plain text codes, and can download, verify and switch
 > between data packs (stable / experimental / custom) without reinstalling the app.
 
 ## Repository layout

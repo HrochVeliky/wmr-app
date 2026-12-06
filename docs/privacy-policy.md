@@ -1,8 +1,8 @@
-# Privacy policy – WMR Army Builder
+# Privacy policy – Warmaster Revolution App
 
 _Last updated: 2026-12-06_
 
-WMR Army Builder is a free, open-source helper for Warmaster Revolution players.
+Warmaster Revolution App is a free, open-source helper for Warmaster Revolution players.
 
 **What we collect:** nothing. The app has no accounts, no analytics and no advertising.
 
