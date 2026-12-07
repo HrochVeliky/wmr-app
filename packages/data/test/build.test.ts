@@ -113,3 +113,15 @@ test("validator rejects malformed items", () => {
   assert.ok(pack((p) => { dwarfs(p).units[0]!.id = "knights"; }).some((m) => m.includes("must start with")));
   assert.ok(pack((p) => { (dwarfs(p).units[0] as { noItems?: unknown }).noItems = "yes"; }).some((m) => m.includes("noItems")));
 });
+
+test("rules pack carries game aids: overview and the key tables from the rulebook", () => {
+  const aids = BUNDLED_RULES.aids!;
+  assert.ok(aids.overview.length >= 4);
+  const table = (id: string) => aids.tables.find((t) => t.id === id);
+  assert.equal(table("aid-scouting")?.page, 82);
+  assert.equal(table("aid-blunder")?.page, 61);
+  assert.equal(table("aid-off-table")?.page, 25);
+  assert.deepEqual(table("aid-off-table")?.modifier, { label: "Each stand already lost", step: -1, max: 3 });
+  assert.equal(table("aid-blunder")?.rows.length, 4);
+  assert.ok(!("aids" in BUNDLED_ARMIES));
+});

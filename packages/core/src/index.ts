@@ -10,4 +10,5 @@ export type { ArmyReference, ArmyLibrary, ArmyMagic, SpellView, UnitCard, ItemCa
 export { encodeArmy, decodeArmy, importArmy, ShareCodeError, SHARE_PREFIX, nowTimestamp, isTimestamp } from "./share.ts";
 export { PackManager, PackError, PACK_TYPES, packRef, parsePackRef, parseIndex, resolveArmy, resolvePackUrl, isCompatible } from "./packs.ts";
 export type { PackStore, PackManagerOptions, UpdateCheck, ResolvedArmy, ActivePacks } from "./packs.ts";
+export { gameAids, aidRowLabel, aidRowFor } from "./aids.ts";
 export { localizePack, resolveLanguage, packLanguages, packLanguageNames, BASE_LANGUAGE } from "./i18n.ts";

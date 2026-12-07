@@ -7,6 +7,7 @@ export const en = {
 
   "tab.armies": "Armies",
   "tab.library": "Library",
+  "tab.game": "Game",
   "tab.settings": "Settings",
 
   "common.back": "Back",
@@ -179,6 +180,18 @@ export const en = {
   "library.range": "range {range}",
   "library.noRange": "no range",
   "library.magicRules": "Casting spells (rulebook)",
+
+  "game.title": "Game",
+  "game.search": "Search tables",
+  "game.overview": "The game in brief",
+  "game.fullOverview": "Whole overview",
+  "game.tables": "Tables",
+  "game.d6": "D6",
+  "game.result": "Result",
+  "game.modifier": "Modifier",
+  "game.modifierText": "{step} to the roll: {label}",
+  "game.noMatch": "No table matches your search.",
+  "game.missing": "The active rules pack has no game aids yet. Update it in Settings.",
 
   "settings.title": "Settings",
   "settings.languages": "Languages",

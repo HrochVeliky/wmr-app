@@ -1,9 +1,9 @@
 /**
  * Datový model Warmaster Revolution a datových balíčků (packs). Balíčky jsou dvou typů:
  * - rules: vše ze základní knihy pravidel (Warmaster Revolution Rulebook), teď obecné magické předměty,
- *   obecná pravidla pro jejich nošení a obecná pravidla magie. Co je v obou knihách, patří sem.
+ *   obecná pravidla pro jejich nošení, obecná pravidla magie a materiály ke hře (přehled, tabulky). Co je v obou knihách, patří sem.
  * - armies: vše z knihy armád (Warmaster Revolution Armies): armády (včetně kouzel), Regiments of Renown, pravidla výběru armády.
- * Zdroj dat: packs/<pack>/pack.json + items.json a volitelně magic.json (rules) nebo armies/*.json a regiments.json (armies).
+ * Zdroj dat: packs/<pack>/pack.json + items.json a volitelně magic.json a aids.json (rules) nebo armies/*.json a regiments.json (armies).
  * Skript scripts/build.ts je zkontroluje, sloučí (extends) a vygeneruje balíčky přibalené v appce
  * a soubory pro publikaci (index.json + packs/*.json), které si appka stahuje za běhu.
  */
@@ -184,6 +184,68 @@ export interface Spell {
   page: number;
 }
 
+/** Jeden bod přehledu nebo poznámka k tabulce. Id platí v rámci sekce nebo tabulky. */
+export interface AidLine {
+  id: string;
+  text: string;
+}
+
+/** Sekce stručného přehledu hry (např. fáze velení). Id začíná "aid-". */
+export interface AidSection {
+  id: string;
+  title: string;
+  lines: AidLine[];
+  /** Tištěná strana knihy pravidel. */
+  page?: number;
+}
+
+/**
+ * Řádek tabulky. U tabulek s hodem (`dice`) určují `min`/`max` rozsah výsledku hodu po úpravě
+ * (chybějící `min` = "a méně", chybějící `max` = "a více"). U ostatních tabulek je v prvním sloupci `value`.
+ */
+export interface AidRow {
+  id: string;
+  min?: number;
+  max?: number;
+  value?: string;
+  title: string;
+  text: string;
+}
+
+/** Úprava hodu, kterou hráč zadá (např. -1 za každý ztracený stojan). */
+export interface AidModifier {
+  label: string;
+  /** O kolik se hod změní za každý krok (např. -1). */
+  step: number;
+  /** Nejvíc kroků, které appka nabídne. */
+  max: number;
+}
+
+/** Tabulka z knihy pravidel (přehmat, průzkum…). Id začíná "aid-". Shrnutí vlastními slovy. */
+export interface AidTable {
+  id: string;
+  title: string;
+  /** Tištěná strana knihy pravidel. */
+  page: number;
+  /** Kdy se tabulka použije. */
+  when?: string;
+  /** Hod na tabulku; bez něj je to tabulka k nahlédnutí. */
+  dice?: "D6";
+  modifier?: AidModifier;
+  /** Nadpis prvního sloupce u tabulek bez hodu (např. "Points"). */
+  valueLabel?: string;
+  rows: AidRow[];
+  /** Postup a výjimky pod tabulkou. */
+  notes?: AidLine[];
+}
+
+/** Materiály ke hře z knihy pravidel: stručný přehled a tabulky. */
+export interface GameAids {
+  source: { book: string; version: string };
+  overview: AidSection[];
+  tables: AidTable[];
+}
+
 /** Obecná pravidla magie ze základní knihy (sesílání kouzel). Kouzla samotná jsou u armád. */
 export interface MagicDefinition {
   source: { book: string; version: string; page: number };
@@ -289,6 +351,8 @@ export interface RulesPack extends PackHeader {
   items: ItemsDefinition;
   /** Obecná pravidla magie (sesílání kouzel). Starší balíčky je nemají. */
   magic?: MagicDefinition;
+  /** Materiály ke hře: stručný přehled a tabulky (záložka Ke hře). Starší balíčky je nemají. */
+  aids?: GameAids;
   /** Překlady podle kódu jazyka (bez "en"). */
   translations?: Record<LanguageCode, RulesTranslation>;
 }
@@ -421,6 +485,23 @@ export interface RulesTranslation extends TranslationHeader {
   items?: Record<string, ItemText>;
   /** Obecná pravidla magie podle id. */
   magic?: { rules?: Record<string, RuleText> };
+  /** Materiály ke hře podle id sekcí a tabulek. */
+  aids?: { overview?: Record<string, AidSectionText>; tables?: Record<string, AidTableText> };
+}
+
+export interface AidSectionText {
+  title?: string;
+  /** Body přehledu podle id. */
+  lines?: Record<string, string>;
+}
+
+export interface AidTableText {
+  title?: string;
+  when?: string;
+  valueLabel?: string;
+  modifier?: { label?: string };
+  rows?: Record<string, { title?: string; text?: string; value?: string }>;
+  notes?: Record<string, string>;
 }
 
 /** Soubor packs/<armies-pack>/i18n/<jazyk>.json. */

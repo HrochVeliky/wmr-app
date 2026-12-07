@@ -2,7 +2,7 @@
 // localizePack vrátí kopii balíčku, ve které jsou texty v daném jazyce a chybějící zůstanou anglicky;
 // id, čísla a pravidla se nemění, takže uložené armády (jen id) fungují v každém jazyce.
 import { BASE_LANGUAGE, packLanguageNames, packLanguages } from "@wmr/data";
-import type { ArmiesPack, ArmyDefinition, ArmyText, DataPack, Item, ItemText, LanguageCode, RegimentUnit, RuleText, RulesPack, SpecialRule, Spell, SpellText, Unit, UnitText } from "@wmr/data";
+import type { AidSection, AidSectionText, AidTable, AidTableText, ArmiesPack, ArmyDefinition, ArmyText, DataPack, Item, ItemText, LanguageCode, RegimentUnit, RuleText, RulesPack, SpecialRule, Spell, SpellText, Unit, UnitText } from "@wmr/data";
 
 export { BASE_LANGUAGE, packLanguages, packLanguageNames };
 
@@ -30,6 +30,30 @@ function itemText(it: Item, t: ItemText | undefined): Item {
   const out: Item = { ...it, name: pick(t.name, it.name) };
   const summary = pickOpt(t.summary, it.summary);
   if (summary !== undefined) out.summary = summary;
+  return out;
+}
+
+function aidSectionText(s: AidSection, t: AidSectionText | undefined): AidSection {
+  if (!t) return s;
+  return { ...s, title: pick(t.title, s.title), lines: s.lines.map((l) => ({ ...l, text: pick(t.lines?.[l.id], l.text) })) };
+}
+
+function aidTableText(tb: AidTable, t: AidTableText | undefined): AidTable {
+  if (!t) return tb;
+  const out: AidTable = {
+    ...tb,
+    title: pick(t.title, tb.title),
+    rows: tb.rows.map((r) => {
+      const rt = t.rows?.[r.id];
+      const row = { ...r, title: pick(rt?.title, r.title), text: pick(rt?.text, r.text) };
+      if (r.value !== undefined) row.value = pick(rt?.value, r.value);
+      return row;
+    }),
+  };
+  if (tb.when !== undefined) out.when = pick(t.when, tb.when);
+  if (tb.valueLabel !== undefined) out.valueLabel = pick(t.valueLabel, tb.valueLabel);
+  if (tb.modifier) out.modifier = { ...tb.modifier, label: pick(t.modifier?.label, tb.modifier.label) };
+  if (tb.notes) out.notes = tb.notes.map((n) => ({ ...n, text: pick(t.notes?.[n.id], n.text) }));
   return out;
 }
 
@@ -72,6 +96,15 @@ export function localizePack<P extends DataPack>(pack: P, language: LanguageCode
       name: pick(t.name, rp.name),
       items: { ...rp.items, items: rp.items.items.map((it) => itemText(it, t.items?.[it.id])) },
       ...(rp.magic ? { magic: { ...rp.magic, rules: rp.magic.rules.map((r) => ruleText(r, t.magic?.rules?.[r.id])) } } : {}),
+      ...(rp.aids
+        ? {
+            aids: {
+              ...rp.aids,
+              overview: rp.aids.overview.map((s) => aidSectionText(s, t.aids?.overview?.[s.id])),
+              tables: rp.aids.tables.map((tb) => aidTableText(tb, t.aids?.tables?.[tb.id])),
+            },
+          }
+        : {}),
     };
     return out as P;
   }

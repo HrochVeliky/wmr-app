@@ -28,6 +28,24 @@ export function translatableTexts(pack: DataPack): Map<string, string> {
       put(`magic.rules.${r.id}.title`, r.title);
       put(`magic.rules.${r.id}.summary`, r.summary);
     }
+    for (const s of pack.aids?.overview ?? []) {
+      const p = `aids.overview.${s.id}`;
+      put(`${p}.title`, s.title);
+      for (const l of s.lines) put(`${p}.lines.${l.id}`, l.text);
+    }
+    for (const tb of pack.aids?.tables ?? []) {
+      const p = `aids.tables.${tb.id}`;
+      put(`${p}.title`, tb.title);
+      put(`${p}.when`, tb.when);
+      put(`${p}.valueLabel`, tb.valueLabel);
+      put(`${p}.modifier.label`, tb.modifier?.label);
+      for (const r of tb.rows) {
+        put(`${p}.rows.${r.id}.title`, r.title);
+        put(`${p}.rows.${r.id}.text`, r.text);
+        put(`${p}.rows.${r.id}.value`, r.value);
+      }
+      for (const n of tb.notes ?? []) put(`${p}.notes.${n.id}`, n.text);
+    }
     return m;
   }
   for (const a of pack.armies) {

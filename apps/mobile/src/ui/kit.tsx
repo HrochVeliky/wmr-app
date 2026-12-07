@@ -108,9 +108,10 @@ export function TopBar({ title, subtitle, right, flat }: { title: string; subtit
   );
 }
 
-const TABS: { tab: RootTab; icon: IconName; key: "tab.armies" | "tab.library" | "tab.settings" }[] = [
+const TABS: { tab: RootTab; icon: IconName; key: "tab.armies" | "tab.library" | "tab.game" | "tab.settings" }[] = [
   { tab: "armies", icon: "banner", key: "tab.armies" },
   { tab: "library", icon: "book", key: "tab.library" },
+  { tab: "game", icon: "dice", key: "tab.game" },
   { tab: "settings", icon: "gear", key: "tab.settings" },
 ];
 

@@ -4,9 +4,9 @@
   "id": "wmr-armies",
   "name": "Warmaster Revolution – Armies",
   "channel": "stable",
-  "version": "2.26-r3",
+  "version": "2.26-r4",
   "source": { "book": "Warmaster Revolution Armies", "version": "2.26" },
-  "rulesCompat": { "id": "wmr-rules", "versions": ["2.1.0", "2.1.0-r1", "2.1.0-r2"] },
+  "rulesCompat": { "id": "wmr-rules", "versions": ["2.1.0", "2.1.0-r1", "2.1.0-r2", "2.1.0-r3"] },
   "selection": { "tierPoints": 1000, "generals": 1 },
   "order": [
     "empire", "tomb-kings", "chaos", "orcs", "high-elves", "dwarfs", "skaven", "lizardmen", "bretonnia",
