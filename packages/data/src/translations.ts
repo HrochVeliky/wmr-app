@@ -24,6 +24,10 @@ export function translatableTexts(pack: DataPack): Map<string, string> {
       put(`items.${it.id}.name`, it.name);
       put(`items.${it.id}.summary`, it.summary);
     }
+    if (pack.withdrawal) {
+      put("withdrawal.title", pack.withdrawal.title);
+      put("withdrawal.summary", pack.withdrawal.summary);
+    }
     for (const r of pack.magic?.rules ?? []) {
       put(`magic.rules.${r.id}.title`, r.title);
       put(`magic.rules.${r.id}.summary`, r.summary);

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUNDLED_ARMIES, BUNDLED_RULES, findArmy } from "@wmr/data";
-import { armyLibrary, armyReference, formatArmour, packContext, ruleView, unitCard } from "../src/index.ts";
+import { armyLibrary, armyReference, armyRoster, formatArmour, packContext, ruleView, unitCard } from "../src/index.ts";
 import type { ArmyList } from "../src/index.ts";
 
 const army = (id: string) => findArmy(BUNDLED_ARMIES, id)!;
@@ -90,4 +90,30 @@ test("library magic: cast and range labels, casters from upgrades, armies withou
   const noRules = armyLibrary(army("empire")).magic;
   assert.deepEqual(noRules.rules, []);
   assert.equal(noRules.rulesPage, undefined);
+});
+
+test("armyRoster: copies of a unit with their own equipment, grouped into loadouts", () => {
+  const e = army("empire");
+  const ctx = packContext(BUNDLED_RULES, BUNDLED_ARMIES);
+  const list = mk("empire", [
+    { unit: "unit-halberdiers" },
+    { unit: "char-hero", extras: ["mount-griffon"] },
+    { unit: "char-hero" },
+    { unit: "unit-halberdiers" },
+    { unit: "char-hero" },
+  ]);
+  const roster = armyRoster(e, list, ctx);
+  const ids = roster.map((r) => r.card.id);
+  // pořadí podle knihy armád, ne podle přidání
+  assert.deepEqual(ids, e.units.filter((u) => ids.includes(u.id)).map((u) => u.id));
+  const hero = roster.find((r) => r.card.id === "char-hero")!;
+  assert.equal(hero.card.count, 3);
+  assert.deepEqual(hero.copies.map((c) => c.index), [1, 2, 4]);
+  assert.equal(hero.copies[0]!.extras[0]!.name, "Griffon");
+  assert.deepEqual(hero.loadouts, [{ names: ["Griffon"], count: 1 }, { names: [], count: 2 }]);
+  assert.equal(hero.extraCards[0]!.id, "mount-griffon");
+  assert.equal(hero.points, hero.copies.reduce((s, c) => s + c.points, 0));
+  assert.ok(hero.copies[0]!.points > hero.copies[1]!.points);
+  const halb = roster.find((r) => r.card.id === "unit-halberdiers")!;
+  assert.deepEqual(halb.loadouts, [{ names: [], count: 2 }]);
 });

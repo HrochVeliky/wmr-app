@@ -1,0 +1,7 @@
+{
+  "excludeKinds": ["character"],
+  "lossShare": 0.5,
+  "title": "Break point",
+  "summary": "At the start of the game count the units in your army; Generals, Wizards and Heroes do not count, even when they ride a monster or chariot. Once the army has lost half of that number, rounded up, it must withdraw and the game ends. A unit reduced from three stands to one counts as half a unit lost.",
+  "page": 68
+}

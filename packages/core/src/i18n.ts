@@ -96,6 +96,7 @@ export function localizePack<P extends DataPack>(pack: P, language: LanguageCode
       name: pick(t.name, rp.name),
       items: { ...rp.items, items: rp.items.items.map((it) => itemText(it, t.items?.[it.id])) },
       ...(rp.magic ? { magic: { ...rp.magic, rules: rp.magic.rules.map((r) => ruleText(r, t.magic?.rules?.[r.id])) } } : {}),
+      ...(rp.withdrawal ? { withdrawal: { ...rp.withdrawal, title: pick(t.withdrawal?.title, rp.withdrawal.title), summary: pick(t.withdrawal?.summary, rp.withdrawal.summary) } } : {}),
       ...(rp.aids
         ? {
             aids: {

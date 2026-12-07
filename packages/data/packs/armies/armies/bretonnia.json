@@ -6,6 +6,7 @@
     "version": "2.26",
     "page": 31
   },
+  "withdrawal": { "countOnly": ["unit-knights", "unit-grail-knights", "unit-pegasus-knights"], "rule": "feudal-society" },
   "units": [
     {
       "id": "unit-men-at-arms",

@@ -7,7 +7,7 @@ export const BUNDLED_RULES: RulesPack = {
   "id": "wmr-rules",
   "name": "Warmaster Revolution – Rulebook",
   "channel": "stable",
-  "version": "2.1.0-r3",
+  "version": "2.1.0-r4",
   "source": {
     "book": "Warmaster Revolution Rulebook",
     "version": "2.1.0"
@@ -795,11 +795,24 @@ export const BUNDLED_RULES: RulesPack = {
       }
     ]
   },
+  "withdrawal": {
+    "excludeKinds": [
+      "character"
+    ],
+    "lossShare": 0.5,
+    "title": "Break point",
+    "summary": "At the start of the game count the units in your army; Generals, Wizards and Heroes do not count, even when they ride a monster or chariot. Once the army has lost half of that number, rounded up, it must withdraw and the game ends. A unit reduced from three stands to one counts as half a unit lost.",
+    "page": 68
+  },
   "translations": {
     "cs": {
       "language": "cs",
       "languageName": "Čeština",
       "name": "Warmaster Revolution – Pravidla",
+      "withdrawal": {
+        "title": "Bod zlomu",
+        "summary": "Na začátku hry spočítej jednotky své armády; generál, čarodějové a hrdinové se nepočítají, ani když jedou na monstru nebo voze. Jakmile armáda ztratí polovinu tohoto počtu, zaokrouhleno nahoru, musí ustoupit a hra končí. Jednotka zredukovaná ze tří stojanů na jeden se počítá jako napůl ztracená."
+      },
       "items": {
         "item-battle-banner": {
           "name": "Bitevní korouhev",
@@ -1058,7 +1071,7 @@ export const BUNDLED_ARMIES: ArmiesPack = {
   "id": "wmr-armies",
   "name": "Warmaster Revolution – Armies",
   "channel": "stable",
-  "version": "2.26-r4",
+  "version": "2.26-r5",
   "source": {
     "book": "Warmaster Revolution Armies",
     "version": "2.26"
@@ -1069,7 +1082,8 @@ export const BUNDLED_ARMIES: ArmiesPack = {
       "2.1.0",
       "2.1.0-r1",
       "2.1.0-r2",
-      "2.1.0-r3"
+      "2.1.0-r3",
+      "2.1.0-r4"
     ]
   },
   "selection": {
@@ -3927,6 +3941,14 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 31
+      },
+      "withdrawal": {
+        "countOnly": [
+          "unit-knights",
+          "unit-grail-knights",
+          "unit-pegasus-knights"
+        ],
+        "rule": "feudal-society"
       },
       "units": [
         {
@@ -7159,6 +7181,12 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 59
       },
+      "withdrawal": {
+        "exclude": [
+          "unit-pump-wagon"
+        ],
+        "rule": "r4"
+      },
       "units": [
         {
           "id": "unit-goblins",
@@ -9822,6 +9850,10 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 81
+      },
+      "withdrawal": {
+        "extraLosses": 1,
+        "rule": "honour-and-duty"
       },
       "units": [
         {

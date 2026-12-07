@@ -51,7 +51,7 @@ export function GameScreen() {
   const tables = aids.tables.filter((tb) => !q || tb.title.toLowerCase().includes(q) || (tb.when ?? "").toLowerCase().includes(q));
   const first = aids.overview[0];
   return (
-    <Screen tabs>
+    <Screen>
       <BigHeader title={t("game.title")} kicker={packRef(rules)} />
       <Body bottom={24} gap={8}>
         {!aids.tables.length && !aids.overview.length ? (

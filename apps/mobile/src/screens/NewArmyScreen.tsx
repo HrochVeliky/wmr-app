@@ -32,7 +32,7 @@ export function NewArmyScreen() {
   const create = () => {
     if (!valid) return;
     const id = app.create({ ...newList(rules, armies, armyId, finalSize), name: name.trim() || t("new.defaultName") });
-    nav.replace({ name: "army", id, tab: "roster" });
+    nav.replace({ name: "army", id });
   };
 
   return (

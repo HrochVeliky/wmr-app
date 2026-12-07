@@ -20,11 +20,13 @@ export interface AppSettings {
   armiesLanguage: string;
   /** Řazení seznamu armád: podle pořadí v knize armád (balíček) nebo abecedně podle zobrazených názvů. */
   armyOrder: "book" | "alpha";
+  /** Vzhled detailu armády: karty jednotek (A), přepínač Hra / Úpravy (B), tabulka s detailem jednotky (C). */
+  armyView: "cards" | "modes" | "table";
 }
 
 const KEY = "wmr.settings.v1";
 // Výchozí jazyk je vždy angličtina (rozhodl Petr); čeština a "podle systému" jsou volitelné.
-const DEFAULTS: AppSettings = { language: "en", theme: "parchment", rulesLanguage: "en", armiesLanguage: "en", armyOrder: "book" };
+const DEFAULTS: AppSettings = { language: "en", theme: "parchment", rulesLanguage: "en", armiesLanguage: "en", armyOrder: "book", armyView: "cards" };
 const langCode = (v: unknown) => (typeof v === "string" && /^[a-z]{2,3}(-[A-Za-z0-9]+)?$/.test(v) ? v : "en");
 
 function deviceLocale(): string | undefined {
@@ -64,6 +66,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           rulesLanguage: langCode(s.rulesLanguage),
           armiesLanguage: langCode(s.armiesLanguage),
           armyOrder: s.armyOrder === "alpha" ? "alpha" : "book",
+          armyView: s.armyView === "modes" || s.armyView === "table" ? s.armyView : "cards",
         });
       })
       .catch(() => {});

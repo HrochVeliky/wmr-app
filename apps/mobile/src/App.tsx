@@ -36,7 +36,7 @@ function Router() {
     case "newArmy":
       return <NewArmyScreen />;
     case "army":
-      return <ArmyScreen id={route.id} tab={route.tab} />;
+      return <ArmyScreen id={route.id} />;
     case "addUnit":
       return <AddUnitScreen id={route.id} />;
     case "libraryArmy":

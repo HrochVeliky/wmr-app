@@ -5,7 +5,7 @@ import { useSettings } from "../settings.tsx";
 import { useAppData } from "../state.tsx";
 import type { ArmyView } from "../state.tsx";
 import { FONTS, RADIUS } from "../theme.ts";
-import { Body, Button, Card, Row, SectionTitle, Txt } from "../ui/kit.tsx";
+import { Button, Card, Row, SectionTitle, Txt } from "../ui/kit.tsx";
 
 /** Zkopíruje text do schránky (web), v nativní appce poradí dlouhý stisk. */
 export async function copyText(text: string, notify: (m: string) => void, t: ReturnType<typeof useSettings>["t"]) {
@@ -32,7 +32,7 @@ export function TextBox({ value }: { value: string }) {
 }
 
 /** Sdílení: kód armády k importu a soupiska jako text. */
-export function ShareTab({ view }: { view: ArmyView }) {
+export function ExportContent({ view }: { view: ArmyView }) {
   const { t } = useSettings();
   const { notify } = useAppData();
   const code = useMemo(() => encodeArmy(view.list), [view.list]);
@@ -51,9 +51,9 @@ export function ShareTab({ view }: { view: ArmyView }) {
     </>
   );
   return (
-    <Body bottom={32}>
+    <>
       {block(t("share.code"), t("share.codeHint"), code)}
       {block(t("share.text"), t("share.textHint"), text)}
-    </Body>
+    </>
   );
 }

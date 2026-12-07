@@ -21,7 +21,7 @@ export function LibraryScreen() {
     return sortArmies(packs.active.armies.armies, settings.armyOrder, settings.armiesLanguage).filter((a) => !q || a.name.toLowerCase().includes(q));
   }, [packs.active.armies, query, settings.armyOrder, settings.armiesLanguage]);
   return (
-    <Screen tabs>
+    <Screen>
       <BigHeader title={t("library.title")} kicker={packRef(packs.active.armies)} />
       <Body bottom={24} gap={8}>
         <Txt v="muted">{t("library.hint")}</Txt>

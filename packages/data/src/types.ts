@@ -265,6 +265,35 @@ export interface ArmyDefinition {
   spells?: Spell[];
   constraints?: Constraint[];
   minCredits?: MinCredit[];
+  /** Výjimky armády z výpočtu ústupu (break point); obecné pravidlo je v balíčku pravidel (RulesPack.withdrawal). */
+  withdrawal?: ArmyWithdrawal;
+}
+
+/** Výjimka armády z obecného pravidla ústupu. Výpočet je v @wmr/core (breakPoint). */
+export interface ArmyWithdrawal {
+  /** Počítají se jen tyto jednotky (Bretonnia: rytíři). */
+  countOnly?: string[];
+  /** Tyto jednotky se nepočítají vůbec (Goblin Pump Wagon). */
+  exclude?: string[];
+  /** Kolik jednotek musí armáda ztratit navíc, než ustoupí (Nippon +1). */
+  extraLosses?: number;
+  /** Id armádního nebo speciálního pravidla, které výjimku popisuje. */
+  rule: string;
+}
+
+/**
+ * Obecné pravidlo ústupu kvůli ztrátám (Rulebook, End of the Battle – Casualties): na začátku hry se spočítají
+ * jednotky armády (bez druhů v excludeKinds) a armáda ustoupí, jakmile ztratí lossShare z nich, zaokrouhleno nahoru.
+ */
+export interface WithdrawalRules {
+  /** Druhy jednotek, které se nepočítají (v knize postavy, i když jedou na monstru nebo voze). */
+  excludeKinds: UnitKind[];
+  /** Podíl ztracených jednotek, při kterém armáda ustoupí (v knize 0.5). */
+  lossShare: number;
+  title: string;
+  /** Shrnutí vlastními slovy. */
+  summary: string;
+  page: number;
 }
 
 /**
@@ -379,6 +408,8 @@ export interface RulesPack extends PackHeader {
   magic?: MagicDefinition;
   /** Materiály ke hře: stručný přehled a tabulky (záložka Ke hře). Starší balíčky je nemají. */
   aids?: GameAids;
+  /** Pravidlo ústupu kvůli ztrátám (break point). Starší balíčky ho nemají. */
+  withdrawal?: WithdrawalRules;
   /** Překlady podle kódu jazyka (bez "en"). */
   translations?: Record<LanguageCode, RulesTranslation>;
 }
@@ -513,6 +544,8 @@ export interface RulesTranslation extends TranslationHeader {
   magic?: { rules?: Record<string, RuleText> };
   /** Materiály ke hře podle id sekcí a tabulek. */
   aids?: { overview?: Record<string, AidSectionText>; tables?: Record<string, AidTableText> };
+  /** Pravidlo ústupu (break point). */
+  withdrawal?: { title?: string; summary?: string };
 }
 
 export interface AidSectionText {

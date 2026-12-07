@@ -1,22 +1,29 @@
 import { useState } from "react";
+import { packRef } from "@wmr/core";
 import { useNav } from "../nav.tsx";
-import type { ArmyTab } from "../nav.tsx";
 import { useSettings } from "../settings.tsx";
 import { useAppData, useArmyView } from "../state.tsx";
-import { PlayTab } from "../army/PlayTab.tsx";
-import { RosterTab } from "../army/RosterTab.tsx";
-import { ShareTab } from "../army/ShareTab.tsx";
-import { Body, Button, Field, IconButton, Pill, Row, Screen, Sheet, SubTabs, TopBar, Txt } from "../ui/kit.tsx";
+import { CardsView } from "../army/CardsView.tsx";
+import { ExportContent } from "../army/Export.tsx";
+import { ModesView } from "../army/ModesView.tsx";
+import { PackNotice } from "../army/PackNotice.tsx";
+import { Summary } from "../army/shared.tsx";
+import type { Update } from "../army/shared.tsx";
+import { TableView } from "../army/TableView.tsx";
+import { Body, Button, Field, IconButton, Pill, Row, Screen, Sheet, TopBar, Txt } from "../ui/kit.tsx";
 import { SIZES } from "../util.ts";
 
-/** Detail armády se záložkami Sestava / Pro hru / Sdílet a nabídkou (přejmenovat, velikost, duplikovat, smazat). */
-export function ArmyScreen({ id, tab }: { id: string; tab: ArmyTab }) {
-  const { t, colors } = useSettings();
+/**
+ * Detail armády: sestava a přehled pro hru v jednom pohledu (vzhled podle nastavení: karty, Hra / Úpravy, tabulka)
+ * a nabídka ⋮ (přejmenovat, velikost, export a sdílení, duplikovat, smazat).
+ */
+export function ArmyScreen({ id }: { id: string }) {
+  const { t, colors, settings } = useSettings();
   const nav = useNav();
   const app = useAppData();
   const saved = app.armies.find((a) => a.id === id);
   const view = useArmyView(saved?.list);
-  const [menu, setMenu] = useState<"none" | "menu" | "rename" | "size" | "delete">("none");
+  const [menu, setMenu] = useState<"none" | "menu" | "rename" | "size" | "export" | "delete">("none");
   const [name, setName] = useState("");
   const [customSize, setCustomSize] = useState("");
 
@@ -30,27 +37,28 @@ export function ArmyScreen({ id, tab }: { id: string; tab: ArmyTab }) {
   }
   const l = saved.list;
   const close = () => setMenu("none");
+  const update: Update = (patch) => app.update(id, patch);
+  const header = (right?: React.ReactNode) => (
+    <>
+      <PackNotice view={view} onMoveToActive={() => update({ rules: packRef(app.packs.active.rules), armies: packRef(app.packs.active.armies) })} />
+      <Summary view={view} right={right} />
+    </>
+  );
 
   return (
     <Screen>
       <TopBar
-        flat
         title={l.name}
         subtitle={t("army.subtitle", { army: view.def.name, size: l.size })}
         right={<IconButton icon="more" label={t("common.more")} onPress={() => setMenu("menu")} color={colors.onBar} />}
       />
-      <SubTabs
-        tabs={[
-          { key: "roster" as const, label: t("army.tab.roster") },
-          { key: "play" as const, label: t("army.tab.play") },
-          { key: "share" as const, label: t("army.tab.share") },
-        ]}
-        value={tab}
-        onChange={(k) => nav.replace({ name: "army", id, tab: k })}
-      />
-      {tab === "roster" && <RosterTab id={id} view={view} />}
-      {tab === "play" && <PlayTab view={view} />}
-      {tab === "share" && <ShareTab view={view} />}
+      {settings.armyView === "modes" ? (
+        <ModesView id={id} view={view} update={update} header={header} />
+      ) : settings.armyView === "table" ? (
+        <TableView id={id} view={view} update={update} header={header()} />
+      ) : (
+        <CardsView id={id} view={view} update={update} header={header()} />
+      )}
 
       <Sheet visible={menu === "menu"} onClose={close} title={l.name}>
         <Button
@@ -67,6 +75,7 @@ export function ArmyScreen({ id, tab }: { id: string; tab: ArmyTab }) {
             setMenu("size");
           }}
         />
+        <Button label={t("army.export")} icon="share" onPress={() => setMenu("export")} />
         <Button
           label={t("armies.duplicate")}
           icon="copy"
@@ -75,7 +84,7 @@ export function ArmyScreen({ id, tab }: { id: string; tab: ArmyTab }) {
             const newId = app.duplicate(id, copy);
             app.notify(t("armies.duplicated", { name: copy }));
             close();
-            if (newId) nav.replace({ name: "army", id: newId, tab: "roster" });
+            if (newId) nav.replace({ name: "army", id: newId });
           }}
         />
         <Button label={t("common.delete")} icon="trash" variant="danger" onPress={() => setMenu("delete")} />
@@ -117,6 +126,10 @@ export function ArmyScreen({ id, tab }: { id: string; tab: ArmyTab }) {
             close();
           }}
         />
+      </Sheet>
+
+      <Sheet visible={menu === "export"} onClose={close} title={t("army.export")}>
+        <ExportContent view={view} />
       </Sheet>
 
       <Sheet visible={menu === "delete"} onClose={close}>

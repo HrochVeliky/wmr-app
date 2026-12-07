@@ -51,8 +51,8 @@ export function Txt({
   );
 }
 
-/** Obrazovka: horní bezpečná zóna v barvě lišty, pozadí, volitelně spodní záložky. */
-export function Screen({ children, tabs }: { children: ReactNode; tabs?: boolean }) {
+/** Obrazovka: horní bezpečná zóna v barvě lišty, pozadí a spodní záložky (vidět vždy, i v podobrazovkách). */
+export function Screen({ children }: { children: ReactNode }) {
   const { colors } = useSettings();
   return (
     <View style={{ flex: 1, backgroundColor: colors.bar }}>
@@ -60,7 +60,7 @@ export function Screen({ children, tabs }: { children: ReactNode; tabs?: boolean
       <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1 }}>
         <View style={{ flex: 1, backgroundColor: colors.bg }}>{children}</View>
       </SafeAreaView>
-      {tabs ? <TabBar /> : <SafeAreaView edges={["bottom"]} style={{ backgroundColor: colors.bg }} />}
+      <TabBar />
       <Toast />
     </View>
   );
@@ -372,9 +372,15 @@ export function Sheet({ visible, onClose, title, children }: { visible: boolean;
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityLabel="close" onPress={onClose} style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.45)", justifyContent: "flex-end" }}>
-        <Pressable onPress={() => {}} style={{ backgroundColor: colors.bg, borderTopLeftRadius: 16, borderTopRightRadius: 16, padding: 16, paddingBottom: 28, gap: 10, width: "100%", maxWidth: 720, alignSelf: "center", borderTopWidth: 3, borderColor: colors.gold }}>
-          {title ? <Txt v="title">{title}</Txt> : null}
-          {children}
+        <Pressable onPress={() => {}} style={{ backgroundColor: colors.bg, borderTopLeftRadius: 16, borderTopRightRadius: 16, paddingTop: 16, gap: 10, width: "100%", maxWidth: 720, maxHeight: "88%", alignSelf: "center", borderTopWidth: 3, borderColor: colors.gold }}>
+          {title ? (
+            <Txt v="title" style={{ paddingHorizontal: 16 }}>
+              {title}
+            </Txt>
+          ) : null}
+          <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 28, gap: 10 }} keyboardShouldPersistTaps="handled">
+            {children}
+          </ScrollView>
         </Pressable>
       </Pressable>
     </Modal>
