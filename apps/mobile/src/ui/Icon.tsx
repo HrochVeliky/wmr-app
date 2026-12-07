@@ -1,7 +1,7 @@
 import Svg, { Circle, Path } from "react-native-svg";
 
 /** Jednoduché obrysové ikony (vlastní kresba, 24×24). */
-export type IconName = "banner" | "book" | "gear" | "plus" | "minus" | "back" | "search" | "more" | "chevronDown" | "chevronUp" | "close" | "share" | "copy" | "import" | "refresh" | "trash" | "check" | "alert" | "dice" | "saved";
+export type IconName = "banner" | "book" | "gear" | "plus" | "minus" | "back" | "search" | "more" | "chevronDown" | "chevronUp" | "chevronRight" | "close" | "share" | "copy" | "import" | "refresh" | "trash" | "check" | "alert" | "dice" | "saved";
 
 const PATHS: Record<IconName, string[]> = {
   banner: ["M5 3h14v11l-7 7-7-7z"],
@@ -16,6 +16,7 @@ const PATHS: Record<IconName, string[]> = {
   more: [],
   chevronDown: ["M6 9l6 6 6-6"],
   chevronUp: ["M6 15l6-6 6 6"],
+  chevronRight: ["M9 6l6 6-6 6"],
   close: ["M6 6l12 12", "M18 6L6 18"],
   share: ["M12 3v12", "M7 8l5-5 5 5", "M5 13v7h14v-7"],
   copy: ["M9 9h11v11H9z", "M5 15H4V4h11v1"],

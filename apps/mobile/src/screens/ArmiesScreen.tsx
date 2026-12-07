@@ -62,7 +62,7 @@ export function ArmiesScreen() {
           const over = view.points > l.size;
           const when = l.updatedAt ? t("armies.edited", { date: formatDate(l.updatedAt) }) : l.importedAt ? t("armies.imported", { date: formatDate(l.importedAt) }) : t("armies.created", { date: formatDate(l.createdAt) });
           return (
-            <Card key={a.id} label={l.name} onPress={() => nav.push({ name: "army", id: a.id, tab: "roster" })} onLongPress={() => setMenu(a)} style={{ flexDirection: "row", gap: 12 }}>
+            <Card key={a.id} label={l.name} onPress={() => nav.push({ name: "army", id: a.id })} onLongPress={() => setMenu(a)} style={{ flexDirection: "row", gap: 12 }}>
               <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: armyColor(l.armyId), alignItems: "center", justifyContent: "center" }}>
                 <Txt color="#F4ECDC" style={{ fontFamily: FONTS.display, fontSize: 20 }}>
                   {view.def.name.charAt(0)}

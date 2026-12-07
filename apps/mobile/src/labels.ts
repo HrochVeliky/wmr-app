@@ -24,7 +24,7 @@ export function issueText(t: T, issue: Issue, def: ArmyDefinition, list: ArmyLis
 
 /** Sekce sestavy, do které jednotka patří. */
 export type SectionKey = "characters" | "infantry" | "cavalry" | "chariot" | "monster" | "artillery" | "machine" | "mounts";
-export function sectionOf(u: Unit): SectionKey {
+export function sectionOf(u: Pick<Unit, "kind" | "type">): SectionKey {
   if (u.kind === "character") return "characters";
   if (u.kind === "mount" || u.kind === "addon") return "mounts";
   return (["infantry", "cavalry", "chariot", "monster", "artillery", "machine"] as const).find((s) => s === u.type) ?? "infantry";

@@ -6,12 +6,11 @@ import { BackHandler, Platform } from "react-native";
  * Jednoduchá navigace bez další knihovny: zásobník obrazovek nad jednou ze tří hlavních záložek.
  * Systémové tlačítko Zpět (Android) i tlačítko Zpět v prohlížeči vrací o obrazovku zpět.
  */
-export type ArmyTab = "roster" | "play" | "share";
 export type RootTab = "armies" | "library" | "game" | "settings";
 export type Route =
   | { name: RootTab }
   | { name: "newArmy" }
-  | { name: "army"; id: string; tab: ArmyTab }
+  | { name: "army"; id: string }
   | { name: "addUnit"; id: string }
   | { name: "libraryArmy"; armyId: string }
   | { name: "gameOverview" }

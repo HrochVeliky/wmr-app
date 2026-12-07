@@ -5,7 +5,7 @@ import Constants from "expo-constants";
 import { BUNDLED_ARMIES, BUNDLED_RULES } from "@wmr/data";
 import type { DataPack, PackType } from "@wmr/data";
 import { packLanguageNames, packLanguages, packRef } from "@wmr/core";
-import { copyText, TextBox } from "../army/ShareTab.tsx";
+import { copyText, TextBox } from "../army/Export.tsx";
 import { useSettings } from "../settings.tsx";
 import type { AppSettings } from "../settings.tsx";
 import { pickBackupFile, saveBackupFile } from "../backupFile.ts";
@@ -152,6 +152,18 @@ export function SettingsScreen() {
           onChange={(armyOrder) => setSettings({ armyOrder })}
         />
         <Txt v="muted">{t("settings.armyOrderHint")}</Txt>
+
+        <SectionTitle title={t("settings.armyView")} />
+        <Segmented<AppSettings["armyView"]>
+          options={[
+            { value: "cards", label: t("settings.armyView.cards") },
+            { value: "modes", label: t("settings.armyView.modes") },
+            { value: "table", label: t("settings.armyView.table") },
+          ]}
+          value={settings.armyView}
+          onChange={(armyView) => setSettings({ armyView })}
+        />
+        <Txt v="muted">{t(`settings.armyViewHint.${settings.armyView}` as const)}</Txt>
 
         <SectionTitle title={t("settings.theme")} />
         <Segmented<AppSettings["theme"]>
