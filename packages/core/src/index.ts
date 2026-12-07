@@ -18,3 +18,5 @@ export { BACKUP_FORMAT, BACKUP_VERSION, BackupError, armyStamp, createBackup, is
 export type { ArmyState, BackupArmy, BackupFile, MergeOptions, MergeResult, ParsedBackup, SyncArmy, Tombstone } from "./backup.ts";
 export { unitIcon, hasShooting, UNIT_ICONS } from "./unitIcon.ts";
 export type { UnitIcon } from "./unitIcon.ts";
+export { DRIVE_SCOPE, SYNC_FILE_NAME, DriveClient, DriveError, syncWithDrive } from "./drive.ts";
+export type { DriveClientOptions, DriveFileMeta, FetchLike, SyncOutcome } from "./drive.ts";

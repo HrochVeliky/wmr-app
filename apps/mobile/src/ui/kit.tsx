@@ -35,19 +35,21 @@ export function Txt({
   numberOfLines,
   accessibilityRole,
   selectable,
+  onPress,
 }: {
   v?: TxtVariant;
   color?: string;
   style?: StyleProp<TextStyle>;
   children: ReactNode;
   numberOfLines?: number;
-  accessibilityRole?: "header";
+  accessibilityRole?: "header" | "link";
   selectable?: boolean;
+  onPress?: () => void;
 }) {
   const { colors } = useSettings();
   const c = color ?? (v === "muted" || v === "small" || v === "label" ? colors.muted : colors.text);
   return (
-    <Text numberOfLines={numberOfLines} accessibilityRole={accessibilityRole} selectable={selectable} style={[TXT[v], { color: c }, style]}>
+    <Text numberOfLines={numberOfLines} accessibilityRole={accessibilityRole} selectable={selectable} onPress={onPress} style={[TXT[v], { color: c }, style]}>
       {children}
     </Text>
   );
