@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { armyPoints, localizePack, mergeArmies, nowTimestamp, packContext, parseBackup, resolveArmy, validateArmy } from "@wmr/core";
+import { armyPoints, armyStamp, localizePack, mergeArmies, nowTimestamp, packContext, parseBackup, resolveArmy, validateArmy } from "@wmr/core";
 import type { ArmyList, Issue, PackExtras, ResolvedArmy, Tombstone } from "@wmr/core";
 import type { ArmyDefinition, DataPack } from "@wmr/data";
 import { useDataPacks } from "./hooks/useDataPacks.ts";
@@ -8,8 +8,8 @@ import type { DataPacks } from "./hooks/useDataPacks.ts";
 import type { MessageKey } from "./i18n/en.ts";
 import type { Params } from "./i18n/translate.ts";
 import { useSettings } from "./settings.tsx";
-import { armyState, loadArmies, loadDeleted, newId, newUid, saveArmies, saveDeleted } from "./storage.ts";
-import type { SavedArmy } from "./storage.ts";
+import { armyState, loadArmies, loadBackupRecord, loadDeleted, newId, newUid, saveArmies, saveBackupRecord, saveDeleted } from "./storage.ts";
+import type { BackupRecord, SavedArmy } from "./storage.ts";
 
 /**
  * Sdílený stav appky: uložené armády (ukládají se automaticky při každé změně), datové balíčky
@@ -30,6 +30,12 @@ export interface AppData {
    * Neplatný soubor vyhodí chybu (BackupError z @wmr/core).
    */
   importText: (text: string) => ImportResult;
+  /** Poslední záloha do souboru (nebo null). */
+  lastBackup: BackupRecord | null;
+  /** Zapamatuje si, že se teď všechny armády zálohovaly. */
+  markBackedUp: () => void;
+  /** Je armáda v poslední záloze ve své současné verzi? */
+  isBackedUp: (a: SavedArmy) => boolean;
   toast: string;
   notify: (msg: string) => void;
 }
@@ -51,6 +57,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const { t, settings } = useSettings();
   const [armies, setArmies] = useState<SavedArmy[]>([]);
   const deletedRef = useRef<Tombstone[]>([]);
+  const [lastBackup, setLastBackup] = useState<BackupRecord | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [toast, setToast] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -73,8 +80,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const packs: DataPacks = { ...rawPacks, ...localized };
 
   useEffect(() => {
-    Promise.all([loadArmies(), loadDeleted()]).then(([a, d]) => {
+    Promise.all([loadArmies(), loadDeleted(), loadBackupRecord()]).then(([a, d, b]) => {
       deletedRef.current = d;
+      setLastBackup(b);
       setArmies(a);
       setLoaded(true);
     });
@@ -143,9 +151,16 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [commit],
   );
 
+  const markBackedUp = useCallback(() => {
+    const record: BackupRecord = { at: nowTimestamp(), armies: Object.fromEntries(armiesRef.current.map((a) => [a.uid, armyStamp(a.list)])) };
+    setLastBackup(record);
+    saveBackupRecord(record).catch(() => {});
+  }, []);
+  const isBackedUp = useCallback((a: SavedArmy) => lastBackup?.armies[a.uid] === armyStamp(a.list), [lastBackup]);
+
   const value = useMemo<AppData>(
-    () => ({ armies, loaded, packs, create, update, remove, duplicate, importText, toast, notify }),
-    [armies, loaded, packs, create, update, remove, duplicate, importText, toast, notify],
+    () => ({ armies, loaded, packs, create, update, remove, duplicate, importText, lastBackup, markBackedUp, isBackedUp, toast, notify }),
+    [armies, loaded, packs, create, update, remove, duplicate, importText, lastBackup, markBackedUp, isBackedUp, toast, notify],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

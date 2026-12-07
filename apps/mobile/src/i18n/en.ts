@@ -44,6 +44,7 @@ export const en = {
   "armies.deleted": "Deleted “{name}”.",
   "armies.duplicated": "Created “{name}”.",
 
+  "armies.backedUp": "Backed up, unchanged since the last backup",
   "import.title": "Import armies",
   "import.hint": "Paste a share code (WMR2:…) or a backup copied as text, or open a backup file. Armies are merged, nothing is deleted.",
   "import.placeholder": "WMR2:…",
@@ -239,6 +240,7 @@ export const en = {
   "settings.backupShareTitle": "WMR armies backup",
   "settings.backupNoShare": "Sharing files is not available on this device. Use Show as text instead.",
   "settings.backupFailed": "The backup could not be saved.",
+  "settings.backupLast": "Last backup {date}. Armies unchanged since then show a shield mark in the list.",
   "settings.backupShow": "Show as text",
   "settings.about": "About",
   "settings.version": "Version {version}",

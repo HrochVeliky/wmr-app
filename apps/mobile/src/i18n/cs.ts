@@ -45,6 +45,7 @@ export const cs: Record<MessageKey, Message> = {
   "armies.deleted": "Armáda „{name}“ je smazaná.",
   "armies.duplicated": "Vytvořena armáda „{name}“.",
 
+  "armies.backedUp": "Zálohováno, od poslední zálohy beze změny",
   "import.title": "Import armád",
   "import.hint": "Vlož kód armády (WMR2:…) nebo zálohu zkopírovanou jako text, případně otevři soubor zálohy. Armády se sloučí, nic se nesmaže.",
   "import.placeholder": "WMR2:…",
@@ -240,6 +241,7 @@ export const cs: Record<MessageKey, Message> = {
   "settings.backupShareTitle": "Záloha armád WMR",
   "settings.backupNoShare": "Sdílení souborů v tomto zařízení nejde. Použij Zobrazit jako text.",
   "settings.backupFailed": "Zálohu se nepodařilo uložit.",
+  "settings.backupLast": "Poslední záloha {date}. Armády beze změny od té doby mají v seznamu značku štítu.",
   "settings.backupShow": "Zobrazit jako text",
   "settings.about": "O aplikaci",
   "settings.version": "Verze {version}",

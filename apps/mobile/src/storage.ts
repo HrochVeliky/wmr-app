@@ -102,6 +102,28 @@ export async function saveDeleted(deleted: Tombstone[]): Promise<void> {
   await AsyncStorage.setItem(DELETED_KEY, JSON.stringify(deleted));
 }
 
+const BACKUP_KEY = "wmr.backup.v1";
+
+/** Poslední záloha do souboru: kdy a jaké verze armád obsahovala (uid → čas poslední změny). */
+export interface BackupRecord {
+  at: string;
+  armies: Record<string, string>;
+}
+
+export async function loadBackupRecord(): Promise<BackupRecord | null> {
+  try {
+    const raw = await AsyncStorage.getItem(BACKUP_KEY);
+    const r = raw ? (JSON.parse(raw) as BackupRecord) : null;
+    return r && typeof r.at === "string" && isTimestamp(r.at) && r.armies && typeof r.armies === "object" ? r : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveBackupRecord(r: BackupRecord): Promise<void> {
+  await AsyncStorage.setItem(BACKUP_KEY, JSON.stringify(r));
+}
+
 /** Stav armád pro zálohu a slučování (@wmr/core). */
 export const armyState = (armies: SavedArmy[], deleted: Tombstone[]): ArmyState => ({ armies: armies.map(({ uid, list }) => ({ uid, list })), deleted });
 

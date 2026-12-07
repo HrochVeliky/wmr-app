@@ -42,6 +42,8 @@ export interface Settings {
   t: (key: MessageKey, params?: Params) => string;
   /** "2026-12-07T07:41:55Z" → datum v jazyce appky. */
   formatDate: (iso: string) => string;
+  /** Datum a čas (bez sekund) v jazyce appky. */
+  formatDateTime: (iso: string) => string;
   colors: Palette;
 }
 
@@ -91,6 +93,15 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           return d.toLocaleDateString(locale, { day: "numeric", month: "numeric", year: "numeric" });
         } catch {
           return d.toISOString().slice(0, 10);
+        }
+      },
+      formatDateTime: (iso) => {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        try {
+          return d.toLocaleString(locale, { day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" });
+        } catch {
+          return d.toISOString().slice(0, 16).replace("T", " ");
         }
       },
       colors: night ? PALETTES.night : PALETTES.parchment,

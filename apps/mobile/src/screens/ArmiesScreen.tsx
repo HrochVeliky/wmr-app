@@ -83,6 +83,11 @@ export function ArmiesScreen() {
                 <Row gap={6}>
                   {l.entries.length > 0 && (view.issues.length === 0 ? <Badge tone="ok" label={`✓ ${t("armies.valid")}`} /> : <Badge tone="bad" label={`! ${t("armies.problems", { count: view.issues.length })}`} />)}
                   {older && <Badge tone="warn" label={t("armies.olderData")} />}
+                  {app.isBackedUp(a) && (
+                    <View accessible accessibilityLabel={t("armies.backedUp")} style={{ marginLeft: "auto" }}>
+                      <Icon name="saved" size={16} color={colors.muted} />
+                    </View>
+                  )}
                 </Row>
               </View>
             </Card>

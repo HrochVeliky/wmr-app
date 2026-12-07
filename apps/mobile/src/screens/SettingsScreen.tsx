@@ -28,14 +28,14 @@ const BUNDLED_REFS = new Set([packRef(BUNDLED_RULES), packRef(BUNDLED_ARMIES)]);
 
 /** Nastavení: jazyk, vzhled, datové balíčky, záloha armád a informace o appce. */
 export function SettingsScreen() {
-  const { t, settings, setSettings, colors } = useSettings();
+  const { t, settings, setSettings, colors, formatDateTime } = useSettings();
   const app = useAppData();
   const { packs } = app;
   const [packText, setPackText] = useState("");
   const [backup, setBackup] = useState("");
   const saveFile = () =>
     saveBackupFile(backupFileName(), backupText(app.armies, appVersionLabel()), t("settings.backupShareTitle")).then(
-      (ok) => ok || app.notify(t("settings.backupNoShare")),
+      (ok) => (ok ? app.markBackedUp() : app.notify(t("settings.backupNoShare"))),
       () => app.notify(t("settings.backupFailed")),
     );
   const openFile = () =>
@@ -193,11 +193,20 @@ export function SettingsScreen() {
         <SectionTitle title={t("settings.backup")} />
         <Card style={{ gap: 10 }}>
           <Txt v="muted">{t("settings.backupHint")}</Txt>
+          {app.lastBackup && (
+            <Row gap={8} style={{ flexWrap: "nowrap", alignItems: "flex-start" }}>
+              <Icon name="saved" size={18} color={colors.muted} />
+              <Txt v="muted" style={{ flexShrink: 1 }}>{t("settings.backupLast", { date: formatDateTime(app.lastBackup.at) })}</Txt>
+            </Row>
+          )}
           {backup ? (
             <>
               <TextBox value={backup} />
               <Row>
-                <Button label={t("share.copy")} icon="copy" onPress={() => copyText(backup, app.notify, t)} style={{ flex: 1 }} />
+                <Button label={t("share.copy")} icon="copy" onPress={() => {
+                    copyText(backup, app.notify, t);
+                    app.markBackedUp();
+                  }} style={{ flex: 1 }} />
                 <Button label={t("common.close")} onPress={() => setBackup("")} style={{ flex: 1 }} />
               </Row>
             </>
