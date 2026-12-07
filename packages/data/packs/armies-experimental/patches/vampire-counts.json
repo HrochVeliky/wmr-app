@@ -1,0 +1,58 @@
+{
+  "army": "vampire-counts",
+  "units": [
+    {
+      "id": "unit-blood-knights",
+      "name": "Blood Knights",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 170,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-blood-knights"
+      ]
+    },
+    {
+      "id": "unit-varghulf",
+      "name": "Varghulf",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "5",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 125,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-varghulf"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "exp-blood-knights",
+      "title": "Blood Knights (experimental)",
+      "summary": "The Undead army rule does not apply to them, but they still suffer the -1 Combat penalty against terrifying enemies. +1 Attack in the first round of every combat when fighting to their front. Only one unit per army."
+    },
+    {
+      "id": "exp-varghulf",
+      "title": "Varghulf (experimental)",
+      "summary": "Never suffers the -1 Attack penalty for being attacked in the flank or rear. After all hits in a combat round, if it survives, it regenerates one hit taken that round (the hit still counts for the combat result)."
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "unit-blood-knights",
+      "max": 1
+    }
+  ]
+}

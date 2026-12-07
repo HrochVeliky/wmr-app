@@ -1,0 +1,118 @@
+{
+  "army": "tomb-kings",
+  "units": [
+    {
+      "id": "unit-ushabti",
+      "name": "Ushabti",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-elite-slots",
+        "exp-ushabti"
+      ]
+    },
+    {
+      "id": "unit-tomb-guard",
+      "name": "Tomb Guard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-elite-slots",
+        "exp-tomb-guard"
+      ]
+    }
+  ],
+  "replaceUnits": [
+    {
+      "id": "mount-zombie-dragon",
+      "name": "Zombie Dragon",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+3/3",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 100,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-tomb-king",
+          "char-liche-priest"
+        ]
+      },
+      "rules": [
+        "r7"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "exp-elite-slots",
+      "title": "Ushabti and Tomb Guard (experimental)",
+      "summary": "Each Ushabti or Tomb Guard unit also counts towards the Skeletal Chariots limit (e.g. at 1000 points one Ushabti and one Tomb Guard leave room for one Chariot unit)."
+    },
+    {
+      "id": "exp-ushabti",
+      "title": "Ushabti (experimental)",
+      "summary": "Orders from the Tomb King to Ushabti, or to a brigade containing them, take -1 Command; a Liche Priest gives them without penalty."
+    },
+    {
+      "id": "exp-tomb-guard",
+      "title": "Tomb Guard (experimental)",
+      "summary": "The first order the General personally gives a Tomb Guard unit each turn succeeds on 10 or less with no penalties; later orders use his normal Command and penalties. Applies to Tomb Guard units only, not to mixed brigades."
+    }
+  ],
+  "removeSpells": [
+    "spell-raise-dead"
+  ],
+  "spells": [
+    {
+      "id": "spell-eternal-servitude",
+      "name": "Eternal Servitude",
+      "cast": 4,
+      "range": 60,
+      "summary": "Target a friendly Skeleton, Skeleton Bowmen or Skeleton Cavalry unit that began with three stands and has lost one or two; no line of sight needed. One stand returns, placed touching a stand of the unit and facing the same way. In combat it may touch the enemy and counts as charging if the unit charged. If it cannot be placed, the spell fails.",
+      "page": 0
+    }
+  ],
+  "replaceSpells": [
+    {
+      "id": "spell-doom-and-despair",
+      "name": "Doom and Despair",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target an enemy unit within range, seen or not. Until the end of the opponent's next turn it cannot charge, and in combat it will not pursue or advance, even if it is normally obliged to. Even Undead are affected.",
+      "page": 0
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "combinedMax",
+      "units": [
+        "unit-skeletal-chariots",
+        "unit-ushabti",
+        "unit-tomb-guard"
+      ],
+      "perThousand": 3
+    }
+  ]
+}

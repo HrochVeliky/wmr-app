@@ -44,7 +44,8 @@ Details: [ADR 0004](docs/adr/0004-data-packs.md), [ADR 0005](docs/adr/0005-rules
 ## Contributing army data
 
 Official army data lives in `packages/data/packs/armies/armies/<army>.json` (Regiments of Renown in
-`packs/armies/regiments.json`); experimental changes go to `packages/data/packs/armies-experimental/armies/`.
+`packs/armies/regiments.json`); experimental changes go to `packages/data/packs/armies-experimental/` (`armies/` for new or replaced armies,
+`patches/` for additions to official armies; currently the experimental units and armies from warmaster.info).
 Each army file also carries the army's spell list (`spells`, ids prefixed `spell-`). Rulebook data lives in
 `packages/data/packs/rules/`: general magic items in `items.json`, general rules for casting spells in `magic.json`. Every change must cite the
 book version and page.

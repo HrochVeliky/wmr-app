@@ -1,4 +1,4 @@
-import type { ArmiesPack, ArmiesTranslation, DataPack, LanguageCode, RulesPack, RulesTranslation } from "./types.ts";
+import type { ArmiesPack, ArmiesTranslation, ArmyText, DataPack, LanguageCode, RulesPack, RulesTranslation } from "./types.ts";
 
 /** Kód jazyka podle BCP 47 v jednoduché podobě: "cs", "de", "pt-BR". */
 export const LANGUAGE_RE = /^[a-z]{2,3}(-[A-Z]{2})?$/;
@@ -145,7 +145,20 @@ export function withArmiesTranslations(pack: ArmiesPack, own: ArmiesTranslation[
   const out: Record<string, ArmiesTranslation> = {};
   const replaced = new Set(ownArmyIds);
   for (const [lang, t] of Object.entries(base?.translations ?? {})) {
-    const armies = Object.fromEntries(Object.entries(t.armies ?? {}).filter(([id]) => !replaced.has(id)));
+    // převzaté texty jen pro to, co v hotovém balíčku zůstalo (doplněk mohl kouzlo odebrat)
+    const armies = Object.fromEntries(
+      Object.entries(t.armies ?? {})
+        .filter(([id]) => !replaced.has(id))
+        .map(([id, a]) => {
+          const def = pack.armies.find((x) => x.id === id);
+          const keep = <T>(m: Record<string, T> | undefined, list: { id: string }[] | undefined) =>
+            m ? Object.fromEntries(Object.entries(m).filter(([k]) => list?.some((x) => x.id === k))) : undefined;
+          if (!def) return [id, a];
+          const spells = keep(a.spells, def.spells);
+          const { spells: _s, ...rest } = a;
+          return [id, { ...rest, ...(spells && Object.keys(spells).length ? { spells } : {}) }];
+        }),
+    );
     out[lang] = {
       language: lang,
       languageName: t.languageName,
@@ -155,7 +168,21 @@ export function withArmiesTranslations(pack: ArmiesPack, own: ArmiesTranslation[
   }
   for (const t of own) {
     const prev = out[t.language];
-    const armies = { ...(prev?.armies ?? {}), ...(t.armies ?? {}) };
+    // po armádách; u armády ze základu (doplněk) se vlastní texty přidají k převzatým po jednotkách, pravidlech, předmětech a kouzlech
+    const armies: Record<string, ArmyText> = { ...(prev?.armies ?? {}) };
+    for (const [id, a] of Object.entries(t.armies ?? {})) {
+      const p = armies[id];
+      armies[id] = p
+        ? {
+            ...p,
+            ...a,
+            ...(p.units || a.units ? { units: { ...p.units, ...a.units } } : {}),
+            ...(p.rules || a.rules ? { rules: { ...p.rules, ...a.rules } } : {}),
+            ...(p.items || a.items ? { items: { ...p.items, ...a.items } } : {}),
+            ...(p.spells || a.spells ? { spells: { ...p.spells, ...a.spells } } : {}),
+          }
+        : a;
+    }
     const regiments = t.regiments ?? prev?.regiments;
     out[t.language] = {
       language: t.language,

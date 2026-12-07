@@ -29,3 +29,20 @@ Data verze 2.26: 25 armád, Regiments of Renown a magické předměty. Všechna 
 ## C. Dřívější nevyřízené věci (navazují po schválení tohoto PR)
 
 Souhlas/licence od WMRC, D-U-N-S a organizační účet Google Play, Expo účet + `eas init` + první preview APK, test na telefonu přes Expo Go, GitHub Pages / ochrana větve `main`, potvrzení application ID.
+
+## D. Experimentální jednotky a armády (warmaster.info) – balíček `wmr-armies-experimental`
+
+Zdroj: warmaster.info, sekce Experimental Units (Expanded Unit List – Order a Destruction v2.3, Skaven Experimental v2.1,
+Tomb Kings Experimental Rework, Kingdoms of Ind v2.1, Weihnachtsmann). Oficiální armády se doplňují soubory
+`packs/armies-experimental/patches/<armáda>.json`, nové armády jsou v `armies/`. Stránky na webu nemají čísla stran,
+proto mají experimentální pravidla stranu vynechanou a kouzla/armády stranu 0 (appka ji neukazuje).
+
+Otevřené otázky (data teď odpovídají uvedené volbě):
+
+1. **Seaguard „25 b.“ a Pestigors „35 b.“** – pravidlo říká „vylepšení za X bodů“. Bráno jako příplatek: Seaguard = Spearmen 60 + 25 = 85 b., Pestigors = Bestigors 80 + 35 = 115 b.
+2. **Dwarf Clansmen „(Required)“, min 2** – nový seznam nic neříká o Warriors. Teď: Clansmen se započítávají do minima Warriors (stačí kterákoli z jednotek), vlastní minimum nemají.
+3. **Skaven** – Weapon Team, Hellpit Abomination a Verminlord jsou v Destruction i v samostatném Skaven Experimental. Použitý je Skaven Experimental (Weapon Team zbroj 6+ podle mateřské jednotky; Jezzails 2/1 za 60 b. místo 3/1 za 70 b.).
+4. **Tomb Kings** – podle Tomb Kings Experimental Rework: kouzlo Raise Dead nahrazuje Eternal Servitude, Doom and Despair má dosah 30 cm (oficiálně 60 cm), Zombie Dragon +3/3.
+5. **Urugan / Uruguan Cannons** – tabulka píše „Urugan“, pravidlo „Uruguan“; použito Urugan (id `unit-urugan-cannons`).
+6. **Avatar (Kingdoms of Ind)** nemá cenu ani limit – vzniká jen kouzlem Behold the Avatar, proto není v nabídce jednotek, jen jako pravidlo.
+7. Hvězdičky u Outriders („–/2*“) a Warrior Priest („–/1*“) web nevysvětluje; bráno podle pravidel: Outriders sdílí limit Pistoliers (celkem 4 na 1000 b.), Warrior Priest limit Wizarda (1 na 1000 b.).

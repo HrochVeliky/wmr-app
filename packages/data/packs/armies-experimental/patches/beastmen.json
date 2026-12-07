@@ -1,0 +1,61 @@
+{
+  "army": "beastmen",
+  "units": [
+    {
+      "id": "unit-pestigors",
+      "name": "Pestigors",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 115,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-pestigors"
+      ]
+    },
+    {
+      "id": "unit-cygor",
+      "name": "Cygor",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "3/3",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "1",
+      "points": 100,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-cygor"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "exp-pestigors",
+      "title": "Pestigors (experimental)",
+      "summary": "One Bestigors unit per full 1000 points may be upgraded to Pestigors for +35 points (115 points in total here), so they share the Bestigors limit."
+    },
+    {
+      "id": "exp-cygor",
+      "title": "Cygor (experimental)",
+      "summary": "Its shooting attack follows the Stone Thrower rules of the Rulebook."
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "combinedMax",
+      "units": [
+        "unit-bestigors",
+        "unit-pestigors"
+      ],
+      "perThousand": 2
+    }
+  ]
+}

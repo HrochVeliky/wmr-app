@@ -1,0 +1,87 @@
+{
+  "army": "dwarfs",
+  "units": [
+    {
+      "id": "unit-clansmen",
+      "name": "Clansmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": null,
+      "rules": [
+        "exp-clansmen"
+      ]
+    },
+    {
+      "id": "unit-longbeards",
+      "name": "Longbeards",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 120,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "exp-longbeards"
+      ]
+    },
+    {
+      "id": "unit-hammerers",
+      "name": "Hammerers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 145,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-hammerers"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "exp-clansmen",
+      "title": "Clansmen (experimental)",
+      "summary": "Listed as a required unit (minimum 2). In this app Clansmen count towards the minimum of Warriors, so an army may meet the requirement with either."
+    },
+    {
+      "id": "exp-longbeards",
+      "title": "Longbeards (experimental)",
+      "summary": "They ignore the -1 Attack penalty for fighting enemies that cause terror."
+    },
+    {
+      "id": "exp-hammerers",
+      "title": "Hammerers (experimental)",
+      "summary": "The General's bodyguard: a Dwarf army may include only one unit, however large."
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "unit-hammerers",
+      "max": 1
+    }
+  ],
+  "minCredits": [
+    {
+      "unit": "unit-clansmen",
+      "countsTowardMinOf": "unit-warriors",
+      "perThousand": null
+    }
+  ]
+}

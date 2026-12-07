@@ -1,0 +1,19 @@
+{
+  "army": "orcs",
+  "units": [
+    {
+      "id": "unit-boar-chariots",
+      "name": "Boar Chariots",
+      "kind": "troop",
+      "type": "chariot",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 95,
+      "min": null,
+      "max": null
+    }
+  ]
+}

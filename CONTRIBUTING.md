@@ -4,7 +4,10 @@
 
 1. Edit or add `packages/data/packs/armies/armies/<army-id>.json` (model: `packages/data/src/types.ts`).
    Experimental/developmental changes go to `packages/data/packs/armies-experimental/armies/` – an army file there replaces
-   the official army with the same id for users of the experimental pack. Content from the rulebook (and anything
+   the official army with the same id for users of the experimental pack. To add units, rules, items or spells to an
+   official army without copying it, use a patch `packages/data/packs/armies-experimental/patches/<army-id>.json`
+   (`ArmyPatch` in `types.ts`: `units`, `replaceUnits`, `rules`, `replaceRules`, `items`, `spells`, `replaceSpells`,
+   `removeSpells`, `constraints`, `minCredits`); new armies go to `armies/`. Content from the rulebook (and anything
    that is in both books, e.g. general magic items) goes to the rules pack `packages/data/packs/rules/`. Bump `version` in the pack's `pack.json`
    when the content of a pack changes, otherwise users will not be offered the update.
    - Unit ids: lowercase `[a-z0-9-]` only (they appear in share codes and must stay stable).

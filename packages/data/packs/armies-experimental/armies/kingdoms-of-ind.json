@@ -1,0 +1,331 @@
+{
+  "id": "kingdoms-of-ind",
+  "name": "Kingdoms of Ind",
+  "source": {
+    "book": "Warmaster Revolution Experimental Units (warmaster.info)",
+    "version": "Kingdoms of Ind v2.1",
+    "page": 0
+  },
+  "units": [
+    {
+      "id": "unit-archers",
+      "name": "Archers",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-warriors",
+      "name": "Warriors",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "unit-devan-hosts",
+      "name": "Devan Hosts",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-forest-creatures",
+      "name": "Forest Creatures",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": null,
+      "max": 4,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-nobles",
+      "name": "Nobles",
+      "kind": "troop",
+      "type": "chariot",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "id": "unit-horsemen",
+      "name": "Horsemen",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-devan-riders",
+      "name": "Devan Riders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-elephants",
+      "name": "Elephants",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "5",
+      "hits": 4,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 200,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-devan-flyers",
+      "name": "Devan Flyers",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "2",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 1,
+      "flying": true,
+      "rules": [
+        "r1",
+        "r5"
+      ]
+    },
+    {
+      "id": "char-maharajah",
+      "name": "Maharajah",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": 9,
+      "unitSize": "1",
+      "points": 125,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "char-rajah",
+      "name": "Rajah",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 80,
+      "min": null,
+      "max": 2
+    },
+    {
+      "id": "char-purohita",
+      "name": "Purohita",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "mount-elephant",
+      "name": "Elephant",
+      "kind": "mount",
+      "type": "monstrous-mount",
+      "attacks": "+2",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 65,
+      "min": null,
+      "max": 1,
+      "terror": true,
+      "attach": {
+        "units": [
+          "char-maharajah",
+          "char-rajah",
+          "char-purohita"
+        ]
+      },
+      "rules": [
+        "r7"
+      ]
+    },
+    {
+      "id": "mount-chariot",
+      "name": "Chariot",
+      "kind": "mount",
+      "type": "chariot-mount",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "-",
+      "points": 10,
+      "min": null,
+      "max": 1,
+      "attach": {
+        "units": [
+          "char-maharajah",
+          "char-rajah",
+          "char-purohita"
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "battling-devans",
+      "title": "Battling Devans",
+      "summary": "At the start of each Ind turn, if the army still has a Devan stand or an Avatar, roll a D6: on 5-6 the Ind player may re-roll one D6 at any time that turn; on 1-2 the opponent may force the Ind player to re-roll one D6; on 3-4 nothing happens."
+    },
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Devans",
+      "summary": "They ignore the -1 Attack penalty against terrifying enemies. Orders to Devans brigaded with non-Devans take -1 Command. At the start of the Command phase each Devan unit that has lost a stand rolls a D6 (-1 if it has lost two stands and is over 20 cm from an Avatar or Purohita): 0-1 lose a stand (an Avatar with it is lost with the last stand), 2-3 the unit is confused, 4-5 nothing (a confused unit recovers), 6 the unit regains a stand in formation if there is room."
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Forest Creatures",
+      "summary": "They may brigade only with other Forest Creatures and take no -1 Command penalty for dense terrain."
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Horsemen",
+      "summary": "Shooting range 15 cm, and they may shoot from any base edge."
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Elephants",
+      "summary": "Cause terror and cannot brigade with cavalry or chariots. Whenever they would become confused they stampede instead: no orders or initiative; at the start of the Command phase roll a D6: 1-2 full move towards the nearest enemy, 3-4 full move directly away from the nearest enemy (in both cases contacting an enemy is a charge, contacting friends means bursting through them), 5 full move towards the nearest friendly unit, 6 full move directly away from it (contacting any unit is a charge). A stampeding unit that charges fights as an enemy unit for that combat, must pursue when it wins and halts instead of advancing. The stampede ends at the end of its player's next Command phase."
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Devan Flyers",
+      "summary": "They fly and are based facing the long edge of the stand."
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Avatar",
+      "summary": "The Avatar is not bought: it appears only through the Behold the Avatar spell, replacing the Purohita. It is a Hero with +3 Attacks and Command 6, and a unit it joins causes terror."
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Elephant mount",
+      "summary": "A character on an Elephant cannot join friendly mortal cavalry or chariots. A unit he joins causes terror."
+    }
+  ],
+  "spells": [
+    {
+      "id": "spell-behold-the-avatar",
+      "name": "Behold the Avatar",
+      "cast": 6,
+      "range": null,
+      "summary": "Can succeed only once per game. The Purohita is replaced by an Avatar (see the Avatar rule); the Purohita counts as lost for victory points.",
+      "page": 0
+    },
+    {
+      "id": "spell-thousand-eyed-spies",
+      "name": "Thousand-Eyed Spies",
+      "cast": 5,
+      "range": 50,
+      "summary": "Target a visible enemy unit not engaged in combat. Until the end of its player's next Command phase it cannot be part of a brigade.",
+      "page": 0
+    },
+    {
+      "id": "spell-tongues-of-fire",
+      "name": "Tongues of Fire",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target a visible enemy unit not engaged in combat. It takes 3 shooting attacks that ignore armour and can be driven back as by normal shooting.",
+      "page": 0
+    },
+    {
+      "id": "spell-summon-devans",
+      "name": "Summon Devans",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target a friendly Devan unit that has lost one or two stands; no line of sight needed. One stand returns in formation; in combat it may touch the enemy and counts as charging if the unit charged. If it cannot be placed, the spell fails.",
+      "page": 0
+    }
+  ]
+}
