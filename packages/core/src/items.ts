@@ -1,5 +1,5 @@
 import type { ArmyDefinition, DataPack, HostCondition, Item, Unit } from "@wmr/data";
-import type { ArmyEntry } from "./types.ts";
+import type { ArmyEntry, ArmyList } from "./types.ts";
 
 /** Co z balíčku navíc k armádě potřebují kontroly: Regiments of Renown a obecné magické předměty. DataPack se dá předat přímo. */
 export type PackExtras = Pick<DataPack, "regiments" | "items">;
@@ -89,6 +89,28 @@ export function eligibleItems(def: ArmyDefinition, ctx: PackExtras | undefined, 
   return availableItems(def, ctx).flatMap((item) => {
     const fit = itemFit(def, item, host, entry);
     return fit.ok ? [{ item, fit }] : [];
+  });
+}
+
+/**
+ * Předměty, které UI nabídne k výběru záznamu `index` armády: eligibleItems a navíc obecná pravidla pro obecné
+ * předměty (každý jen jednou v armádě, nositel jich smí mít nejvýš maxPerHost). Předměty, které záznam už nese,
+ * se nabízejí vždy, aby šly odebrat. Armádní předměty se řídí jen vlastními pravidly.
+ */
+export function offeredItems(def: ArmyDefinition, ctx: PackExtras | undefined, list: ArmyList, index: number): { item: Item; fit: ItemFit }[] {
+  const entry = list.entries[index];
+  if (!entry) return [];
+  const maxPerHost = ctx?.items?.maxPerHost ?? 1;
+  const carried = entry.items ?? [];
+  const generalCarried = carried.filter((id) => {
+    const item = findItem(def, ctx, id);
+    return item !== undefined && isGeneralItem(def, item);
+  }).length;
+  const usedElsewhere = (id: string) => list.entries.some((e, j) => j !== index && e.items?.includes(id));
+  return eligibleItems(def, ctx, entry).filter(({ item }) => {
+    if (carried.includes(item.id)) return true;
+    if (!isGeneralItem(def, item)) return true;
+    return !usedElsewhere(item.id) && generalCarried < maxPerHost;
   });
 }
 

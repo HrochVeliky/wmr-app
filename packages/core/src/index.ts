@@ -1,6 +1,6 @@
 export type * from "./types.ts";
 export { validateArmy, armyPoints, entryPoints, armyTiers, canAttach, countUnits, effectiveCountsAs } from "./validate.ts";
-export { findItem, availableItems, eligibleItems, itemFit, hostRoles, isGeneralItem, entryItemPoints } from "./items.ts";
+export { findItem, availableItems, eligibleItems, itemFit, hostRoles, isGeneralItem, entryItemPoints, offeredItems } from "./items.ts";
 export type { PackExtras, ItemFit } from "./items.ts";
 export { armyReference, unitCard, ruleView, formatArmour } from "./cards.ts";
 export type { ArmyReference, UnitCard, ItemCard, RuleView } from "./cards.ts";
