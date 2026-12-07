@@ -111,7 +111,7 @@ export function SettingsScreen() {
       });
 
   return (
-    <Screen tabs>
+    <Screen>
       <BigHeader title={t("settings.title")} />
       <Body bottom={32}>
         <SectionTitle title={t("settings.languages")} />

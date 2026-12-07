@@ -45,7 +45,7 @@ export function ArmiesScreen() {
     );
 
   return (
-    <Screen tabs>
+    <Screen>
       <BigHeader title={t("armies.title")} kicker={`${t("app.title")} · ${t("app.tagline")}`} right={<IconButton icon="import" label={t("armies.import")} onPress={() => setImportOpen(true)} color={colors.onBar} />} />
       <Body bottom={110}>
         {app.armies.length > 3 && <Field value={query} onChange={setQuery} placeholder={t("armies.search")} search />}

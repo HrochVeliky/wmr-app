@@ -51,8 +51,8 @@ export function Txt({
   );
 }
 
-/** Obrazovka: horní bezpečná zóna v barvě lišty, pozadí, volitelně spodní záložky. */
-export function Screen({ children, tabs }: { children: ReactNode; tabs?: boolean }) {
+/** Obrazovka: horní bezpečná zóna v barvě lišty, pozadí a spodní záložky (vidět vždy, i v podobrazovkách). */
+export function Screen({ children }: { children: ReactNode }) {
   const { colors } = useSettings();
   return (
     <View style={{ flex: 1, backgroundColor: colors.bar }}>
@@ -60,7 +60,7 @@ export function Screen({ children, tabs }: { children: ReactNode; tabs?: boolean
       <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1 }}>
         <View style={{ flex: 1, backgroundColor: colors.bg }}>{children}</View>
       </SafeAreaView>
-      {tabs ? <TabBar /> : <SafeAreaView edges={["bottom"]} style={{ backgroundColor: colors.bg }} />}
+      <TabBar />
       <Toast />
     </View>
   );
