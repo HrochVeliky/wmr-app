@@ -2,7 +2,7 @@
 
 ## Protecting `main`
 
-Merging to `main` publishes the data packs to GitHub Pages, so `main` should only change through a pull request with green CI.
+Merging to `main` publishes the web app and the data packs to GitHub Pages, so `main` should only change through a pull request with green CI.
 
 The rules (`docs/main-ruleset.json`):
 
@@ -22,4 +22,9 @@ require a pull request before merging with 0 approvals, require status check `ch
 
 ## GitHub Pages
 
-**Settings → Pages → Build and deployment → Source = GitHub Actions.** The workflow `.github/workflows/publish-data.yml` deploys the packs to `https://<owner>.github.io/wmr-app/data/index.json` after each push to `main` that touches `packages/data/**`.
+**Settings → Pages → Build and deployment → Source = GitHub Actions.** The workflow `.github/workflows/publish-data.yml` ("Publish web app and data packs") deploys one site after each push to `main` that touches `packages/**` or `apps/mobile/**`, or when run manually from the Actions tab:
+
+- `https://<owner>.github.io/wmr-app/` is the web version of the app (`expo export -p web`, built with `experiments.baseUrl` set to the repository path only in CI).
+- `https://<owner>.github.io/wmr-app/data/index.json` and the packs that the app downloads.
+
+Every deployment replaces the whole site, so the web app and the data are always built from the same commit.

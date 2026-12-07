@@ -45,7 +45,7 @@ test("standards: only infantry, cavalry and chariot units; grade and price follo
   // Statistics always mean the printed, unmodified value: a chariot with 3 Attacks gets no bonus for its charge
   assert.deepEqual(fit("high-elves", "unit-chariots", "item-battle-banner"), { ok: true, points: 20, variant: "major" });
   assert.deepEqual(fit("high-elves", "unit-chariots", "item-banner-of-fortune"), { ok: true, points: 10, variant: "major" });
-  // Units with 4 Attacks fall between "5 or more" and "3 only": no grade (to be confirmed, see docs/import-questions.md A1)
+  // Units with 4 Attacks fall between "5 or more" and "3 only": no grade (decided, docs/import-questions.md A1)
   assert.equal(fit("chaos", "unit-chaos-warriors", "item-battle-banner").ok, false);
   assert.equal(fit("chaos", "unit-chaos-warriors", "item-banner-of-fortune").ok, false);
   assert.deepEqual(fit("chaos", "unit-chaos-warriors", "item-banner-of-steadfastness"), { ok: true, points: 15, variant: "superior" }); // 4+ Armour
@@ -58,6 +58,37 @@ test("standards: only infantry, cavalry and chariot units; grade and price follo
   assert.equal(fit("empire", "unit-cannon", "item-battle-banner").ok, false);
   assert.equal(fit("empire", "unit-steam-tank", "item-banner-of-fortune").ok, false);
   assert.equal(fit("empire", "char-general", "item-battle-banner").ok, false);
+});
+
+test("A1: Battle Banner and Banner of Fortune grade follows the printed close-combat Attacks of every unit", () => {
+  // superior = 5 or more, major = exactly 3, minor = exactly 2; 4 and 1 Attacks have no grade, random Attacks neither
+  const expected = (attacks: string): string | undefined => {
+    const n = parseInt(attacks, 10);
+    if (n >= 5) return "superior";
+    if (n === 3) return "major";
+    if (n === 2) return "minor";
+    return undefined;
+  };
+  let fourAttackUnits = 0;
+  for (const def of BUNDLED_ARMIES.armies) {
+    for (const host of def.units) {
+      if (host.kind !== "troop" || !["infantry", "cavalry", "chariot"].includes(host.type) || host.flying || host.noItems) continue;
+      if (parseInt(host.attacks, 10) === 4) fourAttackUnits++;
+      for (const id of ["item-battle-banner", "item-banner-of-fortune"]) {
+        const item = findItem(def, ctx, id);
+        if (!item || item.excludeArmies?.includes(def.id)) continue;
+        const f = itemFit(def, item, host, { unit: host.id, items: [id] }, ctx);
+        assert.equal(f.ok ? f.variant : undefined, expected(host.attacks), `${def.id}/${host.id} (${host.attacks}) ${id}`);
+      }
+    }
+  }
+  assert.ok(fourAttackUnits > 0);
+  // Wood Elf Waywatchers (1/2): the first number counts, so no grade
+  assert.equal(fit("wood-elves", "unit-waywatchers", "item-battle-banner").ok, false);
+  // a 4-Attack unit is neither offered the banner nor accepted with it in a list
+  const entries: ArmyEntry[] = [{ unit: "char-general" }, { unit: "unit-chaos-warriors", items: ["item-battle-banner"] }];
+  assert.ok(!offeredItems(army("chaos"), ctx, mk("chaos", entries), 1).some((e) => e.item.id === "item-battle-banner"));
+  assert.ok(codes("chaos", entries).includes("ITEM_NOT_ALLOWED"));
 });
 
 test("weapons: infantry, cavalry, chariots and characters, but not artillery", () => {

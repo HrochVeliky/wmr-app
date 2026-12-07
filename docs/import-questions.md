@@ -13,9 +13,11 @@ Data verze 2.26: 25 armád, Regiments of Renown a magické předměty. Všechna 
 - Náhled pro hru ukazuje statistiky jednotek, jejich pravidla, předměty (stupeň, cena, kdo ho nese, strana) a armádní pravidla.
 - Formát balíčku má teď schéma 2; starší sestavení appky ho odmítne s hláškou „potřebuje novější appku“ místo pádu.
 
-## A. Potřebuji rozhodnutí
+## A. Rozhodnuté otázky
 
-1. **Jednotky se 4 útoky a Battle Banner / Banner of Fortune.** Kniha: superior = „5 a více útoků při zteči“, major = „jen 3 útoky“, minor = „jen 2 útoky“. Podle tvého pravidla („statistika = výchozí hodnota“) beru superior jako 5 a více výchozích útoků. Důsledek: 29 jednotek se 4 útoky (např. Chaos Warriors, Samurai, Saurus, Orc Warriors, Ogres, Chaos Knights) a Wood Elf Waywatchers (1 útok) nemají pro tyto dva banery žádný stupeň, takže je nesmějí nést. Pump Wagon (útoky D6) také ne. Je to tak správně, nebo má superior platit i pro 4 výchozí útoky (pak by zteč 4 + 1 dala 5)?
+1. **Jednotky se 4 útoky a Battle Banner / Banner of Fortune** (rozhodnuto 2026-12-07). Kniha: superior = „5 a více útoků“, major = „jen 3 útoky“, minor = „jen 2 útoky“. Platí přesně podle pravidel a výchozích nemodifikovaných útoků (první číslo Attacks, bez bonusu za zteč): jednotky se 4 útoky (např. Chaos Warriors, Samurai, Saurus, Orc Warriors, Ogres, Chaos Knights), s 1 útokem (Wood Elf Waywatchers) a s náhodným počtem útoků (Pump Wagon, D6) tyto dva banery nést nesmějí. Je očekávané, že některé jednotky takové předměty nést nemohou. Pokrývá test „A1“ v `packages/core/test/items.test.ts` pro všechny jednotky všech armád.
+
+Žádné další otevřené otázky teď nejsou.
 
 ## B. Poznámky k datům
 
