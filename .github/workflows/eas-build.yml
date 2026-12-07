@@ -1,0 +1,43 @@
+name: EAS build (Android preview)
+
+# Ruční spuštění: Actions → "EAS build (Android preview)" → Run workflow.
+# Build běží na serverech Expo; tady se jen nahraje projekt a workflow skončí (--no-wait).
+# Výsledné APK najdeš na expo.dev u projektu warmaster-revolution-app.
+# Jednorázově: Settings → Secrets and variables → Actions → secret EXPO_TOKEN (token robota Expo).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eas-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check EXPO_TOKEN
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Chybí secret EXPO_TOKEN (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      # Celý workspace včetně aplikace: EAS čte konfiguraci a verzi Expo SDK z node_modules.
+      - run: pnpm install --frozen-lockfile
+      - name: Start EAS build
+        working-directory: apps/mobile
+        run: eas build --platform android --profile preview --non-interactive --no-wait
