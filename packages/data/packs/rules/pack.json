@@ -4,6 +4,6 @@
   "id": "wmr-rules",
   "name": "Warmaster Revolution – Rulebook",
   "channel": "stable",
-  "version": "2.1.0",
+  "version": "2.1.0-r1",
   "source": { "book": "Warmaster Revolution Rulebook", "version": "2.1.0" }
 }
