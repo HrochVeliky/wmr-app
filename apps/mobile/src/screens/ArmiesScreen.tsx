@@ -6,7 +6,7 @@ import { useSettings } from "../settings.tsx";
 import { pickBackupFile } from "../backupFile.ts";
 import { armyView, runImport, useAppData } from "../state.tsx";
 import type { SavedArmy } from "../storage.ts";
-import { armyColor, FONTS } from "../theme.ts";
+import { ArmyEmblem } from "../ui/ArmyEmblem.tsx";
 import { Icon } from "../ui/Icon.tsx";
 import { Badge, BigHeader, Body, Button, Card, Field, IconButton, Row, Screen, Sheet, Txt } from "../ui/kit.tsx";
 
@@ -63,11 +63,7 @@ export function ArmiesScreen() {
           const when = l.updatedAt ? t("armies.edited", { date: formatDate(l.updatedAt) }) : l.importedAt ? t("armies.imported", { date: formatDate(l.importedAt) }) : t("armies.created", { date: formatDate(l.createdAt) });
           return (
             <Card key={a.id} label={l.name} onPress={() => nav.push({ name: "army", id: a.id })} onLongPress={() => setMenu(a)} style={{ flexDirection: "row", gap: 12 }}>
-              <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: armyColor(l.armyId), alignItems: "center", justifyContent: "center" }}>
-                <Txt color="#F4ECDC" style={{ fontFamily: FONTS.display, fontSize: 20 }}>
-                  {view.def.name.charAt(0)}
-                </Txt>
-              </View>
+              <ArmyEmblem emblem={view.def.emblem} name={view.def.name} size={52} />
               <View style={{ flex: 1, gap: 3, minWidth: 0 }}>
                 <Row style={{ justifyContent: "space-between", flexWrap: "nowrap" }}>
                   <Txt v="bold" numberOfLines={1} style={{ flexShrink: 1, fontSize: 18 }}>

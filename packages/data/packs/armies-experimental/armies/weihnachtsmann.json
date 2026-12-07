@@ -6,6 +6,17 @@
     "version": "Weihnachtsmann",
     "page": 0
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M32 17L41 29H36L45 40H38L48 50H16L26 40H19L28 29H23Z", "fill": "ink"},
+      {"el": "rect", "x": 29, "y": 50, "width": 6, "height": 4, "fill": "ink"},
+      {"el": "path", "d": "M32 7L33.8 11.6L38.6 11.8L34.8 14.8L36.1 19.4L32 16.8L27.9 19.4L29.2 14.8L25.4 11.8L30.2 11.6Z", "fill": "gold"},
+      {"el": "circle", "cx": 29, "cy": 33, "r": 1.8, "fill": "accent"},
+      {"el": "circle", "cx": 37, "cy": 38, "r": 1.8, "fill": "accent"},
+      {"el": "circle", "cx": 26, "cy": 45, "r": 1.8, "fill": "accent"},
+      {"el": "circle", "cx": 39, "cy": 46, "r": 1.8, "fill": "accent"}
+    ]
+  },
   "units": [
     {
       "id": "unit-elfen",

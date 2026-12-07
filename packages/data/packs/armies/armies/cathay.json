@@ -6,6 +6,17 @@
     "version": "2.26",
     "page": 78
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M32 11V16", "stroke": "ink", "strokeWidth": 2.4, "strokeLinejoin": "round", "strokeLinecap": "round"},
+      {"el": "path", "d": "M14 23Q32 17 50 23L46 25H18Z", "fill": "accent"},
+      {"el": "rect", "x": 22, "y": 25, "width": 20, "height": 7, "fill": "ink"},
+      {"el": "path", "d": "M11 36Q32 29 53 36L49 38H15Z", "fill": "accent"},
+      {"el": "rect", "x": 20, "y": 38, "width": 24, "height": 10, "fill": "ink"},
+      {"el": "rect", "x": 29, "y": 41, "width": 6, "height": 7, "fill": "gold"},
+      {"el": "rect", "x": 15, "y": 48, "width": 34, "height": 3, "fill": "ink"}
+    ]
+  },
   "units": [
     {
       "id": "unit-bannermen",

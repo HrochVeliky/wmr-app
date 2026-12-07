@@ -10,6 +10,7 @@ import { PackNotice } from "../army/PackNotice.tsx";
 import { Summary } from "../army/shared.tsx";
 import type { Update } from "../army/shared.tsx";
 import { TableView } from "../army/TableView.tsx";
+import { ArmyEmblem } from "../ui/ArmyEmblem.tsx";
 import { Body, Button, Field, IconButton, Pill, Row, Screen, Sheet, TopBar, Txt } from "../ui/kit.tsx";
 import { SIZES } from "../util.ts";
 
@@ -48,6 +49,7 @@ export function ArmyScreen({ id }: { id: string }) {
   return (
     <Screen>
       <TopBar
+        icon={<ArmyEmblem emblem={view.def.emblem} name={view.def.name} size={40} />}
         title={l.name}
         subtitle={t("army.subtitle", { army: view.def.name, size: l.size })}
         right={<IconButton icon="more" label={t("common.more")} onPress={() => setMenu("menu")} color={colors.onBar} />}

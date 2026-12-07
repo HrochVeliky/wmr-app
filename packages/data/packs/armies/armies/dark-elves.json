@@ -6,6 +6,16 @@
     "version": "2.26",
     "page": 37
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M44 16A17 17 0 1 0 44 48A13.5 13.5 0 1 1 44 16Z", "fill": "accent"},
+      {"el": "path", "d": "M32 12L35 18V40H29V18Z", "fill": "ink"},
+      {"el": "path", "d": "M32 14V38", "stroke": "field", "strokeWidth": 1},
+      {"el": "path", "d": "M24 40H40", "stroke": "ink", "strokeWidth": 3.2, "strokeLinecap": "round"},
+      {"el": "path", "d": "M32 42V49", "stroke": "ink", "strokeWidth": 3.4},
+      {"el": "circle", "cx": 32, "cy": 52, "r": 2.6, "fill": "gold"}
+    ]
+  },
   "units": [
     {
       "id": "unit-spearmen",

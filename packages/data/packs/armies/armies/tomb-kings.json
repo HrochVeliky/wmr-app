@@ -6,6 +6,15 @@
     "version": "2.26",
     "page": 10
   },
+  "emblem": {
+    "shapes": [
+      {"el": "circle", "cx": 32, "cy": 17, "r": 6.5, "fill": "gold"},
+      {"el": "path", "d": "M21 17C24 13 26 15 25.5 17M43 17C40 13 38 15 38.5 17", "fill": "none", "stroke": "gold", "strokeWidth": 2},
+      {"el": "path", "d": "M32 25L52 50H12Z", "fill": "ink"},
+      {"el": "path", "d": "M32 25L40 50H52Z", "fill": "accent"},
+      {"el": "path", "d": "M22 38H42M17 44H47", "stroke": "field", "strokeWidth": 1.2, "opacity": 0.6}
+    ]
+  },
   "units": [
     {
       "id": "unit-skeletons",

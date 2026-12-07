@@ -6,6 +6,15 @@
     "version": "2.26",
     "page": 81
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M14 48L50 14", "stroke": "ink", "strokeWidth": 2.6, "strokeLinecap": "round"},
+      {"el": "path", "d": "M50 48L14 14", "stroke": "ink", "strokeWidth": 2.6, "strokeLinecap": "round"},
+      {"el": "circle", "cx": 32, "cy": 31, "r": 14, "fill": "field", "stroke": "ink", "strokeWidth": 2.4},
+      {"el": "g", "fill": "accent", "children": [{"el": "ellipse", "cx": 32, "cy": 24.5, "rx": 4, "ry": 6, "transform": "rotate(0 32 31)"}, {"el": "ellipse", "cx": 32, "cy": 24.5, "rx": 4, "ry": 6, "transform": "rotate(72 32 31)"}, {"el": "ellipse", "cx": 32, "cy": 24.5, "rx": 4, "ry": 6, "transform": "rotate(144 32 31)"}, {"el": "ellipse", "cx": 32, "cy": 24.5, "rx": 4, "ry": 6, "transform": "rotate(216 32 31)"}, {"el": "ellipse", "cx": 32, "cy": 24.5, "rx": 4, "ry": 6, "transform": "rotate(288 32 31)"}]},
+      {"el": "circle", "cx": 32, "cy": 31, "r": 2.6, "fill": "gold"}
+    ]
+  },
   "withdrawal": { "extraLosses": 1, "rule": "honour-and-duty" },
   "units": [
     {

@@ -6,6 +6,19 @@
     "version": "2.26",
     "page": 71
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M25 21C17 12 8 18 11 27C13 33 21 32 21 27C21 24 18 24 18 26", "fill": "none", "stroke": "ink", "strokeWidth": 4, "strokeLinecap": "round"},
+      {"el": "path", "d": "M39 21C47 12 56 18 53 27C51 33 43 32 43 27C43 24 46 24 46 26", "fill": "none", "stroke": "ink", "strokeWidth": 4, "strokeLinecap": "round"},
+      {"el": "path", "d": "M23 20C26 18 38 18 41 20L42 33L38 46L35 52L32 50L29 52L26 46L22 33Z", "fill": "ink"},
+      {"el": "path", "d": "M24 26L31 31.5L25.5 33Z", "fill": "accent"},
+      {"el": "path", "d": "M40 26L33 31.5L38.5 33Z", "fill": "accent"},
+      {"el": "path", "d": "M23 25L31 30M41 25L33 30", "stroke": "ink", "strokeWidth": 2.2, "strokeLinecap": "round"},
+      {"el": "path", "d": "M30 39L32 37L34 39", "fill": "none", "stroke": "field", "strokeWidth": 1.4, "strokeLinejoin": "round"},
+      {"el": "path", "d": "M27 44L29 47L31 44.5L33 47L35 44.5L37 44", "fill": "none", "stroke": "field", "strokeWidth": 1.5, "strokeLinejoin": "round"},
+      {"el": "path", "d": "M28 21L30 25M36 21L34 25", "stroke": "field", "strokeWidth": 1.2, "strokeLinecap": "round", "opacity": 0.5}
+    ]
+  },
   "units": [
     {
       "id": "unit-gor",

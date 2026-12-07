@@ -96,11 +96,3 @@ export const FONTS = {
 /** Minimální velikost dotykové plochy. */
 export const TOUCH = 44;
 export const RADIUS = 10;
-
-/** Barva odznaku armády (kruh s iniciálou) – stabilní podle id armády. */
-const ARMY_COLORS = ["#8B1E1E", "#2E4A6B", "#3E5A2A", "#5A4632", "#4A3F5C", "#7A5A1E", "#4A2430", "#2E5A4F", "#6B2E5A", "#3A4A5A"];
-export function armyColor(armyId: string): string {
-  let h = 0;
-  for (const ch of armyId) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return ARMY_COLORS[h % ARMY_COLORS.length]!;
-}

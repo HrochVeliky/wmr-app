@@ -6,6 +6,18 @@
     "version": "2.26",
     "page": 49
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M19 45L47 17M45 45L17 17", "stroke": "ink", "strokeWidth": 3.4, "strokeLinecap": "round"},
+      {"el": "path", "d": "M47 17L49 13L50 15Z M17 17L15 13L14 15Z", "fill": "ink", "stroke": "ink", "strokeWidth": 2.4, "strokeLinejoin": "round"},
+      {"el": "path", "d": "M14 40L24 50M50 40L40 50", "stroke": "ink", "strokeWidth": 3, "strokeLinecap": "round"},
+      {"el": "circle", "cx": 15, "cy": 49, "r": 2.6, "fill": "ink"},
+      {"el": "circle", "cx": 49, "cy": 49, "r": 2.6, "fill": "ink"},
+      {"el": "circle", "cx": 32, "cy": 31, "r": 10.5, "fill": "gold", "stroke": "ink", "strokeWidth": 2.2},
+      {"el": "circle", "cx": 32, "cy": 31, "r": 6.5, "fill": "none", "stroke": "ink", "strokeWidth": 1.2},
+      {"el": "path", "d": "M32 26.5L33.3 29.7L36.6 30L34.1 32.1L34.9 35.4L32 33.6L29.1 35.4L29.9 32.1L27.4 30L30.7 29.7Z", "fill": "accent"}
+    ]
+  },
   "units": [
     {
       "id": "unit-pikemen",

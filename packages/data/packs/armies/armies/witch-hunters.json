@@ -6,6 +6,16 @@
     "version": "2.26",
     "page": 62
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M32 4C36 10 42 13 40 21C44 19 45 16 45 14C49 20 47 29 42 32H22C17 29 15 21 20 15C20 18 22 20 24 21C23 14 29 10 32 4Z", "fill": "accent"},
+      {"el": "path", "d": "M32 13C35 18 37 21 35 26C34 28 30 28 29 26C27 21 29 18 32 13Z", "fill": "gold"},
+      {"el": "path", "d": "M21 31H43L40 37H24Z", "fill": "ink"},
+      {"el": "path", "d": "M23 33.5H41", "stroke": "gold", "strokeWidth": 1.4},
+      {"el": "path", "d": "M27 37H37L34.5 58H29.5Z", "fill": "ink"},
+      {"el": "path", "d": "M28 43L36 46M28.5 49L35.5 52", "stroke": "field", "strokeWidth": 1.4, "opacity": 0.6}
+    ]
+  },
   "units": [
     {
       "id": "unit-zealots",

@@ -144,6 +144,45 @@ function armyShapeErrors(a: unknown): string[] {
     )
       e.push("army.withdrawal must be {rule, countOnly?, exclude?, extraLosses?}");
   }
+  if (a.emblem !== undefined) e.push(...emblemErrors(a.emblem));
+  return e;
+}
+
+const EMBLEM_ELS = ["path", "circle", "ellipse", "rect", "g"];
+const EMBLEM_COLORS = ["ink", "accent", "gold", "field", "none"];
+const EMBLEM_NUMS = ["cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "strokeWidth", "opacity"];
+const EMBLEM_KEYS = new Set(["el", "d", "transform", "fill", "stroke", "strokeLinecap", "strokeLinejoin", "strokeDasharray", "children", ...EMBLEM_NUMS]);
+const PATH_RE = /^[MmLlHhVvCcSsQqTtAaZz0-9 ,.eE+-]{1,4000}$/;
+const TRANSFORM_RE = /^((translate|scale|rotate)\([-0-9. ,]{1,60}\)\s*){1,6}$/;
+
+/** Kontrola loga armády: jen povolené tvary, atributy a barvy z palety, rozumná velikost. */
+export function emblemErrors(input: unknown): string[] {
+  if (!isObj(input) || !Array.isArray(input.shapes)) return ["army.emblem must be {shapes: [...]}"];
+  const e: string[] = [];
+  let count = 0;
+  const walk = (list: unknown[], path: string, depth: number) => {
+    if (depth > 4) return void e.push(`${path}: nested too deep`);
+    list.forEach((s, i) => {
+      const p = `${path}[${i}]`;
+      if (++count > 200) return;
+      if (!isObj(s) || !EMBLEM_ELS.includes(s.el as string)) return void e.push(`${p}: el must be one of ${EMBLEM_ELS.join(", ")}`);
+      for (const k of Object.keys(s)) if (!EMBLEM_KEYS.has(k)) e.push(`${p}: attribute ${k} is not allowed`);
+      for (const k of EMBLEM_NUMS) if (s[k] !== undefined && !(isNum(s[k]) && Number.isFinite(s[k]) && Math.abs(s[k] as number) <= 1000)) e.push(`${p}.${k} must be a number`);
+      for (const k of ["fill", "stroke"]) if (s[k] !== undefined && !EMBLEM_COLORS.includes(s[k] as string)) e.push(`${p}.${k} must be one of ${EMBLEM_COLORS.join(", ")}`);
+      if (s.d !== undefined && !(isStr(s.d) && PATH_RE.test(s.d))) e.push(`${p}.d is not a valid path`);
+      if (s.el === "path" && s.d === undefined) e.push(`${p}: path needs d`);
+      if (s.transform !== undefined && !(isStr(s.transform) && TRANSFORM_RE.test(s.transform))) e.push(`${p}.transform may only use translate, scale and rotate`);
+      if (s.strokeLinecap !== undefined && !["round", "butt", "square"].includes(s.strokeLinecap as string)) e.push(`${p}.strokeLinecap invalid`);
+      if (s.strokeLinejoin !== undefined && !["round", "miter", "bevel"].includes(s.strokeLinejoin as string)) e.push(`${p}.strokeLinejoin invalid`);
+      if (s.strokeDasharray !== undefined && !(isStr(s.strokeDasharray) && /^[0-9. ,]{1,30}$/.test(s.strokeDasharray))) e.push(`${p}.strokeDasharray invalid`);
+      if (s.children !== undefined) {
+        if (s.el !== "g" || !Array.isArray(s.children)) e.push(`${p}: only g may have children`);
+        else walk(s.children, `${p}.children`, depth + 1);
+      }
+    });
+  };
+  walk(input.shapes, "army.emblem.shapes", 0);
+  if (count > 200) e.push("army.emblem has too many shapes (max 200)");
   return e;
 }
 

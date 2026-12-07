@@ -6,6 +6,18 @@
     "version": "2.26",
     "page": 59
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M10 33C10 20 20 13 32 13C44 13 54 20 54 33C46 30 18 30 10 33Z", "fill": "accent"},
+      {"el": "circle", "cx": 24, "cy": 22, "r": 3, "fill": "field"},
+      {"el": "circle", "cx": 37, "cy": 19, "r": 2.4, "fill": "field"},
+      {"el": "circle", "cx": 44, "cy": 26, "r": 2.2, "fill": "field"},
+      {"el": "circle", "cx": 17, "cy": 28, "r": 1.8, "fill": "field"},
+      {"el": "path", "d": "M26 32C26 40 24 46 22 50H42C40 46 38 40 38 32Z", "fill": "ink"},
+      {"el": "circle", "cx": 29, "cy": 40, "r": 1.6, "fill": "gold"},
+      {"el": "circle", "cx": 35, "cy": 40, "r": 1.6, "fill": "gold"}
+    ]
+  },
   "withdrawal": { "exclude": ["unit-pump-wagon"], "rule": "r4" },
   "units": [
     {

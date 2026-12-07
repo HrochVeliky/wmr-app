@@ -6,6 +6,15 @@
     "version": "2.26",
     "page": 7
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M27 37C35 26 44 17 54 10", "stroke": "accent", "strokeWidth": 5, "strokeLinecap": "round"},
+      {"el": "path", "d": "M31 42C40 34 47 28 55 24", "stroke": "ink", "strokeWidth": 3, "strokeLinecap": "round"},
+      {"el": "path", "d": "M22 33C27 24 32 17 38 11", "stroke": "ink", "strokeWidth": 3, "strokeLinecap": "round"},
+      {"el": "path", "d": "M22 32L25.5 39.5L33 41L27 46L28.5 54L22 50L15.5 54L17 46L11 41L18.5 39.5Z", "fill": "gold", "stroke": "ink", "strokeWidth": 1.6, "strokeLinejoin": "round"},
+      {"el": "circle", "cx": 22, "cy": 45, "r": 3, "fill": "field"}
+    ]
+  },
   "units": [
     {
       "id": "unit-halberdiers",
