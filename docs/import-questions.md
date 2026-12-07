@@ -40,7 +40,7 @@ proto mají experimentální pravidla stranu vynechanou a kouzla/armády stranu 
 Rozhodnuto (Petr, 2026-12-07):
 
 1. **Seaguard a Pestigors** jsou vylepšení stávajících jednotek (Spearmen, Bestigors) za uvedený příplatek: Seaguard = 60 + 25 = 85 b. (1 na 1000 b., počítá se do minima Spearmen), Pestigors = 80 + 35 = 115 b. (1 na 1000 b., sdílí limit Bestigors).
-2. **Dwarf Clansmen nahrazují Warriors jako povinnou jednotku**: Clansmen min 2 na 1000 b., Warriors minimum nemají. Jedna jednotka Handgunners na 1000 b. se započítává do minima Clansmen (přeneseno z pravidla pro Warriors; ověřit).
+2. **Dwarf Clansmen nahrazují Warriors jako povinnou jednotku**: Clansmen min 2 na 1000 b., Warriors minimum nemají. Jedna jednotka Handgunners na 1000 b. se započítává do minima Clansmen (přeneseno z pravidla pro Warriors, potvrzeno).
 3. **Skaven podle seznamu Skaven Experimental v2.1** (Weapon Team zbroj 6+ podle mateřské jednotky; Jezzails 2/1 za 60 b.).
 4. **Weihnachtsmann zůstává** v experimentálním balíčku (vánoční legrace).
 
