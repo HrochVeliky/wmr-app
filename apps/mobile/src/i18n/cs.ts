@@ -77,6 +77,8 @@ export const cs: Record<MessageKey, Message> = {
   "army.instance": "{n}.",
   "army.mounts": "Nosiči a doplňky",
   "army.items": "Magické předměty",
+  "army.removeThis": "Odebrat",
+  "army.optionsHint": "Klepnutím možnost přidáš, klepnutím na zaškrtnutou ji zase odebereš. − ubere poslední kus bez výbavy, Odebrat vyřadí právě tento kus.",
   "army.noItems": "Tahle jednotka nemůže nést žádný předmět.",
   "army.remove": "Ubrat {name}",
   "army.add": "Přidat {name}",

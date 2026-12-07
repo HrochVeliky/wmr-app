@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
 import type { Unit } from "@wmr/data";
 import { canAttach, entryPoints, offeredItems, packRef, unitAllowance } from "@wmr/core";
-import { gradeLabel, issueText, SECTION_ORDER, sectionOf, typeLabel } from "../labels.ts";
+import { gradeLabel, issueText, SECTION_ORDER, sectionOf } from "../labels.ts";
 import type { SectionKey } from "../labels.ts";
 import { useNav } from "../nav.tsx";
 import { useSettings } from "../settings.tsx";
@@ -10,7 +10,7 @@ import { useAppData } from "../state.tsx";
 import type { ArmyView } from "../state.tsx";
 import { Icon } from "../ui/Icon.tsx";
 import { Badge, BottomAction, Body, Button, Card, Pill, Row, SectionTitle, Stepper, Txt } from "../ui/kit.tsx";
-import { addEntry, removeOneOf, toggleExtra, toggleItem, toggleRegiment } from "./edits.ts";
+import { addEntry, removeEntry, removeOneOf, toggleExtra, toggleItem, toggleRegiment } from "./edits.ts";
 import { PackNotice } from "./PackNotice.tsx";
 
 /** Statistiky jednotky na jeden řádek: "3 / 3 / 6+" nebo "Vel. 9" u postav. */
@@ -91,7 +91,6 @@ export function RosterTab({ id, view }: { id: string; view: ArmyView }) {
               const entries = list.entries.map((e, i) => ({ e, i })).filter(({ e }) => e.unit === u.id);
               const allowance = unitAllowance(def, list, u.id, ctx);
               const extras = extrasFor(u);
-              const hasOptions = extras.length > 0 || entries.some(({ i }) => offeredItems(def, ctx, list, i).length > 0);
               const isOpen = open === u.id;
               const chosen = entries.flatMap(({ e }) => [...(e.extras ?? []).map((x) => def.units.find((d) => d.id === x)?.name ?? x), ...(e.items ?? []).map((x) => itemNames.get(x) ?? x)]);
               const limit = [allowance.min !== null ? t("army.min", { n: allowance.min }) : "", allowance.max !== null ? t("army.max", { n: allowance.max }) : ""].filter(Boolean).join(" · ");
@@ -101,7 +100,6 @@ export function RosterTab({ id, view }: { id: string; view: ArmyView }) {
                     <Pressable
                       accessibilityRole="button"
                       accessibilityState={{ expanded: isOpen }}
-                      disabled={!hasOptions}
                       onPress={() => setOpen(isOpen ? null : u.id)}
                       style={{ flex: 1, minWidth: 0, gap: 2 }}
                     >
@@ -109,7 +107,7 @@ export function RosterTab({ id, view }: { id: string; view: ArmyView }) {
                         <Txt v="bold" numberOfLines={1} style={{ flexShrink: 1 }}>
                           {u.name}
                         </Txt>
-                        {hasOptions && <Icon name={isOpen ? "chevronUp" : "chevronDown"} size={18} color={colors.muted} />}
+                        <Icon name={isOpen ? "chevronUp" : "chevronDown"} size={18} color={colors.muted} />
                       </Row>
                       <Txt v="muted" style={{ fontSize: 14 }}>
                         {statLine(u, cmd)} · {u.points} {t("common.pointsShort")}
@@ -137,32 +135,48 @@ export function RosterTab({ id, view }: { id: string; view: ArmyView }) {
                       {entries.map(({ e, i }, n) => {
                         const items = offeredItems(def, ctx, list, i);
                         return (
-                          <View key={i} style={{ gap: 6 }}>
-                            {entries.length > 1 && <Txt v="smallBold">{`${u.name} ${t("army.instance", { n: n + 1 })}`}</Txt>}
+                          <View key={i} style={{ gap: 8, paddingTop: n ? 12 : 0, borderTopWidth: n ? 1 : 0, borderTopColor: colors.subtle }}>
+                            <Row style={{ justifyContent: "space-between", flexWrap: "nowrap" }}>
+                              <Txt v="bold" style={{ fontSize: 16, flexShrink: 1 }}>
+                                {`${u.name} ${t("army.instance", { n: n + 1 })}`}
+                                <Txt v="muted"> · {entryPoints(def, e, ctx)} {t("common.pointsShort")}</Txt>
+                              </Txt>
+                              <Button small variant="danger" icon="trash" label={t("army.removeThis")} onPress={() => update((l) => removeEntry(l, i))} />
+                            </Row>
                             {extras.length > 0 && (
-                              <Row gap={6}>
-                                {extras.map((x) => (
-                                  <Pill key={x.id} label={`${x.name} +${x.points}`} active={e.extras?.includes(x.id)} onPress={() => update((l) => toggleExtra(l, i, x))} />
-                                ))}
-                              </Row>
+                              <>
+                                <Txt v="label">{t("army.mounts").toUpperCase()}</Txt>
+                                <Row gap={6}>
+                                  {extras.map((x) => {
+                                    const on = e.extras?.includes(x.id) ?? false;
+                                    return <Pill key={x.id} label={`${on ? "✓ " : ""}${x.name} +${x.points}`} active={on} onPress={() => update((l) => toggleExtra(l, i, x))} />;
+                                  })}
+                                </Row>
+                              </>
                             )}
                             {items.length > 0 && (
-                              <Row gap={6}>
-                                {items.map(({ item, fit }) => (
-                                  <Pill
-                                    key={item.id}
-                                    label={`${item.name} +${fit.points}${fit.variant ? ` (${gradeLabel(t, fit.variant)})` : ""}`}
-                                    active={e.items?.includes(item.id)}
-                                    onPress={() => update((l) => toggleItem(l, i, item.id))}
-                                  />
-                                ))}
-                              </Row>
+                              <>
+                                <Txt v="label">{t("army.items").toUpperCase()}</Txt>
+                                <Row gap={6}>
+                                  {items.map(({ item, fit }) => {
+                                    const on = e.items?.includes(item.id) ?? false;
+                                    return (
+                                      <Pill
+                                        key={item.id}
+                                        label={`${on ? "✓ " : ""}${item.name} +${fit.points}${fit.variant ? ` (${gradeLabel(t, fit.variant)})` : ""}`}
+                                        active={on}
+                                        onPress={() => update((l) => toggleItem(l, i, item.id))}
+                                      />
+                                    );
+                                  })}
+                                </Row>
+                              </>
                             )}
                             {extras.length === 0 && items.length === 0 && <Txt v="muted">{t("army.noItems")}</Txt>}
                           </View>
                         );
                       })}
-                      <Txt v="small">{typeLabel(t, u.type)}</Txt>
+                      <Txt v="small">{t("army.optionsHint")}</Txt>
                     </View>
                   )}
                 </Card>
