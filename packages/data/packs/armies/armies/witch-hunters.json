@@ -283,6 +283,40 @@
       "page": 62
     }
   ],
+  "spells": [
+    {
+      "id": "spell-sanctuary",
+      "name": "Sanctuary",
+      "cast": 5,
+      "range": null,
+      "summary": "Affects the unit the Warrior Priest is with. It counts as defended even in the open, or fortified if already defended; this works for cavalry too. It lasts until the unit moves, the Priest leaves it or he casts another spell.",
+      "page": 63
+    },
+    {
+      "id": "spell-doctrine-of-sigmar",
+      "name": "Doctrine of Sigmar",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target one unengaged friendly unit within range, seen or not. It moves as if it had received an order in the Command phase. Single unit only (never a brigade), no supporting charge; characters that have joined it stay where they are.",
+      "page": 63
+    },
+    {
+      "id": "spell-holy-fervour",
+      "name": "Holy Fervour",
+      "cast": 4,
+      "range": null,
+      "summary": "Affects the friendly unit the Priest is with. Every stand, character stands included, gets +1 Attack in the following Combat phase.",
+      "page": 63
+    },
+    {
+      "id": "spell-divine-curse",
+      "name": "Divine Curse",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target an enemy unit within range, seen or not, until the end of the opponent's next turn. It moves at half pace in every situation (charges too) and counts all enemies as terrifying (-1 Attack) even if normally immune; a unit that causes terror loses it. Undead and Daemons ignore the terror part but suffer the rest.",
+      "page": 63
+    }
+  ],
   "constraints": [
     {
       "kind": "absoluteMax",

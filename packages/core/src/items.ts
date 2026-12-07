@@ -1,4 +1,4 @@
-import type { ArmiesPack, ArmyDefinition, ArmySelection, HostCondition, Item, ItemsDefinition, RegimentsDefinition, RulesPack, Unit } from "@wmr/data";
+import type { ArmiesPack, ArmyDefinition, ArmySelection, HostCondition, Item, ItemsDefinition, MagicDefinition, RegimentsDefinition, RulesPack, Unit } from "@wmr/data";
 import type { ArmyEntry, ArmyList } from "./types.ts";
 
 /**
@@ -7,6 +7,8 @@ import type { ArmyEntry, ArmyList } from "./types.ts";
  */
 export interface PackExtras {
   items?: ItemsDefinition;
+  /** Obecná pravidla magie (jen pro zobrazení). */
+  magic?: MagicDefinition;
   regiments?: RegimentsDefinition;
   selection?: ArmySelection;
 }
@@ -15,6 +17,7 @@ export interface PackExtras {
 export function packContext(rules: RulesPack | undefined, armies: ArmiesPack | undefined): PackExtras {
   return {
     ...(rules ? { items: rules.items } : {}),
+    ...(rules?.magic ? { magic: rules.magic } : {}),
     ...(armies?.regiments ? { regiments: armies.regiments } : {}),
     ...(armies ? { selection: armies.selection } : {}),
   };

@@ -47,9 +47,9 @@ export function LibraryScreen() {
   );
 }
 
-type Part = "units" | "rules" | "items";
+type Part = "units" | "rules" | "items" | "magic";
 
-/** Knihovna: jednotky, pravidla a předměty jedné armády bez skládání soupisky. */
+/** Knihovna: jednotky, pravidla, předměty a magie jedné armády bez skládání soupisky. */
 export function LibraryArmyScreen({ armyId }: { armyId: string }) {
   const { t } = useSettings();
   const { packs } = useAppData();
@@ -70,6 +70,7 @@ export function LibraryArmyScreen({ armyId }: { armyId: string }) {
           <Pill label={t("library.units")} active={part === "units"} onPress={() => setPart("units")} />
           <Pill label={t("play.armyRules")} active={part === "rules"} onPress={() => setPart("rules")} />
           <Pill label={t("play.items")} active={part === "items"} onPress={() => setPart("items")} />
+          <Pill label={t("library.magic")} active={part === "magic"} onPress={() => setPart("magic")} />
         </Row>
         <Field value={query} onChange={setQuery} placeholder={t("common.search")} search />
         {part === "units" && lib.cards.filter((c) => match(c.name)).map((c) => <UnitCardView key={c.id} card={c} />)}
@@ -97,6 +98,33 @@ export function LibraryArmyScreen({ armyId }: { armyId: string }) {
               .map((i) => (
                 <Accordion key={i.id} title={i.name} meta={itemMeta(t, i)}>
                   <ItemBody item={i} />
+                </Accordion>
+              ))}
+          </>
+        )}
+        {part === "magic" && (
+          <>
+            {lib.magic.casters.length > 0 && <Txt v="muted">{t("library.casters", { names: lib.magic.casters.map((c) => c.name).join(", ") })}</Txt>}
+            <SectionTitle title={t("library.spells")} />
+            {lib.magic.spells.length === 0 && <Txt v="muted">{t("library.noSpells")}</Txt>}
+            {lib.magic.spells
+              .filter((s) => match(s.name))
+              .map((s) => (
+                <Accordion
+                  key={s.id}
+                  title={s.name}
+                  meta={[t("library.castValue", { cast: s.castLabel }), s.rangeLabel ? t("library.range", { range: s.rangeLabel }) : t("library.noRange"), t("common.page", { page: s.page })].join(" · ")}
+                  initiallyOpen={!!q}
+                >
+                  <Txt>{s.summary}</Txt>
+                </Accordion>
+              ))}
+            {lib.magic.rules.length > 0 && <SectionTitle title={t("library.magicRules")} />}
+            {lib.magic.rules
+              .filter((r) => match(r.label))
+              .map((r) => (
+                <Accordion key={r.id} title={r.label} meta={r.page !== undefined ? t("common.rulebookPage", { page: r.page }) : undefined} initiallyOpen={!!q}>
+                  <Txt>{r.summary}</Txt>
                 </Accordion>
               ))}
           </>

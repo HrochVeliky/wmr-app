@@ -344,6 +344,40 @@
       "page": 78
     }
   ],
+  "spells": [
+    {
+      "id": "spell-glory-of-cathay",
+      "name": "Glory of Cathay",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target a friendly unengaged infantry or chariot unit with missiles within range; neither it nor its target needs to be seen. It may shoot twice this turn (once more if it has already shot); the second shot is at -1 to hit (5+).",
+      "page": 79
+    },
+    {
+      "id": "spell-lion-dogs-attack",
+      "name": "Lion Dogs Attack",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target an enemy unit within range, seen or not. Until the end of the opponent's next turn it cannot charge, and in combat it will not pursue or advance, even if it is normally obliged to.",
+      "page": 79
+    },
+    {
+      "id": "spell-ferocity-of-tigers",
+      "name": "Ferocity of Tigers",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target a friendly unit engaged in combat, seen or not. For the following Combat phase every stand gets +1 Attack and the unit is immune to terror.",
+      "page": 79
+    },
+    {
+      "id": "spell-tranquility-of-heaven",
+      "name": "Tranquility of Heaven",
+      "cast": 5,
+      "range": 15,
+      "summary": "All friendly units within 15cm of the Sorcerer are immune to terror until the end of the enemy's next turn.",
+      "page": 79
+    }
+  ],
   "constraints": [
     {
       "kind": "absoluteMax",

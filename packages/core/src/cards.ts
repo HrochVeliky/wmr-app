@@ -1,4 +1,4 @@
-import type { ArmyDefinition, Item, RegimentUnit, SpecialRule, Unit } from "@wmr/data";
+import type { ArmyDefinition, Item, RegimentUnit, SpecialRule, Spell, Unit } from "@wmr/data";
 import { findItem, isGeneralItem, itemFit } from "./items.ts";
 import type { PackExtras } from "./items.ts";
 import type { ArmyList } from "./types.ts";
@@ -213,6 +213,45 @@ export interface ArmyLibrary {
   generalItems: ItemCard[];
   /** Pravidla celé armády (bez čísla). */
   armyRules: RuleView[];
+  magic: ArmyMagic;
+}
+
+export interface SpellView extends Spell {
+  /** Hotový text hodnoty seslání: "5+". */
+  castLabel: string;
+  /** Hotový text dosahu: "30 cm", nebo null u kouzel bez dosahu (v knize "N/A"). */
+  rangeLabel: string | null;
+}
+
+/** Magie armády pro knihovnu: kdo kouzlí, kouzla armády a obecná pravidla sesílání z knihy pravidel. */
+export interface ArmyMagic {
+  /**
+   * Kdo sesílá kouzla, v pořadí z knihy: postavy typu wizard nebo s rolí wizard a armádní vylepšení,
+   * která roli wizard dávají (např. Tzarina); id je id postavy nebo předmětu.
+   */
+  casters: { id: string; name: string }[];
+  spells: SpellView[];
+  /** Obecná pravidla magie z knihy pravidel (prázdné, pokud je balíček pravidel nemá). */
+  rules: RuleView[];
+  /** Tištěná strana obecných pravidel magie v knize pravidel. */
+  rulesPage?: number;
+}
+
+export function spellView(spell: Spell): SpellView {
+  return { ...spell, castLabel: `${spell.cast}+`, rangeLabel: spell.range === null ? null : `${spell.range} cm` };
+}
+
+/** Magie armády (kouzla + obecná pravidla). */
+export function armyMagic(def: ArmyDefinition, ctx?: PackExtras): ArmyMagic {
+  return {
+    casters: [
+      ...def.units.filter((u) => u.kind === "character" && (u.type === "wizard" || u.itemRoles?.includes("wizard"))),
+      ...(def.items ?? []).filter((i) => i.grantsRoles?.includes("wizard")),
+    ].map((x) => ({ id: x.id, name: x.name })),
+    spells: (def.spells ?? []).map(spellView),
+    rules: (ctx?.magic?.rules ?? []).map(ruleView),
+    ...(ctx?.magic ? { rulesPage: ctx.magic.source.page } : {}),
+  };
 }
 
 /** Přehled celé armády bez sestavy (záložka Knihovna). */
@@ -222,5 +261,6 @@ export function armyLibrary(def: ArmyDefinition, ctx?: PackExtras): ArmyLibrary 
     items: (def.items ?? []).map((i) => libraryItemCard(def, i, false)),
     generalItems: (ctx?.items?.items ?? []).filter((i) => !i.excludeArmies?.includes(def.id)).map((i) => libraryItemCard(def, i, true)),
     armyRules: def.rules.filter((r) => r.number === undefined).map(ruleView),
+    magic: armyMagic(def, ctx),
   };
 }

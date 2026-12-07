@@ -279,5 +279,39 @@
       "summary": "Not fielded in the standard way: it appears only through the Druid's Summon Fenbeast spell. It cannot be brigaded (not even with other Fenbeasts) and never uses initiative to move. The Druid commands it at Command 8 (one better than his own 7). It moves through bogs as open terrain, makes way for friendly troops and causes terror.",
       "page": 56
     }
+  ],
+  "spells": [
+    {
+      "id": "spell-downpour",
+      "name": "Downpour",
+      "cast": 4,
+      "range": 30,
+      "summary": "Cast on the Druid himself. Until the end of the opponent's next turn every order given to an enemy unit within 30cm of him suffers a -1 Command penalty (checked at each order separately).",
+      "page": 57
+    },
+    {
+      "id": "spell-storm-of-hail",
+      "name": "Storm of Hail",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target one enemy unit within range that the Druid can see. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 57
+    },
+    {
+      "id": "spell-mists-of-albion",
+      "name": "Mists of Albion",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target one unengaged friendly infantry unit within range, seen or not. It counts as defended even in the open, until the start of your next turn or until it moves.",
+      "page": 57
+    },
+    {
+      "id": "spell-summon-fenbeast",
+      "name": "Summon Fenbeast",
+      "cast": 6,
+      "range": 30,
+      "summary": "The Druid summons a Fenbeast under your control. It cannot be given orders until the next turn and may be placed in contact with an enemy only if that enemy is already in combat. It has no points value, does not count for army withdrawal, can be ordered only by Druids and cannot be brigaded. You may never have more Fenbeasts than Druids; if a Druid is lost, remove a Fenbeast of your choice.",
+      "page": 57
+    }
   ]
 }

@@ -307,5 +307,39 @@
       "summary": "The Djinn turns master and Djinn into a whirlwind so the stand flies like any flying mount. A Wizard with a Djinn casts the Curse of the Djinn with +1, and the Djinn adds +2 shooting Attacks to a stand of the unit he has joined (only when joined). A unit joined by the Wizard causes terror.",
       "page": 46
     }
+  ],
+  "spells": [
+    {
+      "id": "spell-sand-storm",
+      "name": "Sand Storm",
+      "cast": 4,
+      "range": 30,
+      "summary": "Cast on the Wizard himself. Until the end of the opponent's next turn every order given to an enemy unit within 30cm of him suffers a -1 Command penalty (checked at each order separately).",
+      "page": 47
+    },
+    {
+      "id": "spell-mirage",
+      "name": "Mirage",
+      "cast": 4,
+      "range": 60,
+      "summary": "Place an extra unit from the Araby list (infantry, cavalry or monsters) as an illusion within 60cm of the Wizard and more than 20cm from any enemy. It cannot move, fight or be harmed, but the enemy must treat it as real (command penalties for proximity, shooting at it as the closest target) until an enemy unit touches it in any way or an Araby unit or character moves through it. While it is on the table the Wizard cannot cast other spells; casting a new one ends the Mirage.",
+      "page": 47
+    },
+    {
+      "id": "spell-sunstrike",
+      "name": "Sunstrike",
+      "cast": 5,
+      "range": 30,
+      "summary": "Draw a 30cm line from the Wizard in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+      "page": 47
+    },
+    {
+      "id": "spell-curse-of-the-djinn",
+      "name": "Curse of the Djinn",
+      "cast": 6,
+      "range": 30,
+      "summary": "Target an enemy unit within range. During the following Combat phase it must re-roll all its successful armour saves. A Wizard with a Djinn adds +1 to the casting roll (casts on 5+).",
+      "page": 47
+    }
   ]
 }

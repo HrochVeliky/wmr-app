@@ -290,6 +290,40 @@
       "page": 74
     }
   ],
+  "spells": [
+    {
+      "id": "spell-aspect-of-wulfen",
+      "name": "Aspect of Wulfen",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target a friendly unit within range, seen or not. It causes terror during the Combat phase.",
+      "page": 75
+    },
+    {
+      "id": "spell-thunder-of-fowor",
+      "name": "Thunder of Fo'Wor",
+      "cast": 5,
+      "range": 30,
+      "summary": "Draw a 30cm line from the Shaman in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+      "page": 75
+    },
+    {
+      "id": "spell-eye-of-the-raven",
+      "name": "Eye of the Raven",
+      "cast": 5,
+      "range": null,
+      "summary": "You may re-roll one D6 at any time until the end of your next Command phase. That re-roll cannot be changed or re-rolled again, cannot be used on a die already re-rolled, and cannot be used on the command roll that blundered (but can be used on the Blunder chart roll). Only one Eye of the Raven may be in effect per turn.",
+      "page": 75
+    },
+    {
+      "id": "spell-spite-of-lowkey",
+      "name": "Spite of Low'Key",
+      "cast": 5,
+      "range": 30,
+      "summary": "Until the end of the enemy Command phase, any enemy character within 30cm of the Shaman, except the General, who rolls any double for an order blunders, and the order fails.",
+      "page": 75
+    }
+  ],
   "constraints": [
     {
       "kind": "absoluteMax",

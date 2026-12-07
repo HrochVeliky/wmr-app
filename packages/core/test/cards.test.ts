@@ -69,4 +69,25 @@ test("library: whole army without a roster", () => {
   assert.ok(lib.cards.every((c) => c.count === 0));
   assert.ok(lib.generalItems.length > 0);
   assert.ok(lib.generalItems.every((i) => i.rulebook === true));
+  assert.equal(lib.magic.spells.length, 4);
+  assert.deepEqual(lib.magic.casters, [{ id: "char-wizard", name: "Wizard" }]);
+  assert.ok(lib.magic.rules.length > 0);
+  assert.equal(lib.magic.rulesPage, 76);
+});
+
+test("library magic: cast and range labels, casters from upgrades, armies without spells", () => {
+  const ctx = packContext(BUNDLED_RULES, BUNDLED_ARMIES);
+  const empire = armyLibrary(army("empire"), ctx).magic;
+  const ball = empire.spells.find((s) => s.id === "spell-ball-of-flame")!;
+  assert.equal(ball.castLabel, "5+");
+  assert.equal(ball.rangeLabel, "30 cm");
+  assert.equal(empire.spells.find((s) => s.id === "spell-teleport")!.rangeLabel, null);
+  assert.ok(armyLibrary(army("kislev"), ctx).magic.casters.some((c) => c.id === "item-tzarina"));
+  const dwarfs = armyLibrary(army("dwarfs"), ctx).magic;
+  assert.deepEqual(dwarfs.spells, []);
+  assert.deepEqual(dwarfs.casters, []);
+  // bez balíčku pravidel nejsou obecná pravidla magie, kouzla armády ano
+  const noRules = armyLibrary(army("empire")).magic;
+  assert.deepEqual(noRules.rules, []);
+  assert.equal(noRules.rulesPage, undefined);
 });

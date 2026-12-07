@@ -1,9 +1,9 @@
 /**
  * Datový model Warmaster Revolution a datových balíčků (packs). Balíčky jsou dvou typů:
- * - rules: vše ze základní knihy pravidel (Warmaster Revolution Rulebook), teď obecné magické předměty
- *   a obecná pravidla pro jejich nošení. Co je v obou knihách, patří sem.
- * - armies: vše z knihy armád (Warmaster Revolution Armies): armády, Regiments of Renown, pravidla výběru armády.
- * Zdroj dat: packs/<pack>/pack.json + items.json (rules) nebo armies/*.json a regiments.json (armies).
+ * - rules: vše ze základní knihy pravidel (Warmaster Revolution Rulebook), teď obecné magické předměty,
+ *   obecná pravidla pro jejich nošení a obecná pravidla magie. Co je v obou knihách, patří sem.
+ * - armies: vše z knihy armád (Warmaster Revolution Armies): armády (včetně kouzel), Regiments of Renown, pravidla výběru armády.
+ * Zdroj dat: packs/<pack>/pack.json + items.json a volitelně magic.json (rules) nebo armies/*.json a regiments.json (armies).
  * Skript scripts/build.ts je zkontroluje, sloučí (extends) a vygeneruje balíčky přibalené v appce
  * a soubory pro publikaci (index.json + packs/*.json), které si appka stahuje za běhu.
  */
@@ -167,6 +167,29 @@ export interface ItemsDefinition {
   items: Item[];
 }
 
+/**
+ * Kouzlo ze seznamu kouzel armády (kniha armád). Id začíná "spell-" a platí jen v rámci armády
+ * (stejné kouzlo dvou armád, např. Ball of Flame, má v každé armádě vlastní záznam).
+ */
+export interface Spell {
+  id: string;
+  name: string;
+  /** Hodnota seslání: nejnižší hod K6, se kterým kouzlo uspěje (5 = 5+). */
+  cast: number;
+  /** Dosah v cm; null = bez dosahu (v knize "N/A", např. kouzla na vlastní jednotku čaroděje). */
+  range: number | null;
+  /** Shrnutí vlastními slovy; plné znění je v knize. */
+  summary: string;
+  /** Tištěné číslo strany v knize. */
+  page: number;
+}
+
+/** Obecná pravidla magie ze základní knihy (sesílání kouzel). Kouzla samotná jsou u armád. */
+export interface MagicDefinition {
+  source: { book: string; version: string; page: number };
+  rules: SpecialRule[];
+}
+
 export interface ArmyDefinition {
   id: string;
   name: string;
@@ -175,6 +198,8 @@ export interface ArmyDefinition {
   rules: SpecialRule[];
   /** Armádně specifické předměty a vylepšení postav. */
   items?: Item[];
+  /** Seznam kouzel armády; armáda bez kouzel (např. Dwarfs) ho nemá. */
+  spells?: Spell[];
   constraints?: Constraint[];
   minCredits?: MinCredit[];
 }
@@ -262,6 +287,8 @@ export interface RulesPack extends PackHeader {
   type: "rules";
   /** Obecné magické předměty a pravidla jejich nošení. */
   items: ItemsDefinition;
+  /** Obecná pravidla magie (sesílání kouzel). Starší balíčky je nemají. */
+  magic?: MagicDefinition;
   /** Překlady podle kódu jazyka (bez "en"). */
   translations?: Record<LanguageCode, RulesTranslation>;
 }
@@ -363,6 +390,11 @@ export interface ItemText {
   summary?: string;
 }
 
+export interface SpellText {
+  name?: string;
+  summary?: string;
+}
+
 export interface ArmyText {
   name?: string;
   /** Podle id jednotky (unit-, char-, mount-) v rámci armády. */
@@ -371,6 +403,8 @@ export interface ArmyText {
   rules?: Record<string, RuleText>;
   /** Armádní předměty podle id. */
   items?: Record<string, ItemText>;
+  /** Kouzla armády podle id. */
+  spells?: Record<string, SpellText>;
 }
 
 interface TranslationHeader {
@@ -385,6 +419,8 @@ interface TranslationHeader {
 export interface RulesTranslation extends TranslationHeader {
   /** Obecné magické předměty podle id. */
   items?: Record<string, ItemText>;
+  /** Obecná pravidla magie podle id. */
+  magic?: { rules?: Record<string, RuleText> };
 }
 
 /** Soubor packs/<armies-pack>/i18n/<jazyk>.json. */

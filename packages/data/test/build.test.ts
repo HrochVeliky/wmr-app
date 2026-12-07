@@ -27,6 +27,10 @@ test("rules pack holds the rulebook content, armies pack the army lists", () => 
   assert.equal(BUNDLED_RULES.items.uniquePerArmy, true);
   assert.deepEqual(BUNDLED_RULES.items.troopTypes, ["infantry", "cavalry", "chariot"]);
   assert.equal(BUNDLED_RULES.items.flyingAllowed, false);
+  // obecná pravidla magie jsou v knize pravidel, kouzla u armád
+  assert.equal(BUNDLED_RULES.magic?.source.page, 76);
+  assert.ok((BUNDLED_RULES.magic?.rules.length ?? 0) >= 4);
+  assert.ok(!("magic" in BUNDLED_ARMIES));
   assert.ok(!("items" in BUNDLED_ARMIES));
   assert.ok(!("armies" in BUNDLED_RULES));
   assert.equal(BUNDLED_ARMIES.armies.length, 25);

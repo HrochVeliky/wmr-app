@@ -41,6 +41,26 @@ test("translatable texts follow the shape of the translation files", () => {
   assert.ok(t.has("armies.empire.rules.r1.summary"));
   assert.ok(t.has("regiments.units.unit-pirazzos-lost-legion.countsAsText"));
   assert.ok(translatableTexts(RULES).has("items.item-battle-banner.summary"));
+  assert.equal(t.get("armies.empire.spells.spell-ball-of-flame.name"), "Ball of Flame");
+  assert.ok(translatableTexts(RULES).has("magic.rules.casting-roll.summary"));
+});
+
+test("spells and general magic rules can be translated and unknown ids are refused", () => {
+  const armies: ArmiesTranslation = { language: "cs", languageName: "Čeština", armies: { empire: { spells: { "spell-teleport": { name: "[cs] Teleport" } } } } };
+  const rules: RulesTranslation = { language: "cs", languageName: "Čeština", magic: { rules: { "casting-roll": { title: "[cs] roll" } } } };
+  assert.deepEqual(validateTranslation(armies, ARMIES), []);
+  assert.deepEqual(validateTranslation(rules, RULES), []);
+  const bad: ArmiesTranslation = { language: "cs", languageName: "Čeština", armies: { empire: { spells: { "spell-nope": { name: "x" } } } } };
+  assert.match(validateTranslation(bad, ARMIES).join(), /spell-nope/);
+});
+
+test("bundled Czech covers every spell and every general magic rule", () => {
+  for (const a of BUNDLED_ARMIES.armies)
+    for (const s of a.spells ?? []) {
+      const t = BUNDLED_ARMIES.translations?.cs?.armies?.[a.id]?.spells?.[s.id];
+      assert.ok(t?.name && t.summary, `${a.id}/${s.id} has Czech`);
+    }
+  for (const r of BUNDLED_RULES.magic!.rules) assert.ok(BUNDLED_RULES.translations?.cs?.magic?.rules?.[r.id]?.summary, `magic ${r.id} has Czech`);
 });
 
 test("a valid translation passes and is part of the pack", () => {

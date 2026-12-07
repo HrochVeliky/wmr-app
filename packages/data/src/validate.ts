@@ -1,4 +1,4 @@
-import type { ArmiesPack, ArmyDefinition, DataPack, Item, ItemsDefinition, RegimentsDefinition, RulesPack } from "./types.ts";
+import type { ArmiesPack, ArmyDefinition, DataPack, Item, ItemsDefinition, MagicDefinition, RegimentsDefinition, RulesPack } from "./types.ts";
 import { translationsErrors } from "./translations.ts";
 
 /** Nejvyšší verze formátu balíčků, kterou tahle verze kódu umí číst. */
@@ -10,6 +10,7 @@ const ITEM_KINDS = ["standard", "weapon", "device", "upgrade"];
 /** Povinný prefix id podle druhu: jednotky a jejich přídavky unit-, postavy char-, nosiče mount-; předměty a vylepšení postav item-. */
 const PREFIXES: Record<string, string[]> = { troop: ["unit-"], character: ["char-"], mount: ["mount-"], addon: ["unit-"] };
 const ITEM_PREFIX = "item-";
+const SPELL_PREFIX = "spell-";
 const CHANNELS = ["stable", "experimental", "custom"];
 const PACK_TYPES = ["rules", "armies"];
 export const ID_RE = /^[a-z0-9-]+$/;
@@ -60,6 +61,17 @@ function itemShapeErrors(it: unknown, path: string): string[] {
   return e;
 }
 
+/** Tvar kouzla. */
+function spellShapeErrors(sp: unknown, path: string): string[] {
+  if (!isObj(sp)) return [`${path} is not an object`];
+  const e: string[] = [];
+  for (const k of ["id", "name", "summary"]) if (!isStr(sp[k]) || (sp[k] as string).length === 0) e.push(`${path}.${k} must be a non-empty string`);
+  if (!isNum(sp.cast) || !Number.isInteger(sp.cast) || sp.cast < 1 || sp.cast > 6) e.push(`${path}.cast must be a whole number 1-6`);
+  if (!(sp.range === null || (isNum(sp.range) && sp.range > 0))) e.push(`${path}.range must be a positive number (cm) or null`);
+  if (!isNum(sp.page)) e.push(`${path}.page must be a number`);
+  return e;
+}
+
 /** Tvar dat (typy polí). Data z internetu jsou nedůvěryhodná, proto nic nepředpokládáme. */
 function armyShapeErrors(a: unknown): string[] {
   if (!isObj(a)) return ["army is not an object"];
@@ -99,6 +111,10 @@ function armyShapeErrors(a: unknown): string[] {
   if (a.items !== undefined) {
     if (!Array.isArray(a.items) || a.items.length > 100) e.push("army.items must be an array (max 100)");
     else (a.items as unknown[]).forEach((it, i) => e.push(...itemShapeErrors(it, `items[${i}]`)));
+  }
+  if (a.spells !== undefined) {
+    if (!Array.isArray(a.spells) || a.spells.length > 50) e.push("army.spells must be an array (max 50)");
+    else (a.spells as unknown[]).forEach((sp, i) => e.push(...spellShapeErrors(sp, `spells[${i}]`)));
   }
   if (a.constraints !== undefined) {
     if (!Array.isArray(a.constraints)) e.push("army.constraints must be an array");
@@ -150,6 +166,12 @@ export function validateArmyDefinition(input: unknown, opts: { requireGeneral?: 
     if (it.min != null && it.max != null && it.min > it.max) fail(`${it.id}: min > max`);
     if (!it.summary && !(it.rules && it.rules.length)) fail(`${it.id}: needs a summary or rules`);
     for (const h of it.host) for (const x of [...(h.units ?? []), ...(h.excludeUnits ?? [])]) if (!ids.has(x)) fail(`${it.id}: host references unknown unit ${x}`);
+  }
+  const spellIds = new Set<string>();
+  for (const sp of a.spells ?? []) {
+    if (spellIds.has(sp.id)) fail(`duplicate spell id ${sp.id}`);
+    spellIds.add(sp.id);
+    if (!ID_RE.test(sp.id) || !sp.id.startsWith(SPELL_PREFIX)) fail(`${sp.id}: spell id must match [a-z0-9-]+ and start with ${SPELL_PREFIX}`);
   }
   const ruleIds = new Set(a.rules.map((r) => r.id));
   for (const it of items) for (const r of it.rules ?? []) if (!ruleIds.has(r)) fail(`${it.id}: unknown rule ${r}`);
@@ -262,7 +284,28 @@ function headerErrors(input: Record<string, unknown>): string[] {
 
 function rulesPackErrors(input: Record<string, unknown>): string[] {
   if ("armies" in input || "regiments" in input) return ["rules pack must not contain armies or regiments"];
-  return validateItems(input.items);
+  return [...validateItems(input.items), ...(input.magic !== undefined ? validateMagic(input.magic) : [])];
+}
+
+/** Kontrola obecných pravidel magie (balíček pravidel). */
+export function validateMagic(input: unknown): string[] {
+  if (!isObj(input)) return ["magic is not an object"];
+  const m = input as Partial<MagicDefinition> & Record<string, unknown>;
+  const e: string[] = [];
+  const src = m.source;
+  if (!isObj(src) || !isStr(src.book) || !isStr(src.version) || !isNum(src.page)) e.push("magic.source needs book, version, page");
+  if (!Array.isArray(m.rules) || m.rules.length === 0 || m.rules.length > 100) return [...e, "magic.rules must be a non-empty array (max 100)"];
+  const seen = new Set<string>();
+  (m.rules as unknown[]).forEach((r, i) => {
+    if (!isObj(r) || !isStr(r.id) || !isStr(r.summary) || (r.title !== undefined && !isStr(r.title)) || (r.page !== undefined && !isNum(r.page))) {
+      e.push(`magic.rules[${i}] must be {id, summary, title?, page?}`);
+      return;
+    }
+    if (!ID_RE.test(r.id)) e.push(`magic: rule id ${r.id} must match [a-z0-9-]+`);
+    if (seen.has(r.id)) e.push(`magic: duplicate rule id ${r.id}`);
+    seen.add(r.id);
+  });
+  return e;
 }
 
 function armiesPackErrors(input: Record<string, unknown>): string[] {

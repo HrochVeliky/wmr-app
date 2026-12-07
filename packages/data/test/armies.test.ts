@@ -147,3 +147,44 @@ test("orderArmies keeps armies missing from the order after the listed ones", ()
   assert.deepEqual(orderArmies([mk("a"), mk("b"), mk("c")], ["c", "a"]).map((a) => a.id), ["c", "a", "b"]);
   assert.deepEqual(orderArmies([mk("a"), mk("b")], undefined).map((a) => a.id), ["a", "b"]);
 });
+
+test("spells: every army with Wizards has its spell list from the Armies book, Dwarfs and Nippon have none", () => {
+  for (const a of BUNDLED_ARMIES.armies) {
+    const spells = a.spells ?? [];
+    if (a.id === "dwarfs" || a.id === "nippon") {
+      assert.equal(spells.length, 0, `${a.id} has no spells`);
+      continue;
+    }
+    assert.ok(spells.length === 4, `${a.id} has 4 spells (found ${spells.length})`);
+    for (const s of spells) {
+      assert.ok(s.id.startsWith("spell-"), `${a.id}/${s.id} prefix`);
+      assert.ok(s.cast >= 2 && s.cast <= 6, `${a.id}/${s.id} cast`);
+      assert.ok(s.range === null || s.range > 0, `${a.id}/${s.id} range`);
+      assert.ok(s.page > a.source.page && s.page <= a.source.page + 3, `${a.id}/${s.id} page ${s.page} lies in the army's section`);
+      assert.ok(s.summary.length > 20);
+    }
+  }
+  const empire = army("empire").spells!;
+  assert.deepEqual(
+    empire.map((s) => [s.name, s.cast, s.range]),
+    [
+      ["Ball of Flame", 5, 30],
+      ["Voice of Command", 5, 30],
+      ["Weird Enchantment", 4, 30],
+      ["Teleport", 2, null],
+    ],
+  );
+});
+
+test("spells: a broken spell is reported", () => {
+  const withEmpire = (a: ArmyDefinition) => ({ ...BUNDLED_ARMIES, armies: BUNDLED_ARMIES.armies.map((x) => (x.id === "empire" ? a : x)) });
+  const shape = structuredClone(army("empire")) as ArmyDefinition;
+  shape.spells![0]!.cast = 7;
+  assert.match(validatePack(withEmpire(shape)).join("\n"), /cast must be a whole number 1-6/);
+  const refs = structuredClone(army("empire")) as ArmyDefinition;
+  refs.spells![1]!.id = "voice";
+  refs.spells!.push({ ...refs.spells![2]! });
+  const errors = validatePack(withEmpire(refs)).join("\n");
+  assert.match(errors, /voice: spell id must/);
+  assert.match(errors, /duplicate spell id spell-weird-enchantment/);
+});

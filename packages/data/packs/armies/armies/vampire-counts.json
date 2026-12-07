@@ -277,5 +277,39 @@
       "summary": "A Vampire Lord or Vampire may ride in it, adding +1 to his Attacks. The joined unit causes terror.",
       "page": 43
     }
+  ],
+  "spells": [
+    {
+      "id": "spell-raise-dead",
+      "name": "Raise Dead",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target a combat engagement within 30cm, seen or not (each engagement at most once per turn). Create a new 3-stand Skeleton unit whose stands touch enemy stands of that engagement or support friends in it, without splitting the engagement; if not all stands fit, the spell fails. Raised units do not count as charging and are ignored for break points and victory points.",
+      "page": 44
+    },
+    {
+      "id": "spell-vanhels-danse-macabre",
+      "name": "Vanhel's Danse Macabre",
+      "cast": 5,
+      "range": 40,
+      "summary": "Target one friendly unit other than Ghouls within range, seen or not. It moves as if it had received an order in the Command phase. Single unit only (never a brigade), no supporting charge; characters that have joined it stay where they are.",
+      "page": 44
+    },
+    {
+      "id": "spell-death-bolt",
+      "name": "Death Bolt",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target an enemy unit the Necromancer can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 44
+    },
+    {
+      "id": "spell-curse-of-years",
+      "name": "Curse of Years",
+      "cast": 6,
+      "range": null,
+      "summary": "Only when the Wizard has joined a unit in combat: one enemy unit touching that unit takes 6 attacks. Hits count as struck in the first round of combat.",
+      "page": 44
+    }
   ]
 }

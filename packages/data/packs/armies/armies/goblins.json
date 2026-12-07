@@ -311,6 +311,40 @@
       "page": 59
     }
   ],
+  "spells": [
+    {
+      "id": "spell-mork-save-uz",
+      "name": "Mork Save Uz!",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target a friendly unit within 30cm. Until the start of its next turn it has a 5+ save; if it already has a save, it uses one or the other, never both.",
+      "page": 60
+    },
+    {
+      "id": "spell-gerroff",
+      "name": "Gerroff!!!",
+      "cast": 5,
+      "range": 60,
+      "summary": "Target an unengaged enemy unit within range, seen or not. It is driven back D6 x 5cm by the shortest route towards its own table edge, like a drive back from shooting, but it cannot be routed by it. Leaving the table follows the normal rules.",
+      "page": 60
+    },
+    {
+      "id": "spell-brain-busta",
+      "name": "Brain Busta",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target an enemy unit the Shaman can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 60
+    },
+    {
+      "id": "spell-waaagh",
+      "name": "Waaagh!",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target a friendly Goblin (including Squig Herds, Wolf Riders, Wolf Chariots and Pump Wagons; not Trolls, Giants or other non-greenskins) unit engaged in combat, seen or not. For the following Combat phase every stand, joined characters included, gets +1 Attack.",
+      "page": 60
+    }
+  ],
   "minCredits": [
     {
       "unit": "unit-squig-herd",

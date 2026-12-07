@@ -7,7 +7,7 @@ export const BUNDLED_RULES: RulesPack = {
   "id": "wmr-rules",
   "name": "Warmaster Revolution – Rulebook",
   "channel": "stable",
-  "version": "2.1.0-r1",
+  "version": "2.1.0-r2",
   "source": {
     "book": "Warmaster Revolution Rulebook",
     "version": "2.1.0"
@@ -461,6 +461,45 @@ export const BUNDLED_RULES: RulesPack = {
       }
     ]
   },
+  "magic": {
+    "source": {
+      "book": "Warmaster Revolution Rulebook",
+      "version": "2.1.0",
+      "page": 76
+    },
+    "rules": [
+      {
+        "id": "wizards",
+        "title": "Who casts spells",
+        "summary": "Only Wizards cast spells; the term covers every kind of spellcaster such as shamans, mages, sorcerers and liche priests. Each army has its own list of spells in the Armies book.",
+        "page": 76
+      },
+      {
+        "id": "casting",
+        "title": "Casting a spell",
+        "summary": "In his own Shooting phase each Wizard may cast one spell from his army's list, even while joined to a unit that is in combat. The target must be within the spell's range, but unlike shooting it does not have to be the closest enemy. The Wizard sees all round, though stands and terrain block his view as usual.",
+        "page": 76
+      },
+      {
+        "id": "casting-roll",
+        "title": "Casting roll",
+        "summary": "Name the target and roll one D6: score the spell's casting value or more (usually 4+, 5+ or 6+) and it works as described, otherwise nothing happens. Whatever the modifiers, a 1 always fails and a 6 always succeeds.",
+        "page": 76
+      },
+      {
+        "id": "same-spell-once",
+        "title": "Same spell once per turn",
+        "summary": "A unit can be affected by the same spell only once per turn. It counts as affected when the spell was cast successfully, was not dispelled or anti-magicked and was resolved on it, even if it caused no damage. Spells that strike everything along a line or in an area affect each unit there, so a second Ball of Flame crossing the same unit that turn is ignored for it.",
+        "page": 76
+      },
+      {
+        "id": "characters",
+        "title": "Characters as targets",
+        "summary": "Characters cannot be singled out as targets of spells, just as they cannot be shot at or attacked on their own.",
+        "page": 60
+      }
+    ]
+  },
   "translations": {
     "cs": {
       "language": "cs",
@@ -539,6 +578,30 @@ export const BUNDLED_RULES: RulesPack = {
           "name": "Prut opakování",
           "summary": "Jednou za hru, poté co kouzlo uspěje, smí čaroděj ihned seslat další kouzlo (stejné nebo jiné). S kouzly, která už dovolují kouzlo navíc, je sesílání omezeno na tři kouzla za tah."
         }
+      },
+      "magic": {
+        "rules": {
+          "wizards": {
+            "title": "Kdo sesílá kouzla",
+            "summary": "Kouzla sesílají jen čarodějové; patří sem všechny druhy kouzelníků, např. šamani, mágové a kněží nemrtvých. Každá armáda má vlastní seznam kouzel v knize armád."
+          },
+          "casting": {
+            "title": "Seslání kouzla",
+            "summary": "Ve své fázi střelby smí každý čaroděj seslat jedno kouzlo ze seznamu své armády, i když je připojen k jednotce v boji. Cíl musí být v dosahu kouzla, ale na rozdíl od střelby nemusí jít o nejbližšího nepřítele. Čaroděj vidí na všechny strany, výhled mu ale jako obvykle blokují stojany a terén."
+          },
+          "casting-roll": {
+            "title": "Hod na seslání",
+            "summary": "Urči cíl a hoď K6: hodíš-li aspoň hodnotu seslání kouzla (obvykle 4+, 5+ nebo 6+), kouzlo působí podle popisu, jinak se nestane nic. Bez ohledu na modifikátory 1 vždy selže a 6 vždy uspěje."
+          },
+          "same-spell-once": {
+            "title": "Stejné kouzlo jednou za tah",
+            "summary": "Na jednotku smí v jednom tahu působit stejné kouzlo jen jednou. Zasažená je, když bylo kouzlo úspěšně sesláno, nebylo rozptýleno ani zrušeno antimagií a jeho účinek se na ní vyhodnotil, i když nezpůsobil žádnou škodu. Kouzla zasahující vše na čáře nebo v oblasti působí na každou jednotku v ní, takže druhá Ohnivá koule, která tutéž jednotku v tom tahu přetne, na ni už nepůsobí."
+          },
+          "characters": {
+            "title": "Postavy jako cíl",
+            "summary": "Postavy nelze zvolit za samostatný cíl kouzla, stejně jako na ně nelze samostatně střílet ani útočit."
+          }
+        }
       }
     }
   }
@@ -550,7 +613,7 @@ export const BUNDLED_ARMIES: ArmiesPack = {
   "id": "wmr-armies",
   "name": "Warmaster Revolution – Armies",
   "channel": "stable",
-  "version": "2.26-r2",
+  "version": "2.26-r3",
   "source": {
     "book": "Warmaster Revolution Armies",
     "version": "2.26"
@@ -559,7 +622,8 @@ export const BUNDLED_ARMIES: ArmiesPack = {
     "id": "wmr-rules",
     "versions": [
       "2.1.0",
-      "2.1.0-r1"
+      "2.1.0-r1",
+      "2.1.0-r2"
     ]
   },
   "selection": {
@@ -892,6 +956,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "page": 8
         }
       ],
+      "spells": [
+        {
+          "id": "spell-ball-of-flame",
+          "name": "Ball of Flame",
+          "cast": 5,
+          "range": 30,
+          "summary": "Draw a 30cm line from the Wizard in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+          "page": 8
+        },
+        {
+          "id": "spell-voice-of-command",
+          "name": "Voice of Command",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target one unengaged friendly unit within range, seen or not. It moves as if it had received an order in the Command phase. Single unit only (never a brigade), no supporting charge; characters that have joined it stay where they are.",
+          "page": 8
+        },
+        {
+          "id": "spell-weird-enchantment",
+          "name": "Weird Enchantment",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target an enemy unit within range, seen or not, until the end of the opponent's next turn. It moves at half pace in every situation (charges too) and counts all enemies as terrifying (-1 Attack) even if normally immune; a unit that causes terror loses it. Undead and Daemons ignore the terror part but suffer the rest.",
+          "page": 8
+        },
+        {
+          "id": "spell-teleport",
+          "name": "Teleport",
+          "cast": 2,
+          "range": null,
+          "summary": "The Wizard moves anywhere on the table and may leave or join a unit (even into or out of combat). Afterwards he may cast one more spell that turn, rolled as normal, but it must not be another Teleport.",
+          "page": 8
+        }
+      ],
       "constraints": [
         {
           "kind": "requires",
@@ -1206,6 +1304,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "title": "Liche Chariot",
           "summary": "A Tomb King or Liche Priest may ride it; the rider adds +1 to his Attacks.",
           "page": 10
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-raise-dead",
+          "name": "Raise Dead",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target a combat engagement within 30cm, seen or not (each engagement at most once per turn). Create a new 3-stand Skeleton unit whose stands touch enemy stands of that engagement or support friends in it, without splitting the engagement; if not all stands fit, the spell fails. Raised units do not count as charging and are ignored for break points and victory points.",
+          "page": 11
+        },
+        {
+          "id": "spell-touch-of-death",
+          "name": "Touch of Death",
+          "cast": 4,
+          "range": null,
+          "summary": "Only when the Wizard has joined a unit in combat: one enemy unit touching that unit takes 3 attacks. Hits count as struck in the first round of combat.",
+          "page": 11
+        },
+        {
+          "id": "spell-doom-and-despair",
+          "name": "Doom and Despair",
+          "cast": 4,
+          "range": 60,
+          "summary": "Target an enemy unit within range, seen or not. Until the end of the opponent's next turn it cannot charge, and in combat it will not pursue or advance, even if it is normally obliged to. Even Undead are affected.",
+          "page": 11
+        },
+        {
+          "id": "spell-death-bolt",
+          "name": "Death Bolt",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target an enemy unit the Wizard can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 11
         }
       ]
     },
@@ -1529,6 +1661,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "title": "Chariot Mount",
           "summary": "Generals, Sorcerers and Heroes may ride a Chariot; the rider adds +1 to his Attacks.",
           "page": 13
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-boon-of-chaos",
+          "name": "Boon of Chaos",
+          "cast": 4,
+          "range": null,
+          "summary": "Only when the Sorcerer has joined a unit in combat. For the following Combat phase every stand of that unit, joined characters included, gets +1 Attack.",
+          "page": 14
+        },
+        {
+          "id": "spell-anger-of-the-gods",
+          "name": "Anger of the Gods",
+          "cast": 4,
+          "range": 30,
+          "summary": "Cast on the Sorcerer himself. Until the end of the opponent's next turn every order given to an enemy unit within 30cm of him suffers a -1 Command penalty (checked at each order separately).",
+          "page": 14
+        },
+        {
+          "id": "spell-rage-of-chaos",
+          "name": "Rage of Chaos",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target a friendly unit engaged in combat within range, seen or not. Roll D6s one at a time, up to one per stand, and stop whenever you like; the total is added as bonus attacks in every round of the following Combat phase. If a later die repeats an earlier score, the whole total instead strikes your own unit, once, in the first round.",
+          "page": 14
+        },
+        {
+          "id": "spell-curse-of-chaos",
+          "name": "Curse of Chaos",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target an enemy unit the Sorcerer can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 14
         }
       ]
     },
@@ -1890,6 +2056,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "summary": "A General, Wizard or Hero may ride a Chariot and adds +1 to his Attacks.",
           "page": 16
         }
+      ],
+      "spells": [
+        {
+          "id": "spell-foot-of-gork",
+          "name": "Foot of Gork",
+          "cast": 6,
+          "range": 50,
+          "summary": "Target an unengaged enemy unit within range, seen or not. It takes 6 attacks and cannot be driven back by them.",
+          "page": 17
+        },
+        {
+          "id": "spell-gotcha",
+          "name": "Gotcha!",
+          "cast": 5,
+          "range": 30,
+          "summary": "Draw a 30cm line from the Shaman in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+          "page": 17
+        },
+        {
+          "id": "spell-gerroff",
+          "name": "Gerroff!!!",
+          "cast": 5,
+          "range": 60,
+          "summary": "Target an unengaged enemy unit within range, seen or not. It is driven back D6 x 5cm by the shortest route towards its own table edge, like a drive back from shooting, but it cannot be routed by it. Leaving the table follows the normal rules.",
+          "page": 17
+        },
+        {
+          "id": "spell-waaagh",
+          "name": "Waaagh!",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target a friendly Orc or Goblin (greenskins only, not Trolls, Ogres or Giants) unit engaged in combat, seen or not. For the following Combat phase every stand, joined characters included, gets +1 Attack.",
+          "page": 17
+        }
       ]
     },
     {
@@ -2195,6 +2395,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "title": "Chariot Mount",
           "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks.",
           "page": 19
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-storm-of-stone",
+          "name": "Storm of Stone",
+          "cast": 6,
+          "range": 30,
+          "summary": "Every enemy unit within 30cm takes 3 attacks. Unengaged units are not driven back; engaged units carry their hits over into the first round of combat.",
+          "page": 20
+        },
+        {
+          "id": "spell-light-of-battle",
+          "name": "Light of Battle",
+          "cast": 5,
+          "range": 30,
+          "summary": "Every friendly unit within 30cm, and every character joined to one, gets a bonus +1 Attack in the following Combat phase; it can go to any stand and move to another stand each round.",
+          "page": 20
+        },
+        {
+          "id": "spell-heavens-fire",
+          "name": "Heaven's Fire",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target a friendly unengaged infantry or cavalry (not artillery) unit with missiles within range; neither it nor its target needs to be seen. It may shoot twice this turn (once more if it has already shot); the second shot is at -1 to hit.",
+          "page": 20
+        },
+        {
+          "id": "spell-hail-of-destruction",
+          "name": "Hail of Destruction",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target an enemy unit the Mage can see that is not engaged in combat. It takes 3 shooting attacks hitting on 4+ that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 20
         }
       ]
     },
@@ -2839,6 +3073,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "page": 26
         }
       ],
+      "spells": [
+        {
+          "id": "spell-wither",
+          "name": "Wither",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target an enemy unit engaged in combat within range, seen or not. In the following Combat phase every stand, joined characters included, has -1 Attack.",
+          "page": 26
+        },
+        {
+          "id": "spell-warp-lightning",
+          "name": "Warp Lightning",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target an enemy unit the Wizard can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 26
+        },
+        {
+          "id": "spell-death-frenzy",
+          "name": "Death Frenzy",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target a friendly unit engaged in combat within range, seen or not. Roll D6s one at a time, up to one per stand, and stop whenever you like; the total is added as bonus attacks in every round of the following Combat phase. If a later die repeats an earlier score, the whole total instead strikes your own unit, once, in the first round.",
+          "page": 26
+        },
+        {
+          "id": "spell-plague",
+          "name": "Plague",
+          "cast": 6,
+          "range": 30,
+          "summary": "Target an unengaged enemy unit within range, seen or not. It takes 6 attacks and cannot be driven back by them.",
+          "page": 26
+        }
+      ],
       "constraints": [
         {
           "kind": "absoluteMax",
@@ -3168,6 +3436,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "number": 8,
           "title": "Carnosaur",
           "summary": "Only a Saurus Hero may ride a Carnosaur; any unit he joins causes terror.",
+          "page": 29
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-gaze-of-sotek",
+          "name": "Gaze of Sotek",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target an enemy unit the Wizard can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 29
+        },
+        {
+          "id": "spell-mazdamundis-revenge",
+          "name": "Mazdamundi's Revenge",
+          "cast": 4,
+          "range": 60,
+          "summary": "Target an enemy unit within range, seen or not. Until the end of the opponent's next turn it cannot charge, and in combat it will not pursue or advance, even if it is normally obliged to.",
+          "page": 29
+        },
+        {
+          "id": "spell-wings-of-the-jungle",
+          "name": "Wings of the Jungle",
+          "cast": 5,
+          "range": null,
+          "summary": "Target an unengaged friendly unit the Wizard has joined. It moves as if it had received an order in the Command phase, carrying the Wizard with it; other joined characters stay behind. Single unit only, no supporting charge.",
+          "page": 29
+        },
+        {
+          "id": "spell-shield-of-the-old-ones",
+          "name": "Shield of the Old Ones",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target a friendly unit engaged in combat within range, seen or not. For the following Combat phase its Armour is one step better, up to 4+ at most (none to 6+, 6+ to 5+, 5+ to 4+); no effect if it already has 4+.",
           "page": 29
         }
       ]
@@ -3518,6 +3820,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "page": 32
         }
       ],
+      "spells": [
+        {
+          "id": "spell-shield-of-combat",
+          "name": "Shield of Combat",
+          "cast": 4,
+          "range": null,
+          "summary": "Cast on a unit the Enchantress has joined. Until the end of the opponent's next turn it may re-roll failed armour rolls in the Combat phase (not against shooting during a charge). A re-roll can never be re-rolled again.",
+          "page": 32
+        },
+        {
+          "id": "spell-eerie-mist",
+          "name": "Eerie Mist",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target an enemy unit within range, seen or not, until the end of the opponent's next turn. It cannot use initiative, and any order to it or to its brigade suffers -1 Command.",
+          "page": 32
+        },
+        {
+          "id": "spell-aerial-shield",
+          "name": "Aerial Shield",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target a friendly unit within range, seen or not. Until the start of the next Bretonnian Shooting phase enemies shooting at it get -1 to hit, but never worse than needing 6+.",
+          "page": 32
+        },
+        {
+          "id": "spell-ladys-favour",
+          "name": "Lady's Favour",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target one unengaged friendly unit within range, seen or not. It moves as if it had received an order in the Command phase. Single unit only (never a brigade), no supporting charge; characters that have joined it stay where they are.",
+          "page": 32
+        }
+      ],
       "constraints": [
         {
           "kind": "absoluteMax",
@@ -3849,6 +4185,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "rules": [
             "r9"
           ]
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-monster-bear",
+          "name": "Monster Bear!",
+          "cast": 5,
+          "range": null,
+          "summary": "Cast by the Wizard on himself while he has joined a unit in combat. For the following Combat phase the unit causes terror and the Wizard adds a further +2 Attacks (the Tzarina thus adds +4 in total).",
+          "page": 35
+        },
+        {
+          "id": "spell-icy-blast",
+          "name": "Icy Blast",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target an enemy unit the Wizard can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 35
+        },
+        {
+          "id": "spell-chill",
+          "name": "Chill",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target an enemy unit engaged in combat within range, seen or not. In the following Combat phase every stand, joined characters included, has -1 Attack.",
+          "page": 35
+        },
+        {
+          "id": "spell-freeze",
+          "name": "Freeze",
+          "cast": 6,
+          "range": 60,
+          "summary": "Target an unengaged enemy unit within range, seen or not. Roll a D6: if it beats the unit's Hits value, one stand is destroyed; otherwise nothing happens. The unit is not driven back.",
+          "page": 35
         }
       ],
       "constraints": [
@@ -4193,6 +4563,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "page": 37
         }
       ],
+      "spells": [
+        {
+          "id": "spell-doom-bolt",
+          "name": "Doom Bolt",
+          "cast": 5,
+          "range": 30,
+          "summary": "Draw a 30cm line from the Sorceress in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+          "page": 38
+        },
+        {
+          "id": "spell-black-horror",
+          "name": "Black Horror",
+          "cast": 6,
+          "range": 50,
+          "summary": "Target an enemy unit the Sorceress can see that is not engaged in combat. It takes 4 attacks with no armour saves and is not driven back by them.",
+          "page": 38
+        },
+        {
+          "id": "spell-dominion",
+          "name": "Dominion",
+          "cast": 4,
+          "range": 60,
+          "summary": "Target an enemy unit within range, seen or not. Until the end of the opponent's next turn it cannot charge, and in combat it will not pursue or advance, even if it is normally obliged to.",
+          "page": 38
+        },
+        {
+          "id": "spell-soul-stealer",
+          "name": "Soul Stealer",
+          "cast": 5,
+          "range": null,
+          "summary": "Only when the Sorceress has joined a unit in combat: one enemy unit touching that unit takes 3 attacks with no armour saves. Hits count as struck in the first round of combat.",
+          "page": 38
+        }
+      ],
       "constraints": [
         {
           "kind": "absoluteMax",
@@ -4520,6 +4924,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r4"
           ]
         }
+      ],
+      "spells": [
+        {
+          "id": "spell-summon-daemons",
+          "name": "Summon Daemons",
+          "cast": 4,
+          "range": 60,
+          "summary": "Target a friendly Daemon unit, originally of 3 stands, that has lost 1 or 2 stands; it need not be seen. It regains one stand, placed behind, in front of or beside another of its stands and facing the same way. In combat the stand may be placed touching the enemy and counts as charging if the unit charged. If it cannot be placed, the spell fails.",
+          "page": 41
+        },
+        {
+          "id": "spell-daemonic-rage",
+          "name": "Daemonic Rage",
+          "cast": 5,
+          "range": 30,
+          "summary": "Every friendly unit within 30cm gets a bonus +1 Attack in the following Combat phase; it can go to any stand and move to another stand each round.",
+          "page": 41
+        },
+        {
+          "id": "spell-sorcerous-blast",
+          "name": "Sorcerous Blast",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target an enemy unit the Wizard can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 41
+        },
+        {
+          "id": "spell-frenzy-of-chaos",
+          "name": "Frenzy of Chaos",
+          "cast": 6,
+          "range": 30,
+          "summary": "Target a friendly unit engaged in combat within range, seen or not. Until the end of the following Combat phase it re-rolls failed attack dice in combat; a die that was already re-rolled cannot be re-rolled again.",
+          "page": 41
+        }
       ]
     },
     {
@@ -4800,6 +5238,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "title": "Black Coach",
           "summary": "A Vampire Lord or Vampire may ride in it, adding +1 to his Attacks. The joined unit causes terror.",
           "page": 43
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-raise-dead",
+          "name": "Raise Dead",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target a combat engagement within 30cm, seen or not (each engagement at most once per turn). Create a new 3-stand Skeleton unit whose stands touch enemy stands of that engagement or support friends in it, without splitting the engagement; if not all stands fit, the spell fails. Raised units do not count as charging and are ignored for break points and victory points.",
+          "page": 44
+        },
+        {
+          "id": "spell-vanhels-danse-macabre",
+          "name": "Vanhel's Danse Macabre",
+          "cast": 5,
+          "range": 40,
+          "summary": "Target one friendly unit other than Ghouls within range, seen or not. It moves as if it had received an order in the Command phase. Single unit only (never a brigade), no supporting charge; characters that have joined it stay where they are.",
+          "page": 44
+        },
+        {
+          "id": "spell-death-bolt",
+          "name": "Death Bolt",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target an enemy unit the Necromancer can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 44
+        },
+        {
+          "id": "spell-curse-of-years",
+          "name": "Curse of Years",
+          "cast": 6,
+          "range": null,
+          "summary": "Only when the Wizard has joined a unit in combat: one enemy unit touching that unit takes 6 attacks. Hits count as struck in the first round of combat.",
+          "page": 44
         }
       ]
     },
@@ -5111,6 +5583,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "title": "Djinn",
           "summary": "The Djinn turns master and Djinn into a whirlwind so the stand flies like any flying mount. A Wizard with a Djinn casts the Curse of the Djinn with +1, and the Djinn adds +2 shooting Attacks to a stand of the unit he has joined (only when joined). A unit joined by the Wizard causes terror.",
           "page": 46
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-sand-storm",
+          "name": "Sand Storm",
+          "cast": 4,
+          "range": 30,
+          "summary": "Cast on the Wizard himself. Until the end of the opponent's next turn every order given to an enemy unit within 30cm of him suffers a -1 Command penalty (checked at each order separately).",
+          "page": 47
+        },
+        {
+          "id": "spell-mirage",
+          "name": "Mirage",
+          "cast": 4,
+          "range": 60,
+          "summary": "Place an extra unit from the Araby list (infantry, cavalry or monsters) as an illusion within 60cm of the Wizard and more than 20cm from any enemy. It cannot move, fight or be harmed, but the enemy must treat it as real (command penalties for proximity, shooting at it as the closest target) until an enemy unit touches it in any way or an Araby unit or character moves through it. While it is on the table the Wizard cannot cast other spells; casting a new one ends the Mirage.",
+          "page": 47
+        },
+        {
+          "id": "spell-sunstrike",
+          "name": "Sunstrike",
+          "cast": 5,
+          "range": 30,
+          "summary": "Draw a 30cm line from the Wizard in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+          "page": 47
+        },
+        {
+          "id": "spell-curse-of-the-djinn",
+          "name": "Curse of the Djinn",
+          "cast": 6,
+          "range": 30,
+          "summary": "Target an enemy unit within range. During the following Combat phase it must re-roll all its successful armour saves. A Wizard with a Djinn adds +1 to the casting roll (casts on 5+).",
+          "page": 47
         }
       ]
     },
@@ -5486,6 +5992,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "page": 50
         }
       ],
+      "spells": [
+        {
+          "id": "spell-ball-of-flame",
+          "name": "Ball of Flame",
+          "cast": 5,
+          "range": 30,
+          "summary": "Draw a 30cm line from the Wizard in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+          "page": 51
+        },
+        {
+          "id": "spell-voice-of-command",
+          "name": "Voice of Command",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target one unengaged friendly unit within range, seen or not. It moves as if it had received an order in the Command phase. Single unit only (never a brigade), no supporting charge; characters that have joined it stay where they are.",
+          "page": 51
+        },
+        {
+          "id": "spell-weird-enchantment",
+          "name": "Weird Enchantment",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target an enemy unit within range, seen or not, until the end of the opponent's next turn. It moves at half pace in every situation (charges too) and counts all enemies as terrifying (-1 Attack) even if normally immune; a unit that causes terror loses it. Undead and Daemons ignore the terror part but suffer the rest.",
+          "page": 51
+        },
+        {
+          "id": "spell-teleport",
+          "name": "Teleport",
+          "cast": 2,
+          "range": null,
+          "summary": "The Wizard moves anywhere on the table and may leave or join a unit (even into or out of combat). Afterwards he may cast one more spell that turn, rolled as normal, but it must not be another Teleport.",
+          "page": 51
+        }
+      ],
       "constraints": [
         {
           "kind": "absoluteMax",
@@ -5812,6 +6352,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "summary": "The Tyrant, Bruisers and Butchers may ride it. A unit joined by a character on this beast causes terror.",
           "page": 53
         }
+      ],
+      "spells": [
+        {
+          "id": "spell-tooth-cracker",
+          "name": "Tooth Cracker",
+          "cast": 3,
+          "range": 30,
+          "summary": "Target an unengaged friendly unit within range, seen or not. Until your next turn it cannot be driven back by enemy shooting, and until the end of your next Command phase it cannot become confused.",
+          "page": 54
+        },
+        {
+          "id": "spell-bone-cruncher",
+          "name": "Bone Cruncher",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target an enemy unit the Butcher can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 54
+        },
+        {
+          "id": "spell-bull-gorger",
+          "name": "Bull Gorger",
+          "cast": 4,
+          "range": null,
+          "summary": "Only when the Butcher has joined a unit in combat. For the following Combat phase every stand of that unit, joined characters included, gets +1 Attack.",
+          "page": 54
+        },
+        {
+          "id": "spell-troll-guts",
+          "name": "Troll Guts",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target one friendly unit engaged in combat within range. Its Hits value is +1 until the end of the following Combat phase; then it returns to normal and any outstanding hits are applied, which may remove stands.",
+          "page": 54
+        }
       ]
     },
     {
@@ -6094,6 +6668,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "title": "Fenbeast",
           "summary": "Not fielded in the standard way: it appears only through the Druid's Summon Fenbeast spell. It cannot be brigaded (not even with other Fenbeasts) and never uses initiative to move. The Druid commands it at Command 8 (one better than his own 7). It moves through bogs as open terrain, makes way for friendly troops and causes terror.",
           "page": 56
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-downpour",
+          "name": "Downpour",
+          "cast": 4,
+          "range": 30,
+          "summary": "Cast on the Druid himself. Until the end of the opponent's next turn every order given to an enemy unit within 30cm of him suffers a -1 Command penalty (checked at each order separately).",
+          "page": 57
+        },
+        {
+          "id": "spell-storm-of-hail",
+          "name": "Storm of Hail",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target one enemy unit within range that the Druid can see. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 57
+        },
+        {
+          "id": "spell-mists-of-albion",
+          "name": "Mists of Albion",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target one unengaged friendly infantry unit within range, seen or not. It counts as defended even in the open, until the start of your next turn or until it moves.",
+          "page": 57
+        },
+        {
+          "id": "spell-summon-fenbeast",
+          "name": "Summon Fenbeast",
+          "cast": 6,
+          "range": 30,
+          "summary": "The Druid summons a Fenbeast under your control. It cannot be given orders until the next turn and may be placed in contact with an enemy only if that enemy is already in combat. It has no points value, does not count for army withdrawal, can be ordered only by Druids and cannot be brigaded. You may never have more Fenbeasts than Druids; if a Druid is lost, remove a Fenbeast of your choice.",
+          "page": 57
         }
       ]
     },
@@ -6410,6 +7018,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "page": 59
         }
       ],
+      "spells": [
+        {
+          "id": "spell-mork-save-uz",
+          "name": "Mork Save Uz!",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target a friendly unit within 30cm. Until the start of its next turn it has a 5+ save; if it already has a save, it uses one or the other, never both.",
+          "page": 60
+        },
+        {
+          "id": "spell-gerroff",
+          "name": "Gerroff!!!",
+          "cast": 5,
+          "range": 60,
+          "summary": "Target an unengaged enemy unit within range, seen or not. It is driven back D6 x 5cm by the shortest route towards its own table edge, like a drive back from shooting, but it cannot be routed by it. Leaving the table follows the normal rules.",
+          "page": 60
+        },
+        {
+          "id": "spell-brain-busta",
+          "name": "Brain Busta",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target an enemy unit the Shaman can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 60
+        },
+        {
+          "id": "spell-waaagh",
+          "name": "Waaagh!",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target a friendly Goblin (including Squig Herds, Wolf Riders, Wolf Chariots and Pump Wagons; not Trolls, Giants or other non-greenskins) unit engaged in combat, seen or not. For the following Combat phase every stand, joined characters included, gets +1 Attack.",
+          "page": 60
+        }
+      ],
       "minCredits": [
         {
           "unit": "unit-squig-herd",
@@ -6701,6 +7343,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "title": "War Altar",
           "summary": "A Warrior Priest may ride a War Altar, which cuts his movement to 30 cm. Only one per army, and only if the army has at least one Flagellants unit. It adds +2 Attacks and once per battle +1 to a spell casting roll, announced before rolling.",
           "page": 62
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-sanctuary",
+          "name": "Sanctuary",
+          "cast": 5,
+          "range": null,
+          "summary": "Affects the unit the Warrior Priest is with. It counts as defended even in the open, or fortified if already defended; this works for cavalry too. It lasts until the unit moves, the Priest leaves it or he casts another spell.",
+          "page": 63
+        },
+        {
+          "id": "spell-doctrine-of-sigmar",
+          "name": "Doctrine of Sigmar",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target one unengaged friendly unit within range, seen or not. It moves as if it had received an order in the Command phase. Single unit only (never a brigade), no supporting charge; characters that have joined it stay where they are.",
+          "page": 63
+        },
+        {
+          "id": "spell-holy-fervour",
+          "name": "Holy Fervour",
+          "cast": 4,
+          "range": null,
+          "summary": "Affects the friendly unit the Priest is with. Every stand, character stands included, gets +1 Attack in the following Combat phase.",
+          "page": 63
+        },
+        {
+          "id": "spell-divine-curse",
+          "name": "Divine Curse",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target an enemy unit within range, seen or not, until the end of the opponent's next turn. It moves at half pace in every situation (charges too) and counts all enemies as terrifying (-1 Attack) even if normally immune; a unit that causes terror loses it. Undead and Daemons ignore the terror part but suffer the rest.",
+          "page": 63
         }
       ],
       "constraints": [
@@ -7063,6 +7739,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "rules": [
             "r9"
           ]
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-flaming-hand",
+          "name": "Flaming Hand",
+          "cast": 4,
+          "range": null,
+          "summary": "Only when the Sorcerer has joined a unit in combat: one enemy unit touching that unit takes 3 attacks. Hits count as struck in the first round of combat.",
+          "page": 66
+        },
+        {
+          "id": "spell-volcanic-eruption",
+          "name": "Volcanic Eruption",
+          "cast": 6,
+          "range": 30,
+          "summary": "Every enemy unit within 30cm of the Sorcerer takes 3 attacks. Units are not driven back; engaged units carry their hits over into the first round of combat.",
+          "page": 66
+        },
+        {
+          "id": "spell-word-of-fear",
+          "name": "Word of Fear",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target a friendly unit within range, seen or not. It causes terror during the Combat phase.",
+          "page": 66
+        },
+        {
+          "id": "spell-meteor-storm",
+          "name": "Meteor Storm",
+          "cast": 5,
+          "range": 30,
+          "summary": "Draw a 30cm line from the Sorcerer in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+          "page": 66
         }
       ],
       "minCredits": [
@@ -7545,6 +8255,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "page": 69
         }
       ],
+      "spells": [
+        {
+          "id": "spell-tree-singing",
+          "name": "Tree Singing",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target one unengaged friendly infantry unit within range, seen or not. It counts as defended even in the open, until the start of your next turn or until it moves.",
+          "page": 69
+        },
+        {
+          "id": "spell-twilight-host",
+          "name": "Twilight Host",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target a friendly unit within range, seen or not. It causes terror during the Combat phase.",
+          "page": 69
+        },
+        {
+          "id": "spell-call-of-the-hunt",
+          "name": "Call of the Hunt",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target one unengaged friendly unit within range, seen or not. It must charge the nearest visible enemy unit under the normal charge rules. Single unit only, no supporting charge; it cannot be hit by stand-and-shoot until the end of the Shooting phase, and joined characters stay behind.",
+          "page": 69
+        },
+        {
+          "id": "spell-fury-of-the-forest",
+          "name": "Fury of the Forest",
+          "cast": 6,
+          "range": 60,
+          "summary": "Pick a wood within range. Every enemy unit within 10cm of it takes 3 shooting attacks, with no armour save if at least one of its stands is completely inside that wood. Units are not driven back; engaged units carry their hits over into the first round of combat.",
+          "page": 69
+        }
+      ],
       "constraints": [
         {
           "kind": "absoluteMax",
@@ -7860,6 +8604,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "summary": "The Beastlord or Wargors may ride a Tuskgor Chariot and add +1 to their Attacks.",
           "page": 72
         }
+      ],
+      "spells": [
+        {
+          "id": "spell-traitor-kin",
+          "name": "Traitor Kin",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target an enemy cavalry, chariot or monster unit within range, seen or not, until the end of the opponent's next turn. It cannot use initiative, and any order to it or to its brigade suffers -1 Command.",
+          "page": 72
+        },
+        {
+          "id": "spell-hunting-for-gore",
+          "name": "Hunting for Gore",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target one unengaged friendly unit within range, seen or not. It moves as if it had received an order in the Command phase. Single unit only (never a brigade), no supporting charge; characters that have joined it stay where they are.",
+          "page": 72
+        },
+        {
+          "id": "spell-chaos-bolt",
+          "name": "Chaos Bolt",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target an enemy unit the Shaman can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+          "page": 72
+        },
+        {
+          "id": "spell-power-of-herd",
+          "name": "Power of Herd",
+          "cast": 6,
+          "range": 30,
+          "summary": "Affects every Gor, Ungor and Centigor unit engaged in combat within range, seen or not. Each gets +1 Attack per stand (character stands too) for its next combat engagement, but not when advancing into new enemies.",
+          "page": 72
+        }
       ]
     },
     {
@@ -8152,6 +8930,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "title": "Horn of Resounding",
           "summary": "A single Shaman may take this chariot upgrade for +1 Attack. Once per battle it adds +1 to all his Command checks for one turn.",
           "page": 74
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-aspect-of-wulfen",
+          "name": "Aspect of Wulfen",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target a friendly unit within range, seen or not. It causes terror during the Combat phase.",
+          "page": 75
+        },
+        {
+          "id": "spell-thunder-of-fowor",
+          "name": "Thunder of Fo'Wor",
+          "cast": 5,
+          "range": 30,
+          "summary": "Draw a 30cm line from the Shaman in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+          "page": 75
+        },
+        {
+          "id": "spell-eye-of-the-raven",
+          "name": "Eye of the Raven",
+          "cast": 5,
+          "range": null,
+          "summary": "You may re-roll one D6 at any time until the end of your next Command phase. That re-roll cannot be changed or re-rolled again, cannot be used on a die already re-rolled, and cannot be used on the command roll that blundered (but can be used on the Blunder chart roll). Only one Eye of the Raven may be in effect per turn.",
+          "page": 75
+        },
+        {
+          "id": "spell-spite-of-lowkey",
+          "name": "Spite of Low'Key",
+          "cast": 5,
+          "range": 30,
+          "summary": "Until the end of the enemy Command phase, any enemy character within 30cm of the Shaman, except the General, who rolls any double for an order blunders, and the order fails.",
+          "page": 75
         }
       ],
       "constraints": [
@@ -8506,6 +9318,40 @@ export const BUNDLED_ARMIES: ArmiesPack = {
           "title": "Qilin",
           "summary": "Only a Sorcerer may ride a Qilin. Once per battle its magic adds +1 to a spell casting roll, announced beforehand.",
           "page": 78
+        }
+      ],
+      "spells": [
+        {
+          "id": "spell-glory-of-cathay",
+          "name": "Glory of Cathay",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target a friendly unengaged infantry or chariot unit with missiles within range; neither it nor its target needs to be seen. It may shoot twice this turn (once more if it has already shot); the second shot is at -1 to hit (5+).",
+          "page": 79
+        },
+        {
+          "id": "spell-lion-dogs-attack",
+          "name": "Lion Dogs Attack",
+          "cast": 4,
+          "range": 30,
+          "summary": "Target an enemy unit within range, seen or not. Until the end of the opponent's next turn it cannot charge, and in combat it will not pursue or advance, even if it is normally obliged to.",
+          "page": 79
+        },
+        {
+          "id": "spell-ferocity-of-tigers",
+          "name": "Ferocity of Tigers",
+          "cast": 5,
+          "range": 30,
+          "summary": "Target a friendly unit engaged in combat, seen or not. For the following Combat phase every stand gets +1 Attack and the unit is immune to terror.",
+          "page": 79
+        },
+        {
+          "id": "spell-tranquility-of-heaven",
+          "name": "Tranquility of Heaven",
+          "cast": 5,
+          "range": 15,
+          "summary": "All friendly units within 15cm of the Sorcerer are immune to terror until the end of the enemy's next turn.",
+          "page": 79
         }
       ],
       "constraints": [
@@ -10344,6 +11190,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
               "title": "Bažinná bestie",
               "summary": "Nestaví se běžným způsobem: objeví se jen díky kouzlu druida Přivolání bažinné bestie. Nelze ji spojit do brigády (ani s jinými bažinnými bestiemi) a nikdy se nepohybuje z iniciativy. Druid jí velí s velením 8 (o jedno lepším než jeho vlastní 7). Bažinami se pohybuje jako otevřeným terénem, uvolní cestu spřáteleným jednotkám a působí hrůzu."
             }
+          },
+          "spells": {
+            "spell-downpour": {
+              "name": "Liják",
+              "summary": "Sesílá se na druida samotného. Do konce příštího tahu soupeře má každý rozkaz nepřátelské jednotce do 30 cm od něj postih -1 k velení (posuzuje se u každého rozkazu zvlášť)."
+            },
+            "spell-storm-of-hail": {
+              "name": "Krupobití",
+              "summary": "Cíl je jedna nepřátelská jednotka v dosahu, kterou druid vidí. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+            },
+            "spell-mists-of-albion": {
+              "name": "Mlhy Albionu",
+              "summary": "Cíl je jedna nezapojená přátelská pěší jednotka v dosahu, viditelná i neviditelná. Počítá se jako krytá i v otevřeném terénu, do začátku tvého příštího tahu nebo dokud se nepohne."
+            },
+            "spell-summon-fenbeast": {
+              "name": "Přivolání bažinné bestie",
+              "summary": "Druid přivolá bažinnou bestii (Fenbeast) pod tvým velením. Rozkazy smí dostat až v příštím tahu a do kontaktu s nepřítelem ji lze umístit, jen když je ten nepřítel už v boji. Nemá bodovou hodnotu, nepočítá se do ústupu armády, rozkazy jí dávají jen druidové a nesmí být v brigádě. Nikdy nesmíš mít víc bestií než druidů; při ztrátě druida odstraň bestii podle své volby."
+            }
           }
         },
         "araby": {
@@ -10424,6 +11288,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r8": {
               "title": "Džin",
               "summary": "Džin promění pána i sebe ve vír, takže stojan létá jako s jakýmkoli létajícím nosičem. Čaroděj s džinem sesílá Kletbu džina s +1 a džin přidává +2 střelecké útoky jednomu stojanu jednotky, ke které se připojil (jen když je připojen). Jednotka, ke které se čaroděj připojí, působí hrůzu."
+            }
+          },
+          "spells": {
+            "spell-sand-storm": {
+              "name": "Písečná bouře",
+              "summary": "Sesílá se na čaroděje samotného. Do konce příštího tahu soupeře má každý rozkaz nepřátelské jednotce do 30 cm od něj postih -1 k velení (posuzuje se u každého rozkazu zvlášť)."
+            },
+            "spell-mirage": {
+              "name": "Fata morgána",
+              "summary": "Umísti navíc jednotku ze seznamu Araby (pěchotu, jízdu nebo monstra) jako přelud do 60 cm od čaroděje a dál než 20 cm od nepřátel. Nemůže se hýbat, bojovat ani utrpět zranění, ale soupeř s ní musí zacházet jako se skutečnou (postihy k velení za blízkost, střelba na ni jako na nejbližší cíl), dokud se jí nepřátelská jednotka jakkoli nedotkne nebo jí neprojde jednotka či postava Araby. Dokud je na stole, čaroděj nesmí sesílat jiná kouzla; seslání nového přelud ukončí."
+            },
+            "spell-sunstrike": {
+              "name": "Sluneční paprsek",
+              "summary": "Od čaroděje veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+            },
+            "spell-curse-of-the-djinn": {
+              "name": "Džinova kletba",
+              "summary": "Cíl je nepřátelská jednotka v dosahu. V následující fázi boje musí přehodit všechny úspěšné hody na zbroj. Čaroděj s džinem má +1 k hodu na seslání (sešle na 5+)."
             }
           }
         },
@@ -10509,6 +11391,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r8": {
               "title": "Kančí vůz",
               "summary": "Pán zvěře nebo wargorové smějí jet na kančím voze a přičíst si +1 k útokům."
+            }
+          },
+          "spells": {
+            "spell-traitor-kin": {
+              "name": "Zrádní příbuzní",
+              "summary": "Cíl je nepřátelská jízdní, vozová nebo monstrózní jednotka v dosahu, viditelná i neviditelná, do konce příštího tahu soupeře. Nemůže použít iniciativu a každý rozkaz jí nebo její brigádě má postih -1 k velení."
+            },
+            "spell-hunting-for-gore": {
+              "name": "Lov krve",
+              "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+            },
+            "spell-chaos-bolt": {
+              "name": "Blesk Chaosu",
+              "summary": "Cíl je nepřátelská jednotka, kterou šaman vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+            },
+            "spell-power-of-herd": {
+              "name": "Síla stáda",
+              "summary": "Působí na každou jednotku Gorů, Ungorů a Centigorů zapojenou v boji v dosahu, viditelnou i neviditelnou. Každá dostane +1 útok na stojan (i na stojany postav) na své nejbližší střetnutí, ne však při postupu na další nepřátele."
             }
           }
         },
@@ -10602,6 +11502,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
               "title": "Grálová relikvie",
               "summary": "Dostane ji jen jedna jednotka sedláků v celé armádě. Ta a všechny jednotky sedláků, které se jí dotýkají, jsou po dobu kontaktu grálovými poutníky: imunní vůči hrůze, bez postihu k velení, +1 útok (stále bez bonusu za zteč v otevřeném terénu), musí útočit z iniciativy, když je to možné, a nelze je zatlačit ani zmást. Kontakt se ověřuje před každou akcí; bez něj jsou to obyčejní sedláci."
             }
+          },
+          "spells": {
+            "spell-shield-of-combat": {
+              "name": "Bojový štít",
+              "summary": "Sesílá se na jednotku, ke které je čarodějka připojena. Do konce příštího tahu soupeře smí ve fázi boje přehazovat neúspěšné hody na zbroj (ne proti střelbě při zteči). Přehoz se nikdy nesmí přehodit znovu."
+            },
+            "spell-eerie-mist": {
+              "name": "Tajemná mlha",
+              "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná, do konce příštího tahu soupeře. Nemůže použít iniciativu a každý rozkaz jí nebo její brigádě má postih -1 k velení."
+            },
+            "spell-aerial-shield": {
+              "name": "Vzdušný štít",
+              "summary": "Cíl je přátelská jednotka v dosahu, viditelná i neviditelná. Do začátku příští bretonské fáze střelby mají nepřátelé střílející na ni -1 k zásahu, nikdy však hůř než na 6+."
+            },
+            "spell-ladys-favour": {
+              "name": "Přízeň Paní",
+              "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+            }
           }
         },
         "cathay": {
@@ -10692,6 +11610,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r8": {
               "title": "Čchi-lin",
               "summary": "Na čchi-linovi smí jet jen mág. Jednou za bitvu jeho magie přidá +1 k hodu na seslání kouzla, oznámí se předem."
+            }
+          },
+          "spells": {
+            "spell-glory-of-cathay": {
+              "name": "Sláva Cathaye",
+              "summary": "Cíl je přátelská nezapojená pěší nebo vozová jednotka se střelnými zbraněmi v dosahu; ji ani její cíl není třeba vidět. Tento tah smí střílet dvakrát (ještě jednou, pokud už střílela); druhá střelba má -1 k zásahu (5+)."
+            },
+            "spell-lion-dogs-attack": {
+              "name": "Útok lvích psů",
+              "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná. Do konce příštího tahu soupeře nesmí provést zteč a v boji nepronásleduje ani nepostupuje, i kdyby to jinak musela."
+            },
+            "spell-ferocity-of-tigers": {
+              "name": "Tygří zuřivost",
+              "summary": "Cíl je přátelská jednotka zapojená v boji, viditelná i neviditelná. Na následující fázi boje dostane každý stojan +1 útok a jednotka je imunní vůči hrůze."
+            },
+            "spell-tranquility-of-heaven": {
+              "name": "Nebeský klid",
+              "summary": "Všechny přátelské jednotky do 15 cm od mága jsou do konce příštího tahu soupeře imunní vůči hrůze."
             }
           }
         },
@@ -10786,6 +11722,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "item-sorcerer-lord": {
               "name": "Pán mágů"
             }
+          },
+          "spells": {
+            "spell-flaming-hand": {
+              "name": "Plamenná ruka",
+              "summary": "Jen když je mág připojen k jednotce v boji: jedna nepřátelská jednotka, která se jí dotýká, dostane 3 útoky. Zásahy se počítají jako zasazené v prvním kole boje."
+            },
+            "spell-volcanic-eruption": {
+              "name": "Sopečná erupce",
+              "summary": "Každá nepřátelská jednotka do 30 cm od mága dostane 3 útoky. Jednotky nejsou zatlačeny; zapojené přenesou zásahy do prvního kola boje."
+            },
+            "spell-word-of-fear": {
+              "name": "Slovo strachu",
+              "summary": "Cíl je přátelská jednotka v dosahu, viditelná i neviditelná. Během fáze boje působí hrůzu."
+            },
+            "spell-meteor-storm": {
+              "name": "Meteorický déšť",
+              "summary": "Od mága veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+            }
           }
         },
         "chaos": {
@@ -10868,6 +11822,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r7": {
               "title": "Válečný vůz jako nosič",
               "summary": "Generálové, mágové a hrdinové smějí jet na válečném voze; jezdec si přičte +1 k útokům."
+            }
+          },
+          "spells": {
+            "spell-boon-of-chaos": {
+              "name": "Dar Chaosu",
+              "summary": "Jen když je mág připojen k jednotce v boji. Na následující fázi boje dostane každý stojan té jednotky včetně připojených postav +1 útok."
+            },
+            "spell-anger-of-the-gods": {
+              "name": "Hněv bohů",
+              "summary": "Sesílá se na mága samotného. Do konce příštího tahu soupeře má každý rozkaz nepřátelské jednotce do 30 cm od něj postih -1 k velení (posuzuje se u každého rozkazu zvlášť)."
+            },
+            "spell-rage-of-chaos": {
+              "name": "Běsnění Chaosu",
+              "summary": "Cíl je přátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. Házej K6 po jedné, nejvýš jednu za stojan, a kdykoli přestaň; součet se přičte jako útoky navíc v každém kole následující fáze boje. Padne-li na další kostce hodnota, která už padla, celý součet místo toho jednou zasáhne tvou vlastní jednotku v prvním kole."
+            },
+            "spell-curse-of-chaos": {
+              "name": "Kletba Chaosu",
+              "summary": "Cíl je nepřátelská jednotka, kterou mág vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
             }
           }
         },
@@ -10956,6 +11928,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "item-wizard-powers": {
               "name": "Schopnosti čaroděje"
             }
+          },
+          "spells": {
+            "spell-summon-daemons": {
+              "name": "Přivolání démonů",
+              "summary": "Cíl je přátelská démonická jednotka původně o 3 stojanech, která přišla o 1 nebo 2 stojany; nemusí být vidět. Získá zpět jeden stojan, umístěný za, před nebo vedle jiného svého stojanu a natočený stejně. V boji smí stojan přiléhat k nepříteli a počítá se jako útočící zteči, pokud jednotka zaútočila zteči. Nejde-li umístit, kouzlo selže."
+            },
+            "spell-daemonic-rage": {
+              "name": "Démonický vztek",
+              "summary": "Každá přátelská jednotka do 30 cm dostane v následující fázi boje +1 útok navíc; může ho dostat kterýkoli stojan a v každém kole jiný."
+            },
+            "spell-sorcerous-blast": {
+              "name": "Čarodějný výboj",
+              "summary": "Cíl je nepřátelská jednotka, kterou čaroděj vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+            },
+            "spell-frenzy-of-chaos": {
+              "name": "Šílenství Chaosu",
+              "summary": "Cíl je přátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. Do konce následující fáze boje přehazuje neúspěšné kostky útoků; kostku, která už byla přehozena, znovu přehodit nelze."
+            }
           }
         },
         "dark-elves": {
@@ -11040,6 +12030,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r9": {
               "title": "Kotel krve",
               "summary": "Smí ho nést čarodějka, čímž se její pohyb sníží na 30 cm. Jen jeden v armádě a jen pokud má armáda aspoň jednu jednotku čarodějnic. Přidává +2 útoky a jednou za bitvu +1 k hodu na seslání kouzla, oznámí se před hodem."
+            }
+          },
+          "spells": {
+            "spell-doom-bolt": {
+              "name": "Blesk zkázy",
+              "summary": "Od čarodějky veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+            },
+            "spell-black-horror": {
+              "name": "Černá hrůza",
+              "summary": "Cíl je nepřátelská jednotka, kterou čarodějka vidí a která není zapojená v boji. Dostane 4 útoky bez hodů na zbroj a není jimi zatlačena."
+            },
+            "spell-dominion": {
+              "name": "Nadvláda",
+              "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná. Do konce příštího tahu soupeře nesmí provést zteč a v boji nepronásleduje ani nepostupuje, i kdyby to jinak musela."
+            },
+            "spell-soul-stealer": {
+              "name": "Zloděj duší",
+              "summary": "Jen když je čarodějka připojena k jednotce v boji: jedna nepřátelská jednotka, která se jí dotýká, dostane 3 útoky bez hodů na zbroj. Zásahy se počítají jako zasazené v prvním kole boje."
             }
           }
         },
@@ -11137,6 +12145,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r9": {
               "title": "Gryf",
               "summary": "Generálové, čarodějové a hrdinové smějí jet na gryfovi. Létá (pohyb jezdce 100 cm), přidává +2 útoky a jednotka, ke které se připojí, působí hrůzu."
+            }
+          },
+          "spells": {
+            "spell-ball-of-flame": {
+              "name": "Ohnivá koule",
+              "summary": "Od čaroděje veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+            },
+            "spell-voice-of-command": {
+              "name": "Hlas velení",
+              "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+            },
+            "spell-weird-enchantment": {
+              "name": "Podivné kouzlo",
+              "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná, do konce příštího tahu soupeře. Ve všech situacích se pohybuje polovičním tempem (i při zteči) a všechny nepřátele považuje za děsivé (-1 útok), i když je jinak vůči hrůze imunní; jednotka, která hrůzu působí, ji ztrácí. Nemrtví a démoni ignorují část o hrůze, zbytek platí."
+            },
+            "spell-teleport": {
+              "name": "Teleport",
+              "summary": "Čaroděj se přesune kamkoli na stůl a může opustit jednotku nebo se k ní připojit (i do boje nebo z něj). Poté smí v tomto tahu seslat ještě jedno kouzlo s běžným hodem, ale ne další Teleport."
             }
           }
         },
@@ -11307,6 +12333,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
               "title": "Válečný oltář",
               "summary": "Čaroděj smí jet na válečném oltáři, který mu sníží pohyb na 30 cm. Jen jeden v armádě a jen pokud má armáda aspoň jednu jednotku flagelantů. Přidává +2 útoky a jednou za bitvu +1 k hodu na seslání kouzla, oznámí se před hodem."
             }
+          },
+          "spells": {
+            "spell-ball-of-flame": {
+              "name": "Ohnivá koule",
+              "summary": "Od čaroděje veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+            },
+            "spell-voice-of-command": {
+              "name": "Hlas velení",
+              "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+            },
+            "spell-weird-enchantment": {
+              "name": "Podivné kouzlo",
+              "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná, do konce příštího tahu soupeře. Ve všech situacích se pohybuje polovičním tempem (i při zteči) a všechny nepřátele považuje za děsivé (-1 útok), i když je jinak vůči hrůze imunní; jednotka, která hrůzu působí, ji ztrácí. Nemrtví a démoni ignorují část o hrůze, zbytek platí."
+            },
+            "spell-teleport": {
+              "name": "Teleport",
+              "summary": "Čaroděj se přesune kamkoli na stůl a může opustit jednotku nebo se k ní připojit (i do boje nebo z něj). Poté smí v tomto tahu seslat ještě jedno kouzlo s běžným hodem, ale ne další Teleport."
+            }
           }
         },
         "goblins": {
@@ -11392,6 +12436,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
               "title": "Wyverna",
               "summary": "Postavy smějí jet na wyverně. Létá (pohyb jezdce 60 až 100 cm), přidává +2 útoky a jednotka, ke které se připojí, působí hrůzu."
             }
+          },
+          "spells": {
+            "spell-mork-save-uz": {
+              "name": "Mork nás chraň!",
+              "summary": "Cíl je přátelská jednotka do 30 cm. Do začátku svého příštího tahu má záchranný hod 5+; pokud už nějaký má, použije jeden nebo druhý, nikdy oba."
+            },
+            "spell-gerroff": {
+              "name": "Vypadni!!!",
+              "summary": "Cíl je nezapojená nepřátelská jednotka v dosahu, viditelná i neviditelná. Je zatlačena o K6 x 5 cm nejkratší cestou ke svému okraji stolu jako při zatlačení střelbou, ale nemůže se tím dát na útěk. Opuštění stolu se řeší podle běžných pravidel."
+            },
+            "spell-brain-busta": {
+              "name": "Mozkotřas",
+              "summary": "Cíl je nepřátelská jednotka, kterou šaman vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+            },
+            "spell-waaagh": {
+              "name": "Waaagh!",
+              "summary": "Cíl je přátelská gobliní (včetně Squig Herds, Wolf Riders, Wolf Chariots a Pump Wagons; ne trollové, obři ani jiní nezelenokožci) jednotka zapojená v boji, viditelná i neviditelná. Na následující fázi boje dostane každý stojan včetně připojených postav +1 útok."
+            }
           }
         },
         "high-elves": {
@@ -11468,6 +12530,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r7": {
               "title": "Válečný vůz jako nosič",
               "summary": "Generálové, čarodějové a hrdinové smějí jet na válečném voze a přičíst si +1 k útokům."
+            }
+          },
+          "spells": {
+            "spell-storm-of-stone": {
+              "name": "Kamenná bouře",
+              "summary": "Každá nepřátelská jednotka do 30 cm dostane 3 útoky. Nezapojené jednotky nejsou zatlačeny; zapojené přenesou zásahy do prvního kola boje."
+            },
+            "spell-light-of-battle": {
+              "name": "Světlo bitvy",
+              "summary": "Každá přátelská jednotka do 30 cm i každá k ní připojená postava dostane v následující fázi boje +1 útok navíc; může ho dostat kterýkoli stojan a v každém kole jiný."
+            },
+            "spell-heavens-fire": {
+              "name": "Nebeský oheň",
+              "summary": "Cíl je přátelská nezapojená pěší nebo jízdní (ne dělostřelecká) jednotka se střelnými zbraněmi v dosahu; ji ani její cíl není třeba vidět. Tento tah smí střílet dvakrát (ještě jednou, pokud už střílela); druhá střelba má -1 k zásahu."
+            },
+            "spell-hail-of-destruction": {
+              "name": "Krupobití zkázy",
+              "summary": "Cíl je nepřátelská jednotka, kterou mág vidí a která není zapojená v boji. Dostane 3 střelecké útoky zasahující na 4+, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
             }
           }
         },
@@ -11556,6 +12636,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "item-tzarina": {
               "name": "Carevna"
             }
+          },
+          "spells": {
+            "spell-monster-bear": {
+              "name": "Obří medvěd!",
+              "summary": "Čaroděj ho sesílá na sebe, když je připojen k jednotce v boji. Na následující fázi boje působí jednotka hrůzu a čaroděj přidá dalších +2 útoky (carevna tedy celkem +4)."
+            },
+            "spell-icy-blast": {
+              "name": "Ledový výboj",
+              "summary": "Cíl je nepřátelská jednotka, kterou čaroděj vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+            },
+            "spell-chill": {
+              "name": "Mráz",
+              "summary": "Cíl je nepřátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. V následující fázi boje má každý stojan včetně připojených postav -1 útok."
+            },
+            "spell-freeze": {
+              "name": "Zmrazení",
+              "summary": "Cíl je nezapojená nepřátelská jednotka v dosahu, viditelná i neviditelná. Hoď K6: je-li výsledek vyšší než hodnota zásahů jednotky, jeden stojan je zničen; jinak se nic nestane. Jednotka není zatlačena."
+            }
           }
         },
         "lizardmen": {
@@ -11640,6 +12738,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r8": {
               "title": "Karnosaurus",
               "summary": "Na karnosaurovi smí jet jen saurský hrdina; každá jednotka, ke které se připojí, působí hrůzu."
+            }
+          },
+          "spells": {
+            "spell-gaze-of-sotek": {
+              "name": "Sotekův pohled",
+              "summary": "Cíl je nepřátelská jednotka, kterou čaroděj vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+            },
+            "spell-mazdamundis-revenge": {
+              "name": "Mazdamundiho pomsta",
+              "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná. Do konce příštího tahu soupeře nesmí provést zteč a v boji nepronásleduje ani nepostupuje, i kdyby to jinak musela."
+            },
+            "spell-wings-of-the-jungle": {
+              "name": "Křídla džungle",
+              "summary": "Cíl je nezapojená přátelská jednotka, ke které je čaroděj připojen. Pohne se, jako by dostala rozkaz ve fázi velení, a čaroděj se pohne s ní; ostatní připojené postavy zůstanou stát. Jen jedna jednotka, bez podpůrné zteče."
+            },
+            "spell-shield-of-the-old-ones": {
+              "name": "Štít Prastarých",
+              "summary": "Cíl je přátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. Na následující fázi boje má zbroj o stupeň lepší, nejvýš 4+ (žádná na 6+, 6+ na 5+, 5+ na 4+); má-li už 4+, kouzlo nic nedělá."
             }
           }
         },
@@ -11820,6 +12936,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
               "title": "Roh ozvěny",
               "summary": "Jediný šaman si smí vzít toto vylepšení vozu za +1 útok. Jednou za bitvu přidá na jeden tah +1 ke všem jeho testům velení."
             }
+          },
+          "spells": {
+            "spell-aspect-of-wulfen": {
+              "name": "Podoba Wulfena",
+              "summary": "Cíl je přátelská jednotka v dosahu, viditelná i neviditelná. Během fáze boje působí hrůzu."
+            },
+            "spell-thunder-of-fowor": {
+              "name": "Fo'Worův hrom",
+              "summary": "Od šamana veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+            },
+            "spell-eye-of-the-raven": {
+              "name": "Havraní oko",
+              "summary": "Kdykoli do konce své příští fáze velení smíš přehodit jednu K6. Výsledek nelze měnit ani znovu přehodit, nelze tak přehodit kostku, která už přehozena byla, ani hod na velení, který skončil přehmatem (lze ale přehodit hod v tabulce přehmatů). V jednom tahu smí působit jen jedno Havraní oko."
+            },
+            "spell-spite-of-lowkey": {
+              "name": "Low'Keyova zloba",
+              "summary": "Do konce nepřátelské fáze velení každá nepřátelská postava do 30 cm od šamana, kromě generála, která při rozkazu hodí jakýkoli dublet, udělá přehmat a rozkaz selže."
+            }
           }
         },
         "ogre-kingdoms": {
@@ -11904,6 +13038,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r9": {
               "title": "Býčí rhinox",
               "summary": "Smějí na něm jet tyran, rváči a řezníci. Jednotka, ke které se připojí postava na této bestii, působí hrůzu."
+            }
+          },
+          "spells": {
+            "spell-tooth-cracker": {
+              "name": "Lamač zubů",
+              "summary": "Cíl je nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Do tvého příštího tahu ji nepřátelská střelba nemůže zatlačit a do konce tvé příští fáze velení nemůže být zmatená."
+            },
+            "spell-bone-cruncher": {
+              "name": "Drtič kostí",
+              "summary": "Cíl je nepřátelská jednotka, kterou řezník vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+            },
+            "spell-bull-gorger": {
+              "name": "Býčí žrout",
+              "summary": "Jen když je řezník připojen k jednotce v boji. Na následující fázi boje dostane každý stojan té jednotky včetně připojených postav +1 útok."
+            },
+            "spell-troll-guts": {
+              "name": "Trollí střeva",
+              "summary": "Cíl je jedna přátelská jednotka zapojená v boji v dosahu. Do konce následující fáze boje má hodnotu zásahů +1; pak se vrátí na původní a zbývající zásahy se uplatní, což může odstranit stojany."
             }
           }
         },
@@ -11998,6 +13150,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r9": {
               "title": "Válečné vozy",
               "summary": "Generál, čaroděj nebo hrdina smí jet na válečném voze a přičíst si +1 k útokům."
+            }
+          },
+          "spells": {
+            "spell-foot-of-gork": {
+              "name": "Gorkova noha",
+              "summary": "Cíl je nezapojená nepřátelská jednotka v dosahu, viditelná i neviditelná. Dostane 6 útoků a nemůže jimi být zatlačena."
+            },
+            "spell-gotcha": {
+              "name": "Mám tě!",
+              "summary": "Od šamana veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+            },
+            "spell-gerroff": {
+              "name": "Vypadni!!!",
+              "summary": "Cíl je nezapojená nepřátelská jednotka v dosahu, viditelná i neviditelná. Je zatlačena o K6 x 5 cm nejkratší cestou ke svému okraji stolu jako při zatlačení střelbou, ale nemůže se tím dát na útěk. Opuštění stolu se řeší podle běžných pravidel."
+            },
+            "spell-waaagh": {
+              "name": "Waaagh!",
+              "summary": "Cíl je přátelská skřetí nebo gobliní (jen zelenokožci, ne trollové, zlobři ani obři) jednotka zapojená v boji, viditelná i neviditelná. Na následující fázi boje dostane každý stojan včetně připojených postav +1 útok."
             }
           }
         },
@@ -12096,6 +13266,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
               "title": "Tělesná stráž z krysích zlobrů",
               "summary": "Šedý věštec, hrdinové a warlockové smějí mít tělesnou stráž z krysích zlobrů, která postavě přidá +1 k útokům."
             }
+          },
+          "spells": {
+            "spell-wither": {
+              "name": "Uvadnutí",
+              "summary": "Cíl je nepřátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. V následující fázi boje má každý stojan včetně připojených postav -1 útok."
+            },
+            "spell-warp-lightning": {
+              "name": "Warp blesk",
+              "summary": "Cíl je nepřátelská jednotka, kterou čaroděj vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+            },
+            "spell-death-frenzy": {
+              "name": "Smrtící běsnění",
+              "summary": "Cíl je přátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. Házej K6 po jedné, nejvýš jednu za stojan, a kdykoli přestaň; součet se přičte jako útoky navíc v každém kole následující fáze boje. Padne-li na další kostce hodnota, která už padla, celý součet místo toho jednou zasáhne tvou vlastní jednotku v prvním kole."
+            },
+            "spell-plague": {
+              "name": "Mor",
+              "summary": "Cíl je nezapojená nepřátelská jednotka v dosahu, viditelná i neviditelná. Dostane 6 útoků a nemůže jimi být zatlačena."
+            }
           }
         },
         "tomb-kings": {
@@ -12178,6 +13366,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
               "title": "Liší vůz",
               "summary": "Smí na něm jet hrobkový král nebo liší kněz; jezdec si přičte +1 k útokům."
             }
+          },
+          "spells": {
+            "spell-raise-dead": {
+              "name": "Povstání mrtvých",
+              "summary": "Cíl je střetnutí do 30 cm, viditelné i neviditelné (každé nejvýš jednou za tah). Vznikne nová jednotka Skeletonů o 3 stojanech, jejichž stojany se dotýkají nepřátel z toho střetnutí nebo podporují přátele v něm, aniž by se střetnutí rozdělilo; nejdou-li umístit všechny, kouzlo selže. Povstalé jednotky se nepočítají jako útočící zteči a nezapočítávají se do bodu zlomu ani vítězných bodů."
+            },
+            "spell-touch-of-death": {
+              "name": "Dotek smrti",
+              "summary": "Jen když je čaroděj připojen k jednotce v boji: jedna nepřátelská jednotka, která se jí dotýká, dostane 3 útoky. Zásahy se počítají jako zasazené v prvním kole boje."
+            },
+            "spell-doom-and-despair": {
+              "name": "Zkáza a zoufalství",
+              "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná. Do konce příštího tahu soupeře nesmí provést zteč a v boji nepronásleduje ani nepostupuje, i kdyby to jinak musela. Působí i na nemrtvé."
+            },
+            "spell-death-bolt": {
+              "name": "Smrtící blesk",
+              "summary": "Cíl je nepřátelská jednotka, kterou čaroděj vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+            }
           }
         },
         "vampire-counts": {
@@ -12251,6 +13457,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r6": {
               "title": "Černý kočár",
               "summary": "Smí v něm jet upíří pán nebo upír a přičíst si +1 k útokům. Jednotka, ke které se připojí, působí hrůzu."
+            }
+          },
+          "spells": {
+            "spell-raise-dead": {
+              "name": "Povstání mrtvých",
+              "summary": "Cíl je střetnutí do 30 cm, viditelné i neviditelné (každé nejvýš jednou za tah). Vznikne nová jednotka Skeletonů o 3 stojanech, jejichž stojany se dotýkají nepřátel z toho střetnutí nebo podporují přátele v něm, aniž by se střetnutí rozdělilo; nejdou-li umístit všechny, kouzlo selže. Povstalé jednotky se nepočítají jako útočící zteči a nezapočítávají se do bodu zlomu ani vítězných bodů."
+            },
+            "spell-vanhels-danse-macabre": {
+              "name": "Vanhelův tanec smrti",
+              "summary": "Cíl je jedna přátelská jednotka kromě Ghúlů v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+            },
+            "spell-death-bolt": {
+              "name": "Smrtící blesk",
+              "summary": "Cíl je nepřátelská jednotka, kterou nekromant vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+            },
+            "spell-curse-of-years": {
+              "name": "Kletba let",
+              "summary": "Jen když je čaroděj připojen k jednotce v boji: jedna nepřátelská jednotka, která se jí dotýká, dostane 6 útoků. Zásahy se počítají jako zasazené v prvním kole boje."
             }
           }
         },
@@ -12330,6 +13554,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r7": {
               "title": "Válečný oltář",
               "summary": "Bojový kněz smí jet na válečném oltáři, který mu sníží pohyb na 30 cm. Jen jeden v armádě a jen pokud má armáda aspoň jednu jednotku flagelantů. Přidává +2 útoky a jednou za bitvu +1 k hodu na seslání kouzla, oznámí se před hodem."
+            }
+          },
+          "spells": {
+            "spell-sanctuary": {
+              "name": "Svatyně",
+              "summary": "Působí na jednotku, u které je bojový kněz. Počítá se jako krytá i v otevřeném terénu, a pokud už krytá je, jako opevněná; platí i pro jízdu. Trvá, dokud se jednotka nepohne, kněz ji neopustí nebo nesešle jiné kouzlo."
+            },
+            "spell-doctrine-of-sigmar": {
+              "name": "Sigmarovo učení",
+              "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+            },
+            "spell-holy-fervour": {
+              "name": "Svatý zápal",
+              "summary": "Působí na přátelskou jednotku, u které je kněz. Každý stojan včetně postav dostane v následující fázi boje +1 útok."
+            },
+            "spell-divine-curse": {
+              "name": "Boží kletba",
+              "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná, do konce příštího tahu soupeře. Ve všech situacích se pohybuje polovičním tempem (i při zteči) a všechny nepřátele považuje za děsivé (-1 útok), i když je jinak vůči hrůze imunní; jednotka, která hrůzu působí, ji ztrácí. Nemrtví a démoni ignorují část o hrůze, zbytek platí."
             }
           }
         },
@@ -12451,6 +13693,24 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r13": {
               "title": "Lesní drak",
               "summary": "Smějí na něm jet generál, šlechtici a tkadleny kouzel. Létá (pohyb jezdce 100 cm), přidává +3 útoky a jednotka, ke které se připojí, působí hrůzu. Když je připojen k jednotce, má žíravý dech na 20 cm se 3 útoky."
+            }
+          },
+          "spells": {
+            "spell-tree-singing": {
+              "name": "Zpěv stromů",
+              "summary": "Cíl je jedna nezapojená přátelská pěší jednotka v dosahu, viditelná i neviditelná. Počítá se jako krytá i v otevřeném terénu, do začátku tvého příštího tahu nebo dokud se nepohne."
+            },
+            "spell-twilight-host": {
+              "name": "Šerý zástup",
+              "summary": "Cíl je přátelská jednotka v dosahu, viditelná i neviditelná. Během fáze boje působí hrůzu."
+            },
+            "spell-call-of-the-hunt": {
+              "name": "Volání lovu",
+              "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Musí provést zteč na nejbližší viditelnou nepřátelskou jednotku podle běžných pravidel. Jen jedna jednotka, bez podpůrné zteče; do konce fáze střelby na ni nelze střílet stůj a střílej a připojené postavy zůstanou stát."
+            },
+            "spell-fury-of-the-forest": {
+              "name": "Hněv lesa",
+              "summary": "Vyber les v dosahu. Každá nepřátelská jednotka do 10 cm od něj dostane 3 střelecké útoky, bez hodu na zbroj, pokud má aspoň jeden stojan celý uvnitř toho lesa. Jednotky nejsou zatlačeny; zapojené přenesou zásahy do prvního kola boje."
             }
           }
         }

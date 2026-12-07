@@ -344,6 +344,40 @@
       "page": 32
     }
   ],
+  "spells": [
+    {
+      "id": "spell-shield-of-combat",
+      "name": "Shield of Combat",
+      "cast": 4,
+      "range": null,
+      "summary": "Cast on a unit the Enchantress has joined. Until the end of the opponent's next turn it may re-roll failed armour rolls in the Combat phase (not against shooting during a charge). A re-roll can never be re-rolled again.",
+      "page": 32
+    },
+    {
+      "id": "spell-eerie-mist",
+      "name": "Eerie Mist",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target an enemy unit within range, seen or not, until the end of the opponent's next turn. It cannot use initiative, and any order to it or to its brigade suffers -1 Command.",
+      "page": 32
+    },
+    {
+      "id": "spell-aerial-shield",
+      "name": "Aerial Shield",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target a friendly unit within range, seen or not. Until the start of the next Bretonnian Shooting phase enemies shooting at it get -1 to hit, but never worse than needing 6+.",
+      "page": 32
+    },
+    {
+      "id": "spell-ladys-favour",
+      "name": "Lady's Favour",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target one unengaged friendly unit within range, seen or not. It moves as if it had received an order in the Command phase. Single unit only (never a brigade), no supporting charge; characters that have joined it stay where they are.",
+      "page": 32
+    }
+  ],
   "constraints": [
     {
       "kind": "absoluteMax",

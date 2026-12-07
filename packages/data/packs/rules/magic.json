@@ -1,0 +1,39 @@
+{
+  "source": {
+    "book": "Warmaster Revolution Rulebook",
+    "version": "2.1.0",
+    "page": 76
+  },
+  "rules": [
+    {
+      "id": "wizards",
+      "title": "Who casts spells",
+      "summary": "Only Wizards cast spells; the term covers every kind of spellcaster such as shamans, mages, sorcerers and liche priests. Each army has its own list of spells in the Armies book.",
+      "page": 76
+    },
+    {
+      "id": "casting",
+      "title": "Casting a spell",
+      "summary": "In his own Shooting phase each Wizard may cast one spell from his army's list, even while joined to a unit that is in combat. The target must be within the spell's range, but unlike shooting it does not have to be the closest enemy. The Wizard sees all round, though stands and terrain block his view as usual.",
+      "page": 76
+    },
+    {
+      "id": "casting-roll",
+      "title": "Casting roll",
+      "summary": "Name the target and roll one D6: score the spell's casting value or more (usually 4+, 5+ or 6+) and it works as described, otherwise nothing happens. Whatever the modifiers, a 1 always fails and a 6 always succeeds.",
+      "page": 76
+    },
+    {
+      "id": "same-spell-once",
+      "title": "Same spell once per turn",
+      "summary": "A unit can be affected by the same spell only once per turn. It counts as affected when the spell was cast successfully, was not dispelled or anti-magicked and was resolved on it, even if it caused no damage. Spells that strike everything along a line or in an area affect each unit there, so a second Ball of Flame crossing the same unit that turn is ignored for it.",
+      "page": 76
+    },
+    {
+      "id": "characters",
+      "title": "Characters as targets",
+      "summary": "Characters cannot be singled out as targets of spells, just as they cannot be shot at or attacked on their own.",
+      "page": 60
+    }
+  ]
+}

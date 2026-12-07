@@ -319,5 +319,39 @@
       "summary": "Generals, Sorcerers and Heroes may ride a Chariot; the rider adds +1 to his Attacks.",
       "page": 13
     }
+  ],
+  "spells": [
+    {
+      "id": "spell-boon-of-chaos",
+      "name": "Boon of Chaos",
+      "cast": 4,
+      "range": null,
+      "summary": "Only when the Sorcerer has joined a unit in combat. For the following Combat phase every stand of that unit, joined characters included, gets +1 Attack.",
+      "page": 14
+    },
+    {
+      "id": "spell-anger-of-the-gods",
+      "name": "Anger of the Gods",
+      "cast": 4,
+      "range": 30,
+      "summary": "Cast on the Sorcerer himself. Until the end of the opponent's next turn every order given to an enemy unit within 30cm of him suffers a -1 Command penalty (checked at each order separately).",
+      "page": 14
+    },
+    {
+      "id": "spell-rage-of-chaos",
+      "name": "Rage of Chaos",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target a friendly unit engaged in combat within range, seen or not. Roll D6s one at a time, up to one per stand, and stop whenever you like; the total is added as bonus attacks in every round of the following Combat phase. If a later die repeats an earlier score, the whole total instead strikes your own unit, once, in the first round.",
+      "page": 14
+    },
+    {
+      "id": "spell-curse-of-chaos",
+      "name": "Curse of Chaos",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target an enemy unit the Sorcerer can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 14
+    }
   ]
 }

@@ -75,6 +75,24 @@
           "title": "Bažinná bestie",
           "summary": "Nestaví se běžným způsobem: objeví se jen díky kouzlu druida Přivolání bažinné bestie. Nelze ji spojit do brigády (ani s jinými bažinnými bestiemi) a nikdy se nepohybuje z iniciativy. Druid jí velí s velením 8 (o jedno lepším než jeho vlastní 7). Bažinami se pohybuje jako otevřeným terénem, uvolní cestu spřáteleným jednotkám a působí hrůzu."
         }
+      },
+      "spells": {
+        "spell-downpour": {
+          "name": "Liják",
+          "summary": "Sesílá se na druida samotného. Do konce příštího tahu soupeře má každý rozkaz nepřátelské jednotce do 30 cm od něj postih -1 k velení (posuzuje se u každého rozkazu zvlášť)."
+        },
+        "spell-storm-of-hail": {
+          "name": "Krupobití",
+          "summary": "Cíl je jedna nepřátelská jednotka v dosahu, kterou druid vidí. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+        },
+        "spell-mists-of-albion": {
+          "name": "Mlhy Albionu",
+          "summary": "Cíl je jedna nezapojená přátelská pěší jednotka v dosahu, viditelná i neviditelná. Počítá se jako krytá i v otevřeném terénu, do začátku tvého příštího tahu nebo dokud se nepohne."
+        },
+        "spell-summon-fenbeast": {
+          "name": "Přivolání bažinné bestie",
+          "summary": "Druid přivolá bažinnou bestii (Fenbeast) pod tvým velením. Rozkazy smí dostat až v příštím tahu a do kontaktu s nepřítelem ji lze umístit, jen když je ten nepřítel už v boji. Nemá bodovou hodnotu, nepočítá se do ústupu armády, rozkazy jí dávají jen druidové a nesmí být v brigádě. Nikdy nesmíš mít víc bestií než druidů; při ztrátě druida odstraň bestii podle své volby."
+        }
       }
     },
     "araby": {
@@ -155,6 +173,24 @@
         "r8": {
           "title": "Džin",
           "summary": "Džin promění pána i sebe ve vír, takže stojan létá jako s jakýmkoli létajícím nosičem. Čaroděj s džinem sesílá Kletbu džina s +1 a džin přidává +2 střelecké útoky jednomu stojanu jednotky, ke které se připojil (jen když je připojen). Jednotka, ke které se čaroděj připojí, působí hrůzu."
+        }
+      },
+      "spells": {
+        "spell-sand-storm": {
+          "name": "Písečná bouře",
+          "summary": "Sesílá se na čaroděje samotného. Do konce příštího tahu soupeře má každý rozkaz nepřátelské jednotce do 30 cm od něj postih -1 k velení (posuzuje se u každého rozkazu zvlášť)."
+        },
+        "spell-mirage": {
+          "name": "Fata morgána",
+          "summary": "Umísti navíc jednotku ze seznamu Araby (pěchotu, jízdu nebo monstra) jako přelud do 60 cm od čaroděje a dál než 20 cm od nepřátel. Nemůže se hýbat, bojovat ani utrpět zranění, ale soupeř s ní musí zacházet jako se skutečnou (postihy k velení za blízkost, střelba na ni jako na nejbližší cíl), dokud se jí nepřátelská jednotka jakkoli nedotkne nebo jí neprojde jednotka či postava Araby. Dokud je na stole, čaroděj nesmí sesílat jiná kouzla; seslání nového přelud ukončí."
+        },
+        "spell-sunstrike": {
+          "name": "Sluneční paprsek",
+          "summary": "Od čaroděje veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+        },
+        "spell-curse-of-the-djinn": {
+          "name": "Džinova kletba",
+          "summary": "Cíl je nepřátelská jednotka v dosahu. V následující fázi boje musí přehodit všechny úspěšné hody na zbroj. Čaroděj s džinem má +1 k hodu na seslání (sešle na 5+)."
         }
       }
     },
@@ -240,6 +276,24 @@
         "r8": {
           "title": "Kančí vůz",
           "summary": "Pán zvěře nebo wargorové smějí jet na kančím voze a přičíst si +1 k útokům."
+        }
+      },
+      "spells": {
+        "spell-traitor-kin": {
+          "name": "Zrádní příbuzní",
+          "summary": "Cíl je nepřátelská jízdní, vozová nebo monstrózní jednotka v dosahu, viditelná i neviditelná, do konce příštího tahu soupeře. Nemůže použít iniciativu a každý rozkaz jí nebo její brigádě má postih -1 k velení."
+        },
+        "spell-hunting-for-gore": {
+          "name": "Lov krve",
+          "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+        },
+        "spell-chaos-bolt": {
+          "name": "Blesk Chaosu",
+          "summary": "Cíl je nepřátelská jednotka, kterou šaman vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+        },
+        "spell-power-of-herd": {
+          "name": "Síla stáda",
+          "summary": "Působí na každou jednotku Gorů, Ungorů a Centigorů zapojenou v boji v dosahu, viditelnou i neviditelnou. Každá dostane +1 útok na stojan (i na stojany postav) na své nejbližší střetnutí, ne však při postupu na další nepřátele."
         }
       }
     },
@@ -333,6 +387,24 @@
           "title": "Grálová relikvie",
           "summary": "Dostane ji jen jedna jednotka sedláků v celé armádě. Ta a všechny jednotky sedláků, které se jí dotýkají, jsou po dobu kontaktu grálovými poutníky: imunní vůči hrůze, bez postihu k velení, +1 útok (stále bez bonusu za zteč v otevřeném terénu), musí útočit z iniciativy, když je to možné, a nelze je zatlačit ani zmást. Kontakt se ověřuje před každou akcí; bez něj jsou to obyčejní sedláci."
         }
+      },
+      "spells": {
+        "spell-shield-of-combat": {
+          "name": "Bojový štít",
+          "summary": "Sesílá se na jednotku, ke které je čarodějka připojena. Do konce příštího tahu soupeře smí ve fázi boje přehazovat neúspěšné hody na zbroj (ne proti střelbě při zteči). Přehoz se nikdy nesmí přehodit znovu."
+        },
+        "spell-eerie-mist": {
+          "name": "Tajemná mlha",
+          "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná, do konce příštího tahu soupeře. Nemůže použít iniciativu a každý rozkaz jí nebo její brigádě má postih -1 k velení."
+        },
+        "spell-aerial-shield": {
+          "name": "Vzdušný štít",
+          "summary": "Cíl je přátelská jednotka v dosahu, viditelná i neviditelná. Do začátku příští bretonské fáze střelby mají nepřátelé střílející na ni -1 k zásahu, nikdy však hůř než na 6+."
+        },
+        "spell-ladys-favour": {
+          "name": "Přízeň Paní",
+          "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+        }
       }
     },
     "cathay": {
@@ -423,6 +495,24 @@
         "r8": {
           "title": "Čchi-lin",
           "summary": "Na čchi-linovi smí jet jen mág. Jednou za bitvu jeho magie přidá +1 k hodu na seslání kouzla, oznámí se předem."
+        }
+      },
+      "spells": {
+        "spell-glory-of-cathay": {
+          "name": "Sláva Cathaye",
+          "summary": "Cíl je přátelská nezapojená pěší nebo vozová jednotka se střelnými zbraněmi v dosahu; ji ani její cíl není třeba vidět. Tento tah smí střílet dvakrát (ještě jednou, pokud už střílela); druhá střelba má -1 k zásahu (5+)."
+        },
+        "spell-lion-dogs-attack": {
+          "name": "Útok lvích psů",
+          "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná. Do konce příštího tahu soupeře nesmí provést zteč a v boji nepronásleduje ani nepostupuje, i kdyby to jinak musela."
+        },
+        "spell-ferocity-of-tigers": {
+          "name": "Tygří zuřivost",
+          "summary": "Cíl je přátelská jednotka zapojená v boji, viditelná i neviditelná. Na následující fázi boje dostane každý stojan +1 útok a jednotka je imunní vůči hrůze."
+        },
+        "spell-tranquility-of-heaven": {
+          "name": "Nebeský klid",
+          "summary": "Všechny přátelské jednotky do 15 cm od mága jsou do konce příštího tahu soupeře imunní vůči hrůze."
         }
       }
     },
@@ -517,6 +607,24 @@
         "item-sorcerer-lord": {
           "name": "Pán mágů"
         }
+      },
+      "spells": {
+        "spell-flaming-hand": {
+          "name": "Plamenná ruka",
+          "summary": "Jen když je mág připojen k jednotce v boji: jedna nepřátelská jednotka, která se jí dotýká, dostane 3 útoky. Zásahy se počítají jako zasazené v prvním kole boje."
+        },
+        "spell-volcanic-eruption": {
+          "name": "Sopečná erupce",
+          "summary": "Každá nepřátelská jednotka do 30 cm od mága dostane 3 útoky. Jednotky nejsou zatlačeny; zapojené přenesou zásahy do prvního kola boje."
+        },
+        "spell-word-of-fear": {
+          "name": "Slovo strachu",
+          "summary": "Cíl je přátelská jednotka v dosahu, viditelná i neviditelná. Během fáze boje působí hrůzu."
+        },
+        "spell-meteor-storm": {
+          "name": "Meteorický déšť",
+          "summary": "Od mága veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+        }
       }
     },
     "chaos": {
@@ -599,6 +707,24 @@
         "r7": {
           "title": "Válečný vůz jako nosič",
           "summary": "Generálové, mágové a hrdinové smějí jet na válečném voze; jezdec si přičte +1 k útokům."
+        }
+      },
+      "spells": {
+        "spell-boon-of-chaos": {
+          "name": "Dar Chaosu",
+          "summary": "Jen když je mág připojen k jednotce v boji. Na následující fázi boje dostane každý stojan té jednotky včetně připojených postav +1 útok."
+        },
+        "spell-anger-of-the-gods": {
+          "name": "Hněv bohů",
+          "summary": "Sesílá se na mága samotného. Do konce příštího tahu soupeře má každý rozkaz nepřátelské jednotce do 30 cm od něj postih -1 k velení (posuzuje se u každého rozkazu zvlášť)."
+        },
+        "spell-rage-of-chaos": {
+          "name": "Běsnění Chaosu",
+          "summary": "Cíl je přátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. Házej K6 po jedné, nejvýš jednu za stojan, a kdykoli přestaň; součet se přičte jako útoky navíc v každém kole následující fáze boje. Padne-li na další kostce hodnota, která už padla, celý součet místo toho jednou zasáhne tvou vlastní jednotku v prvním kole."
+        },
+        "spell-curse-of-chaos": {
+          "name": "Kletba Chaosu",
+          "summary": "Cíl je nepřátelská jednotka, kterou mág vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
         }
       }
     },
@@ -687,6 +813,24 @@
         "item-wizard-powers": {
           "name": "Schopnosti čaroděje"
         }
+      },
+      "spells": {
+        "spell-summon-daemons": {
+          "name": "Přivolání démonů",
+          "summary": "Cíl je přátelská démonická jednotka původně o 3 stojanech, která přišla o 1 nebo 2 stojany; nemusí být vidět. Získá zpět jeden stojan, umístěný za, před nebo vedle jiného svého stojanu a natočený stejně. V boji smí stojan přiléhat k nepříteli a počítá se jako útočící zteči, pokud jednotka zaútočila zteči. Nejde-li umístit, kouzlo selže."
+        },
+        "spell-daemonic-rage": {
+          "name": "Démonický vztek",
+          "summary": "Každá přátelská jednotka do 30 cm dostane v následující fázi boje +1 útok navíc; může ho dostat kterýkoli stojan a v každém kole jiný."
+        },
+        "spell-sorcerous-blast": {
+          "name": "Čarodějný výboj",
+          "summary": "Cíl je nepřátelská jednotka, kterou čaroděj vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+        },
+        "spell-frenzy-of-chaos": {
+          "name": "Šílenství Chaosu",
+          "summary": "Cíl je přátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. Do konce následující fáze boje přehazuje neúspěšné kostky útoků; kostku, která už byla přehozena, znovu přehodit nelze."
+        }
       }
     },
     "dark-elves": {
@@ -771,6 +915,24 @@
         "r9": {
           "title": "Kotel krve",
           "summary": "Smí ho nést čarodějka, čímž se její pohyb sníží na 30 cm. Jen jeden v armádě a jen pokud má armáda aspoň jednu jednotku čarodějnic. Přidává +2 útoky a jednou za bitvu +1 k hodu na seslání kouzla, oznámí se před hodem."
+        }
+      },
+      "spells": {
+        "spell-doom-bolt": {
+          "name": "Blesk zkázy",
+          "summary": "Od čarodějky veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+        },
+        "spell-black-horror": {
+          "name": "Černá hrůza",
+          "summary": "Cíl je nepřátelská jednotka, kterou čarodějka vidí a která není zapojená v boji. Dostane 4 útoky bez hodů na zbroj a není jimi zatlačena."
+        },
+        "spell-dominion": {
+          "name": "Nadvláda",
+          "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná. Do konce příštího tahu soupeře nesmí provést zteč a v boji nepronásleduje ani nepostupuje, i kdyby to jinak musela."
+        },
+        "spell-soul-stealer": {
+          "name": "Zloděj duší",
+          "summary": "Jen když je čarodějka připojena k jednotce v boji: jedna nepřátelská jednotka, která se jí dotýká, dostane 3 útoky bez hodů na zbroj. Zásahy se počítají jako zasazené v prvním kole boje."
         }
       }
     },
@@ -868,6 +1030,24 @@
         "r9": {
           "title": "Gryf",
           "summary": "Generálové, čarodějové a hrdinové smějí jet na gryfovi. Létá (pohyb jezdce 100 cm), přidává +2 útoky a jednotka, ke které se připojí, působí hrůzu."
+        }
+      },
+      "spells": {
+        "spell-ball-of-flame": {
+          "name": "Ohnivá koule",
+          "summary": "Od čaroděje veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+        },
+        "spell-voice-of-command": {
+          "name": "Hlas velení",
+          "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+        },
+        "spell-weird-enchantment": {
+          "name": "Podivné kouzlo",
+          "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná, do konce příštího tahu soupeře. Ve všech situacích se pohybuje polovičním tempem (i při zteči) a všechny nepřátele považuje za děsivé (-1 útok), i když je jinak vůči hrůze imunní; jednotka, která hrůzu působí, ji ztrácí. Nemrtví a démoni ignorují část o hrůze, zbytek platí."
+        },
+        "spell-teleport": {
+          "name": "Teleport",
+          "summary": "Čaroděj se přesune kamkoli na stůl a může opustit jednotku nebo se k ní připojit (i do boje nebo z něj). Poté smí v tomto tahu seslat ještě jedno kouzlo s běžným hodem, ale ne další Teleport."
         }
       }
     },
@@ -1038,6 +1218,24 @@
           "title": "Válečný oltář",
           "summary": "Čaroděj smí jet na válečném oltáři, který mu sníží pohyb na 30 cm. Jen jeden v armádě a jen pokud má armáda aspoň jednu jednotku flagelantů. Přidává +2 útoky a jednou za bitvu +1 k hodu na seslání kouzla, oznámí se před hodem."
         }
+      },
+      "spells": {
+        "spell-ball-of-flame": {
+          "name": "Ohnivá koule",
+          "summary": "Od čaroděje veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+        },
+        "spell-voice-of-command": {
+          "name": "Hlas velení",
+          "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+        },
+        "spell-weird-enchantment": {
+          "name": "Podivné kouzlo",
+          "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná, do konce příštího tahu soupeře. Ve všech situacích se pohybuje polovičním tempem (i při zteči) a všechny nepřátele považuje za děsivé (-1 útok), i když je jinak vůči hrůze imunní; jednotka, která hrůzu působí, ji ztrácí. Nemrtví a démoni ignorují část o hrůze, zbytek platí."
+        },
+        "spell-teleport": {
+          "name": "Teleport",
+          "summary": "Čaroděj se přesune kamkoli na stůl a může opustit jednotku nebo se k ní připojit (i do boje nebo z něj). Poté smí v tomto tahu seslat ještě jedno kouzlo s běžným hodem, ale ne další Teleport."
+        }
       }
     },
     "goblins": {
@@ -1123,6 +1321,24 @@
           "title": "Wyverna",
           "summary": "Postavy smějí jet na wyverně. Létá (pohyb jezdce 60 až 100 cm), přidává +2 útoky a jednotka, ke které se připojí, působí hrůzu."
         }
+      },
+      "spells": {
+        "spell-mork-save-uz": {
+          "name": "Mork nás chraň!",
+          "summary": "Cíl je přátelská jednotka do 30 cm. Do začátku svého příštího tahu má záchranný hod 5+; pokud už nějaký má, použije jeden nebo druhý, nikdy oba."
+        },
+        "spell-gerroff": {
+          "name": "Vypadni!!!",
+          "summary": "Cíl je nezapojená nepřátelská jednotka v dosahu, viditelná i neviditelná. Je zatlačena o K6 x 5 cm nejkratší cestou ke svému okraji stolu jako při zatlačení střelbou, ale nemůže se tím dát na útěk. Opuštění stolu se řeší podle běžných pravidel."
+        },
+        "spell-brain-busta": {
+          "name": "Mozkotřas",
+          "summary": "Cíl je nepřátelská jednotka, kterou šaman vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+        },
+        "spell-waaagh": {
+          "name": "Waaagh!",
+          "summary": "Cíl je přátelská gobliní (včetně Squig Herds, Wolf Riders, Wolf Chariots a Pump Wagons; ne trollové, obři ani jiní nezelenokožci) jednotka zapojená v boji, viditelná i neviditelná. Na následující fázi boje dostane každý stojan včetně připojených postav +1 útok."
+        }
       }
     },
     "high-elves": {
@@ -1199,6 +1415,24 @@
         "r7": {
           "title": "Válečný vůz jako nosič",
           "summary": "Generálové, čarodějové a hrdinové smějí jet na válečném voze a přičíst si +1 k útokům."
+        }
+      },
+      "spells": {
+        "spell-storm-of-stone": {
+          "name": "Kamenná bouře",
+          "summary": "Každá nepřátelská jednotka do 30 cm dostane 3 útoky. Nezapojené jednotky nejsou zatlačeny; zapojené přenesou zásahy do prvního kola boje."
+        },
+        "spell-light-of-battle": {
+          "name": "Světlo bitvy",
+          "summary": "Každá přátelská jednotka do 30 cm i každá k ní připojená postava dostane v následující fázi boje +1 útok navíc; může ho dostat kterýkoli stojan a v každém kole jiný."
+        },
+        "spell-heavens-fire": {
+          "name": "Nebeský oheň",
+          "summary": "Cíl je přátelská nezapojená pěší nebo jízdní (ne dělostřelecká) jednotka se střelnými zbraněmi v dosahu; ji ani její cíl není třeba vidět. Tento tah smí střílet dvakrát (ještě jednou, pokud už střílela); druhá střelba má -1 k zásahu."
+        },
+        "spell-hail-of-destruction": {
+          "name": "Krupobití zkázy",
+          "summary": "Cíl je nepřátelská jednotka, kterou mág vidí a která není zapojená v boji. Dostane 3 střelecké útoky zasahující na 4+, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
         }
       }
     },
@@ -1287,6 +1521,24 @@
         "item-tzarina": {
           "name": "Carevna"
         }
+      },
+      "spells": {
+        "spell-monster-bear": {
+          "name": "Obří medvěd!",
+          "summary": "Čaroděj ho sesílá na sebe, když je připojen k jednotce v boji. Na následující fázi boje působí jednotka hrůzu a čaroděj přidá dalších +2 útoky (carevna tedy celkem +4)."
+        },
+        "spell-icy-blast": {
+          "name": "Ledový výboj",
+          "summary": "Cíl je nepřátelská jednotka, kterou čaroděj vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+        },
+        "spell-chill": {
+          "name": "Mráz",
+          "summary": "Cíl je nepřátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. V následující fázi boje má každý stojan včetně připojených postav -1 útok."
+        },
+        "spell-freeze": {
+          "name": "Zmrazení",
+          "summary": "Cíl je nezapojená nepřátelská jednotka v dosahu, viditelná i neviditelná. Hoď K6: je-li výsledek vyšší než hodnota zásahů jednotky, jeden stojan je zničen; jinak se nic nestane. Jednotka není zatlačena."
+        }
       }
     },
     "lizardmen": {
@@ -1371,6 +1623,24 @@
         "r8": {
           "title": "Karnosaurus",
           "summary": "Na karnosaurovi smí jet jen saurský hrdina; každá jednotka, ke které se připojí, působí hrůzu."
+        }
+      },
+      "spells": {
+        "spell-gaze-of-sotek": {
+          "name": "Sotekův pohled",
+          "summary": "Cíl je nepřátelská jednotka, kterou čaroděj vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+        },
+        "spell-mazdamundis-revenge": {
+          "name": "Mazdamundiho pomsta",
+          "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná. Do konce příštího tahu soupeře nesmí provést zteč a v boji nepronásleduje ani nepostupuje, i kdyby to jinak musela."
+        },
+        "spell-wings-of-the-jungle": {
+          "name": "Křídla džungle",
+          "summary": "Cíl je nezapojená přátelská jednotka, ke které je čaroděj připojen. Pohne se, jako by dostala rozkaz ve fázi velení, a čaroděj se pohne s ní; ostatní připojené postavy zůstanou stát. Jen jedna jednotka, bez podpůrné zteče."
+        },
+        "spell-shield-of-the-old-ones": {
+          "name": "Štít Prastarých",
+          "summary": "Cíl je přátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. Na následující fázi boje má zbroj o stupeň lepší, nejvýš 4+ (žádná na 6+, 6+ na 5+, 5+ na 4+); má-li už 4+, kouzlo nic nedělá."
         }
       }
     },
@@ -1551,6 +1821,24 @@
           "title": "Roh ozvěny",
           "summary": "Jediný šaman si smí vzít toto vylepšení vozu za +1 útok. Jednou za bitvu přidá na jeden tah +1 ke všem jeho testům velení."
         }
+      },
+      "spells": {
+        "spell-aspect-of-wulfen": {
+          "name": "Podoba Wulfena",
+          "summary": "Cíl je přátelská jednotka v dosahu, viditelná i neviditelná. Během fáze boje působí hrůzu."
+        },
+        "spell-thunder-of-fowor": {
+          "name": "Fo'Worův hrom",
+          "summary": "Od šamana veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+        },
+        "spell-eye-of-the-raven": {
+          "name": "Havraní oko",
+          "summary": "Kdykoli do konce své příští fáze velení smíš přehodit jednu K6. Výsledek nelze měnit ani znovu přehodit, nelze tak přehodit kostku, která už přehozena byla, ani hod na velení, který skončil přehmatem (lze ale přehodit hod v tabulce přehmatů). V jednom tahu smí působit jen jedno Havraní oko."
+        },
+        "spell-spite-of-lowkey": {
+          "name": "Low'Keyova zloba",
+          "summary": "Do konce nepřátelské fáze velení každá nepřátelská postava do 30 cm od šamana, kromě generála, která při rozkazu hodí jakýkoli dublet, udělá přehmat a rozkaz selže."
+        }
       }
     },
     "ogre-kingdoms": {
@@ -1635,6 +1923,24 @@
         "r9": {
           "title": "Býčí rhinox",
           "summary": "Smějí na něm jet tyran, rváči a řezníci. Jednotka, ke které se připojí postava na této bestii, působí hrůzu."
+        }
+      },
+      "spells": {
+        "spell-tooth-cracker": {
+          "name": "Lamač zubů",
+          "summary": "Cíl je nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Do tvého příštího tahu ji nepřátelská střelba nemůže zatlačit a do konce tvé příští fáze velení nemůže být zmatená."
+        },
+        "spell-bone-cruncher": {
+          "name": "Drtič kostí",
+          "summary": "Cíl je nepřátelská jednotka, kterou řezník vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+        },
+        "spell-bull-gorger": {
+          "name": "Býčí žrout",
+          "summary": "Jen když je řezník připojen k jednotce v boji. Na následující fázi boje dostane každý stojan té jednotky včetně připojených postav +1 útok."
+        },
+        "spell-troll-guts": {
+          "name": "Trollí střeva",
+          "summary": "Cíl je jedna přátelská jednotka zapojená v boji v dosahu. Do konce následující fáze boje má hodnotu zásahů +1; pak se vrátí na původní a zbývající zásahy se uplatní, což může odstranit stojany."
         }
       }
     },
@@ -1729,6 +2035,24 @@
         "r9": {
           "title": "Válečné vozy",
           "summary": "Generál, čaroděj nebo hrdina smí jet na válečném voze a přičíst si +1 k útokům."
+        }
+      },
+      "spells": {
+        "spell-foot-of-gork": {
+          "name": "Gorkova noha",
+          "summary": "Cíl je nezapojená nepřátelská jednotka v dosahu, viditelná i neviditelná. Dostane 6 útoků a nemůže jimi být zatlačena."
+        },
+        "spell-gotcha": {
+          "name": "Mám tě!",
+          "summary": "Od šamana veď 30cm čáru libovolným směrem; prochází jednotkami, ale končí u terénu, který by zastavil střelbu. Každá jednotka pod čarou, přátelská i nepřátelská, dostane 3 střelecké útoky. Nezapojené jednotky lze zatlačit; zapojené ne, ale jejich zásahy se přenesou do prvního kola boje."
+        },
+        "spell-gerroff": {
+          "name": "Vypadni!!!",
+          "summary": "Cíl je nezapojená nepřátelská jednotka v dosahu, viditelná i neviditelná. Je zatlačena o K6 x 5 cm nejkratší cestou ke svému okraji stolu jako při zatlačení střelbou, ale nemůže se tím dát na útěk. Opuštění stolu se řeší podle běžných pravidel."
+        },
+        "spell-waaagh": {
+          "name": "Waaagh!",
+          "summary": "Cíl je přátelská skřetí nebo gobliní (jen zelenokožci, ne trollové, zlobři ani obři) jednotka zapojená v boji, viditelná i neviditelná. Na následující fázi boje dostane každý stojan včetně připojených postav +1 útok."
         }
       }
     },
@@ -1827,6 +2151,24 @@
           "title": "Tělesná stráž z krysích zlobrů",
           "summary": "Šedý věštec, hrdinové a warlockové smějí mít tělesnou stráž z krysích zlobrů, která postavě přidá +1 k útokům."
         }
+      },
+      "spells": {
+        "spell-wither": {
+          "name": "Uvadnutí",
+          "summary": "Cíl je nepřátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. V následující fázi boje má každý stojan včetně připojených postav -1 útok."
+        },
+        "spell-warp-lightning": {
+          "name": "Warp blesk",
+          "summary": "Cíl je nepřátelská jednotka, kterou čaroděj vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+        },
+        "spell-death-frenzy": {
+          "name": "Smrtící běsnění",
+          "summary": "Cíl je přátelská jednotka zapojená v boji v dosahu, viditelná i neviditelná. Házej K6 po jedné, nejvýš jednu za stojan, a kdykoli přestaň; součet se přičte jako útoky navíc v každém kole následující fáze boje. Padne-li na další kostce hodnota, která už padla, celý součet místo toho jednou zasáhne tvou vlastní jednotku v prvním kole."
+        },
+        "spell-plague": {
+          "name": "Mor",
+          "summary": "Cíl je nezapojená nepřátelská jednotka v dosahu, viditelná i neviditelná. Dostane 6 útoků a nemůže jimi být zatlačena."
+        }
       }
     },
     "tomb-kings": {
@@ -1909,6 +2251,24 @@
           "title": "Liší vůz",
           "summary": "Smí na něm jet hrobkový král nebo liší kněz; jezdec si přičte +1 k útokům."
         }
+      },
+      "spells": {
+        "spell-raise-dead": {
+          "name": "Povstání mrtvých",
+          "summary": "Cíl je střetnutí do 30 cm, viditelné i neviditelné (každé nejvýš jednou za tah). Vznikne nová jednotka Skeletonů o 3 stojanech, jejichž stojany se dotýkají nepřátel z toho střetnutí nebo podporují přátele v něm, aniž by se střetnutí rozdělilo; nejdou-li umístit všechny, kouzlo selže. Povstalé jednotky se nepočítají jako útočící zteči a nezapočítávají se do bodu zlomu ani vítězných bodů."
+        },
+        "spell-touch-of-death": {
+          "name": "Dotek smrti",
+          "summary": "Jen když je čaroděj připojen k jednotce v boji: jedna nepřátelská jednotka, která se jí dotýká, dostane 3 útoky. Zásahy se počítají jako zasazené v prvním kole boje."
+        },
+        "spell-doom-and-despair": {
+          "name": "Zkáza a zoufalství",
+          "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná. Do konce příštího tahu soupeře nesmí provést zteč a v boji nepronásleduje ani nepostupuje, i kdyby to jinak musela. Působí i na nemrtvé."
+        },
+        "spell-death-bolt": {
+          "name": "Smrtící blesk",
+          "summary": "Cíl je nepřátelská jednotka, kterou čaroděj vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+        }
       }
     },
     "vampire-counts": {
@@ -1982,6 +2342,24 @@
         "r6": {
           "title": "Černý kočár",
           "summary": "Smí v něm jet upíří pán nebo upír a přičíst si +1 k útokům. Jednotka, ke které se připojí, působí hrůzu."
+        }
+      },
+      "spells": {
+        "spell-raise-dead": {
+          "name": "Povstání mrtvých",
+          "summary": "Cíl je střetnutí do 30 cm, viditelné i neviditelné (každé nejvýš jednou za tah). Vznikne nová jednotka Skeletonů o 3 stojanech, jejichž stojany se dotýkají nepřátel z toho střetnutí nebo podporují přátele v něm, aniž by se střetnutí rozdělilo; nejdou-li umístit všechny, kouzlo selže. Povstalé jednotky se nepočítají jako útočící zteči a nezapočítávají se do bodu zlomu ani vítězných bodů."
+        },
+        "spell-vanhels-danse-macabre": {
+          "name": "Vanhelův tanec smrti",
+          "summary": "Cíl je jedna přátelská jednotka kromě Ghúlů v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+        },
+        "spell-death-bolt": {
+          "name": "Smrtící blesk",
+          "summary": "Cíl je nepřátelská jednotka, kterou nekromant vidí a která není zapojená v boji. Dostane 3 střelecké útoky, proti kterým neplatí zbroj, a může být zatlačena jako při běžné střelbě."
+        },
+        "spell-curse-of-years": {
+          "name": "Kletba let",
+          "summary": "Jen když je čaroděj připojen k jednotce v boji: jedna nepřátelská jednotka, která se jí dotýká, dostane 6 útoků. Zásahy se počítají jako zasazené v prvním kole boje."
         }
       }
     },
@@ -2061,6 +2439,24 @@
         "r7": {
           "title": "Válečný oltář",
           "summary": "Bojový kněz smí jet na válečném oltáři, který mu sníží pohyb na 30 cm. Jen jeden v armádě a jen pokud má armáda aspoň jednu jednotku flagelantů. Přidává +2 útoky a jednou za bitvu +1 k hodu na seslání kouzla, oznámí se před hodem."
+        }
+      },
+      "spells": {
+        "spell-sanctuary": {
+          "name": "Svatyně",
+          "summary": "Působí na jednotku, u které je bojový kněz. Počítá se jako krytá i v otevřeném terénu, a pokud už krytá je, jako opevněná; platí i pro jízdu. Trvá, dokud se jednotka nepohne, kněz ji neopustí nebo nesešle jiné kouzlo."
+        },
+        "spell-doctrine-of-sigmar": {
+          "name": "Sigmarovo učení",
+          "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Pohne se, jako by dostala rozkaz ve fázi velení. Jen jedna jednotka (nikdy brigáda), bez podpůrné zteče; připojené postavy zůstanou stát."
+        },
+        "spell-holy-fervour": {
+          "name": "Svatý zápal",
+          "summary": "Působí na přátelskou jednotku, u které je kněz. Každý stojan včetně postav dostane v následující fázi boje +1 útok."
+        },
+        "spell-divine-curse": {
+          "name": "Boží kletba",
+          "summary": "Cíl je nepřátelská jednotka v dosahu, viditelná i neviditelná, do konce příštího tahu soupeře. Ve všech situacích se pohybuje polovičním tempem (i při zteči) a všechny nepřátele považuje za děsivé (-1 útok), i když je jinak vůči hrůze imunní; jednotka, která hrůzu působí, ji ztrácí. Nemrtví a démoni ignorují část o hrůze, zbytek platí."
         }
       }
     },
@@ -2182,6 +2578,24 @@
         "r13": {
           "title": "Lesní drak",
           "summary": "Smějí na něm jet generál, šlechtici a tkadleny kouzel. Létá (pohyb jezdce 100 cm), přidává +3 útoky a jednotka, ke které se připojí, působí hrůzu. Když je připojen k jednotce, má žíravý dech na 20 cm se 3 útoky."
+        }
+      },
+      "spells": {
+        "spell-tree-singing": {
+          "name": "Zpěv stromů",
+          "summary": "Cíl je jedna nezapojená přátelská pěší jednotka v dosahu, viditelná i neviditelná. Počítá se jako krytá i v otevřeném terénu, do začátku tvého příštího tahu nebo dokud se nepohne."
+        },
+        "spell-twilight-host": {
+          "name": "Šerý zástup",
+          "summary": "Cíl je přátelská jednotka v dosahu, viditelná i neviditelná. Během fáze boje působí hrůzu."
+        },
+        "spell-call-of-the-hunt": {
+          "name": "Volání lovu",
+          "summary": "Cíl je jedna nezapojená přátelská jednotka v dosahu, viditelná i neviditelná. Musí provést zteč na nejbližší viditelnou nepřátelskou jednotku podle běžných pravidel. Jen jedna jednotka, bez podpůrné zteče; do konce fáze střelby na ni nelze střílet stůj a střílej a připojené postavy zůstanou stát."
+        },
+        "spell-fury-of-the-forest": {
+          "name": "Hněv lesa",
+          "summary": "Vyber les v dosahu. Každá nepřátelská jednotka do 10 cm od něj dostane 3 střelecké útoky, bez hodu na zbroj, pokud má aspoň jeden stojan celý uvnitř toho lesa. Jednotky nejsou zatlačeny; zapojené přenesou zásahy do prvního kola boje."
         }
       }
     }

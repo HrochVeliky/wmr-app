@@ -304,5 +304,39 @@
       "summary": "The Tyrant, Bruisers and Butchers may ride it. A unit joined by a character on this beast causes terror.",
       "page": 53
     }
+  ],
+  "spells": [
+    {
+      "id": "spell-tooth-cracker",
+      "name": "Tooth Cracker",
+      "cast": 3,
+      "range": 30,
+      "summary": "Target an unengaged friendly unit within range, seen or not. Until your next turn it cannot be driven back by enemy shooting, and until the end of your next Command phase it cannot become confused.",
+      "page": 54
+    },
+    {
+      "id": "spell-bone-cruncher",
+      "name": "Bone Cruncher",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target an enemy unit the Butcher can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 54
+    },
+    {
+      "id": "spell-bull-gorger",
+      "name": "Bull Gorger",
+      "cast": 4,
+      "range": null,
+      "summary": "Only when the Butcher has joined a unit in combat. For the following Combat phase every stand of that unit, joined characters included, gets +1 Attack.",
+      "page": 54
+    },
+    {
+      "id": "spell-troll-guts",
+      "name": "Troll Guts",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target one friendly unit engaged in combat within range. Its Hits value is +1 until the end of the following Combat phase; then it returns to normal and any outstanding hits are applied, which may remove stands.",
+      "page": 54
+    }
   ]
 }

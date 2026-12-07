@@ -300,5 +300,39 @@
       "summary": "The Beastlord or Wargors may ride a Tuskgor Chariot and add +1 to their Attacks.",
       "page": 72
     }
+  ],
+  "spells": [
+    {
+      "id": "spell-traitor-kin",
+      "name": "Traitor Kin",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target an enemy cavalry, chariot or monster unit within range, seen or not, until the end of the opponent's next turn. It cannot use initiative, and any order to it or to its brigade suffers -1 Command.",
+      "page": 72
+    },
+    {
+      "id": "spell-hunting-for-gore",
+      "name": "Hunting for Gore",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target one unengaged friendly unit within range, seen or not. It moves as if it had received an order in the Command phase. Single unit only (never a brigade), no supporting charge; characters that have joined it stay where they are.",
+      "page": 72
+    },
+    {
+      "id": "spell-chaos-bolt",
+      "name": "Chaos Bolt",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target an enemy unit the Shaman can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 72
+    },
+    {
+      "id": "spell-power-of-herd",
+      "name": "Power of Herd",
+      "cast": 6,
+      "range": 30,
+      "summary": "Affects every Gor, Ungor and Centigor unit engaged in combat within range, seen or not. Each gets +1 Attack per stand (character stands too) for its next combat engagement, but not when advancing into new enemies.",
+      "page": 72
+    }
   ]
 }
