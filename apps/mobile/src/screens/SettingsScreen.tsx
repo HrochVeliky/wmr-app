@@ -8,8 +8,9 @@ import { packLanguageNames, packLanguages, packRef } from "@wmr/core";
 import { copyText, TextBox } from "../army/ShareTab.tsx";
 import { useSettings } from "../settings.tsx";
 import type { AppSettings } from "../settings.tsx";
-import { useAppData } from "../state.tsx";
-import { exportBackup } from "../storage.ts";
+import { pickBackupFile, saveBackupFile } from "../backupFile.ts";
+import { runImport, useAppData } from "../state.tsx";
+import { backupFileName, backupText } from "../storage.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { Accordion } from "../ui/rules.tsx";
 import { Badge, BigHeader, Body, Button, Card, Field, Row, Screen, SectionTitle, Segmented, Sheet, Txt } from "../ui/kit.tsx";
@@ -32,6 +33,16 @@ export function SettingsScreen() {
   const { packs } = app;
   const [packText, setPackText] = useState("");
   const [backup, setBackup] = useState("");
+  const saveFile = () =>
+    saveBackupFile(backupFileName(), backupText(app.armies, appVersionLabel()), t("settings.backupShareTitle")).then(
+      (ok) => ok || app.notify(t("settings.backupNoShare")),
+      () => app.notify(t("settings.backupFailed")),
+    );
+  const openFile = () =>
+    pickBackupFile().then(
+      (text) => text !== null && runImport(app, t, text),
+      () => app.notify(t("import.badFile")),
+    );
   const [langSheet, setLangSheet] = useState<"app" | "rules" | "armies" | null>(null);
 
   // Jazyk appky je v appce; jazyky pravidel a armád nabízí aktivní balíčky (angličtina vždy).
@@ -191,7 +202,11 @@ export function SettingsScreen() {
               </Row>
             </>
           ) : (
-            <Button label={t("settings.backupShow")} icon="share" disabled={app.armies.length === 0} onPress={() => setBackup(exportBackup(app.armies.map((a) => a.list)))} />
+            <>
+              <Button label={t("settings.backupSave")} icon="share" variant="primary" disabled={app.armies.length === 0} onPress={saveFile} />
+              <Button label={t("settings.backupOpen")} icon="import" onPress={openFile} />
+              <Button label={t("settings.backupShow")} icon="copy" variant="ghost" disabled={app.armies.length === 0} onPress={() => setBackup(backupText(app.armies, appVersionLabel()))} />
+            </>
           )}
         </Card>
 
