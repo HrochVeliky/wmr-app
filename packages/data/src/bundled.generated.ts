@@ -7,7 +7,7 @@ export const BUNDLED_RULES: RulesPack = {
   "id": "wmr-rules",
   "name": "Warmaster Revolution – Rulebook",
   "channel": "stable",
-  "version": "2.1.0-r2",
+  "version": "2.1.0-r3",
   "source": {
     "book": "Warmaster Revolution Rulebook",
     "version": "2.1.0"
@@ -500,6 +500,301 @@ export const BUNDLED_RULES: RulesPack = {
       }
     ]
   },
+  "aids": {
+    "source": {
+      "book": "Warmaster Revolution Rulebook",
+      "version": "2.1.0"
+    },
+    "overview": [
+      {
+        "id": "aid-turn",
+        "title": "The turn",
+        "page": 11,
+        "lines": [
+          {
+            "id": "players",
+            "text": "Players take turns. In your turn you go through three phases in order: Command, Shooting and Combat."
+          },
+          {
+            "id": "end",
+            "text": "The battle ends after the agreed number of turns, when a player concedes, or when an army has to withdraw."
+          }
+        ]
+      },
+      {
+        "id": "aid-command",
+        "title": "Command phase",
+        "page": 12,
+        "lines": [
+          {
+            "id": "initiative",
+            "text": "First, units within 20 cm of the enemy may use initiative: they must charge or evade the closest visible enemy. A unit that used initiative cannot take orders this turn."
+          },
+          {
+            "id": "order-roll",
+            "text": "Other units move only by orders. To give an order roll 2D6: equal to or under the character's Command value succeeds."
+          },
+          {
+            "id": "penalties",
+            "text": "-1 to Command for each full 20 cm to the unit, for each further order to the same unit, if enemy is within 20 cm of the unit, if the unit is in dense terrain, and per casualty (lost stand)."
+          },
+          {
+            "id": "failure",
+            "text": "A failed order ends orders from that character. If the General fails, no other character may give orders this turn."
+          },
+          {
+            "id": "brigades",
+            "text": "Up to four touching units can be ordered together as a brigade. A unit can take up to three orders from the same character."
+          },
+          {
+            "id": "characters",
+            "text": "At the end of the phase characters move up to 60 cm (flyers 100 cm) without an order."
+          }
+        ]
+      },
+      {
+        "id": "aid-shooting",
+        "title": "Shooting phase",
+        "page": 26,
+        "lines": [
+          {
+            "id": "target",
+            "text": "Each unit shoots once at the closest visible enemy unit, usually up to 30 cm away."
+          },
+          {
+            "id": "hits",
+            "text": "Roll one dice per Attack: 4+ hits, 5+ against a defended target, 6+ against a fortified one. The target then rolls Armour for each hit."
+          },
+          {
+            "id": "drive-back",
+            "text": "The shooter rolls a dice per hit taken and drives the target back by the total. Any 6 confuses the unit; driven back further than its full pace move, it is destroyed."
+          },
+          {
+            "id": "chargers",
+            "text": "Hits on a charging unit carry over into the first round of combat and chargers are not driven back. Other unused hits are discarded at the end of the phase."
+          }
+        ]
+      },
+      {
+        "id": "aid-combat",
+        "title": "Combat phase",
+        "page": 32,
+        "lines": [
+          {
+            "id": "attacks",
+            "text": "Roll the Attacks of every unit: 4+ hits (5+ defended, 6+ fortified), then Armour rolls."
+          },
+          {
+            "id": "modifiers",
+            "text": "Attack modifiers: +1 charging an enemy in the open, +1 more for a monster or chariot doing so, +1 pursuing (plus +1 per full 3 cm of pursuit), -1 against a terrifying enemy, -1 if enemy is on your flank or rear, -1 when confused."
+          },
+          {
+            "id": "result",
+            "text": "Compare hits; each supporting stand adds +1. On a draw both sides fall back. The loser retreats by the difference and the winner may pursue, hold or fall back."
+          },
+          {
+            "id": "pursuit",
+            "text": "A pursuit in the first round means another round is fought. Artillery and fortified troops never pursue."
+          }
+        ]
+      },
+      {
+        "id": "aid-end",
+        "title": "End of the battle",
+        "page": 68,
+        "lines": [
+          {
+            "id": "withdraw",
+            "text": "An army withdraws when its General is slain or leaves the table for good, or when it has lost half of its units, rounded up (characters do not count; a unit reduced from three stands to one counts as half lost)."
+          },
+          {
+            "id": "victory-points",
+            "text": "Players score victory points for destroyed enemy units, characters and magic items, and half for units reduced from three or four stands to one. The most points wins; an army that withdraws cannot win."
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "id": "aid-scouting",
+        "title": "Scouting",
+        "page": 82,
+        "when": "Optional way to deploy armies before the battle.",
+        "valueLabel": "Points",
+        "rows": [
+          {
+            "id": "flyers",
+            "value": "3",
+            "title": "Flyers",
+            "text": "Flying units, flying characters or characters on a flying mount; Dwarf Rangers, Skaven Gutter Runners, Ogre Gorgers, Wood Elf Waywatchers."
+          },
+          {
+            "id": "scouts",
+            "value": "2",
+            "title": "Scouts",
+            "text": "Cavalry with Armour 6+; Ethereal Hosts, Warhounds, Huntsmen, Skirmishers, Beastmen Gor/Ungor deployed as ambushers; a non-flying General."
+          },
+          {
+            "id": "patrols",
+            "value": "1",
+            "title": "Patrols",
+            "text": "Cavalry with no Armour or Armour 5+; Skaven Rat Swarms, Lizardmen Skinks; a non-flying character with Command 8."
+          }
+        ],
+        "notes": [
+          {
+            "id": "commit",
+            "text": "Before the game each player marks on the army list which units and characters scout, and adds up their points."
+          },
+          {
+            "id": "roll",
+            "text": "Both players add 2D6 to their points. The higher total picks the table side and deploys the scouting units first (infiltrators and ambushers wait)."
+          },
+          {
+            "id": "deploy",
+            "text": "The lower total then deploys the whole army. The winner deploys the rest and takes the second turn."
+          }
+        ]
+      },
+      {
+        "id": "aid-battle-length",
+        "title": "Battle length",
+        "page": 82,
+        "when": "If you want a random length, roll before the battle.",
+        "dice": "D6",
+        "rows": [
+          {
+            "id": "short",
+            "min": 1,
+            "max": 2,
+            "title": "5 turns",
+            "text": "The battle lasts five turns."
+          },
+          {
+            "id": "medium",
+            "min": 3,
+            "max": 4,
+            "title": "6 turns",
+            "text": "The battle lasts six turns."
+          },
+          {
+            "id": "long",
+            "min": 5,
+            "max": 6,
+            "title": "7 turns",
+            "text": "The battle lasts seven turns."
+          }
+        ],
+        "notes": [
+          {
+            "id": "variable",
+            "text": "Alternative: from the end of turn 5 roll a dice after each turn; on 4+ the battle ends, and it always ends after turn 8."
+          }
+        ]
+      },
+      {
+        "id": "aid-blunder",
+        "title": "Blunder",
+        "page": 61,
+        "when": "A Wizard or Hero rolls 12 for an order. The order is not given and you roll on this table for the unit or brigade.",
+        "dice": "D6",
+        "rows": [
+          {
+            "id": "crazy",
+            "min": 1,
+            "max": 1,
+            "title": "You must be crazy!",
+            "text": "The unit gets -1 Command for the rest of the battle (in a brigade, one unit of your choice; the penalty stacks). It cannot move further this Command phase."
+          },
+          {
+            "id": "thousands",
+            "min": 2,
+            "max": 3,
+            "title": "Thousands of them!",
+            "text": "With no visible enemy within a full pace move the unit just halts. Otherwise it moves by the shortest route out of full pace reach of every enemy (a brigade at the speed of its slowest unit) and halts."
+          },
+          {
+            "id": "no-sense",
+            "min": 4,
+            "max": 5,
+            "title": "No sense getting killed!",
+            "text": "The unit or brigade does not move and cannot take any more orders this Command phase."
+          },
+          {
+            "id": "at-them",
+            "min": 6,
+            "max": 6,
+            "title": "Up and at them!",
+            "text": "The unit moves its full pace towards the nearest visible enemy and charges it if it can; a brigade moves one unit at a time. Then it halts and takes no more orders this phase."
+          }
+        ],
+        "notes": [
+          {
+            "id": "first-order",
+            "text": "Even on a first order the free half pace move is lost."
+          },
+          {
+            "id": "general",
+            "text": "The General never blunders, but on his 12 the unit or brigade does not move at all."
+          }
+        ]
+      },
+      {
+        "id": "aid-off-table",
+        "title": "Leaving the table",
+        "page": 25,
+        "when": "A unit or character moves off the table edge (even partly), for example after a blunder or when driven back by shooting.",
+        "dice": "D6",
+        "modifier": {
+          "label": "Each stand already lost",
+          "step": -1,
+          "max": 3
+        },
+        "rows": [
+          {
+            "id": "lost",
+            "max": 0,
+            "title": "Gone for good",
+            "text": "It leaves and does not come back. It counts as destroyed."
+          },
+          {
+            "id": "wandering",
+            "min": 1,
+            "max": 2,
+            "title": "Wandering",
+            "text": "It is off the table. At the start of your next turn, before initiative moves, roll on this table again."
+          },
+          {
+            "id": "back-halt",
+            "min": 3,
+            "max": 4,
+            "title": "Back, but halted",
+            "text": "It returns at the point where it left and cannot move any further this turn."
+          },
+          {
+            "id": "back",
+            "min": 5,
+            "title": "Back",
+            "text": "It returns at the point where it left; if this happens at the start of a turn it moves as normal."
+          }
+        ],
+        "notes": [
+          {
+            "id": "combat",
+            "text": "A unit leaving the table because it retreated from combat is destroyed without a roll."
+          },
+          {
+            "id": "formation",
+            "text": "A returning unit keeps its formation and facing. Characters joined to the unit share its fate."
+          },
+          {
+            "id": "general",
+            "text": "If the General leaves and does not return straight away, his army withdraws."
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "cs": {
       "language": "cs",
@@ -602,6 +897,156 @@ export const BUNDLED_RULES: RulesPack = {
             "summary": "Postavy nelze zvolit za samostatný cíl kouzla, stejně jako na ně nelze samostatně střílet ani útočit."
           }
         }
+      },
+      "aids": {
+        "overview": {
+          "aid-turn": {
+            "title": "Tah",
+            "lines": {
+              "players": "Hráči se střídají v tazích. Ve svém tahu projdeš tři fáze v tomto pořadí: velení, střelba a boj.",
+              "end": "Bitva končí po dohodnutém počtu tahů, když se hráč vzdá, nebo když armáda musí ustoupit z bojiště."
+            }
+          },
+          "aid-command": {
+            "title": "Fáze velení",
+            "lines": {
+              "initiative": "Nejdřív smějí jednotky do 20 cm od nepřítele použít iniciativu: musí provést zteč na nejbližšího viditelného nepřítele, nebo před ním uhnout. Jednotka, která použila iniciativu, v tomto tahu nedostane rozkaz.",
+              "order-roll": "Ostatní jednotky se pohybují jen na rozkaz. Na rozkaz hoď 2K6: hod rovný hodnotě velení postavy nebo nižší uspěje.",
+              "penalties": "−1 k velení za každých celých 20 cm k jednotce, za každý další rozkaz téže jednotce, když je nepřítel do 20 cm od jednotky, když je jednotka v hustém terénu, a za každou ztrátu (ztracený stojan).",
+              "failure": "Neúspěšný rozkaz ukončí rozkazy této postavy. Když neuspěje generál, v tomto tahu už nesmí rozkazovat žádná postava.",
+              "brigades": "Až čtyři dotýkající se jednotky mohou dostat společný rozkaz jako brigáda. Jednotka smí od téže postavy dostat až tři rozkazy.",
+              "characters": "Na konci fáze se postavy pohnou až o 60 cm (létající 100 cm) bez rozkazu."
+            }
+          },
+          "aid-shooting": {
+            "title": "Fáze střelby",
+            "lines": {
+              "target": "Každá jednotka střílí jednou na nejbližší viditelnou nepřátelskou jednotku, obvykle na vzdálenost až 30 cm.",
+              "hits": "Za každý útok hoď kostkou: 4+ zasahuje, 5+ proti cíli v obraně, 6+ proti opevněnému. Cíl pak hází na zbroj za každý zásah.",
+              "drive-back": "Střelec hodí kostkou za každý utržený zásah a zatlačí cíl o součet. Jakákoli šestka jednotku zmate; zatlačená dál, než je její plný pohyb, je zničena.",
+              "chargers": "Zásahy na jednotku provádějící zteč se přenesou do prvního kola boje a taková jednotka se nezatlačuje. Ostatní nevyužité zásahy na konci fáze propadají."
+            }
+          },
+          "aid-combat": {
+            "title": "Fáze boje",
+            "lines": {
+              "attacks": "Hoď útoky všech jednotek: 4+ zasahuje (5+ v obraně, 6+ opevnění), pak hody na zbroj.",
+              "modifiers": "Úpravy útoků: +1 při zteči na nepřítele v otevřeném terénu, další +1 pro monstrum nebo vůz, +1 při pronásledování (a +1 za každé celé 3 cm pronásledování), −1 proti děsivému nepříteli, −1 s nepřítelem v boku nebo týlu, −1 pro zmatenou jednotku.",
+              "result": "Porovnejte zásahy; každý podpůrný stojan přidá +1. Při remíze obě strany couvnou. Poražený ustoupí o rozdíl a vítěz smí pronásledovat, stát, nebo couvnout.",
+              "pursuit": "Pronásledování v prvním kole znamená další kolo boje. Dělostřelectvo a opevněné jednotky nikdy nepronásledují."
+            }
+          },
+          "aid-end": {
+            "title": "Konec bitvy",
+            "lines": {
+              "withdraw": "Armáda ustupuje, když její generál padne nebo natrvalo opustí stůl, nebo když ztratí polovinu jednotek, zaokrouhleno nahoru (postavy se nepočítají; jednotka zredukovaná ze tří stojanů na jeden se počítá jako napůl ztracená).",
+              "victory-points": "Hráči získávají vítězné body za zničené nepřátelské jednotky, postavy a magické předměty a polovinu za jednotky zredukované ze tří nebo čtyř stojanů na jeden. Vyhrává více bodů; armáda, která ustoupila, vyhrát nemůže."
+            }
+          }
+        },
+        "tables": {
+          "aid-scouting": {
+            "title": "Průzkum",
+            "when": "Volitelný způsob rozmístění armád před bitvou.",
+            "valueLabel": "Body",
+            "rows": {
+              "flyers": {
+                "title": "Letci",
+                "text": "Létající jednotky, létající postavy nebo postavy na létajícím zvířeti; Dwarf Rangers, Skaven Gutter Runners, Ogre Gorgers, Wood Elf Waywatchers."
+              },
+              "scouts": {
+                "title": "Zvědové",
+                "text": "Jízda se zbrojí 6+; Ethereal Hosts, Warhounds, Huntsmen, Skirmishers, Beastmen Gor/Ungor rozmístění jako přepadové oddíly; nelétající generál."
+              },
+              "patrols": {
+                "title": "Hlídky",
+                "text": "Jízda bez zbroje nebo se zbrojí 5+; Skaven Rat Swarms, Lizardmen Skinks; nelétající postava s velením 8."
+              }
+            },
+            "notes": {
+              "commit": "Před hrou si každý hráč označí v soupisce jednotky a postavy na průzkum a sečte jejich body.",
+              "roll": "Oba hráči přičtou ke svým bodům 2K6. Vyšší součet vybírá stranu stolu a jako první rozmístí průzkumníky (infiltrující jednotky a zálohy čekají).",
+              "deploy": "Nižší součet pak rozmístí celou armádu. Vítěz rozmístí zbytek a hraje druhý."
+            }
+          },
+          "aid-battle-length": {
+            "title": "Délka bitvy",
+            "when": "Chcete-li náhodnou délku, hoďte před bitvou.",
+            "rows": {
+              "short": {
+                "title": "5 tahů",
+                "text": "Bitva trvá pět tahů."
+              },
+              "medium": {
+                "title": "6 tahů",
+                "text": "Bitva trvá šest tahů."
+              },
+              "long": {
+                "title": "7 tahů",
+                "text": "Bitva trvá sedm tahů."
+              }
+            },
+            "notes": {
+              "variable": "Jiná možnost: od konce 5. tahu se po každém tahu hází kostkou; na 4+ bitva končí a po 8. tahu končí vždy."
+            }
+          },
+          "aid-blunder": {
+            "title": "Přehmat",
+            "when": "Čaroděj nebo hrdina hodí na rozkaz 12. Rozkaz neplatí a za jednotku nebo brigádu se hází na tuto tabulku.",
+            "rows": {
+              "crazy": {
+                "title": "To snad nemyslíte vážně!",
+                "text": "Jednotka má do konce bitvy −1 k velení (v brigádě jedna jednotka podle tvé volby; postih se sčítá). V této fázi velení se už nepohne."
+              },
+              "thousands": {
+                "title": "Je jich tisíce!",
+                "text": "Bez viditelného nepřítele v dosahu plného pohybu se jednotka jen zastaví. Jinak se nejkratší cestou stáhne z dosahu plného pohybu všech nepřátel (brigáda rychlostí nejpomalejší jednotky) a zastaví se."
+              },
+              "no-sense": {
+                "title": "Nemá smysl umírat!",
+                "text": "Jednotka nebo brigáda se nepohne a v této fázi velení už nedostane žádný rozkaz."
+              },
+              "at-them": {
+                "title": "Na ně!",
+                "text": "Jednotka se pohne plným pohybem k nejbližšímu viditelnému nepříteli a provede zteč, pokud může; brigáda se hýbe po jednotkách. Pak se zastaví a v této fázi už rozkaz nedostane."
+              }
+            },
+            "notes": {
+              "first-order": "I u prvního rozkazu se ztrácí volný pohyb o polovinu.",
+              "general": "Generál přehmat nedělá, ale při jeho hodu 12 se jednotka nebo brigáda vůbec nepohne."
+            }
+          },
+          "aid-off-table": {
+            "title": "Opuštění stolu",
+            "when": "Jednotka nebo postava vyjede za okraj stolu (i jen částečně), například po přehmatu nebo zatlačení střelbou.",
+            "modifier": {
+              "label": "Každý už ztracený stojan"
+            },
+            "rows": {
+              "lost": {
+                "title": "Navždy pryč",
+                "text": "Odchází a nevrátí se. Počítá se jako zničená."
+              },
+              "wandering": {
+                "title": "Bloudí",
+                "text": "Je mimo stůl. Na začátku tvého dalšího tahu, před pohyby z iniciativy, hoď na tuto tabulku znovu."
+              },
+              "back-halt": {
+                "title": "Vrací se, ale stojí",
+                "text": "Vrátí se v místě, kde odešla, a v tomto tahu se už nepohne."
+              },
+              "back": {
+                "title": "Vrací se",
+                "text": "Vrátí se v místě, kde odešla; děje-li se to na začátku tahu, hýbe se normálně."
+              }
+            },
+            "notes": {
+              "combat": "Jednotka, která opustí stůl při ústupu z boje, je zničena bez hodu.",
+              "formation": "Vracející se jednotka si zachová formaci a natočení. Připojené postavy sdílejí její osud.",
+              "general": "Když generál odejde a hned se nevrátí, jeho armáda ustupuje."
+            }
+          }
+        }
       }
     }
   }
@@ -613,7 +1058,7 @@ export const BUNDLED_ARMIES: ArmiesPack = {
   "id": "wmr-armies",
   "name": "Warmaster Revolution – Armies",
   "channel": "stable",
-  "version": "2.26-r3",
+  "version": "2.26-r4",
   "source": {
     "book": "Warmaster Revolution Armies",
     "version": "2.26"
@@ -623,7 +1068,8 @@ export const BUNDLED_ARMIES: ArmiesPack = {
     "versions": [
       "2.1.0",
       "2.1.0-r1",
-      "2.1.0-r2"
+      "2.1.0-r2",
+      "2.1.0-r3"
     ]
   },
   "selection": {

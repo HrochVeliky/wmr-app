@@ -1,7 +1,7 @@
 import Svg, { Circle, Path } from "react-native-svg";
 
 /** Jednoduché obrysové ikony (vlastní kresba, 24×24). */
-export type IconName = "banner" | "book" | "gear" | "plus" | "minus" | "back" | "search" | "more" | "chevronDown" | "chevronUp" | "close" | "share" | "copy" | "import" | "refresh" | "trash" | "check" | "alert";
+export type IconName = "banner" | "book" | "gear" | "plus" | "minus" | "back" | "search" | "more" | "chevronDown" | "chevronUp" | "close" | "share" | "copy" | "import" | "refresh" | "trash" | "check" | "alert" | "dice";
 
 const PATHS: Record<IconName, string[]> = {
   banner: ["M5 3h14v11l-7 7-7-7z"],
@@ -23,6 +23,7 @@ const PATHS: Record<IconName, string[]> = {
   refresh: ["M20 12a8 8 0 11-2.3-5.7", "M20 4v5h-5"],
   trash: ["M4 7h16", "M9 7V4h6v3", "M6 7l1 13h10l1-13"],
   check: ["M5 12l5 5 9-10"],
+  dice: ["M7 4h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3z"],
   alert: ["M12 8v5", "M12 16.5v.5", "M10.3 3.9L2.5 18a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"],
 };
 
@@ -31,6 +32,7 @@ export function Icon({ name, size = 22, color, strokeWidth = 2 }: { name: IconNa
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
       {name === "search" && <Circle cx={11} cy={11} r={7} />}
       {name === "gear" && <Circle cx={12} cy={12} r={3} />}
+      {name === "dice" && [[9, 9], [15, 9], [9, 15], [15, 15]].map(([x, y]) => <Circle key={`${x}-${y}`} cx={x} cy={y} r={1.3} fill={color} stroke="none" />)}
       {name === "more" && [5, 12, 19].map((y) => <Circle key={y} cx={12} cy={y} r={1.6} fill={color} stroke="none" />)}
       {PATHS[name].map((d) => (
         <Path key={d} d={d} />

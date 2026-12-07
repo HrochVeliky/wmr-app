@@ -8,6 +8,7 @@ export const cs: Record<MessageKey, Message> = {
 
   "tab.armies": "Armády",
   "tab.library": "Knihovna",
+  "tab.game": "Ke hře",
   "tab.settings": "Nastavení",
 
   "common.back": "Zpět",
@@ -180,6 +181,18 @@ export const cs: Record<MessageKey, Message> = {
   "library.range": "dosah {range}",
   "library.noRange": "bez dosahu",
   "library.magicRules": "Sesílání kouzel (pravidla)",
+
+  "game.title": "Ke hře",
+  "game.search": "Hledat tabulku",
+  "game.overview": "Stručně o hře",
+  "game.fullOverview": "Celý přehled",
+  "game.tables": "Tabulky",
+  "game.d6": "K6",
+  "game.result": "Výsledek",
+  "game.modifier": "Úprava",
+  "game.modifierText": "{step} k hodu: {label}",
+  "game.noMatch": "Hledání neodpovídá žádná tabulka.",
+  "game.missing": "Aktivní balíček pravidel zatím nemá materiály ke hře. Aktualizuj ho v Nastavení.",
 
   "settings.title": "Nastavení",
   "settings.languages": "Jazyky",

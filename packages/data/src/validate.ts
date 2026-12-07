@@ -1,4 +1,4 @@
-import type { ArmiesPack, ArmyDefinition, DataPack, Item, ItemsDefinition, MagicDefinition, RegimentsDefinition, RulesPack } from "./types.ts";
+import type { AidTable, ArmiesPack, ArmyDefinition, DataPack, GameAids, Item, ItemsDefinition, MagicDefinition, RegimentsDefinition, RulesPack } from "./types.ts";
 import { translationsErrors } from "./translations.ts";
 
 /** Nejvyšší verze formátu balíčků, kterou tahle verze kódu umí číst. */
@@ -11,6 +11,7 @@ const ITEM_KINDS = ["standard", "weapon", "device", "upgrade"];
 const PREFIXES: Record<string, string[]> = { troop: ["unit-"], character: ["char-"], mount: ["mount-"], addon: ["unit-"] };
 const ITEM_PREFIX = "item-";
 const SPELL_PREFIX = "spell-";
+const AID_PREFIX = "aid-";
 const CHANNELS = ["stable", "experimental", "custom"];
 const PACK_TYPES = ["rules", "armies"];
 export const ID_RE = /^[a-z0-9-]+$/;
@@ -284,7 +285,97 @@ function headerErrors(input: Record<string, unknown>): string[] {
 
 function rulesPackErrors(input: Record<string, unknown>): string[] {
   if ("armies" in input || "regiments" in input) return ["rules pack must not contain armies or regiments"];
-  return [...validateItems(input.items), ...(input.magic !== undefined ? validateMagic(input.magic) : [])];
+  return [...validateItems(input.items), ...(input.magic !== undefined ? validateMagic(input.magic) : []), ...(input.aids !== undefined ? validateAids(input.aids) : [])];
+}
+
+const nonEmpty = (v: unknown): v is string => isStr(v) && v.trim().length > 0;
+
+/** Body přehledu nebo poznámky: [{id, text}], id jedinečná. */
+function linesErrors(v: unknown, path: string): string[] {
+  if (!Array.isArray(v) || v.length > 50) return [`${path} must be an array (max 50)`];
+  const e: string[] = [];
+  const seen = new Set<string>();
+  v.forEach((l, i) => {
+    if (!isObj(l) || !isStr(l.id) || !ID_RE.test(l.id) || !nonEmpty(l.text)) return void e.push(`${path}[${i}] must be {id, text}`);
+    if (seen.has(l.id)) e.push(`${path}: duplicate id ${l.id}`);
+    seen.add(l.id);
+  });
+  return e;
+}
+
+/** Hodnoty hodu, které tabulka musí pokrýt: K6 (1–6) zmenšené o nejvyšší úpravu. */
+function rollRange(t: AidTable): [number, number] {
+  const shift = (t.modifier?.step ?? 0) * (t.modifier?.max ?? 0);
+  return [Math.min(1, 1 + shift), Math.max(6, 6 + shift)];
+}
+
+function aidTableErrors(t: unknown, path: string): string[] {
+  if (!isObj(t)) return [`${path} is not an object`];
+  const e: string[] = [];
+  if (!nonEmpty(t.title)) e.push(`${path}.title must be a non-empty string`);
+  if (!isNum(t.page)) e.push(`${path}.page must be a number`);
+  for (const k of ["when", "valueLabel"]) if (t[k] !== undefined && !nonEmpty(t[k])) e.push(`${path}.${k} must be a non-empty string`);
+  if (t.dice !== undefined && t.dice !== "D6") e.push(`${path}.dice must be "D6"`);
+  const m = t.modifier;
+  if (m !== undefined) {
+    if (t.dice === undefined) e.push(`${path}.modifier needs dice`);
+    if (!isObj(m) || !nonEmpty(m.label) || !isNum(m.step) || m.step === 0 || !isNum(m.max) || !Number.isInteger(m.max) || m.max < 1 || m.max > 10) e.push(`${path}.modifier must be {label, step (non-zero), max (1-10)}`);
+  }
+  if (t.notes !== undefined) e.push(...linesErrors(t.notes, `${path}.notes`));
+  if (!Array.isArray(t.rows) || t.rows.length === 0 || t.rows.length > 30) return [...e, `${path}.rows must be a non-empty array (max 30)`];
+  const seen = new Set<string>();
+  (t.rows as unknown[]).forEach((r, i) => {
+    const rp = `${path}.rows[${i}]`;
+    if (!isObj(r) || !isStr(r.id) || !ID_RE.test(r.id) || !nonEmpty(r.title) || !nonEmpty(r.text)) return void e.push(`${rp} must be {id, title, text, min?, max?, value?}`);
+    if (seen.has(r.id)) e.push(`${path}: duplicate row id ${r.id}`);
+    seen.add(r.id);
+    for (const k of ["min", "max"]) if (r[k] !== undefined && (!isNum(r[k]) || !Number.isInteger(r[k]))) e.push(`${rp}.${k} must be a whole number`);
+    if (r.value !== undefined && !nonEmpty(r.value)) e.push(`${rp}.value must be a non-empty string`);
+    if (t.dice === undefined && r.value === undefined) e.push(`${rp} needs value (table without dice)`);
+    if (t.dice !== undefined && r.min === undefined && r.max === undefined) e.push(`${rp} needs min or max (table with dice)`);
+  });
+  if (e.length || t.dice === undefined) return e;
+  // každý možný výsledek hodu (po úpravě) patří právě jednomu řádku
+  const table = t as unknown as AidTable;
+  const [lo, hi] = rollRange(table);
+  for (let v = lo; v <= hi; v++) {
+    const hits = table.rows.filter((r) => (r.min === undefined || v >= r.min) && (r.max === undefined || v <= r.max));
+    if (hits.length !== 1) e.push(`${path}: roll ${v} matches ${hits.length} rows (must be exactly 1)`);
+  }
+  return e;
+}
+
+/** Kontrola materiálů ke hře (balíček pravidel): přehled a tabulky, id s prefixem aid-. */
+export function validateAids(input: unknown): string[] {
+  if (!isObj(input)) return ["aids is not an object"];
+  const a = input as Partial<GameAids> & Record<string, unknown>;
+  const e: string[] = [];
+  const src = a.source;
+  if (!isObj(src) || !isStr(src.book) || !isStr(src.version)) e.push("aids.source needs book and version");
+  const ids = new Set<string>();
+  const checkId = (id: unknown, path: string) => {
+    if (!isStr(id) || !ID_RE.test(id) || !id.startsWith(AID_PREFIX)) return void e.push(`${path}.id must match [a-z0-9-]+ and start with ${AID_PREFIX}`);
+    if (ids.has(id)) e.push(`aids: duplicate id ${id}`);
+    ids.add(id);
+  };
+  if (!Array.isArray(a.overview) || a.overview.length > 30) e.push("aids.overview must be an array (max 30)");
+  else
+    (a.overview as unknown[]).forEach((s, i) => {
+      const p = `aids.overview[${i}]`;
+      if (!isObj(s)) return void e.push(`${p} is not an object`);
+      checkId(s.id, p);
+      if (!nonEmpty(s.title)) e.push(`${p}.title must be a non-empty string`);
+      if (s.page !== undefined && !isNum(s.page)) e.push(`${p}.page must be a number`);
+      e.push(...linesErrors(s.lines, `${p}.lines`));
+    });
+  if (!Array.isArray(a.tables) || a.tables.length > 50) e.push("aids.tables must be an array (max 50)");
+  else
+    (a.tables as unknown[]).forEach((t, i) => {
+      const p = `aids.tables[${i}]`;
+      if (isObj(t)) checkId(t.id, p);
+      e.push(...aidTableErrors(t, p));
+    });
+  return e;
 }
 
 /** Kontrola obecných pravidel magie (balíček pravidel). */

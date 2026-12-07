@@ -99,5 +99,155 @@
         "summary": "Postavy nelze zvolit za samostatný cíl kouzla, stejně jako na ně nelze samostatně střílet ani útočit."
       }
     }
+  },
+  "aids": {
+    "overview": {
+      "aid-turn": {
+        "title": "Tah",
+        "lines": {
+          "players": "Hráči se střídají v tazích. Ve svém tahu projdeš tři fáze v tomto pořadí: velení, střelba a boj.",
+          "end": "Bitva končí po dohodnutém počtu tahů, když se hráč vzdá, nebo když armáda musí ustoupit z bojiště."
+        }
+      },
+      "aid-command": {
+        "title": "Fáze velení",
+        "lines": {
+          "initiative": "Nejdřív smějí jednotky do 20 cm od nepřítele použít iniciativu: musí provést zteč na nejbližšího viditelného nepřítele, nebo před ním uhnout. Jednotka, která použila iniciativu, v tomto tahu nedostane rozkaz.",
+          "order-roll": "Ostatní jednotky se pohybují jen na rozkaz. Na rozkaz hoď 2K6: hod rovný hodnotě velení postavy nebo nižší uspěje.",
+          "penalties": "−1 k velení za každých celých 20 cm k jednotce, za každý další rozkaz téže jednotce, když je nepřítel do 20 cm od jednotky, když je jednotka v hustém terénu, a za každou ztrátu (ztracený stojan).",
+          "failure": "Neúspěšný rozkaz ukončí rozkazy této postavy. Když neuspěje generál, v tomto tahu už nesmí rozkazovat žádná postava.",
+          "brigades": "Až čtyři dotýkající se jednotky mohou dostat společný rozkaz jako brigáda. Jednotka smí od téže postavy dostat až tři rozkazy.",
+          "characters": "Na konci fáze se postavy pohnou až o 60 cm (létající 100 cm) bez rozkazu."
+        }
+      },
+      "aid-shooting": {
+        "title": "Fáze střelby",
+        "lines": {
+          "target": "Každá jednotka střílí jednou na nejbližší viditelnou nepřátelskou jednotku, obvykle na vzdálenost až 30 cm.",
+          "hits": "Za každý útok hoď kostkou: 4+ zasahuje, 5+ proti cíli v obraně, 6+ proti opevněnému. Cíl pak hází na zbroj za každý zásah.",
+          "drive-back": "Střelec hodí kostkou za každý utržený zásah a zatlačí cíl o součet. Jakákoli šestka jednotku zmate; zatlačená dál, než je její plný pohyb, je zničena.",
+          "chargers": "Zásahy na jednotku provádějící zteč se přenesou do prvního kola boje a taková jednotka se nezatlačuje. Ostatní nevyužité zásahy na konci fáze propadají."
+        }
+      },
+      "aid-combat": {
+        "title": "Fáze boje",
+        "lines": {
+          "attacks": "Hoď útoky všech jednotek: 4+ zasahuje (5+ v obraně, 6+ opevnění), pak hody na zbroj.",
+          "modifiers": "Úpravy útoků: +1 při zteči na nepřítele v otevřeném terénu, další +1 pro monstrum nebo vůz, +1 při pronásledování (a +1 za každé celé 3 cm pronásledování), −1 proti děsivému nepříteli, −1 s nepřítelem v boku nebo týlu, −1 pro zmatenou jednotku.",
+          "result": "Porovnejte zásahy; každý podpůrný stojan přidá +1. Při remíze obě strany couvnou. Poražený ustoupí o rozdíl a vítěz smí pronásledovat, stát, nebo couvnout.",
+          "pursuit": "Pronásledování v prvním kole znamená další kolo boje. Dělostřelectvo a opevněné jednotky nikdy nepronásledují."
+        }
+      },
+      "aid-end": {
+        "title": "Konec bitvy",
+        "lines": {
+          "withdraw": "Armáda ustupuje, když její generál padne nebo natrvalo opustí stůl, nebo když ztratí polovinu jednotek, zaokrouhleno nahoru (postavy se nepočítají; jednotka zredukovaná ze tří stojanů na jeden se počítá jako napůl ztracená).",
+          "victory-points": "Hráči získávají vítězné body za zničené nepřátelské jednotky, postavy a magické předměty a polovinu za jednotky zredukované ze tří nebo čtyř stojanů na jeden. Vyhrává více bodů; armáda, která ustoupila, vyhrát nemůže."
+        }
+      }
+    },
+    "tables": {
+      "aid-scouting": {
+        "title": "Průzkum",
+        "when": "Volitelný způsob rozmístění armád před bitvou.",
+        "valueLabel": "Body",
+        "rows": {
+          "flyers": {
+            "title": "Letci",
+            "text": "Létající jednotky, létající postavy nebo postavy na létajícím zvířeti; Dwarf Rangers, Skaven Gutter Runners, Ogre Gorgers, Wood Elf Waywatchers."
+          },
+          "scouts": {
+            "title": "Zvědové",
+            "text": "Jízda se zbrojí 6+; Ethereal Hosts, Warhounds, Huntsmen, Skirmishers, Beastmen Gor/Ungor rozmístění jako přepadové oddíly; nelétající generál."
+          },
+          "patrols": {
+            "title": "Hlídky",
+            "text": "Jízda bez zbroje nebo se zbrojí 5+; Skaven Rat Swarms, Lizardmen Skinks; nelétající postava s velením 8."
+          }
+        },
+        "notes": {
+          "commit": "Před hrou si každý hráč označí v soupisce jednotky a postavy na průzkum a sečte jejich body.",
+          "roll": "Oba hráči přičtou ke svým bodům 2K6. Vyšší součet vybírá stranu stolu a jako první rozmístí průzkumníky (infiltrující jednotky a zálohy čekají).",
+          "deploy": "Nižší součet pak rozmístí celou armádu. Vítěz rozmístí zbytek a hraje druhý."
+        }
+      },
+      "aid-battle-length": {
+        "title": "Délka bitvy",
+        "when": "Chcete-li náhodnou délku, hoďte před bitvou.",
+        "rows": {
+          "short": {
+            "title": "5 tahů",
+            "text": "Bitva trvá pět tahů."
+          },
+          "medium": {
+            "title": "6 tahů",
+            "text": "Bitva trvá šest tahů."
+          },
+          "long": {
+            "title": "7 tahů",
+            "text": "Bitva trvá sedm tahů."
+          }
+        },
+        "notes": {
+          "variable": "Jiná možnost: od konce 5. tahu se po každém tahu hází kostkou; na 4+ bitva končí a po 8. tahu končí vždy."
+        }
+      },
+      "aid-blunder": {
+        "title": "Přehmat",
+        "when": "Čaroděj nebo hrdina hodí na rozkaz 12. Rozkaz neplatí a za jednotku nebo brigádu se hází na tuto tabulku.",
+        "rows": {
+          "crazy": {
+            "title": "To snad nemyslíte vážně!",
+            "text": "Jednotka má do konce bitvy −1 k velení (v brigádě jedna jednotka podle tvé volby; postih se sčítá). V této fázi velení se už nepohne."
+          },
+          "thousands": {
+            "title": "Je jich tisíce!",
+            "text": "Bez viditelného nepřítele v dosahu plného pohybu se jednotka jen zastaví. Jinak se nejkratší cestou stáhne z dosahu plného pohybu všech nepřátel (brigáda rychlostí nejpomalejší jednotky) a zastaví se."
+          },
+          "no-sense": {
+            "title": "Nemá smysl umírat!",
+            "text": "Jednotka nebo brigáda se nepohne a v této fázi velení už nedostane žádný rozkaz."
+          },
+          "at-them": {
+            "title": "Na ně!",
+            "text": "Jednotka se pohne plným pohybem k nejbližšímu viditelnému nepříteli a provede zteč, pokud může; brigáda se hýbe po jednotkách. Pak se zastaví a v této fázi už rozkaz nedostane."
+          }
+        },
+        "notes": {
+          "first-order": "I u prvního rozkazu se ztrácí volný pohyb o polovinu.",
+          "general": "Generál přehmat nedělá, ale při jeho hodu 12 se jednotka nebo brigáda vůbec nepohne."
+        }
+      },
+      "aid-off-table": {
+        "title": "Opuštění stolu",
+        "when": "Jednotka nebo postava vyjede za okraj stolu (i jen částečně), například po přehmatu nebo zatlačení střelbou.",
+        "modifier": {
+          "label": "Každý už ztracený stojan"
+        },
+        "rows": {
+          "lost": {
+            "title": "Navždy pryč",
+            "text": "Odchází a nevrátí se. Počítá se jako zničená."
+          },
+          "wandering": {
+            "title": "Bloudí",
+            "text": "Je mimo stůl. Na začátku tvého dalšího tahu, před pohyby z iniciativy, hoď na tuto tabulku znovu."
+          },
+          "back-halt": {
+            "title": "Vrací se, ale stojí",
+            "text": "Vrátí se v místě, kde odešla, a v tomto tahu se už nepohne."
+          },
+          "back": {
+            "title": "Vrací se",
+            "text": "Vrátí se v místě, kde odešla; děje-li se to na začátku tahu, hýbe se normálně."
+          }
+        },
+        "notes": {
+          "combat": "Jednotka, která opustí stůl při ústupu z boje, je zničena bez hodu.",
+          "formation": "Vracející se jednotka si zachová formaci a natočení. Připojené postavy sdílejí její osud.",
+          "general": "Když generál odejde a hned se nevrátí, jeho armáda ustupuje."
+        }
+      }
+    }
   }
 }
