@@ -1,0 +1,385 @@
+import type { ReactNode } from "react";
+import { Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import type { StyleProp, TextStyle, ViewStyle } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
+import { useNav } from "../nav.tsx";
+import type { RootTab } from "../nav.tsx";
+import { useSettings } from "../settings.tsx";
+import { useAppData } from "../state.tsx";
+import { FONTS, RADIUS, TOUCH } from "../theme.ts";
+import { Icon } from "./Icon.tsx";
+import type { IconName } from "./Icon.tsx";
+
+// Základní stavebnice obrazovek: text, lišty, tlačítka, karty, štítky, stepper, přepínače, dialogy.
+
+type TxtVariant = "body" | "bold" | "medium" | "muted" | "small" | "smallBold" | "display" | "title" | "section" | "label";
+const TXT: Record<TxtVariant, TextStyle> = {
+  body: { fontFamily: FONTS.body, fontSize: 16, lineHeight: 22 },
+  medium: { fontFamily: FONTS.bodyMedium, fontSize: 16 },
+  bold: { fontFamily: FONTS.bodyBold, fontSize: 17 },
+  muted: { fontFamily: FONTS.body, fontSize: 15, lineHeight: 20 },
+  small: { fontFamily: FONTS.body, fontSize: 13 },
+  smallBold: { fontFamily: FONTS.bodyBold, fontSize: 13 },
+  display: { fontFamily: FONTS.display, fontSize: 26 },
+  title: { fontFamily: FONTS.display, fontSize: 20 },
+  section: { fontFamily: FONTS.display, fontSize: 14, letterSpacing: 1 },
+  label: { fontFamily: FONTS.bodyBold, fontSize: 12 },
+};
+
+export function Txt({
+  v = "body",
+  color,
+  style,
+  children,
+  numberOfLines,
+  accessibilityRole,
+}: {
+  v?: TxtVariant;
+  color?: string;
+  style?: StyleProp<TextStyle>;
+  children: ReactNode;
+  numberOfLines?: number;
+  accessibilityRole?: "header";
+}) {
+  const { colors } = useSettings();
+  const c = color ?? (v === "muted" || v === "small" || v === "label" ? colors.muted : colors.text);
+  return (
+    <Text numberOfLines={numberOfLines} accessibilityRole={accessibilityRole} style={[TXT[v], { color: c }, style]}>
+      {children}
+    </Text>
+  );
+}
+
+/** Obrazovka: horní bezpečná zóna v barvě lišty, pozadí, volitelně spodní záložky. */
+export function Screen({ children, tabs }: { children: ReactNode; tabs?: boolean }) {
+  const { colors } = useSettings();
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.bar }}>
+      <StatusBar style="light" />
+      <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1 }}>
+        <View style={{ flex: 1, backgroundColor: colors.bg }}>{children}</View>
+      </SafeAreaView>
+      {tabs ? <TabBar /> : <SafeAreaView edges={["bottom"]} style={{ backgroundColor: colors.bg }} />}
+      <Toast />
+    </View>
+  );
+}
+
+/** Velká hlavička hlavních záložek. */
+export function BigHeader({ title, kicker, right }: { title: string; kicker?: string; right?: ReactNode }) {
+  const { colors } = useSettings();
+  return (
+    <View style={{ backgroundColor: colors.bar, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 14, borderBottomWidth: 3, borderBottomColor: colors.gold, flexDirection: "row", alignItems: "flex-end", gap: 8 }}>
+      <View style={{ flex: 1 }}>
+        {kicker ? (
+          <Txt v="label" color={colors.barActive} style={{ fontFamily: FONTS.displaySemi, letterSpacing: 2 }}>
+            {kicker.toUpperCase()}
+          </Txt>
+        ) : null}
+        <Txt v="display" color={colors.onBar} style={{ fontSize: 28 }}>
+          {title}
+        </Txt>
+      </View>
+      {right}
+    </View>
+  );
+}
+
+/** Lišta podobrazovky se šipkou zpět. */
+export function TopBar({ title, subtitle, right, flat }: { title: string; subtitle?: string; right?: ReactNode; flat?: boolean }) {
+  const { colors, t } = useSettings();
+  const nav = useNav();
+  return (
+    <View style={{ backgroundColor: colors.bar, paddingVertical: 6, paddingRight: 8, flexDirection: "row", alignItems: "center", borderBottomWidth: flat ? 0 : 3, borderBottomColor: colors.gold }}>
+      <IconButton icon="back" label={t("common.back")} onPress={nav.back} color={colors.onBar} />
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <Txt v="title" color={colors.onBar} numberOfLines={1}>
+          {title}
+        </Txt>
+        {subtitle ? (
+          <Txt v="small" color={colors.onBarMuted} numberOfLines={1} style={{ fontSize: 14 }}>
+            {subtitle}
+          </Txt>
+        ) : null}
+      </View>
+      {right}
+    </View>
+  );
+}
+
+const TABS: { tab: RootTab; icon: IconName; key: "tab.armies" | "tab.library" | "tab.settings" }[] = [
+  { tab: "armies", icon: "banner", key: "tab.armies" },
+  { tab: "library", icon: "book", key: "tab.library" },
+  { tab: "settings", icon: "gear", key: "tab.settings" },
+];
+
+export function TabBar() {
+  const { colors, t } = useSettings();
+  const nav = useNav();
+  return (
+    <View style={{ backgroundColor: colors.bar, borderTopWidth: 2, borderTopColor: colors.gold }}>
+      <SafeAreaView edges={["bottom", "left", "right"]} style={{ flexDirection: "row" }}>
+        {TABS.map(({ tab, icon, key }) => {
+          const active = nav.root === tab;
+          const c = active ? colors.barActive : colors.onBarMuted;
+          return (
+            <Pressable
+              key={tab}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
+              onPress={() => nav.switchTab(tab)}
+              style={{ flex: 1, minHeight: 60, alignItems: "center", justifyContent: "center", gap: 2 }}
+            >
+              <Icon name={icon} color={c} />
+              <Txt v={active ? "smallBold" : "small"} color={c}>
+                {t(key)}
+              </Txt>
+            </Pressable>
+          );
+        })}
+      </SafeAreaView>
+    </View>
+  );
+}
+
+/** Záložky uvnitř obrazovky (např. Sestava / Pro hru / Sdílet). */
+export function SubTabs<K extends string>({ tabs, value, onChange }: { tabs: { key: K; label: string }[]; value: K; onChange: (k: K) => void }) {
+  const { colors } = useSettings();
+  return (
+    <View accessibilityRole="tablist" style={{ flexDirection: "row", backgroundColor: colors.bar, paddingHorizontal: 8, borderBottomWidth: 3, borderBottomColor: colors.gold }}>
+      {tabs.map((tb) => {
+        const active = tb.key === value;
+        return (
+          <Pressable
+            key={tb.key}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: active }}
+            onPress={() => onChange(tb.key)}
+            style={{ flex: 1, height: TOUCH, alignItems: "center", justifyContent: "center", borderBottomWidth: 3, borderBottomColor: active ? colors.barActive : "transparent", marginBottom: -3 }}
+          >
+            <Txt v="bold" color={active ? colors.barActive : colors.onBarMuted} style={{ fontSize: 16 }}>
+              {tb.label}
+            </Txt>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+export function IconButton({ icon, label, onPress, color, size = 24 }: { icon: IconName; label: string; onPress: () => void; color: string; size?: number }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={4} style={{ width: TOUCH, height: TOUCH, alignItems: "center", justifyContent: "center" }}>
+      <Icon name={icon} color={color} size={size} />
+    </Pressable>
+  );
+}
+
+type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export function Button({
+  label,
+  onPress,
+  variant = "secondary",
+  icon,
+  disabled,
+  style,
+  small,
+}: {
+  label: string;
+  onPress: () => void;
+  variant?: ButtonVariant;
+  icon?: IconName;
+  disabled?: boolean;
+  style?: StyleProp<ViewStyle>;
+  small?: boolean;
+}) {
+  const { colors } = useSettings();
+  const bg = disabled ? colors.disabled : variant === "primary" ? colors.accent : variant === "secondary" ? colors.card : "transparent";
+  const fg = disabled ? colors.card : variant === "primary" ? colors.onAccent : variant === "danger" ? colors.badText : variant === "ghost" ? colors.accent : colors.text;
+  const border = variant === "secondary" ? colors.border : variant === "danger" ? colors.badText : variant === "ghost" ? colors.accent : bg;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        { minHeight: small ? 36 : variant === "primary" ? 52 : TOUCH, paddingHorizontal: small ? 12 : 16, borderRadius: RADIUS, backgroundColor: bg, borderWidth: 1, borderColor: border, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, opacity: pressed ? 0.8 : 1 },
+        style,
+      ]}
+    >
+      {icon ? <Icon name={icon} color={fg} size={small ? 18 : 20} strokeWidth={2.4} /> : null}
+      <Txt v="bold" color={fg} style={{ fontSize: small ? 15 : variant === "primary" ? 18 : 16 }}>
+        {label}
+      </Txt>
+    </Pressable>
+  );
+}
+
+export function Card({ children, onPress, onLongPress, style, label }: { children: ReactNode; onPress?: () => void; onLongPress?: () => void; style?: StyleProp<ViewStyle>; label?: string }) {
+  const { colors } = useSettings();
+  const base: ViewStyle = { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: RADIUS + 2, padding: 12 };
+  if (!onPress && !onLongPress) return <View style={[base, style]}>{children}</View>;
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} onLongPress={onLongPress} style={({ pressed }) => [base, { opacity: pressed ? 0.85 : 1 }, style]}>
+      {children}
+    </Pressable>
+  );
+}
+
+export function Badge({ label, tone = "neutral" }: { label: string; tone?: "ok" | "bad" | "warn" | "neutral" }) {
+  const { colors } = useSettings();
+  const [fg, bg] = tone === "ok" ? [colors.okText, colors.okBg] : tone === "bad" ? [colors.badText, colors.badBg] : tone === "warn" ? [colors.warnText, colors.warnBg] : [colors.text, colors.subtle];
+  return (
+    <View style={{ backgroundColor: bg, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2, alignSelf: "flex-start" }}>
+      <Txt v="smallBold" color={fg}>
+        {label}
+      </Txt>
+    </View>
+  );
+}
+
+export function Stepper({ value, onMinus, onPlus, minusLabel, plusLabel, plusDisabled }: { value: number; onMinus: () => void; onPlus: () => void; minusLabel: string; plusLabel: string; plusDisabled?: boolean }) {
+  const { colors } = useSettings();
+  const btn = (icon: IconName, label: string, onPress: () => void, disabled?: boolean) => (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={disabled} onPress={onPress} style={{ width: 42, height: TOUCH, alignItems: "center", justifyContent: "center", backgroundColor: colors.subtle }}>
+      <Icon name={icon} color={disabled ? colors.disabled : colors.text} strokeWidth={2.6} />
+    </Pressable>
+  );
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", borderWidth: 1, borderColor: colors.border, borderRadius: RADIUS, overflow: "hidden" }}>
+      {btn("minus", minusLabel, onMinus, value === 0)}
+      <Txt v="bold" style={{ width: 32, textAlign: "center", fontSize: 18 }}>
+        {value}
+      </Txt>
+      {btn("plus", plusLabel, onPlus, plusDisabled)}
+    </View>
+  );
+}
+
+export function Segmented<V extends string>({ options, value, onChange }: { options: { value: V; label: string }[]; value: V; onChange: (v: V) => void }) {
+  const { colors } = useSettings();
+  return (
+    <View style={{ flexDirection: "row", borderWidth: 1, borderColor: colors.border, borderRadius: RADIUS, overflow: "hidden" }}>
+      {options.map((o) => {
+        const active = o.value === value;
+        return (
+          <Pressable
+            key={o.value}
+            accessibilityRole="button"
+            accessibilityState={{ selected: active }}
+            onPress={() => onChange(o.value)}
+            style={{ flex: 1, minHeight: TOUCH, alignItems: "center", justifyContent: "center", paddingHorizontal: 6, backgroundColor: active ? colors.text : colors.card }}
+          >
+            <Txt v="bold" color={active ? colors.bg : colors.text} style={{ fontSize: 15, textAlign: "center" }}>
+              {o.label}
+            </Txt>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+export function Pill({ label, active, onPress }: { label: string; active?: boolean; onPress: () => void }) {
+  const { colors } = useSettings();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: !!active }}
+      onPress={onPress}
+      style={{ minHeight: 36, paddingHorizontal: 14, borderRadius: 18, justifyContent: "center", borderWidth: 1, borderColor: active ? colors.text : colors.border, backgroundColor: active ? colors.text : colors.card }}
+    >
+      <Txt v="bold" color={active ? colors.bg : colors.text} style={{ fontSize: 15 }}>
+        {label}
+      </Txt>
+    </Pressable>
+  );
+}
+
+export function Field({ value, onChange, placeholder, label, multiline, search, autoFocus }: { value: string; onChange: (s: string) => void; placeholder?: string; label?: string; multiline?: boolean; search?: boolean; autoFocus?: boolean }) {
+  const { colors } = useSettings();
+  return (
+    <View style={{ gap: 6 }}>
+      {label ? <SectionTitle title={label} /> : null}
+      <View style={{ flexDirection: "row", alignItems: multiline ? "flex-start" : "center", gap: 8, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: RADIUS, paddingHorizontal: 12, minHeight: multiline ? 96 : 46 }}>
+        {search ? <Icon name="search" color={colors.muted} size={18} /> : null}
+        <TextInput
+          value={value}
+          onChangeText={onChange}
+          placeholder={placeholder}
+          placeholderTextColor={colors.muted}
+          accessibilityLabel={label ?? placeholder}
+          multiline={multiline}
+          autoFocus={autoFocus}
+          style={{ flex: 1, fontFamily: FONTS.body, fontSize: 17, color: colors.text, paddingVertical: 10, minHeight: multiline ? 96 : undefined, textAlignVertical: multiline ? "top" : "center" }}
+        />
+      </View>
+    </View>
+  );
+}
+
+export function SectionTitle({ title, right }: { title: string; right?: ReactNode }) {
+  return (
+    <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", marginTop: 8, gap: 8 }}>
+      <Txt v="section" accessibilityRole="header">
+        {title.toUpperCase()}
+      </Txt>
+      {typeof right === "string" ? <Txt v="muted">{right}</Txt> : right}
+    </View>
+  );
+}
+
+/** Obsah obrazovky s posunem; `bottom` = místo pro plovoucí tlačítko nebo spodní lištu. */
+export function Body({ children, bottom = 24, gap = 10 }: { children: ReactNode; bottom?: number; gap?: number }) {
+  return (
+    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: bottom, gap, width: "100%", maxWidth: 720, alignSelf: "center" }} keyboardShouldPersistTaps="handled">
+      {children}
+    </ScrollView>
+  );
+}
+
+/** Spodní panel s hlavní akcí. */
+export function BottomAction({ children }: { children: ReactNode }) {
+  const { colors } = useSettings();
+  return (
+    <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.bg }}>
+      <View style={{ width: "100%", maxWidth: 720, alignSelf: "center", flexDirection: "row", gap: 8 }}>{children}</View>
+    </View>
+  );
+}
+
+export function Toast() {
+  const { toast } = useAppData();
+  const { colors } = useSettings();
+  if (!toast) return null;
+  return (
+    <View pointerEvents="none" accessibilityLiveRegion="polite" style={{ position: "absolute", left: 16, right: 16, bottom: 96, alignItems: "center" }}>
+      <View style={{ backgroundColor: colors.text, borderRadius: RADIUS, paddingHorizontal: 16, paddingVertical: 10, maxWidth: 560 }}>
+        <Txt v="medium" color={colors.bg}>
+          {toast}
+        </Txt>
+      </View>
+    </View>
+  );
+}
+
+/** Dialog / nabídka přes obrazovku. */
+export function Sheet({ visible, onClose, title, children }: { visible: boolean; onClose: () => void; title?: string; children: ReactNode }) {
+  const { colors } = useSettings();
+  return (
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+      <Pressable accessibilityLabel="close" onPress={onClose} style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.45)", justifyContent: "flex-end" }}>
+        <Pressable onPress={() => {}} style={{ backgroundColor: colors.bg, borderTopLeftRadius: 16, borderTopRightRadius: 16, padding: 16, paddingBottom: 28, gap: 10, width: "100%", maxWidth: 720, alignSelf: "center", borderTopWidth: 3, borderColor: colors.gold }}>
+          {title ? <Txt v="title">{title}</Txt> : null}
+          {children}
+        </Pressable>
+      </Pressable>
+    </Modal>
+  );
+}
+
+export function Row({ children, style, gap = 8 }: { children: ReactNode; style?: StyleProp<ViewStyle>; gap?: number }) {
+  return <View style={[{ flexDirection: "row", alignItems: "center", gap, flexWrap: "wrap" }, style]}>{children}</View>;
+}

@@ -1,74 +1,62 @@
-import { useEffect, useMemo, useState } from "react";
-import { BUNDLED_ARMIES, BUNDLED_RULES } from "@wmr/data";
-import type { DataPack } from "@wmr/data";
-import { armyPoints, packContext, resolveArmy } from "@wmr/core";
-import type { ArmyList } from "@wmr/core";
-import { useDataPacks } from "./hooks/useDataPacks.ts";
-import { BuilderScreen } from "./screens/BuilderScreen.tsx";
-import { PlayScreen } from "./screens/PlayScreen.tsx";
-import { loadArmies, saveArmies } from "./storage.ts";
-import { newList } from "./util.ts";
+import { View } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { useFonts } from "expo-font";
+// Jednotlivé řezy zvlášť, aby se do appky nebalily všechny varianty písma.
+import { Cinzel_600SemiBold } from "@expo-google-fonts/cinzel/600SemiBold";
+import { Cinzel_700Bold } from "@expo-google-fonts/cinzel/700Bold";
+import { AlegreyaSans_400Regular } from "@expo-google-fonts/alegreya-sans/400Regular";
+import { AlegreyaSans_500Medium } from "@expo-google-fonts/alegreya-sans/500Medium";
+import { AlegreyaSans_700Bold } from "@expo-google-fonts/alegreya-sans/700Bold";
+import { NavProvider, useNav } from "./nav.tsx";
+import { SettingsProvider, useSettings } from "./settings.tsx";
+import { AppDataProvider } from "./state.tsx";
+import { AddUnitScreen } from "./screens/AddUnitScreen.tsx";
+import { ArmiesScreen } from "./screens/ArmiesScreen.tsx";
+import { ArmyScreen } from "./screens/ArmyScreen.tsx";
+import { LibraryArmyScreen, LibraryScreen } from "./screens/LibraryScreen.tsx";
+import { NewArmyScreen } from "./screens/NewArmyScreen.tsx";
+import { SettingsScreen } from "./screens/SettingsScreen.tsx";
+
+function Router() {
+  const { route } = useNav();
+  switch (route.name) {
+    case "armies":
+      return <ArmiesScreen />;
+    case "library":
+      return <LibraryScreen />;
+    case "settings":
+      return <SettingsScreen />;
+    case "newArmy":
+      return <NewArmyScreen />;
+    case "army":
+      return <ArmyScreen id={route.id} tab={route.tab} />;
+    case "addUnit":
+      return <AddUnitScreen id={route.id} />;
+    case "libraryArmy":
+      return <LibraryArmyScreen armyId={route.armyId} />;
+  }
+}
+
+function Root() {
+  const { colors } = useSettings();
+  // Písma jsou součástí appky (offline); do jejich načtení se ukáže prázdná obrazovka v barvě lišty.
+  const [fontsLoaded, fontError] = useFonts({ Cinzel_600SemiBold, Cinzel_700Bold, AlegreyaSans_400Regular, AlegreyaSans_500Medium, AlegreyaSans_700Bold });
+  if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: colors.bar }} />;
+  return (
+    <AppDataProvider>
+      <NavProvider>
+        <Router />
+      </NavProvider>
+    </AppDataProvider>
+  );
+}
 
 export default function App() {
-  const [saved, setSaved] = useState<ArmyList[]>([]);
-  const [current, setCurrent] = useState<ArmyList>(() => newList(BUNDLED_RULES, BUNDLED_ARMIES));
-  const [status, setStatus] = useState("");
-  // "build" = sestavování armády, "play" = rychlý náhled statistik a pravidel během hry.
-  const [view, setView] = useState<"build" | "play">("build");
-  // Stav formulářů sestavení; je tady, aby přežil přepnutí na přehled pro hru.
-  const [itemsOpen, setItemsOpen] = useState<number | null>(null);
-  const [output, setOutput] = useState("");
-  const [importText, setImportText] = useState("");
-  const [packText, setPackText] = useState("");
-
-  const packs = useDataPacks(setStatus);
-
-  useEffect(() => {
-    loadArmies().then(setSaved);
-  }, []);
-
-  // Armáda se vždy počítá podle balíčků pravidel a armád, ke kterým je připnutá (když jsou nainstalované).
-  const resolved = useMemo(() => resolveArmy(current, packs.installed, packs.active), [current, packs.installed, packs.active]);
-  const def = resolved.def ?? resolved.armies.armies[0]!;
-  const ctx = useMemo(() => packContext(resolved.rules, resolved.armies), [resolved.rules, resolved.armies]);
-  const points = armyPoints(def, current, ctx);
-
-  const update = (patch: Partial<ArmyList>) => setCurrent((c) => ({ ...c, ...patch }));
-  const persist = async (list: ArmyList[]) => {
-    setSaved(list);
-    await saveArmies(list);
-  };
-  // Prázdná rozpracovaná armáda přejde na nový balíček; neprázdná zůstane připnutá k původnímu.
-  const activate = (p: DataPack) =>
-    packs.activate(p, () => {
-      if (current.entries.length > 0) return;
-      const rules = p.type === "rules" ? p : packs.active.rules;
-      const armies = p.type === "armies" ? p : packs.active.armies;
-      const armyId = armies.armies.some((a) => a.id === current.armyId) ? current.armyId : undefined;
-      setCurrent(newList(rules, armies, armyId, current.size));
-    });
-
-  if (view === "play") {
-    return <PlayScreen current={current} def={def} resolved={resolved} ctx={ctx} points={points} onBack={() => setView("build")} />;
-  }
-
   return (
-    <BuilderScreen
-      current={current}
-      setCurrent={setCurrent}
-      update={update}
-      resolved={resolved}
-      def={def}
-      ctx={ctx}
-      points={points}
-      packs={packs}
-      onActivate={activate}
-      saved={saved}
-      persist={persist}
-      status={status}
-      setStatus={setStatus}
-      ui={{ itemsOpen, setItemsOpen, output, setOutput, importText, setImportText, packText, setPackText }}
-      onPlay={() => setView("play")}
-    />
+    <SafeAreaProvider>
+      <SettingsProvider>
+        <Root />
+      </SettingsProvider>
+    </SafeAreaProvider>
   );
 }

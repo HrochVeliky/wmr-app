@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUNDLED_ARMIES, BUNDLED_RULES, findArmy } from "@wmr/data";
-import { armyReference, formatArmour, packContext, ruleView, unitCard } from "../src/index.ts";
+import { armyLibrary, armyReference, formatArmour, packContext, ruleView, unitCard } from "../src/index.ts";
 import type { ArmyList } from "../src/index.ts";
 
 const army = (id: string) => findArmy(BUNDLED_ARMIES, id)!;
@@ -59,4 +59,14 @@ test("reference includes hired regiments with their rules and the regiments army
 test("unknown ids are skipped instead of throwing", () => {
   const ref = armyReference(army("empire"), mk("empire", [{ unit: "unit-nope" }], ["unit-nope"]), packContext(BUNDLED_RULES, BUNDLED_ARMIES));
   assert.deepEqual(ref.cards, []);
+});
+
+test("library: whole army without a roster", () => {
+  const ctx = packContext(BUNDLED_RULES, BUNDLED_ARMIES);
+  const empire = army("empire");
+  const lib = armyLibrary(empire, ctx);
+  assert.equal(lib.cards.length, empire.units.length);
+  assert.ok(lib.cards.every((c) => c.count === 0));
+  assert.ok(lib.generalItems.length > 0);
+  assert.ok(lib.generalItems.every((i) => i.rulebook === true));
 });
