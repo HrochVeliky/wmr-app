@@ -47,7 +47,9 @@ jobs:
       # (app.json v repu zůstává bez něj, aby lokální `expo start --web` fungoval jako dřív).
       - name: Export web app
         working-directory: apps/mobile
+        # Číslo buildu webu = číslo běhu workflow + krátký commit; appka ho ukáže v Nastavení → O aplikaci.
         run: |
+          export EXPO_PUBLIC_BUILD="web ${GITHUB_RUN_NUMBER} · ${GITHUB_SHA::7}"
           base="/${GITHUB_REPOSITORY#*/}"
           jq --arg base "$base" '.expo.experiments.baseUrl = $base' app.json > app.json.tmp
           mv app.json.tmp app.json

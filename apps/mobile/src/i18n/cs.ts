@@ -211,7 +211,8 @@ export const cs: Record<MessageKey, Message> = {
   "settings.backupHint": "Všechny armády jako text, jeden kód na řádek. Ulož si ho bezpečně nebo ho přenes do jiného zařízení.",
   "settings.backupShow": "Zálohovat všechny armády",
   "settings.about": "O aplikaci",
-  "settings.aboutText": "Neoficiální komunitní pomůcka pro Warmaster Revolution. Nemá nic společného s Games Workshop. Verze {version} · open source.",
+  "settings.version": "Verze {version}",
+  "settings.aboutText": "Neoficiální komunitní pomůcka pro Warmaster Revolution. Nemá nic společného s Games Workshop. Open source.",
 
   "status.checking": "Hledám aktualizace dat…",
   "status.available": { one: "Je k dispozici {count} balíček.", few: "Jsou k dispozici {count} balíčky.", other: "Je k dispozici {count} balíčků." },
