@@ -1,12 +1,19 @@
-name: Publish data packs
+name: Publish web app and data packs
 
-# Publikuje index.json + balíčky na GitHub Pages (zdarma). Aplikace si je stahuje bez nové instalace.
+# Publikuje na GitHub Pages (zdarma) dvě věci v jednom artefaktu:
+#   https://hrochveliky.github.io/wmr-app/          webová verze aplikace (expo export -p web)
+#   https://hrochveliky.github.io/wmr-app/data/     index.json + datové balíčky, které si appka stahuje
+# Spouští se po pushi do main, který mění aplikaci nebo data, nebo ručně:
+# Actions → "Publish web app and data packs" → Run workflow (větev main).
 # Jednorázově: Settings → Pages → Source = "GitHub Actions".
 on:
   push:
     branches: [main]
     paths:
-      - "packages/data/**"
+      - "packages/**"
+      - "apps/mobile/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/publish-data.yml"
   workflow_dispatch:
 
 permissions:
@@ -26,14 +33,30 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Build skript nemá žádné závislosti, stačí Node.
+          cache: pnpm
       - name: Validate and build packs
         run: |
           node packages/data/scripts/build.ts --check
           node packages/data/scripts/build.ts --publish site/data
+      - run: pnpm install --frozen-lockfile
+      # Web běží v podsložce /wmr-app/, proto se baseUrl nastaví jen pro tento build
+      # (app.json v repu zůstává bez něj, aby lokální `expo start --web` fungoval jako dřív).
+      - name: Export web app
+        working-directory: apps/mobile
+        run: |
+          base="/${GITHUB_REPOSITORY#*/}"
+          jq --arg base "$base" '.expo.experiments.baseUrl = $base' app.json > app.json.tmp
+          mv app.json.tmp app.json
+          npx expo export --platform web --output-dir ../../site-web
+      - name: Assemble site
+        run: |
+          cp -r site-web/. site/
+          test -f site/index.html
+          test -f site/data/index.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -33,6 +33,8 @@ cd apps/mobile && npx expo install --fix && pnpm start   # first run aligns Expo
 
 ## Data packs
 
+Try the web version at https://hrochveliky.github.io/wmr-app/ (rebuilt from `main` automatically, or run the workflow "Publish web app and data packs" in the Actions tab).
+
 Data is delivered as packs published to GitHub Pages (`index.json` + `packs/*.json`). The app ships with `wmr-official`
 (works offline) and can install others (e.g. `wmr-experimental`) on demand; armies stay pinned to the pack they were
 built with. Details: [ADR 0004](docs/adr/0004-data-packs.md).
