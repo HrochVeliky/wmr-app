@@ -34,6 +34,7 @@ export function Txt({
   children,
   numberOfLines,
   accessibilityRole,
+  selectable,
 }: {
   v?: TxtVariant;
   color?: string;
@@ -41,11 +42,12 @@ export function Txt({
   children: ReactNode;
   numberOfLines?: number;
   accessibilityRole?: "header";
+  selectable?: boolean;
 }) {
   const { colors } = useSettings();
   const c = color ?? (v === "muted" || v === "small" || v === "label" ? colors.muted : colors.text);
   return (
-    <Text numberOfLines={numberOfLines} accessibilityRole={accessibilityRole} style={[TXT[v], { color: c }, style]}>
+    <Text numberOfLines={numberOfLines} accessibilityRole={accessibilityRole} selectable={selectable} style={[TXT[v], { color: c }, style]}>
       {children}
     </Text>
   );

@@ -4,6 +4,7 @@ import { useNav } from "../nav.tsx";
 import { useSettings } from "../settings.tsx";
 import { useAppData, useArmyView } from "../state.tsx";
 import { CardsView } from "../army/CardsView.tsx";
+import { ArmyDetails } from "../army/Details.tsx";
 import { ExportContent } from "../army/Export.tsx";
 import { ModesView } from "../army/ModesView.tsx";
 import { PackNotice } from "../army/PackNotice.tsx";
@@ -24,7 +25,7 @@ export function ArmyScreen({ id }: { id: string }) {
   const app = useAppData();
   const saved = app.armies.find((a) => a.id === id);
   const view = useArmyView(saved?.list);
-  const [menu, setMenu] = useState<"none" | "menu" | "rename" | "size" | "export" | "delete">("none");
+  const [menu, setMenu] = useState<"none" | "menu" | "rename" | "size" | "export" | "details" | "delete">("none");
   const [name, setName] = useState("");
   const [customSize, setCustomSize] = useState("");
 
@@ -78,6 +79,7 @@ export function ArmyScreen({ id }: { id: string }) {
           }}
         />
         <Button label={t("army.export")} icon="share" onPress={() => setMenu("export")} />
+        <Button label={t("details.title")} icon="book" onPress={() => setMenu("details")} />
         <Button
           label={t("armies.duplicate")}
           icon="copy"
@@ -132,6 +134,10 @@ export function ArmyScreen({ id }: { id: string }) {
 
       <Sheet visible={menu === "export"} onClose={close} title={t("army.export")}>
         <ExportContent view={view} />
+      </Sheet>
+
+      <Sheet visible={menu === "details"} onClose={close} title={t("details.title")}>
+        <ArmyDetails saved={saved} view={view} />
       </Sheet>
 
       <Sheet visible={menu === "delete"} onClose={close}>
