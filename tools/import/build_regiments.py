@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Regiments of Renown -> packages/data/packs/official/regiments.json
-Použití: python3 tools/import/build_regiments.py tables.json allies.json packages/data/packs/official/regiments.json
+"""Regiments of Renown -> packages/data/packs/armies/regiments.json
+Použití: python3 tools/import/build_regiments.py tables.json allies.json packages/data/packs/armies/regiments.json
 """
 import json, re, sys
 

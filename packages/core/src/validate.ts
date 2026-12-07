@@ -1,16 +1,16 @@
 import type { ArmyDefinition, CountsAsEntry, RegimentUnit, Unit, UnitCategory } from "@wmr/data";
-import { entryItemPoints, findItem, isGeneralItem, itemFit } from "./items.ts";
+import { entryItemPoints, findItem, isGeneralItem, itemFit, uniqueGeneralItems } from "./items.ts";
 import type { PackExtras } from "./items.ts";
 import type { ArmyEntry, ArmyList, Issue } from "./types.ts";
 
 /**
  * Kolik "tisícovek" se používá pro min/max.
- * Pravidla: velikost se zaokrouhlí dolů na celé tisíce; pod 1000 se použijí
- * maxima pro 1000 a minima se ignorují (viz Selecting the Army).
+ * Pravidla (Armies, Selecting the Army): velikost se zaokrouhlí dolů na celé tisíce; pod 1000 se použijí
+ * maxima pro 1000 a minima se ignorují. Velikost "tisícovky" dává balíček armád (selection.tierPoints).
  */
-export function armyTiers(size: number): { tiers: number; ignoreMinimums: boolean } {
-  if (size < 1000) return { tiers: 1, ignoreMinimums: true };
-  return { tiers: Math.floor(size / 1000), ignoreMinimums: false };
+export function armyTiers(size: number, tierPoints = 1000): { tiers: number; ignoreMinimums: boolean } {
+  if (size < tierPoints) return { tiers: 1, ignoreMinimums: true };
+  return { tiers: Math.floor(size / tierPoints), ignoreMinimums: false };
 }
 
 function unitMap(def: ArmyDefinition): Map<string, Unit> {
@@ -131,19 +131,20 @@ export function validateArmy(def: ArmyDefinition, list: ArmyList, ctx?: PackExtr
         continue;
       }
       if (host) {
-        const fit = itemFit(def, item, host, e);
+        const fit = itemFit(def, item, host, e, ctx);
         if (!fit.ok) issues.push({ code: "ITEM_NOT_ALLOWED", unitId: id, entry: i, message: fit.reason ?? `${host.name} cannot carry ${item.name}` });
       }
       if (isGeneralItem(def, item)) {
         general++;
         if (general === maxPerHost + 1) issues.push({ code: "ITEM_LIMIT", entry: i, required: maxPerHost, actual: general, message: `${host?.name ?? e.unit} can carry only ${maxPerHost} magic item${maxPerHost > 1 ? "s" : ""}` });
-        if (generalSeen.has(id)) issues.push({ code: "ITEM_DUPLICATE", unitId: id, entry: i, message: `${item.name} can appear only once in an army` });
+        if (uniqueGeneralItems(ctx) && generalSeen.has(id)) issues.push({ code: "ITEM_DUPLICATE", unitId: id, entry: i, message: `${item.name} can appear only once in an army` });
         generalSeen.add(id);
       }
     }
   });
 
-  const { tiers, ignoreMinimums } = armyTiers(list.size);
+  const { tiers, ignoreMinimums } = armyTiers(list.size, ctx?.selection?.tierPoints);
+  const generals = ctx?.selection?.generals ?? 1;
   const counts = countUnits(def, list);
 
   // --- Regiments of Renown
@@ -207,7 +208,7 @@ export function validateArmy(def: ArmyDefinition, list: ArmyList, ctx?: PackExtr
     const taken = slots.get(u.id) ?? 0;
 
     if (u.type === "general") {
-      if (n !== 1) issues.push({ code: "GENERAL_COUNT", unitId: u.id, required: 1, actual: n, message: `Army needs exactly one General (has ${n})` });
+      if (n !== generals) issues.push({ code: "GENERAL_COUNT", unitId: u.id, required: generals, actual: n, message: `Army needs exactly ${generals} General${generals === 1 ? "" : "s"} (has ${n})` });
       continue;
     }
 

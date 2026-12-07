@@ -1,7 +1,7 @@
-import type { ArmyDefinition, Item, ItemsDefinition, RegimentsDefinition } from "./types.ts";
+import type { ArmiesPack, ArmyDefinition, Item, ItemsDefinition, RegimentsDefinition, RulesPack } from "./types.ts";
 
 /** Nejvyšší verze formátu balíčků, kterou tahle verze kódu umí číst. */
-export const PACK_SCHEMA = 2;
+export const PACK_SCHEMA = 3;
 
 const KINDS = ["troop", "character", "mount", "addon"];
 const CATEGORIES = ["infantry", "shootingInfantry", "cavalryOrChariot", "artillery", "hero", "monster", "monstrousMountTerror", "flyingOfThree"];
@@ -10,6 +10,7 @@ const ITEM_KINDS = ["standard", "weapon", "device", "upgrade"];
 const PREFIXES: Record<string, string[]> = { troop: ["unit-"], character: ["char-"], mount: ["mount-"], addon: ["unit-"] };
 const ITEM_PREFIX = "item-";
 const CHANNELS = ["stable", "experimental", "custom"];
+const PACK_TYPES = ["rules", "armies"];
 export const ID_RE = /^[a-z0-9-]+$/;
 export const VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9.+-]*$/;
 
@@ -210,44 +211,66 @@ export function validateRegiments(input: unknown, armies: ArmyDefinition[]): str
   return errors;
 }
 
-/** Kontrola obecných magických předmětů (odkazy na armády a jednotky se hledají v celém balíčku). */
-export function validateItems(input: unknown, armies: ArmyDefinition[]): string[] {
+/**
+ * Kontrola obecných magických předmětů (balíček pravidel). Odkazy na armády a jednotky (excludeArmies, host.units)
+ * se kontrolují jen tehdy, když jsou zadané armády (viz validatePackPair); balíček pravidel sám armády nezná.
+ */
+export function validateItems(input: unknown, armies?: ArmyDefinition[]): string[] {
   if (!isObj(input)) return ["items is not an object"];
   const r = input as Partial<ItemsDefinition> & Record<string, unknown>;
   const e: string[] = [];
   const src = r.source;
   if (!isObj(src) || !isStr(src.book) || !isStr(src.version) || !isNum(src.page)) e.push("items.source needs book, version, page");
   if (!isNum(r.maxPerHost) || r.maxPerHost < 1 || r.maxPerHost > 10) e.push("items.maxPerHost must be 1-10");
+  if (typeof r.uniquePerArmy !== "boolean") e.push("items.uniquePerArmy must be a boolean");
+  if (!isStrArr(r.troopTypes)) e.push("items.troopTypes must be string[]");
+  if (typeof r.flyingAllowed !== "boolean") e.push("items.flyingAllowed must be a boolean");
   if (!Array.isArray(r.items) || r.items.length === 0 || r.items.length > 200) return [...e, "items.items must be a non-empty array (max 200)"];
-  const armyIds = new Set(armies.map((a) => a.id));
-  const unitIds = new Set(armies.flatMap((a) => a.units.map((u) => u.id)));
-  const seen = new Set<string>(armies.flatMap((a) => (a.items ?? []).map((i) => i.id)));
+  const armyIds = armies && new Set(armies.map((a) => a.id));
+  const unitIds = armies && new Set(armies.flatMap((a) => a.units.map((u) => u.id)));
+  const seen = new Set<string>((armies ?? []).flatMap((a) => (a.items ?? []).map((i) => i.id)));
   (r.items as unknown[]).forEach((it, i) => {
     const shape = itemShapeErrors(it, `items.items[${i}]`);
     e.push(...shape);
     if (shape.length) return;
     const item = it as Item;
     if (!ID_RE.test(item.id) || !item.id.startsWith(ITEM_PREFIX)) e.push(`items: ${item.id}: id must match [a-z0-9-]+ and start with ${ITEM_PREFIX}`);
-    if (seen.has(item.id)) e.push(`items: duplicate id ${item.id} (also used by an army-specific item)`);
+    if (seen.has(item.id)) e.push(`items: duplicate id ${item.id}${armies ? " (or also used by an army-specific item)" : ""}`);
     seen.add(item.id);
     if (!item.summary) e.push(`items: ${item.id}: needs a summary`);
     if (item.kind === "upgrade") e.push(`items: ${item.id}: general items cannot be upgrades (use army items)`);
-    for (const a of item.excludeArmies ?? []) if (!armyIds.has(a)) e.push(`items: ${item.id}: excludeArmies references unknown army ${a}`);
-    for (const h of item.host) for (const x of [...(h.units ?? []), ...(h.excludeUnits ?? [])]) if (!unitIds.has(x)) e.push(`items: ${item.id}: host references unknown unit ${x}`);
+    if (armyIds) for (const a of item.excludeArmies ?? []) if (!armyIds.has(a)) e.push(`items: ${item.id}: excludeArmies references unknown army ${a}`);
+    if (unitIds) for (const h of item.host) for (const x of [...(h.units ?? []), ...(h.excludeUnits ?? [])]) if (!unitIds.has(x)) e.push(`items: ${item.id}: host references unknown unit ${x}`);
   });
   return e;
 }
 
-/** Úplná kontrola hotového balíčku (i staženého z internetu). Prázdný seznam = OK. */
-export function validatePack(input: unknown): string[] {
-  if (!isObj(input)) return ["pack is not an object"];
+/** Společná hlavička balíčku. */
+function headerErrors(input: Record<string, unknown>): string[] {
   const e: string[] = [];
   if (!isNum(input.schema)) e.push("pack.schema must be a number");
+  if (!isStr(input.type) || !PACK_TYPES.includes(input.type)) e.push("pack.type must be rules or armies");
   if (!isStr(input.id) || !ID_RE.test(input.id) || input.id.length > 40) e.push("pack.id must match [a-z0-9-]+ (max 40)");
   if (!isStr(input.name) || input.name.length === 0 || input.name.length > 120) e.push("pack.name must be 1-120 characters");
   if (!isStr(input.channel) || !CHANNELS.includes(input.channel)) e.push("pack.channel invalid");
   if (!isStr(input.version) || !VERSION_RE.test(input.version) || input.version.length > 40) e.push("pack.version invalid");
+  if (input.source !== undefined && !(isObj(input.source) && isStr(input.source.book) && isStr(input.source.version))) e.push("pack.source needs book and version");
   if ("extends" in input) e.push("built packs must not contain 'extends'");
+  return e;
+}
+
+function rulesPackErrors(input: Record<string, unknown>): string[] {
+  if ("armies" in input || "regiments" in input) return ["rules pack must not contain armies or regiments"];
+  return validateItems(input.items);
+}
+
+function armiesPackErrors(input: Record<string, unknown>): string[] {
+  const e: string[] = [];
+  if ("items" in input) e.push("armies pack must not contain general items (they belong to the rules pack)");
+  const rc = input.rulesCompat;
+  if (!isObj(rc) || !isStr(rc.id) || !ID_RE.test(rc.id) || !isStrArr(rc.versions) || rc.versions.length === 0) e.push("pack.rulesCompat needs id and a non-empty versions array");
+  const sel = input.selection;
+  if (!isObj(sel) || !isNum(sel.tierPoints) || sel.tierPoints < 1 || !isNum(sel.generals) || sel.generals < 0) e.push("pack.selection needs tierPoints >= 1 and generals >= 0");
   if (!Array.isArray(input.armies) || input.armies.length === 0 || input.armies.length > 100) {
     e.push("pack.armies must be a non-empty array (max 100)");
     return e;
@@ -261,6 +284,22 @@ export function validatePack(input: unknown): string[] {
     }
   }
   if (input.regiments !== undefined) e.push(...validateRegiments(input.regiments, input.armies as ArmyDefinition[]));
-  if (input.items !== undefined) e.push(...validateItems(input.items, input.armies as ArmyDefinition[]));
   return e;
+}
+
+/** Úplná kontrola hotového balíčku (i staženého z internetu) podle jeho typu. Prázdný seznam = OK. */
+export function validatePack(input: unknown): string[] {
+  if (!isObj(input)) return ["pack is not an object"];
+  const e = headerErrors(input);
+  if (input.type === "rules") e.push(...rulesPackErrors(input));
+  else if (input.type === "armies") e.push(...armiesPackErrors(input));
+  return e;
+}
+
+/**
+ * Kontrola dvojice pravidla + armády (oba už samostatně validní): odkazy obecných předmětů na armády a jednotky
+ * a kolize id obecných a armádních předmětů. Používá build; za běhu appka neznámé odkazy jen ignoruje.
+ */
+export function validatePackPair(rules: RulesPack, armies: ArmiesPack): string[] {
+  return validateItems(rules.items, armies.armies).map((m) => `${rules.id} + ${armies.id}: ${m}`);
 }

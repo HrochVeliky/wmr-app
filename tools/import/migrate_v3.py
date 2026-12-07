@@ -6,7 +6,7 @@
 - jednotky, které nesmí nést magické předměty (`noItems`), role navíc (`itemRoles`) a létající jednotky (`flying`)
   se označí podle speciálních pravidel knihy.
 
-Použití: python3 tools/import/migrate_v3.py packages/data/packs/official/armies
+Použití: python3 tools/import/migrate_v3.py packages/data/packs/armies/armies
 """
 import glob
 import json

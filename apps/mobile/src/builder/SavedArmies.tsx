@@ -1,6 +1,7 @@
 import { Pressable, Text } from "react-native";
 import type { ArmyList } from "@wmr/core";
 import { s } from "../styles.ts";
+import { formatDate } from "../util.ts";
 
 export function SavedArmies({ saved, onOpen }: { saved: ArmyList[]; onOpen: (army: ArmyList) => void }) {
   return (
@@ -10,7 +11,10 @@ export function SavedArmies({ saved, onOpen }: { saved: ArmyList[]; onOpen: (arm
         <Pressable key={i} onPress={() => onOpen(a)} style={s.card}>
           <Text style={s.cardTitle}>{a.name}</Text>
           <Text style={s.muted}>
-            {a.armyId} · {a.size} pts · {a.entries.length} units · {a.pack}
+            {a.armyId} · {a.size} pts · {a.entries.length} units · created {formatDate(a.createdAt)}
+          </Text>
+          <Text style={s.muted}>
+            {a.armies} + {a.rules}
           </Text>
         </Pressable>
       ))}

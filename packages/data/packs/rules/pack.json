@@ -1,0 +1,9 @@
+{
+  "schema": 3,
+  "type": "rules",
+  "id": "wmr-rules",
+  "name": "Warmaster Revolution – Rulebook",
+  "channel": "stable",
+  "version": "2.1.0",
+  "source": { "book": "Warmaster Revolution Rulebook", "version": "2.1.0" }
+}

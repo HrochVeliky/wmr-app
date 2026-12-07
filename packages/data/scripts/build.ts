@@ -1,17 +1,20 @@
-// Postaví datové balíčky z packs/<pack>/{pack.json,armies/*.json,regiments.json,items.json}.
-//   node scripts/build.ts                  přegeneruje src/bundled.generated.ts (balíček přibalený v appce)
+// Postaví datové balíčky z packs/<pack>/pack.json podle typu:
+//   rules:  pack.json + items.json
+//   armies: pack.json + armies/*.json + regiments.json (volitelně extends jiného balíčku armád)
+//   node scripts/build.ts                  přegeneruje src/bundled.generated.ts (balíčky přibalené v appce)
 //   node scripts/build.ts --check          selže, když je generovaný soubor zastaralý (pro CI)
 //   node scripts/build.ts --publish <dir>  navíc zapíše <dir>/index.json a <dir>/packs/*.json (pro hosting)
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ArmyDefinition, DataPack, ItemsDefinition, PackIndex, PackSource, RegimentsDefinition } from "../src/types.ts";
-import { mergePack } from "../src/merge.ts";
-import { PACK_SCHEMA, validatePack } from "../src/validate.ts";
+import type { ArmiesPack, ArmyDefinition, DataPack, ItemsDefinition, PackIndex, PackSource, RegimentsDefinition, RulesPack } from "../src/types.ts";
+import { buildRulesPack, mergeArmiesPack } from "../src/merge.ts";
+import { PACK_SCHEMA, validatePack, validatePackPair } from "../src/validate.ts";
 
-/** Balíček přibalený v aplikaci (funguje offline od první minuty). */
-const BUNDLED_PACK_ID = "wmr-official";
+/** Balíčky přibalené v aplikaci (fungují offline od první minuty). */
+const BUNDLED_RULES_ID = "wmr-rules";
+const BUNDLED_ARMIES_ID = "wmr-armies";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const packsDir = join(root, "packs");
@@ -19,6 +22,7 @@ const outFile = join(root, "src", "bundled.generated.ts");
 
 const errors: string[] = [];
 const readJson = <T>(p: string): T => JSON.parse(readFileSync(p, "utf8")) as T;
+const readOptional = <T>(p: string): T | undefined => (existsSync(p) ? readJson<T>(p) : undefined);
 
 // 1) načíst zdroje
 const sources = readdirSync(packsDir, { withFileTypes: true })
@@ -33,42 +37,67 @@ const sources = readdirSync(packsDir, { withFileTypes: true })
           .sort()
           .map((f) => readJson<ArmyDefinition>(join(armiesDir, f)))
       : [];
-    const regFile = join(dir, "regiments.json");
-    const regiments = existsSync(regFile) ? readJson<RegimentsDefinition>(regFile) : undefined;
-    const itemsFile = join(dir, "items.json");
-    const items = existsSync(itemsFile) ? readJson<ItemsDefinition>(itemsFile) : undefined;
-    return { source, armies, regiments, items };
+    const regiments = readOptional<RegimentsDefinition>(join(dir, "regiments.json"));
+    const items = readOptional<ItemsDefinition>(join(dir, "items.json"));
+    return { dir: d.name, source, armies, regiments, items };
   })
   .sort((a, b) => a.source.id.localeCompare(b.source.id));
 
 // 2) sestavit (extends jen o jednu úroveň) a zkontrolovat
 const built = new Map<string, DataPack>();
-for (const { source, armies, regiments, items } of sources) {
-  if (source.schema > PACK_SCHEMA) errors.push(`${source.id}: schema ${source.schema} is newer than supported ${PACK_SCHEMA}`);
-  let base: DataPack | undefined;
-  if (source.extends) {
-    const baseSrc = sources.find((s) => s.source.id === source.extends);
-    if (!baseSrc) errors.push(`${source.id}: extends unknown pack ${source.extends}`);
-    else if (baseSrc.source.extends) errors.push(`${source.id}: extends chains are not supported`);
-    else base = mergePack(baseSrc.source, baseSrc.armies, undefined, baseSrc.regiments, baseSrc.items);
+const buildArmies = (src: (typeof sources)[number], base?: ArmiesPack): ArmiesPack | undefined => {
+  try {
+    return mergeArmiesPack(src.source, src.armies, base, src.regiments);
+  } catch (e) {
+    errors.push((e as Error).message);
+    return undefined;
   }
-  built.set(source.id, mergePack(source, armies, base, regiments, items));
+};
+for (const src of sources) {
+  const { dir, source, armies, regiments, items } = src;
+  if (source.schema > PACK_SCHEMA) errors.push(`${source.id}: schema ${source.schema} is newer than supported ${PACK_SCHEMA}`);
+  if (source.type === "rules") {
+    if (armies.length || regiments || source.extends) errors.push(`${dir}: a rules pack has only pack.json and items.json`);
+    if (!items) errors.push(`${dir}: rules pack needs items.json`);
+    else built.set(source.id, buildRulesPack(source, items));
+  } else if (source.type === "armies") {
+    if (items) errors.push(`${dir}: general items belong to the rules pack, not to ${source.id}`);
+    let base: ArmiesPack | undefined;
+    if (source.extends) {
+      const baseSrc = sources.find((s) => s.source.id === source.extends);
+      if (!baseSrc || baseSrc.source.type !== "armies") errors.push(`${source.id}: extends unknown armies pack ${source.extends}`);
+      else if (baseSrc.source.extends) errors.push(`${source.id}: extends chains are not supported`);
+      else base = buildArmies(baseSrc);
+    }
+    const pack = buildArmies(src, base);
+    if (pack) built.set(source.id, pack);
+  } else errors.push(`${dir}: pack.json needs type "rules" or "armies"`);
 }
 for (const p of built.values()) for (const m of validatePack(p)) errors.push(`${p.id}: ${m}`);
+// každý balíček armád proti balíčkům pravidel, se kterými se hlásí ke kompatibilitě
+for (const a of built.values()) {
+  if (a.type !== "armies") continue;
+  const compatible = [...built.values()].filter((r): r is RulesPack => r.type === "rules" && r.id === a.rulesCompat.id && a.rulesCompat.versions.includes(r.version));
+  if (!compatible.length) errors.push(`${a.id}: no rules pack in the repository matches rulesCompat ${a.rulesCompat.id}@${a.rulesCompat.versions.join("|")}`);
+  for (const r of compatible) errors.push(...validatePackPair(r, a));
+}
 
-const bundled = built.get(BUNDLED_PACK_ID);
-if (!bundled) errors.push(`bundled pack ${BUNDLED_PACK_ID} not found`);
+const bundledRules = built.get(BUNDLED_RULES_ID);
+const bundledArmies = built.get(BUNDLED_ARMIES_ID);
+if (bundledRules?.type !== "rules") errors.push(`bundled rules pack ${BUNDLED_RULES_ID} not found`);
+if (bundledArmies?.type !== "armies") errors.push(`bundled armies pack ${BUNDLED_ARMIES_ID} not found`);
 
-if (errors.length || !bundled) {
+if (errors.length || bundledRules?.type !== "rules" || bundledArmies?.type !== "armies") {
   console.error("Data validation failed:\n" + errors.map((e) => "  - " + e).join("\n"));
   process.exit(1);
 }
 
-// 3) přibalený balíček → src/bundled.generated.ts
+// 3) přibalené balíčky → src/bundled.generated.ts
 const content =
-  `// AUTOGENEROVÁNO skriptem scripts/build.ts z packs/${BUNDLED_PACK_ID} – needitovat ručně.\n` +
-  `import type { DataPack } from "./types.ts";\n\n` +
-  `export const BUNDLED_PACK: DataPack = ${JSON.stringify(bundled, null, 2)};\n`;
+  `// AUTOGENEROVÁNO skriptem scripts/build.ts z packs/ (${BUNDLED_RULES_ID}, ${BUNDLED_ARMIES_ID}) – needitovat ručně.\n` +
+  `import type { ArmiesPack, RulesPack } from "./types.ts";\n\n` +
+  `export const BUNDLED_RULES: RulesPack = ${JSON.stringify(bundledRules, null, 2)};\n\n` +
+  `export const BUNDLED_ARMIES: ArmiesPack = ${JSON.stringify(bundledArmies, null, 2)};\n`;
 
 if (process.argv.includes("--check")) {
   const current = existsSync(outFile) ? readFileSync(outFile, "utf8") : "";
@@ -97,6 +126,7 @@ if (pubIdx !== -1) {
     const file = `packs/${p.id}-${p.version}.json`;
     writeFileSync(join(dir, file), text);
     index.packs.push({
+      type: p.type,
       id: p.id,
       name: p.name,
       channel: p.channel,
@@ -105,7 +135,7 @@ if (pubIdx !== -1) {
       url: file,
       sha256: createHash("sha256").update(text, "utf8").digest("hex"),
       bytes: Buffer.byteLength(text, "utf8"),
-      armies: p.armies.map((a) => a.id),
+      ...(p.type === "armies" ? { armies: p.armies.map((a) => a.id), rulesCompat: p.rulesCompat } : {}),
     });
   }
   writeFileSync(join(dir, "index.json"), JSON.stringify(index, null, 2));

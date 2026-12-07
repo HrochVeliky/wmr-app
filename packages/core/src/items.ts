@@ -1,8 +1,27 @@
-import type { ArmyDefinition, DataPack, HostCondition, Item, Unit } from "@wmr/data";
+import type { ArmiesPack, ArmyDefinition, ArmySelection, HostCondition, Item, ItemsDefinition, RegimentsDefinition, RulesPack, Unit } from "@wmr/data";
 import type { ArmyEntry, ArmyList } from "./types.ts";
 
-/** Co z balíčku navíc k armádě potřebují kontroly: Regiments of Renown a obecné magické předměty. DataPack se dá předat přímo. */
-export type PackExtras = Pick<DataPack, "regiments" | "items">;
+/**
+ * Co kontroly potřebují navíc k definici armády: obecné magické předměty a jejich pravidla (z balíčku pravidel),
+ * Regiments of Renown a pravidla výběru armády (z balíčku armád). Sestaví se přes packContext.
+ */
+export interface PackExtras {
+  items?: ItemsDefinition;
+  regiments?: RegimentsDefinition;
+  selection?: ArmySelection;
+}
+
+/** Kontext pro kontroly z dvojice balíčků pravidel a armád. */
+export function packContext(rules: RulesPack | undefined, armies: ArmiesPack | undefined): PackExtras {
+  return {
+    ...(rules ? { items: rules.items } : {}),
+    ...(armies?.regiments ? { regiments: armies.regiments } : {}),
+    ...(armies ? { selection: armies.selection } : {}),
+  };
+}
+
+/** Smí být každý obecný předmět v armádě jen jednou? (pravidla; výchozí ano) */
+export const uniqueGeneralItems = (ctx: PackExtras | undefined): boolean => ctx?.items?.uniquePerArmy ?? true;
 
 /** Najde předmět: nejdřív armádně specifický, pak obecný. */
 export function findItem(def: ArmyDefinition, ctx: PackExtras | undefined, id: string): Item | undefined {
@@ -63,15 +82,23 @@ export interface ItemFit {
   reason?: string;
 }
 
-/** Smí tento nositel (jednotka nebo postava v záznamu armády) nést předmět a za kolik? */
-export function itemFit(def: ArmyDefinition, item: Item, host: Unit, entry: ArmyEntry): ItemFit {
+/**
+ * Smí tento nositel (jednotka nebo postava v záznamu armády) nést předmět a za kolik?
+ * `ctx` dodá obecná pravidla nošení předmětů z balíčku pravidel (bez něj platí pravidla z knihy 2.1.0).
+ */
+export function itemFit(def: ArmyDefinition, item: Item, host: Unit, entry: ArmyEntry, ctx?: PackExtras): ItemFit {
   const cheapest = item.variants ? Math.min(...item.variants.map((v) => v.points)) : (item.points ?? 0);
   const fail = (reason: string): ItemFit => ({ ok: false, points: cheapest, reason });
   if (host.kind !== "troop" && host.kind !== "character") return fail(`${item.name} cannot be carried by ${host.name}`);
   if (item.excludeArmies?.includes(def.id)) return fail(`${item.name} cannot be used by this army`);
-  if (host.noItems && isGeneralItem(def, item)) return fail(`${host.name} cannot carry magic items`);
-  // Pravidla: magické předměty nesmí mít monstra, válečné stroje ani létající jednotky.
-  if (host.kind === "troop" && host.flying && isGeneralItem(def, item)) return fail(`${host.name} is a flying unit and cannot carry magic items`);
+  if (isGeneralItem(def, item)) {
+    if (host.noItems) return fail(`${host.name} cannot carry magic items`);
+    // Pravidla (Rulebook str. 76): obecné předměty smí nést jen vyjmenované typy jednotek (ne monstra ani válečné stroje)
+    // a postavy; létající jednotky ne.
+    const rules = ctx?.items;
+    if (host.kind === "troop" && host.flying && !(rules?.flyingAllowed ?? false)) return fail(`${host.name} is a flying unit and cannot carry magic items`);
+    if (host.kind === "troop" && rules && !rules.troopTypes.includes(host.type)) return fail(`${host.name} (${host.type}) cannot carry magic items`);
+  }
   const roles = hostRoles(def, host, entry);
   if (!item.host.some((c) => matches(c, host, roles))) return fail(`${host.name} cannot carry ${item.name}`);
   if (item.variants) {
@@ -87,14 +114,14 @@ export function eligibleItems(def: ArmyDefinition, ctx: PackExtras | undefined, 
   const host = def.units.find((u) => u.id === entry.unit);
   if (!host) return [];
   return availableItems(def, ctx).flatMap((item) => {
-    const fit = itemFit(def, item, host, entry);
+    const fit = itemFit(def, item, host, entry, ctx);
     return fit.ok ? [{ item, fit }] : [];
   });
 }
 
 /**
  * Předměty, které UI nabídne k výběru záznamu `index` armády: eligibleItems a navíc obecná pravidla pro obecné
- * předměty (každý jen jednou v armádě, nositel jich smí mít nejvýš maxPerHost). Předměty, které záznam už nese,
+ * předměty (každý jen jednou v armádě, pokud to pravidla chtějí, a nositel jich smí mít nejvýš maxPerHost). Předměty, které záznam už nese,
  * se nabízejí vždy, aby šly odebrat. Armádní předměty se řídí jen vlastními pravidly.
  */
 export function offeredItems(def: ArmyDefinition, ctx: PackExtras | undefined, list: ArmyList, index: number): { item: Item; fit: ItemFit }[] {
@@ -110,7 +137,7 @@ export function offeredItems(def: ArmyDefinition, ctx: PackExtras | undefined, l
   return eligibleItems(def, ctx, entry).filter(({ item }) => {
     if (carried.includes(item.id)) return true;
     if (!isGeneralItem(def, item)) return true;
-    return !usedElsewhere(item.id) && generalCarried < maxPerHost;
+    return !(uniqueGeneralItems(ctx) && usedElsewhere(item.id)) && generalCarried < maxPerHost;
   });
 }
 
@@ -121,7 +148,7 @@ export function entryItemPoints(def: ArmyDefinition, ctx: PackExtras | undefined
   for (const id of entry.items ?? []) {
     const item = findItem(def, ctx, id);
     if (!item) continue;
-    sum += host ? itemFit(def, item, host, entry).points : (item.points ?? 0);
+    sum += host ? itemFit(def, item, host, entry, ctx).points : (item.points ?? 0);
   }
   return sum;
 }

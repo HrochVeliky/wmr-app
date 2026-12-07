@@ -33,14 +33,18 @@ cd apps/mobile && npx expo install --fix && pnpm start   # first run aligns Expo
 
 ## Data packs
 
-Data is delivered as packs published to GitHub Pages (`index.json` + `packs/*.json`). The app ships with `wmr-official`
-(works offline) and can install others (e.g. `wmr-experimental`) on demand; armies stay pinned to the pack they were
-built with. Details: [ADR 0004](docs/adr/0004-data-packs.md).
+Data is delivered as packs published to GitHub Pages (`index.json` + `packs/*.json`), in two types: **rules**
+(`wmr-rules`, from the rulebook) and **armies** (`wmr-armies`, from the army book). The app ships with both (works
+offline) and can install others (e.g. `wmr-armies-experimental`) on demand; each saved army records its creation date
+and the rules and armies packs it was built with, and stays pinned to them.
+Details: [ADR 0004](docs/adr/0004-data-packs.md), [ADR 0005](docs/adr/0005-rules-and-armies-packs.md).
 
 ## Contributing army data
 
-Official army data lives in `packages/data/packs/official/armies/<army>.json`; experimental changes go to
-`packages/data/packs/experimental/armies/`. Every change must cite the book version and page.
+Official army data lives in `packages/data/packs/armies/armies/<army>.json` (Regiments of Renown in
+`packs/armies/regiments.json`); experimental changes go to `packages/data/packs/armies-experimental/armies/`.
+Rulebook data (general magic items) lives in `packages/data/packs/rules/items.json`. Every change must cite the
+book version and page.
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licensing

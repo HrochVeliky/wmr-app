@@ -1,5 +1,5 @@
 import { Share, Text, TextInput, View } from "react-native";
-import { encodeArmy } from "@wmr/core";
+import { encodeArmy, nowTimestamp } from "@wmr/core";
 import type { ArmyList } from "@wmr/core";
 import { Chip } from "../components/Chip.tsx";
 import { exportBackup, importBackup } from "../storage.ts";
@@ -37,8 +37,10 @@ export function SaveShare({
     }
   };
   const saveCurrent = async () => {
-    await persist([...saved.filter((x) => x.name !== current.name), current]);
-    setStatus(`Saved “${current.name}” (pinned to ${current.pack}).`);
+    // Datum vytvoření zůstává, datum úpravy se při uložení obnoví.
+    const stamped: ArmyList = { ...current, updatedAt: nowTimestamp() };
+    await persist([...saved.filter((x) => x.name !== current.name), stamped]);
+    setStatus(`Saved “${current.name}” (pinned to ${current.armies} + ${current.rules}).`);
   };
   const doImport = async () => {
     const { armies, errors } = importBackup(importText);

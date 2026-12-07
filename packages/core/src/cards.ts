@@ -147,7 +147,7 @@ export function armyReference(def: ArmyDefinition, list: ArmyList, ctx?: PackExt
     for (const id of e.items ?? []) {
       const item = findItem(def, ctx, id);
       if (!item) continue;
-      const fit = host ? itemFit(def, item, host, e) : { ok: false, points: item.points ?? 0 };
+      const fit = host ? itemFit(def, item, host, e, ctx) : { ok: false, points: item.points ?? 0 };
       const existing = itemCards.get(id);
       if (existing) {
         existing.carriedBy.push(host?.name ?? e.unit);

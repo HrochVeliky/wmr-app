@@ -3,7 +3,7 @@ import { SafeAreaView, ScrollView, Text } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import type { ArmyDefinition, DataPack } from "@wmr/data";
 import { packRef, validateArmy } from "@wmr/core";
-import type { ArmyList, ResolvedArmy } from "@wmr/core";
+import type { ArmyList, PackExtras, ResolvedArmy } from "@wmr/core";
 import { ArmyEditor } from "../builder/ArmyEditor.tsx";
 import { DataPacksSection } from "../builder/DataPacksSection.tsx";
 import { PackNotice } from "../builder/PackNotice.tsx";
@@ -34,7 +34,7 @@ export function BuilderScreen({
   update,
   resolved,
   def,
-  pack,
+  ctx,
   points,
   packs,
   onActivate,
@@ -50,7 +50,7 @@ export function BuilderScreen({
   update: (patch: Partial<ArmyList>) => void;
   resolved: ResolvedArmy;
   def: ArmyDefinition;
-  pack: DataPack;
+  ctx: PackExtras;
   points: number;
   packs: DataPacks;
   onActivate: (p: DataPack) => void;
@@ -62,9 +62,13 @@ export function BuilderScreen({
   onPlay: () => void;
 }) {
   const { active } = packs;
-  const issues = useMemo(() => validateArmy(def, current, pack), [def, current, pack]);
+  const issues = useMemo(() => validateArmy(def, current, ctx), [def, current, ctx]);
   const moveToActive = () =>
-    update({ pack: packRef(active), armyId: active.armies.some((a) => a.id === current.armyId) ? current.armyId : active.armies[0]!.id });
+    update({
+      rules: packRef(active.rules),
+      armies: packRef(active.armies),
+      armyId: active.armies.armies.some((a) => a.id === current.armyId) ? current.armyId : active.armies.armies[0]!.id,
+    });
 
   return (
     <SafeAreaView style={s.root}>
@@ -72,7 +76,7 @@ export function BuilderScreen({
       <ScrollView contentContainerStyle={s.scroll}>
         <Text style={s.h1}>Warmaster Revolution App</Text>
         <Text style={s.muted}>
-          Data: {packRef(active)} ({active.channel}) · works offline
+          Data: {packRef(active.armies)} ({active.armies.channel}) + {packRef(active.rules)} ({active.rules.channel}) · works offline
         </Text>
 
         <PackNotice
@@ -85,11 +89,11 @@ export function BuilderScreen({
           onMoveToActive={moveToActive}
         />
 
-        <ArmyEditor current={current} update={update} def={def} pack={pack} points={points} issues={issues} itemsOpen={ui.itemsOpen} setItemsOpen={ui.setItemsOpen} />
+        <ArmyEditor current={current} update={update} def={def} armies={resolved.armies} ctx={ctx} points={points} issues={issues} itemsOpen={ui.itemsOpen} setItemsOpen={ui.setItemsOpen} />
 
         <Chip label="Quick reference for play →" onPress={onPlay} active />
 
-        <RegimentsPicker current={current} update={update} def={def} pack={pack} />
+        <RegimentsPicker current={current} update={update} def={def} ctx={ctx} />
         <UnitPicker current={current} update={update} def={def} />
 
         <SaveShare

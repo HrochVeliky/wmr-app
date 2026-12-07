@@ -1,7 +1,7 @@
 import { Text, TextInput, View } from "react-native";
-import type { ArmyDefinition, DataPack, Unit } from "@wmr/data";
+import type { ArmiesPack, ArmyDefinition, Unit } from "@wmr/data";
 import { canAttach, entryPoints, offeredItems } from "@wmr/core";
-import type { ArmyList, Issue } from "@wmr/core";
+import type { ArmyList, Issue, PackExtras } from "@wmr/core";
 import { Chip } from "../components/Chip.tsx";
 import { EntryItems } from "../components/EntryItems.tsx";
 import { s } from "../styles.ts";
@@ -13,7 +13,8 @@ export function ArmyEditor({
   current,
   update,
   def,
-  pack,
+  armies,
+  ctx,
   points,
   issues,
   itemsOpen,
@@ -22,21 +23,22 @@ export function ArmyEditor({
   current: ArmyList;
   update: (patch: Partial<ArmyList>) => void;
   def: ArmyDefinition;
-  pack: DataPack;
+  armies: ArmiesPack;
+  ctx: PackExtras;
   points: number;
   issues: Issue[];
   itemsOpen: number | null;
   setItemsOpen: (index: number | null) => void;
 }) {
   // Názvy předmětů pro štítky.
-  const itemNames = new Map([...(def.items ?? []), ...(pack.items?.items ?? [])].map((i) => [i.id, i.name]));
+  const itemNames = new Map([...(def.items ?? []), ...(ctx.items?.items ?? [])].map((i) => [i.id, i.name]));
   const extrasFor = (host: Unit) => def.units.filter((u) => (u.kind === "mount" || u.kind === "addon") && canAttach(u, host));
 
   return (
     <>
       <TextInput style={s.input} value={current.name} onChangeText={(name) => update({ name })} />
       <View style={s.row}>
-        {pack.armies.map((a) => (
+        {armies.armies.map((a) => (
           <Chip key={a.id} label={a.name} active={a.id === current.armyId} onPress={() => update({ armyId: a.id, entries: [], regiments: [] })} />
         ))}
       </View>
@@ -63,7 +65,7 @@ export function ArmyEditor({
           <View key={i} style={s.card}>
             <View style={s.row}>
               <Text style={s.cardTitle}>{host?.name ?? e.unit}</Text>
-              <Text style={s.muted}>{entryPoints(def, e, pack)} pts</Text>
+              <Text style={s.muted}>{entryPoints(def, e, ctx)} pts</Text>
               <Chip label="✕" onPress={() => update(removeEntry(current, i))} />
             </View>
             <View style={s.row}>
@@ -74,7 +76,7 @@ export function ArmyEditor({
             </View>
             <EntryItems
               entry={e}
-              options={offeredItems(def, pack, current, i)}
+              options={offeredItems(def, ctx, current, i)}
               names={itemNames}
               open={itemsOpen === i}
               onToggleOpen={() => setItemsOpen(itemsOpen === i ? null : i)}
