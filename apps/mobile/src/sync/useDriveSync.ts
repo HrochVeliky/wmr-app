@@ -4,14 +4,15 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { armyStamp, BackupError, DriveClient, DriveError, syncWithDrive } from "@wmr/core";
 import type { ArmyState } from "@wmr/core";
 import { AuthCancelledError, AuthRequiredError, googleAuth } from "./auth.ts";
+import { nextSyncDelay } from "./schedule.ts";
 
 /**
  * Volitelná synchronizace armád přes Google Disk. Dokud ji uživatel nezapne, nic se nenačítá
- * a appka s Googlem nekomunikuje. Synchronizuje se při spuštění, při návratu do appky,
- * asi 5 s po změně a ručně. Chyby se nehlásí oknem, jen stavem (Nastavení, ikona u armád).
+ * a appka s Googlem nekomunikuje. Synchronizuje se při spuštění, při návratu do appky, při
+ * odchodu z appky nebo z detailu armády, po změně a ručně. Chyby se nehlásí oknem, jen stavem
+ * (Nastavení, ikony). Kdy přesně po změně: schedule.ts; celá logika: docs/sync-logic.md.
  */
 const KEY = "wmr.sync.v1";
-const DEBOUNCE_MS = 5000;
 
 export type SyncStatus = "off" | "idle" | "syncing" | "ok" | "offline" | "auth" | "newer" | "error";
 
@@ -36,6 +37,8 @@ export interface DriveSync {
   connect: () => Promise<boolean>;
   /** Synchronizovat teď (po klepnutí; smí ukázat přihlášení). */
   syncNow: () => Promise<void>;
+  /** Poslat neodeslané změny hned (odchod z detailu armády). Bez změn nic nedělá. */
+  flush: () => void;
   /** Vypnout; `deleteRemote` = smazat i soubor na Disku. Místní armády zůstávají. */
   disconnect: (deleteRemote: boolean) => Promise<void>;
 }
@@ -67,6 +70,8 @@ export function useDriveSync(opts: {
   const running = useRef<Promise<void> | null>(null);
   const again = useRef(false);
   const lastSig = useRef("");
+  const firstPendingAt = useRef<number | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const save = useCallback((next: SyncInfo) => {
     infoRef.current = next;
@@ -92,6 +97,7 @@ export function useDriveSync(opts: {
       again.current = true;
       return running.current;
     }
+    clearTimeout(timer.current);
     const task = (async () => {
       setStatus("syncing");
       try {
@@ -104,6 +110,7 @@ export function useDriveSync(opts: {
         const synced = Object.fromEntries(out.state.armies.map((a) => [a.uid, armyStamp(a.list)]));
         if (infoRef.current.enabled) save({ ...infoRef.current, synced, lastSyncAt: new Date().toISOString() });
         lastSig.current = stateSignature(out.state);
+        firstPendingAt.current = null;
         if (stateSignature(final) !== lastSig.current) again.current = true;
         setStatus("ok");
       } catch (e) {
@@ -121,7 +128,9 @@ export function useDriveSync(opts: {
       }
       if (again.current) {
         again.current = false;
-        await run(false);
+        // Změny z doby synchronizace: stejné čekání jako po běžné změně.
+        firstPendingAt.current ??= Date.now();
+        timer.current = setTimeout(() => run(false), nextSyncDelay(Date.now(), firstPendingAt.current));
       }
     })();
     running.current = task;
@@ -132,16 +141,27 @@ export function useDriveSync(opts: {
   useEffect(() => {
     if (!ready || !opts.loaded || !info.enabled) return;
     run(false);
-    const sub = AppState.addEventListener("change", (s) => s === "active" && run(false));
+    const sub = AppState.addEventListener("change", (s) => {
+      if (s === "active") run(false);
+      // Odchod z appky: neodeslané změny poslat hned, ať jsou na Disku i bez návratu.
+      else if (firstPendingAt.current !== null) run(false);
+    });
     return () => sub.remove();
   }, [ready, opts.loaded, info.enabled, run]);
 
-  // Pár sekund po změně armád (kromě změn, které přinesla sama synchronizace).
+  // Po změně armád: 10 s klidu, nejpozději minutu po první neodeslané změně (kromě změn, které přinesla sama synchronizace).
   useEffect(() => {
     if (!ready || !opts.loaded || !infoRef.current.enabled) return;
-    if (stateSignature(optsRef.current.getState()) === lastSig.current) return;
-    const t = setTimeout(() => run(false), DEBOUNCE_MS);
-    return () => clearTimeout(t);
+    if (stateSignature(optsRef.current.getState()) === lastSig.current) {
+      firstPendingAt.current = null;
+      return;
+    }
+    const now = Date.now();
+    firstPendingAt.current ??= now;
+    const delay = nextSyncDelay(now, firstPendingAt.current);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => run(false), delay);
+    return () => clearTimeout(timer.current);
   }, [opts.changeKey, ready, opts.loaded, run]);
 
   const connect = useCallback(async () => {
@@ -179,8 +199,11 @@ export function useDriveSync(opts: {
   const isSynced = useCallback((uid: string, stamp: string) => info.enabled && info.synced[uid] === stamp, [info]);
 
   const syncNow = useCallback(() => run(true), [run]);
+  const flush = useCallback(() => {
+    if (firstPendingAt.current !== null || again.current) run(false);
+  }, [run]);
   return useMemo(
-    () => ({ enabled: info.enabled, email: info.email, lastSyncAt: info.lastSyncAt, status, isSynced, connect, syncNow, disconnect }),
-    [info, status, isSynced, connect, syncNow, disconnect],
+    () => ({ enabled: info.enabled, email: info.email, lastSyncAt: info.lastSyncAt, status, isSynced, connect, syncNow, flush, disconnect }),
+    [info, status, isSynced, connect, syncNow, flush, disconnect],
   );
 }

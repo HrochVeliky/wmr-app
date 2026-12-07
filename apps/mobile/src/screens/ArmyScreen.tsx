@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { View } from "react-native";
 import { packRef } from "@wmr/core";
 import { useNav } from "../nav.tsx";
 import { useSettings } from "../settings.tsx";
 import { useAppData, useArmyView } from "../state.tsx";
+import { SyncIcon } from "../ui/SyncIcon.tsx";
 import { CardsView } from "../army/CardsView.tsx";
 import { ArmyDetails } from "../army/Details.tsx";
 import { ExportContent } from "../army/Export.tsx";
@@ -53,7 +55,12 @@ export function ArmyScreen({ id }: { id: string }) {
         icon={<ArmyEmblem emblem={view.def.emblem} name={view.def.name} size={40} />}
         title={l.name}
         subtitle={t("army.subtitle", { army: view.def.name, size: l.size })}
-        right={<IconButton icon="more" label={t("common.more")} onPress={() => setMenu("menu")} color={colors.onBar} />}
+        right={
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <SyncIcon army={saved} color={colors.onBar} />
+            <IconButton icon="more" label={t("common.more")} onPress={() => setMenu("menu")} color={colors.onBar} />
+          </View>
+        }
       />
       {settings.armyView === "modes" ? (
         <ModesView id={id} view={view} update={update} header={header} />

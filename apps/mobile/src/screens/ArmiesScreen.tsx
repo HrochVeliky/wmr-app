@@ -8,6 +8,7 @@ import { armyView, runImport, useAppData } from "../state.tsx";
 import type { SavedArmy } from "../storage.ts";
 import { ArmyEmblem } from "../ui/ArmyEmblem.tsx";
 import { Icon } from "../ui/Icon.tsx";
+import { SyncIcon } from "../ui/SyncIcon.tsx";
 import { Badge, BigHeader, Body, Button, Card, Field, IconButton, Row, Screen, Sheet, Txt } from "../ui/kit.tsx";
 
 /** Seznam uložených armád: hledání, otevření, nová armáda, import a akce dlouhým stiskem. */
@@ -80,8 +81,8 @@ export function ArmiesScreen() {
                   {l.entries.length > 0 && (view.issues.length === 0 ? <Badge tone="ok" label={`✓ ${t("armies.valid")}`} /> : <Badge tone="bad" label={`! ${t("armies.problems", { count: view.issues.length })}`} />)}
                   {older && <Badge tone="warn" label={t("armies.olderData")} />}
                   {app.sync.enabled ? (
-                    <View accessible accessibilityLabel={app.isSynced(a) ? t("armies.synced") : t("armies.syncPending")} style={{ marginLeft: "auto" }}>
-                      <Icon name={app.isSynced(a) ? "cloudCheck" : "cloudUp"} size={17} color={colors.muted} />
+                    <View style={{ marginLeft: "auto", marginVertical: -6 }}>
+                      <SyncIcon army={a} size={17} color={colors.muted} />
                     </View>
                   ) : app.isBackedUp(a) && (
                     <View accessible accessibilityLabel={t("armies.backedUp")} style={{ marginLeft: "auto" }}>
