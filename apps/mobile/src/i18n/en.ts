@@ -218,7 +218,8 @@ export const en = {
   "settings.backupHint": "All armies as text, one code per line. Keep it somewhere safe or move it to another device.",
   "settings.backupShow": "Back up all armies",
   "settings.about": "About",
-  "settings.aboutText": "Unofficial community helper for Warmaster Revolution. Not affiliated with Games Workshop. Version {version} · open source.",
+  "settings.version": "Version {version}",
+  "settings.aboutText": "Unofficial community helper for Warmaster Revolution. Not affiliated with Games Workshop. Open source.",
 
   "status.checking": "Checking for data updates…",
   "status.available": { one: "{count} data pack available.", other: "{count} data packs available." },
