@@ -1,15 +1,14 @@
 /**
- * Plánování automatické synchronizace (šetrnost k síti a API Disku):
- * po změně se čeká, až uživatel IDLE_MS nic nemění; mezi dvěma synchronizacemi je aspoň
- * MIN_INTERVAL_MS; při souvislých úpravách se synchronizuje nejpozději MAX_WAIT_MS po první změně.
+ * Plánování automatické synchronizace po změně (šetrnost k síti a API Disku):
+ * po každé změně se čeká IDLE_MS; přijde-li další změna, čekání začíná znovu.
+ * Při souvislých úpravách se synchronizuje nejpozději MAX_WAIT_MS po první neodeslané změně.
+ * Odchod z detailu armády nebo z appky posílá neodeslané změny hned (viz useDriveSync.flush).
+ * Popis celé logiky: docs/sync-logic.md.
  */
-export const IDLE_MS = 3_000;
-export const MIN_INTERVAL_MS = 10_000;
-export const MAX_WAIT_MS = 30_000;
+export const IDLE_MS = 10_000;
+export const MAX_WAIT_MS = 60_000;
 
-/** Za kolik ms spustit synchronizaci po změně v čase `now`. */
-export function nextSyncDelay(now: number, lastRunAt: number, firstPendingAt: number): number {
-  const earliest = lastRunAt + MIN_INTERVAL_MS - now;
-  const deadline = firstPendingAt + MAX_WAIT_MS - now;
-  return Math.max(0, earliest, Math.min(IDLE_MS, deadline));
+/** Za kolik ms spustit synchronizaci po změně v čase `now` (`firstPendingAt` = první neodeslaná změna). */
+export function nextSyncDelay(now: number, firstPendingAt: number): number {
+  return Math.max(0, Math.min(IDLE_MS, firstPendingAt + MAX_WAIT_MS - now));
 }

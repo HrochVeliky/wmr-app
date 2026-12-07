@@ -4,13 +4,13 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { armyStamp, BackupError, DriveClient, DriveError, syncWithDrive } from "@wmr/core";
 import type { ArmyState } from "@wmr/core";
 import { AuthCancelledError, AuthRequiredError, googleAuth } from "./auth.ts";
-import { MIN_INTERVAL_MS, nextSyncDelay } from "./schedule.ts";
+import { nextSyncDelay } from "./schedule.ts";
 
 /**
  * Volitelná synchronizace armád přes Google Disk. Dokud ji uživatel nezapne, nic se nenačítá
  * a appka s Googlem nekomunikuje. Synchronizuje se při spuštění, při návratu do appky, při
- * odchodu z appky, po změně a ručně. Chyby se nehlásí oknem, jen stavem (Nastavení, ikony).
- * Kdy přesně po změně: viz schedule.ts (nejvýš jednou za 10 s).
+ * odchodu z appky nebo z detailu armády, po změně a ručně. Chyby se nehlásí oknem, jen stavem
+ * (Nastavení, ikony). Kdy přesně po změně: schedule.ts; celá logika: docs/sync-logic.md.
  */
 const KEY = "wmr.sync.v1";
 
@@ -37,6 +37,8 @@ export interface DriveSync {
   connect: () => Promise<boolean>;
   /** Synchronizovat teď (po klepnutí; smí ukázat přihlášení). */
   syncNow: () => Promise<void>;
+  /** Poslat neodeslané změny hned (odchod z detailu armády). Bez změn nic nedělá. */
+  flush: () => void;
   /** Vypnout; `deleteRemote` = smazat i soubor na Disku. Místní armády zůstávají. */
   disconnect: (deleteRemote: boolean) => Promise<void>;
 }
@@ -68,7 +70,6 @@ export function useDriveSync(opts: {
   const running = useRef<Promise<void> | null>(null);
   const again = useRef(false);
   const lastSig = useRef("");
-  const lastRunAt = useRef(0);
   const firstPendingAt = useRef<number | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -97,7 +98,6 @@ export function useDriveSync(opts: {
       return running.current;
     }
     clearTimeout(timer.current);
-    lastRunAt.current = Date.now();
     const task = (async () => {
       setStatus("syncing");
       try {
@@ -128,8 +128,9 @@ export function useDriveSync(opts: {
       }
       if (again.current) {
         again.current = false;
-        // Další běh (změny z doby synchronizace) až po minimálním odstupu.
-        timer.current = setTimeout(() => run(false), Math.max(0, lastRunAt.current + MIN_INTERVAL_MS - Date.now()));
+        // Změny z doby synchronizace: stejné čekání jako po běžné změně.
+        firstPendingAt.current ??= Date.now();
+        timer.current = setTimeout(() => run(false), nextSyncDelay(Date.now(), firstPendingAt.current));
       }
     })();
     running.current = task;
@@ -148,7 +149,7 @@ export function useDriveSync(opts: {
     return () => sub.remove();
   }, [ready, opts.loaded, info.enabled, run]);
 
-  // Pár sekund po změně armád (kromě změn, které přinesla sama synchronizace).
+  // Po změně armád: 10 s klidu, nejpozději minutu po první neodeslané změně (kromě změn, které přinesla sama synchronizace).
   useEffect(() => {
     if (!ready || !opts.loaded || !infoRef.current.enabled) return;
     if (stateSignature(optsRef.current.getState()) === lastSig.current) {
@@ -157,7 +158,7 @@ export function useDriveSync(opts: {
     }
     const now = Date.now();
     firstPendingAt.current ??= now;
-    const delay = nextSyncDelay(now, lastRunAt.current, firstPendingAt.current);
+    const delay = nextSyncDelay(now, firstPendingAt.current);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => run(false), delay);
     return () => clearTimeout(timer.current);
@@ -198,8 +199,11 @@ export function useDriveSync(opts: {
   const isSynced = useCallback((uid: string, stamp: string) => info.enabled && info.synced[uid] === stamp, [info]);
 
   const syncNow = useCallback(() => run(true), [run]);
+  const flush = useCallback(() => {
+    if (firstPendingAt.current !== null || again.current) run(false);
+  }, [run]);
   return useMemo(
-    () => ({ enabled: info.enabled, email: info.email, lastSyncAt: info.lastSyncAt, status, isSynced, connect, syncNow, disconnect }),
-    [info, status, isSynced, connect, syncNow, disconnect],
+    () => ({ enabled: info.enabled, email: info.email, lastSyncAt: info.lastSyncAt, status, isSynced, connect, syncNow, flush, disconnect }),
+    [info, status, isSynced, connect, syncNow, flush, disconnect],
   );
 }

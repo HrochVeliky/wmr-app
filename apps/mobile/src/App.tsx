@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
@@ -9,7 +10,7 @@ import { AlegreyaSans_500Medium } from "@expo-google-fonts/alegreya-sans/500Medi
 import { AlegreyaSans_700Bold } from "@expo-google-fonts/alegreya-sans/700Bold";
 import { NavProvider, useNav } from "./nav.tsx";
 import { SettingsProvider, useSettings } from "./settings.tsx";
-import { AppDataProvider } from "./state.tsx";
+import { AppDataProvider, useAppData } from "./state.tsx";
 import { AddUnitScreen } from "./screens/AddUnitScreen.tsx";
 import { ArmiesScreen } from "./screens/ArmiesScreen.tsx";
 import { ArmyScreen } from "./screens/ArmyScreen.tsx";
@@ -18,8 +19,22 @@ import { NewArmyScreen } from "./screens/NewArmyScreen.tsx";
 import { SettingsScreen } from "./screens/SettingsScreen.tsx";
 import { GameOverviewScreen, GameScreen, GameTableScreen } from "./screens/GameScreen.tsx";
 
+/** Armáda, kterou uživatel právě upravuje (detail nebo přidávání jednotek), jinak null. */
+function editedArmy(route: ReturnType<typeof useNav>["route"]): string | null {
+  return route.name === "army" || route.name === "addUnit" ? route.id : null;
+}
+
 function Router() {
   const { route } = useNav();
+  const { flush } = useAppData().sync;
+  // Odchod z armády (zpět do seznamu, jiná záložka, jiná armáda): neodeslané změny poslat na
+  // Disk hned, bez čekání na 10 s klidu. Přechod detail ↔ přidání jednotky se nepočítá.
+  const army = editedArmy(route);
+  const prevArmy = useRef(army);
+  useEffect(() => {
+    if (prevArmy.current !== null && prevArmy.current !== army) flush();
+    prevArmy.current = army;
+  }, [army, flush]);
   switch (route.name) {
     case "armies":
       return <ArmiesScreen />;
