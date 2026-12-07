@@ -7,10 +7,20 @@ export interface ArmyEntry {
   items?: string[];
 }
 
+/**
+ * Uložená armáda. Metadata (rules, armies, createdAt) říkají, podle jakých dat armáda vznikla,
+ * aby šla později převést na nové verze pravidel a armád.
+ */
 export interface ArmyList {
   armyId: string;
-  /** Odkaz na datový balíček "id@verze", podle kterého byla armáda sestavena (např. "wmr-official@2.26"). */
-  pack: string;
+  /** Balíček pravidel "id@verze", podle kterého byla armáda sestavena (např. "wmr-rules@2.1.0"). */
+  rules: string;
+  /** Balíček armád "id@verze", podle kterého byla armáda sestavena (např. "wmr-armies@2.26"). */
+  armies: string;
+  /** Kdy byla armáda vytvořena: ISO 8601 v UTC s přesností na sekundy ("2026-12-07T07:41:55Z"). */
+  createdAt: string;
+  /** Kdy byla armáda naposledy uložena se změnou (stejný formát). Nesdílí se v kódu armády. */
+  updatedAt?: string;
   /** Maximální body armády (např. 1000, 2000, 1500). */
   size: number;
   name: string;

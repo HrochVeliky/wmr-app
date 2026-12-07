@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BUNDLED_PACK, findArmy, validatePack } from "../src/index.ts";
+import { BUNDLED_ARMIES, findArmy, validatePack } from "../src/index.ts";
 
 const army = (id: string) => {
-  const a = findArmy(BUNDLED_PACK, id);
+  const a = findArmy(BUNDLED_ARMIES, id);
   assert.ok(a, `army ${id} exists`);
   return a;
 };
@@ -14,13 +14,13 @@ const unit = (armyId: string, unitId: string) => {
 };
 
 test("all 25 armies are present and the pack validates", () => {
-  assert.equal(BUNDLED_PACK.armies.length, 25);
-  assert.deepEqual(validatePack(BUNDLED_PACK), []);
+  assert.equal(BUNDLED_ARMIES.armies.length, 25);
+  assert.deepEqual(validatePack(BUNDLED_ARMIES), []);
 });
 
 test("every army has exactly one General, non-negative costs and prefixed ids", () => {
   const prefixes: Record<string, string[]> = { troop: ["unit-"], character: ["char-"], mount: ["mount-"], addon: ["unit-"] };
-  for (const a of BUNDLED_PACK.armies) {
+  for (const a of BUNDLED_ARMIES.armies) {
     assert.equal(a.units.filter((u) => u.type === "general").length, 1, a.id);
     for (const u of a.units) {
       assert.ok(u.points >= 0, `${a.id}/${u.id}`);
@@ -28,7 +28,7 @@ test("every army has exactly one General, non-negative costs and prefixed ids", 
     }
   }
   assert.equal(unit("albion", "unit-fenbeast").points, 0); // optional memory aid for the player
-  for (const a of BUNDLED_PACK.armies) for (const i of a.items ?? []) assert.ok(i.id.startsWith("item-"), `${a.id}/${i.id}`);
+  for (const a of BUNDLED_ARMIES.armies) for (const i of a.items ?? []) assert.ok(i.id.startsWith("item-"), `${a.id}/${i.id}`);
 });
 
 test("army upgrades of characters are army-specific items (item-), not units", () => {
@@ -45,7 +45,7 @@ test("army upgrades of characters are army-specific items (item-), not units", (
 });
 
 test("special rules mark units that cannot carry magic items, extra item roles and flying units", () => {
-  const noItems = BUNDLED_PACK.armies.flatMap((a) => a.units.filter((u) => u.noItems).map((u) => `${a.id}/${u.id}`)).sort();
+  const noItems = BUNDLED_ARMIES.armies.flatMap((a) => a.units.filter((u) => u.noItems).map((u) => `${a.id}/${u.id}`)).sort();
   assert.deepEqual(noItems, [
     "daemons/unit-daemon-swarm",
     "nippon/unit-komainu",
@@ -66,7 +66,7 @@ test("special rules mark units that cannot carry magic items, extra item roles a
   assert.equal(unit("high-elves", "unit-giant-eagles").flying, true);
   assert.equal(unit("empire", "unit-knights").flying, undefined);
   // flying troop units of three stands are the candidates for Birdmen of Catrazza
-  const candidates = BUNDLED_PACK.armies.flatMap((a) => a.units.filter((u) => u.kind === "troop" && u.flying && u.unitSize === "3").map((u) => `${a.id}/${u.id}`));
+  const candidates = BUNDLED_ARMIES.armies.flatMap((a) => a.units.filter((u) => u.kind === "troop" && u.flying && u.unitSize === "3").map((u) => `${a.id}/${u.id}`));
   assert.ok(candidates.includes("norse/unit-valkyries") && candidates.includes("bretonnia/unit-pegasus-knights"));
   assert.ok(!candidates.includes("high-elves/unit-dragon-rider"));
 });
@@ -107,16 +107,16 @@ test("special rules carry a printed page, a number from the Special column and a
   assert.equal(e.source.page, 7); // printed page of the Army Selector (PDF page - 1)
   const withNumber = e.rules.filter((r) => r.number !== undefined);
   assert.ok(withNumber.length > 0);
-  for (const a of BUNDLED_PACK.armies) for (const r of a.rules) assert.ok(r.summary.length > 0, `${a.id}/${r.id}`);
+  for (const a of BUNDLED_ARMIES.armies) for (const r of a.rules) assert.ok(r.summary.length > 0, `${a.id}/${r.id}`);
   // every rule referenced by a unit exists
-  for (const a of BUNDLED_PACK.armies) {
+  for (const a of BUNDLED_ARMIES.armies) {
     const ids = new Set(a.rules.map((r) => r.id));
     for (const u of a.units) for (const r of u.rules ?? []) assert.ok(ids.has(r), `${a.id}/${u.id} -> ${r}`);
   }
 });
 
 test("Regiments of Renown: 24 units, allies table and exclusions", () => {
-  const reg = BUNDLED_PACK.regiments;
+  const reg = BUNDLED_ARMIES.regiments;
   assert.ok(reg);
   assert.equal(reg.units.length, 24);
   const r = (id: string) => reg.units.find((u) => u.id === id)!;

@@ -1,13 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BUNDLED_PACK, findArmy } from "@wmr/data";
-import { armyReference, formatArmour, ruleView, unitCard } from "../src/index.ts";
+import { BUNDLED_ARMIES, BUNDLED_RULES, findArmy } from "@wmr/data";
+import { armyReference, formatArmour, packContext, ruleView, unitCard } from "../src/index.ts";
 import type { ArmyList } from "../src/index.ts";
 
-const army = (id: string) => findArmy(BUNDLED_PACK, id)!;
+const army = (id: string) => findArmy(BUNDLED_ARMIES, id)!;
 const mk = (armyId: string, entries: ArmyList["entries"], regiments?: string[]): ArmyList => ({
   armyId,
-  pack: "wmr-official@2.26",
+  rules: "wmr-rules@2.1.0",
+  armies: "wmr-armies@2.26",
+  createdAt: "2026-12-07T07:41:55Z",
   size: 1000,
   name: "T",
   entries,
@@ -44,9 +46,9 @@ test("reference lists every used unit once with count, extras and their rules", 
 
 test("reference includes hired regiments with their rules and the regiments army rules", () => {
   const e = army("empire");
-    const ref = armyReference(e, mk("empire", [{ unit: "char-general" }]), BUNDLED_PACK);
+    const ref = armyReference(e, mk("empire", [{ unit: "char-general" }]), packContext(BUNDLED_RULES, BUNDLED_ARMIES));
   assert.equal(ref.cards.some((c) => c.regiment), false);
-  const hired = armyReference(e, mk("empire", [{ unit: "char-general" }], ["unit-pirazzos-lost-legion"]), BUNDLED_PACK);
+  const hired = armyReference(e, mk("empire", [{ unit: "char-general" }], ["unit-pirazzos-lost-legion"]), packContext(BUNDLED_RULES, BUNDLED_ARMIES));
   const pirazzo = hired.cards.find((c) => c.id === "unit-pirazzos-lost-legion")!;
   assert.equal(pirazzo.regiment, true);
   assert.equal(pirazzo.rules[0]!.label, "*1 Pikemen");
@@ -55,6 +57,6 @@ test("reference includes hired regiments with their rules and the regiments army
 });
 
 test("unknown ids are skipped instead of throwing", () => {
-  const ref = armyReference(army("empire"), mk("empire", [{ unit: "unit-nope" }], ["unit-nope"]), BUNDLED_PACK);
+  const ref = armyReference(army("empire"), mk("empire", [{ unit: "unit-nope" }], ["unit-nope"]), packContext(BUNDLED_RULES, BUNDLED_ARMIES));
   assert.deepEqual(ref.cards, []);
 });

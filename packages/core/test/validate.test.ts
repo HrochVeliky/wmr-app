@@ -1,14 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BUNDLED_PACK, findArmy } from "@wmr/data";
-import { validateArmy, armyPoints, decodeArmy, encodeArmy, ShareCodeError } from "../src/index.ts";
+import { BUNDLED_ARMIES, BUNDLED_RULES, findArmy } from "@wmr/data";
+import { validateArmy, armyPoints, decodeArmy, encodeArmy, packContext, ShareCodeError } from "../src/index.ts";
 import type { ArmyList, ArmyEntry } from "../src/index.ts";
 
-const empire = findArmy(BUNDLED_PACK, "empire")!;
+const empire = findArmy(BUNDLED_ARMIES, "empire")!;
 
 const list = (size: number, entries: ArmyEntry[]): ArmyList => ({
   armyId: "empire",
-  pack: "wmr-official@2.26",
+  rules: "wmr-rules@2.1.0",
+  armies: "wmr-armies@2.26",
+  createdAt: "2026-12-07T07:41:55Z",
   size,
   name: "Test",
   entries,
@@ -123,11 +125,15 @@ test("share code round-trips", () => {
   ]);
   l.name = "Můj Reikland: 1. verze";
   const code = encodeArmy(l);
-  assert.ok(code.startsWith("WMR1:empire:wmr-official@2.26:2000:"));
+  assert.ok(code.startsWith("WMR2:empire:wmr-rules@2.1.0:wmr-armies@2.26:2000:20261207T074155Z:"));
   assert.ok(!code.slice(5).includes(" "));
   const back = decodeArmy(code);
   assert.equal(back.name, l.name);
   assert.equal(back.size, 2000);
+  assert.equal(back.rules, "wmr-rules@2.1.0");
+  assert.equal(back.armies, "wmr-armies@2.26");
+  assert.equal(back.createdAt, "2026-12-07T07:41:55Z");
+  assert.equal(encodeArmy(back), code);
   // pořadí se po sloučení stejných záznamů může změnit, obsah ne
   const sort = (e: ArmyEntry[]) => e.map((x) => [x.unit, ...(x.extras ?? [])].join("+")).sort();
   assert.deepEqual(sort(back.entries), sort(l.entries));
@@ -135,15 +141,21 @@ test("share code round-trips", () => {
 
 test("share code: bad input is rejected", () => {
   assert.throws(() => decodeArmy("hello"), ShareCodeError);
-  assert.throws(() => decodeArmy("WMR1:empire:wmr-official@2.26:abc:x:knights"), ShareCodeError);
-  assert.throws(() => decodeArmy("WMR1:empire:wmr-official@2.26:1000:x:knights*0"), ShareCodeError);
-  assert.throws(() => decodeArmy("WMR1:empire:wmr-official@2.26:1000:x:Knights<script>"), ShareCodeError);
+  assert.throws(() => decodeArmy("WMR2:empire:wmr-rules@2.1.0:wmr-armies@2.26:1000:20261340T000000Z:x:char-general"), ShareCodeError); // month 13
+  assert.throws(() => decodeArmy("WMR2:empire:wmr-rules@2.1.0:wmr-armies@2.26:1000:2026-12-07:x:char-general"), ShareCodeError);
+  assert.throws(() => decodeArmy("WMR2:empire:wmr-rules:wmr-armies@2.26:1000:20261207T074155Z:x:char-general"), ShareCodeError);
+  assert.throws(() => decodeArmy("WMR2:empire:wmr-armies@2.26:1000:20261207T074155Z:x:char-general"), ShareCodeError); // missing a pack
+  assert.throws(() => encodeArmy({ ...list(1000, []), createdAt: "2026-12-07T07:41:55.123Z" }), ShareCodeError);
+  assert.throws(() => decodeArmy("WMR1:empire:wmr-official@2.26:1000:x:char-general"), ShareCodeError); // starý formát se nepodporuje
+  assert.throws(() => decodeArmy("WMR2:empire:wmr-rules@2.1.0:wmr-armies@2.26:abc:20261207T074155Z:x:knights"), ShareCodeError);
+  assert.throws(() => decodeArmy("WMR2:empire:wmr-rules@2.1.0:wmr-armies@2.26:1000:20261207T074155Z:x:knights*0"), ShareCodeError);
+  assert.throws(() => decodeArmy("WMR2:empire:wmr-rules@2.1.0:wmr-armies@2.26:1000:20261207T074155Z:x:Knights<script>"), ShareCodeError);
 });
 
 // ---------- Regiments of Renown ----------
 
-const ctx = BUNDLED_PACK; // Regiments of Renown + obecné předměty
-const armyDef = (id: string) => findArmy(BUNDLED_PACK, id)!;
+const ctx = packContext(BUNDLED_RULES, BUNDLED_ARMIES); // Regiments of Renown + obecné předměty
+const armyDef = (id: string) => findArmy(BUNDLED_ARMIES, id)!;
 const withRegs = (l: ArmyList, ...ids: string[]): ArmyList => ({ ...l, regiments: ids });
 const rcodes = (def: typeof empire, l: ArmyList) => validateArmy(def, l, ctx).map((i) => i.code);
 
@@ -272,7 +284,7 @@ test("Regiments: share code carries hired regiments", () => {
   assert.deepEqual(back.regiments, ["unit-alcatani-fellowship", "char-the-witch-hunters"]);
   assert.equal(back.entries.length, l.entries.length);
   assert.equal(decodeArmy(encodeArmy(list(1000, empireBase()))).regiments, undefined);
-  assert.throws(() => decodeArmy("WMR1:empire:wmr-official@2.26:1000:x:@Bad_Id"), ShareCodeError);
+  assert.throws(() => decodeArmy("WMR2:empire:wmr-rules@2.1.0:wmr-armies@2.26:1000:20261207T074155Z:x:@Bad_Id"), ShareCodeError);
 });
 
 // ---------- model v2: combined limits, credits without a cap, add-ons with a second armour ----------
@@ -306,4 +318,14 @@ test("Wardancers: an add-on with armour shown as -/5+ for Wood Elf Glade Guard a
     const bad = validateArmy(we, mk([{ unit: "char-general" }, { unit: target.id, extras: ["unit-wardancers"] }]));
     assert.ok(bad.some((i) => i.code === "EXTRA_NOT_ALLOWED"));
   }
+});
+
+test("army selection rules come from the armies pack", () => {
+  const l = list(1000, base1000());
+  assert.deepEqual(validateArmy(empire, l, ctx), []);
+  // dva generálové by šli jen s jinými pravidly výběru
+  assert.ok(validateArmy(empire, l, { ...ctx, selection: { tierPoints: 1000, generals: 2 } }).some((i) => i.code === "GENERAL_COUNT"));
+  // s "tisícovkou" o 500 bodech platí v 1000b armádě dvojnásobná minima
+  const half = validateArmy(empire, l, { ...ctx, selection: { tierPoints: 500, generals: 1 } });
+  assert.ok(half.some((i) => i.code === "BELOW_MIN"));
 });

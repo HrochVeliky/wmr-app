@@ -5,7 +5,7 @@
 - kdo smí nést mount/addon a limity z textu pravidel, armourAlt, terror, cena 0 u Fenbeastu
 
 Použití: python3 tools/import/migrate_v2.py <repo> <tables.json> <rule_pages.json> <sel_pages.json>
-Pozor: přepisuje packages/data/packs/official/armies/*.json (spouštět na datech z commitu f52609f).
+Pozor: přepisuje packages/data/packs/armies/armies/*.json (spouštět na datech z commitu f52609f).
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -15,7 +15,7 @@ repo, tables_p, rule_pages_p, sel_p = sys.argv[1:5]
 tables = json.load(open(tables_p, encoding="utf8"))
 rule_pages = json.load(open(rule_pages_p, encoding="utf8"))
 sel = json.load(open(sel_p, encoding="utf8"))
-armies_dir = os.path.join(repo, "packages/data/packs/official/armies")
+armies_dir = os.path.join(repo, "packages/data/packs/armies/armies")
 rules_dir = os.path.join(repo, "tools/import/rules")
 ARMIES2 = dict(ARMIES); ARMIES2["Empire"] = ("empire", "Empire")
 OLD_EMPIRE_RULES = {"handgunners": 1, "flagellants": 2, "skirmishers": 3, "pistoliers": 4, "helblaster": 5, "steam-tank": 6, "griffon": 7, "war-altar": 8}

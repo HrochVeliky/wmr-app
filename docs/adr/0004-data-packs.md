@@ -2,6 +2,8 @@
 
 - Status: accepted
 - Supersedes the "armies bundled only" part of ADR 0002.
+- Refined by ADR 0005: packs have a type (rules / armies), one active pack per type; bundled packs are `wmr-rules`
+  and `wmr-armies`.
 
 ## Problem
 Army data changes (new book versions, committee corrections, developmental armies). Users must be able to get

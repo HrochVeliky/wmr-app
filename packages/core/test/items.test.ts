@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BUNDLED_PACK, findArmy } from "@wmr/data";
+import { BUNDLED_ARMIES, BUNDLED_RULES, findArmy } from "@wmr/data";
 import type { ArmyDefinition } from "@wmr/data";
-import { armyPoints, armyReference, decodeArmy, eligibleItems, encodeArmy, entryPoints, findItem, itemFit, offeredItems, validateArmy } from "../src/index.ts";
+import { armyPoints, armyReference, decodeArmy, eligibleItems, encodeArmy, entryPoints, findItem, itemFit, offeredItems, packContext, validateArmy } from "../src/index.ts";
 import type { ArmyEntry, ArmyList } from "../src/index.ts";
 
-const ctx = BUNDLED_PACK;
-const army = (id: string) => findArmy(BUNDLED_PACK, id)!;
-const mk = (armyId: string, entries: ArmyEntry[], size = 1000): ArmyList => ({ armyId, pack: "wmr-official@2.26", size, name: "T", entries });
+const ctx = packContext(BUNDLED_RULES, BUNDLED_ARMIES);
+const army = (id: string) => findArmy(BUNDLED_ARMIES, id)!;
+const mk = (armyId: string, entries: ArmyEntry[], size = 1000): ArmyList => ({ armyId, rules: "wmr-rules@2.1.0", armies: "wmr-armies@2.26", createdAt: "2026-12-07T07:41:55Z", size, name: "T", entries });
 const codes2 = (def: ArmyDefinition, entries: ArmyEntry[], size = 1000) => validateArmy(def, mk(def.id, entries, size), ctx).map((i) => i.code);
 const codes = (armyId: string, entries: ArmyEntry[], size = 1000) => validateArmy(army(armyId), mk(armyId, entries, size), ctx).map((i) => i.code);
 /** Může jednotka/postava `unit` v armádě `armyId` nést předmět `item` a za kolik (a v jakém stupni)? */
@@ -21,7 +21,7 @@ const fit = (armyId: string, unit: string, item: string, others: string[] = []) 
 };
 
 test("general items: 18 items from the rulebook, all prefixed item-, with a printed page", () => {
-  const items = BUNDLED_PACK.items!;
+  const items = BUNDLED_RULES.items;
   assert.equal(items.items.length, 18);
   assert.equal(items.source.page, 77);
   for (const i of items.items) {
@@ -70,14 +70,14 @@ test("A1: Battle Banner and Banner of Fortune grade follows the printed close-co
     return undefined;
   };
   let fourAttackUnits = 0;
-  for (const def of BUNDLED_PACK.armies) {
+  for (const def of BUNDLED_ARMIES.armies) {
     for (const host of def.units) {
       if (host.kind !== "troop" || !["infantry", "cavalry", "chariot"].includes(host.type) || host.flying || host.noItems) continue;
       if (parseInt(host.attacks, 10) === 4) fourAttackUnits++;
       for (const id of ["item-battle-banner", "item-banner-of-fortune"]) {
         const item = findItem(def, ctx, id);
         if (!item || item.excludeArmies?.includes(def.id)) continue;
-        const f = itemFit(def, item, host, { unit: host.id, items: [id] });
+        const f = itemFit(def, item, host, { unit: host.id, items: [id] }, ctx);
         assert.equal(f.ok ? f.variant : undefined, expected(host.attacks), `${def.id}/${host.id} (${host.attacks}) ${id}`);
       }
     }
@@ -278,4 +278,37 @@ test("hired Regiments of Renown cannot carry items: no items in a regiment token
   // the rule is visible in the quick reference for hired regiments
   const ref = armyReference(army("dogs-of-war"), { ...mk("dogs-of-war", [{ unit: "char-general" }]), regiments: ["unit-birdmen-of-catrazza"] }, ctx);
   assert.ok(ref.armyRules.some((r) => /cannot carry magic items/.test(r.summary)));
+});
+
+test("general carrying rules come from the rules pack", () => {
+  const araby = army("araby");
+  const carpets = araby.units.find((u) => u.id === "unit-magic-carpets")!;
+  const sword = findItem(araby, ctx, "item-sword-of-might")!;
+  const entry = { unit: carpets.id, items: [sword.id] };
+  assert.equal(itemFit(araby, sword, carpets, entry, ctx).ok, false);
+  const flyersAllowed = { ...ctx, items: { ...ctx.items!, flyingAllowed: true } };
+  assert.equal(itemFit(araby, sword, carpets, entry, flyersAllowed).ok, true);
+
+  const empire = army("empire");
+  const knights = empire.units.find((u) => u.id === "unit-knights")!;
+  assert.equal(itemFit(empire, sword, knights, { unit: knights.id }, ctx).ok, true);
+  const infantryOnly = { ...ctx, items: { ...ctx.items!, troopTypes: ["infantry"] } };
+  assert.match(itemFit(empire, sword, knights, { unit: knights.id }, infantryOnly).reason ?? "", /cannot carry magic items/);
+  // postavy smějí vždy
+  const hero = empire.units.find((u) => u.id === "char-hero")!;
+  assert.equal(itemFit(empire, sword, hero, { unit: hero.id }, infantryOnly).ok, true);
+});
+
+test("uniquePerArmy from the rules pack controls duplicate general items", () => {
+  const twice = mk("empire", [
+    { unit: "char-general" },
+    { unit: "unit-halberdiers", items: ["item-sword-of-might"] },
+    { unit: "unit-halberdiers", items: ["item-sword-of-might"] },
+    { unit: "unit-crossbowmen" },
+    { unit: "unit-crossbowmen" },
+  ]);
+  assert.ok(validateArmy(army("empire"), twice, ctx).some((i) => i.code === "ITEM_DUPLICATE"));
+  const relaxed = { ...ctx, items: { ...ctx.items!, uniquePerArmy: false } };
+  assert.ok(!validateArmy(army("empire"), twice, relaxed).some((i) => i.code === "ITEM_DUPLICATE"));
+  assert.ok(offeredItems(army("empire"), relaxed, twice, 2).some((e) => e.item.id === "item-sword-of-might"));
 });

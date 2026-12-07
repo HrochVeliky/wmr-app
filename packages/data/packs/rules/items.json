@@ -5,6 +5,13 @@
     "page": 77
   },
   "maxPerHost": 1,
+  "uniquePerArmy": true,
+  "troopTypes": [
+    "infantry",
+    "cavalry",
+    "chariot"
+  ],
+  "flyingAllowed": false,
   "items": [
     {
       "id": "item-battle-banner",

@@ -1,9 +1,10 @@
 import { PACK_SCHEMA, validatePack } from "@wmr/data";
-import type { ArmyDefinition, DataPack, PackIndex, PackIndexEntry } from "@wmr/data";
+import type { ArmiesPack, ArmyDefinition, DataPack, PackIndex, PackIndexEntry, PackType, RulesPack } from "@wmr/data";
 import type { ArmyList } from "./types.ts";
 
 /**
- * Správa datových balíčků: stažení, ověření, uložení, přepínání.
+ * Správa datových balíčků: stažení, ověření, uložení, přepínání. Balíčky jsou dvou typů (rules a armies);
+ * od každého typu je vždy aktivní právě jeden.
  * Žádné I/O není natvrdo – úložiště, síť i hashování se vkládají zvenku,
  * takže totéž běží v telefonu i v testech.
  */
@@ -14,6 +15,8 @@ export class PackError extends Error {}
 export const MAX_PACK_CHARS = 5_000_000;
 export const MAX_INDEX_CHARS = 200_000;
 
+export const PACK_TYPES: readonly PackType[] = ["rules", "armies"];
+
 export const packRef = (p: { id: string; version: string }): string => `${p.id}@${p.version}`;
 
 export function parsePackRef(ref: string): { id: string; version: string } | null {
@@ -21,18 +24,29 @@ export function parsePackRef(ref: string): { id: string; version: string } | nul
   return m ? { id: m[1]!, version: m[2]! } : null;
 }
 
-/** Úložiště nainstalovaných (stažených nebo importovaných) balíčků. Přibalený balíček se sem neukládá. */
+/** Hlásí se balíček armád ke kompatibilitě s tímto balíčkem pravidel? */
+export function isCompatible(rules: RulesPack, armies: ArmiesPack): boolean {
+  return armies.rulesCompat.id === rules.id && armies.rulesCompat.versions.includes(rules.version);
+}
+
+/** Je to balíček, kterému tahle verze appky rozumí (typ rules/armies)? Starší uložené balíčky typ nemají. */
+const isTypedPack = (p: unknown): p is DataPack => {
+  const t = (p as { type?: unknown } | null)?.type;
+  return t === "rules" || t === "armies";
+};
+
+/** Úložiště nainstalovaných (stažených nebo importovaných) balíčků. Přibalené balíčky se sem neukládají. */
 export interface PackStore {
   list(): Promise<DataPack[]>;
   put(pack: DataPack): Promise<void>;
   remove(ref: string): Promise<void>;
-  getActive(): Promise<string | null>;
-  setActive(ref: string): Promise<void>;
+  getActive(type: PackType): Promise<string | null>;
+  setActive(type: PackType, ref: string): Promise<void>;
 }
 
 export interface PackManagerOptions {
-  /** Balíček dodaný s aplikací; funguje offline a nejde odstranit. */
-  bundled: DataPack;
+  /** Balíčky dodané s aplikací (aspoň jeden rules a jeden armies); fungují offline a nejdou odstranit. */
+  bundled: { rules: RulesPack; armies: ArmiesPack };
   store: PackStore;
   /** Stáhne text z HTTPS URL (v appce `fetch(url).then(r => r.text())`). */
   fetchText: (url: string) => Promise<string>;
@@ -51,20 +65,42 @@ export interface UpdateCheck {
   incompatible: PackIndexEntry[];
 }
 
-export interface ResolvedArmy {
-  pack: DataPack;
-  def: ArmyDefinition | undefined;
-  /** true = použil se přesně ten balíček, ke kterému je armáda připnutá. */
-  exact: boolean;
-  /** Balíček, ke kterému je armáda připnutá. */
-  wanted: string;
+/** Aktivní dvojice balíčků. */
+export interface ActivePacks {
+  rules: RulesPack;
+  armies: ArmiesPack;
 }
 
-/** Ke kterému balíčku armáda patří: připnutý, jinak aktivní. Čistá funkce – použitelná i v UI. */
-export function resolveArmy(list: ArmyList, installed: DataPack[], active: DataPack): ResolvedArmy {
-  const exact = installed.find((p) => packRef(p) === list.pack);
-  const pack = exact ?? active;
-  return { pack, def: pack.armies.find((a) => a.id === list.armyId), exact: exact !== undefined, wanted: list.pack };
+export interface ResolvedArmy {
+  rules: RulesPack;
+  armies: ArmiesPack;
+  def: ArmyDefinition | undefined;
+  /** true = použily se přesně oba balíčky, ke kterým je armáda připnutá. */
+  exact: boolean;
+  rulesExact: boolean;
+  armiesExact: boolean;
+  /** Balíčky, ke kterým je armáda připnutá. */
+  wanted: { rules: string; armies: string };
+  /** Hlásí se použitý balíček armád ke kompatibilitě s použitým balíčkem pravidel? */
+  compatible: boolean;
+}
+
+/** Ke kterým balíčkům armáda patří: připnuté, jinak aktivní (pro každý typ zvlášť). Čistá funkce – použitelná i v UI. */
+export function resolveArmy(list: ArmyList, installed: DataPack[], active: ActivePacks): ResolvedArmy {
+  const rulesPinned = installed.find((p): p is RulesPack => p.type === "rules" && packRef(p) === list.rules);
+  const armiesPinned = installed.find((p): p is ArmiesPack => p.type === "armies" && packRef(p) === list.armies);
+  const rules = rulesPinned ?? active.rules;
+  const armies = armiesPinned ?? active.armies;
+  return {
+    rules,
+    armies,
+    def: armies.armies.find((a) => a.id === list.armyId),
+    exact: rulesPinned !== undefined && armiesPinned !== undefined,
+    rulesExact: rulesPinned !== undefined,
+    armiesExact: armiesPinned !== undefined,
+    wanted: { rules: list.rules, armies: list.armies },
+    compatible: isCompatible(rules, armies),
+  };
 }
 
 const HEX64 = /^[0-9a-f]{64}$/;
@@ -84,6 +120,7 @@ export function parseIndex(text: string): PackIndex {
     const p = e as Partial<PackIndexEntry> | null;
     const ok =
       p &&
+      (p.type === "rules" || p.type === "armies") &&
       typeof p.id === "string" &&
       /^[a-z0-9-]+$/.test(p.id) &&
       typeof p.name === "string" &&
@@ -95,7 +132,7 @@ export function parseIndex(text: string): PackIndex {
       typeof p.sha256 === "string" &&
       HEX64.test(p.sha256) &&
       typeof p.bytes === "number" &&
-      Array.isArray(p.armies);
+      (p.armies === undefined || Array.isArray(p.armies));
     if (!ok) continue; // nesrozumitelný záznam přeskočíme, zbytek indexu zůstane použitelný
     packs.push(p as PackIndexEntry);
   }
@@ -122,31 +159,41 @@ export class PackManager {
     return this.opts.supportedSchema ?? PACK_SCHEMA;
   }
 
-  /** Přibalený + nainstalované balíčky (přibalený první). */
-  async installed(): Promise<DataPack[]> {
-    const out = [this.opts.bundled];
-    const seen = new Set([packRef(this.opts.bundled)]);
+  private get bundledRefs(): Set<string> {
+    return new Set([packRef(this.opts.bundled.rules), packRef(this.opts.bundled.armies)]);
+  }
+
+  /** Přibalené + nainstalované balíčky (přibalené první), volitelně jen jednoho typu. Balíčky starého formátu (bez typu) se vynechají. */
+  async installed(type?: PackType): Promise<DataPack[]> {
+    const out: DataPack[] = [this.opts.bundled.rules, this.opts.bundled.armies];
+    const seen = new Set(out.map(packRef));
     for (const p of await this.opts.store.list()) {
+      if (!isTypedPack(p)) continue;
       const r = packRef(p);
       if (!seen.has(r)) {
         seen.add(r);
         out.push(p);
       }
     }
-    return out;
+    return type ? out.filter((p) => p.type === type) : out;
   }
 
-  /** Aktivní balíček; když zvolený zmizel (smazán), spadne na přibalený. */
-  async getActive(): Promise<DataPack> {
-    const ref = await this.opts.store.getActive();
+  /** Aktivní balíček pravidel a armád; když zvolený zmizel (smazán), spadne na přibalený. */
+  async getActive(): Promise<ActivePacks> {
     const all = await this.installed();
-    return all.find((p) => packRef(p) === ref) ?? this.opts.bundled;
+    const rulesRef = await this.opts.store.getActive("rules");
+    const armiesRef = await this.opts.store.getActive("armies");
+    return {
+      rules: all.find((p): p is RulesPack => p.type === "rules" && packRef(p) === rulesRef) ?? this.opts.bundled.rules,
+      armies: all.find((p): p is ArmiesPack => p.type === "armies" && packRef(p) === armiesRef) ?? this.opts.bundled.armies,
+    };
   }
 
+  /** Zapne balíček pro jeho typ (druhý typ se nemění). */
   async activate(ref: string): Promise<DataPack> {
     const pack = (await this.installed()).find((p) => packRef(p) === ref);
     if (!pack) throw new PackError(`Pack ${ref} is not installed`);
-    await this.opts.store.setActive(ref);
+    await this.opts.store.setActive(pack.type, ref);
     return pack;
   }
 
@@ -174,14 +221,14 @@ export class PackManager {
     if (text.length > MAX_PACK_CHARS) throw new PackError("Pack is too large");
     if ((await this.opts.sha256(text)) !== entry.sha256) throw new PackError("Checksum mismatch – download is corrupted or was tampered with");
     const pack = this.parsePack(text);
-    if (pack.id !== entry.id || pack.version !== entry.version) throw new PackError("Downloaded pack does not match the index entry");
+    if (pack.id !== entry.id || pack.version !== entry.version || pack.type !== entry.type) throw new PackError("Downloaded pack does not match the index entry");
     if (pack.channel === "custom") throw new PackError("Custom packs can only be imported manually");
     await this.opts.store.put(pack);
     return pack;
   }
 
   /**
-   * Ruční import balíčku (soubor/text od komunity). Označí se jako "custom"; id nesmí začínat "wmr-"
+   * Ruční import balíčku pravidel nebo armád (soubor/text od komunity). Označí se jako "custom"; id nesmí začínat "wmr-"
    * (vyhrazeno pro oficiální balíčky), aby se nedal vydávat za oficiální.
    */
   async importPack(text: string): Promise<DataPack> {
@@ -194,11 +241,12 @@ export class PackManager {
     return pack;
   }
 
-  /** Odstraní stažený balíček (přibalený nelze). Byl-li aktivní, vrátí se přibalený. */
+  /** Odstraní stažený balíček (přibalené nelze). Byl-li aktivní, vrátí se přibalený téhož typu. */
   async remove(ref: string): Promise<void> {
-    if (ref === packRef(this.opts.bundled)) throw new PackError("The bundled pack cannot be removed");
+    if (this.bundledRefs.has(ref)) throw new PackError("A bundled pack cannot be removed");
+    const pack = (await this.installed()).find((p) => packRef(p) === ref);
     await this.opts.store.remove(ref);
-    if ((await this.opts.store.getActive()) === ref) await this.opts.store.setActive(packRef(this.opts.bundled));
+    if (pack && (await this.opts.store.getActive(pack.type)) === ref) await this.opts.store.setActive(pack.type, packRef(this.opts.bundled[pack.type]));
   }
 
   private parsePack(text: string): DataPack {
@@ -208,10 +256,10 @@ export class PackManager {
     } catch {
       throw new PackError("Pack is not valid JSON");
     }
+    const schema = (raw as { schema?: unknown } | null)?.schema;
+    if (typeof schema === "number" && schema > this.supported) throw new PackError("This pack needs a newer version of the app");
     const errors = validatePack(raw);
     if (errors.length) throw new PackError(`Invalid pack: ${errors.slice(0, 3).join("; ")}${errors.length > 3 ? ` (+${errors.length - 3} more)` : ""}`);
-    const pack = raw as DataPack;
-    if (pack.schema > this.supported) throw new PackError("This pack needs a newer version of the app");
-    return pack;
+    return raw as DataPack;
   }
 }

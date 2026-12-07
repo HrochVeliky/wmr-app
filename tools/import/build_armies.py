@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Převod tables.json (parse_tables.py) + ruční doplňky na packages/data/packs/official/armies/<id>.json.
+"""Převod tables.json (parse_tables.py) + ruční doplňky na packages/data/packs/armies/armies/<id>.json.
 
-Použití: python3 tools/import/build_armies.py tables.json rules_by_army.json packages/data/packs/official/armies
+Použití: python3 tools/import/build_armies.py tables.json rules_by_army.json packages/data/packs/armies/armies
 Ruční znalost (kdo co smí nést, omezení) je v OVERRIDES níže; vše nejisté je označeno v QUESTIONS.md.
 """
 import json, re, sys, os

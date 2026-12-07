@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
-import { BUNDLED_PACK } from "@wmr/data";
+import { BUNDLED_ARMIES, BUNDLED_RULES } from "@wmr/data";
 import type { DataPack, PackIndexEntry } from "@wmr/data";
 import { packRef } from "@wmr/core";
+import type { ActivePacks } from "@wmr/core";
 import { packManager } from "../packs.ts";
 import { errText } from "../util.ts";
 
-// Stav nainstalovaných a dostupných datových balíčků a akce nad nimi.
+// Stav nainstalovaných a dostupných datových balíčků (pravidla i armády) a akce nad nimi.
 // Každá akce hlásí průběh a výsledek přes setStatus.
 export function useDataPacks(setStatus: (status: string) => void) {
-  const [installed, setInstalled] = useState<DataPack[]>([BUNDLED_PACK]);
-  const [active, setActive] = useState<DataPack>(BUNDLED_PACK);
+  const [installed, setInstalled] = useState<DataPack[]>([BUNDLED_RULES, BUNDLED_ARMIES]);
+  const [active, setActive] = useState<ActivePacks>({ rules: BUNDLED_RULES, armies: BUNDLED_ARMIES });
   const [available, setAvailable] = useState<PackIndexEntry[]>([]);
   const [incompatible, setIncompatible] = useState(0);
 

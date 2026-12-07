@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Crypto from "expo-crypto";
-import { BUNDLED_PACK } from "@wmr/data";
+import { BUNDLED_ARMIES, BUNDLED_RULES } from "@wmr/data";
 import type { DataPack } from "@wmr/data";
 import { PackManager, packRef } from "@wmr/core";
 import type { PackStore } from "@wmr/core";
@@ -9,10 +9,12 @@ import { PACK_INDEX_URL } from "./config.ts";
 /**
  * Stažené balíčky žijí v zařízení (offline). Každý balíček je v samostatném záznamu,
  * aby jeden velký balíček nepřekročil limit velikosti záznamu v AsyncStorage.
+ * Klíče mají v3 (balíčky rozdělené na rules a armies). Balíčky starého formátu (jeden společný balíček)
+ * pod staršími klíči appka nečte ani nepřevádí.
  */
-const REFS_KEY = "wmr.packs.refs";
-const ACTIVE_KEY = "wmr.packs.active";
-const packKey = (ref: string) => `wmr.pack.${ref}`;
+const REFS_KEY = "wmr.packs.v3.refs";
+const activeKey = (type: string) => `wmr.packs.v3.active.${type}`;
+const packKey = (ref: string) => `wmr.pack.v3.${ref}`;
 
 async function readRefs(): Promise<string[]> {
   try {
@@ -46,16 +48,16 @@ const store: PackStore = {
     await AsyncStorage.removeItem(packKey(ref));
     await AsyncStorage.setItem(REFS_KEY, JSON.stringify((await readRefs()).filter((r) => r !== ref)));
   },
-  async getActive() {
-    return AsyncStorage.getItem(ACTIVE_KEY);
+  async getActive(type) {
+    return AsyncStorage.getItem(activeKey(type));
   },
-  async setActive(ref) {
-    await AsyncStorage.setItem(ACTIVE_KEY, ref);
+  async setActive(type, ref) {
+    await AsyncStorage.setItem(activeKey(type), ref);
   },
 };
 
 export const packManager = new PackManager({
-  bundled: BUNDLED_PACK,
+  bundled: { rules: BUNDLED_RULES, armies: BUNDLED_ARMIES },
   store,
   indexUrl: PACK_INDEX_URL,
   fetchText: async (url) => {

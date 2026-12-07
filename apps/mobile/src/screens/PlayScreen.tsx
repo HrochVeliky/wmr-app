@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { SafeAreaView, ScrollView, Text, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
-import type { ArmyDefinition, DataPack } from "@wmr/data";
+import type { ArmyDefinition } from "@wmr/data";
 import { armyReference, packRef } from "@wmr/core";
-import type { ArmyList } from "@wmr/core";
+import type { ArmyList, PackExtras, ResolvedArmy } from "@wmr/core";
 import { Chip } from "../components/Chip.tsx";
 import { ItemBlock } from "../components/ItemBlock.tsx";
 import { RuleBlock } from "../components/RuleBlock.tsx";
@@ -14,17 +14,19 @@ import { s } from "../styles.ts";
 export function PlayScreen({
   current,
   def,
-  pack,
+  resolved,
+  ctx,
   points,
   onBack,
 }: {
   current: ArmyList;
   def: ArmyDefinition;
-  pack: DataPack;
+  resolved: ResolvedArmy;
+  ctx: PackExtras;
   points: number;
   onBack: () => void;
 }) {
-  const reference = useMemo(() => armyReference(def, current, pack), [def, current, pack]);
+  const reference = useMemo(() => armyReference(def, current, ctx), [def, current, ctx]);
   return (
     <SafeAreaView style={s.root}>
       <StatusBar style="auto" />
@@ -34,7 +36,7 @@ export function PlayScreen({
           <Chip label="← Back to builder" onPress={onBack} />
         </View>
         <Text style={s.muted}>
-          {def.name} · {points}/{current.size} pts · {packRef(pack)} · works offline
+          {def.name} · {points}/{current.size} pts · {packRef(resolved.armies)} + {packRef(resolved.rules)} · works offline
         </Text>
         {reference.cards.length === 0 && <Text style={s.muted}>Add some units in the builder first.</Text>}
         {reference.cards.map((c) => (

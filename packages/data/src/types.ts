@@ -1,8 +1,11 @@
 /**
- * Datový model armádních listů Warmaster Revolution a datových balíčků (packs).
- * Zdroj dat: packs/<pack>/pack.json + packs/<pack>/armies/*.json. Skript scripts/build.ts je
- * zkontroluje, sloučí (extends) a vygeneruje jednak balíček přibalený v appce, jednak soubory
- * pro publikaci (index.json + packs/*.json), které si appka stahuje za běhu.
+ * Datový model Warmaster Revolution a datových balíčků (packs). Balíčky jsou dvou typů:
+ * - rules: vše ze základní knihy pravidel (Warmaster Revolution Rulebook), teď obecné magické předměty
+ *   a obecná pravidla pro jejich nošení. Co je v obou knihách, patří sem.
+ * - armies: vše z knihy armád (Warmaster Revolution Armies): armády, Regiments of Renown, pravidla výběru armády.
+ * Zdroj dat: packs/<pack>/pack.json + items.json (rules) nebo armies/*.json a regiments.json (armies).
+ * Skript scripts/build.ts je zkontroluje, sloučí (extends) a vygeneruje balíčky přibalené v appce
+ * a soubory pro publikaci (index.json + packs/*.json), které si appka stahuje za běhu.
  */
 
 /** troop = samostatná jednotka, character = postava, mount = nosič postavy, addon = přídavek k jednotce (např. skirmishers) */
@@ -120,7 +123,7 @@ export interface ItemVariant {
 }
 
 /**
- * Předmět. Obecné magické předměty jsou v balíčku (DataPack.items) a platí pro všechny armády,
+ * Předmět. Obecné magické předměty jsou v balíčku pravidel (RulesPack.items) a platí pro všechny armády,
  * armádně specifické předměty (např. Dwarf Oathstone) jsou v ArmyDefinition.items.
  * Id vždy začíná "item-".
  */
@@ -150,11 +153,17 @@ export interface Item {
   page?: number;
 }
 
-/** Obecné magické předměty (společné pro všechny armády). */
+/** Obecné magické předměty (společné pro všechny armády) a obecná pravidla jejich nošení (Rulebook str. 76–77). */
 export interface ItemsDefinition {
   source: { book: string; version: string; page: number };
   /** Kolik magických předmětů smí nést jedna jednotka nebo postava (v knize 1). Armádní vylepšení (kind "upgrade") se nepočítají. */
   maxPerHost: number;
+  /** Každý obecný předmět smí být v armádě jen jednou. */
+  uniquePerArmy: boolean;
+  /** Typy jednotek (ne postav), které smějí nést obecné předměty (v knize pěchota, jízda, vozy); postavy smějí vždy. */
+  troopTypes: string[];
+  /** Smějí létající jednotky nést obecné předměty? (v knize ne) */
+  flyingAllowed: boolean;
   items: Item[];
 }
 
@@ -225,36 +234,76 @@ export interface RegimentsDefinition {
  */
 export type PackChannel = "stable" | "experimental" | "custom";
 
-/** Hotový (sloučený) balíček dat – to, co se stahuje, ukládá a používá. */
-export interface DataPack {
+/** rules = základní pravidla, armies = armádní listy. */
+export type PackType = "rules" | "armies";
+
+/** Kniha, ze které balíček vychází. */
+export interface PackBook {
+  book: string;
+  version: string;
+}
+
+/** Společná hlavička obou typů balíčků. */
+export interface PackHeader {
   /** Verze formátu balíčku; appka umí jen schémata do své podporované hodnoty. */
   schema: number;
+  type: PackType;
   /** [a-z0-9-]+, oficiální balíčky začínají "wmr-". */
   id: string;
   name: string;
   channel: PackChannel;
   /** Např. "2.26" nebo "2.26-exp.3". Společně s id tvoří odkaz "id@version". */
   version: string;
+  source?: PackBook;
+}
+
+/** Balíček základních pravidel. */
+export interface RulesPack extends PackHeader {
+  type: "rules";
+  /** Obecné magické předměty a pravidla jejich nošení. */
+  items: ItemsDefinition;
+}
+
+/** S jakými Rules balíčky jsou armády sestavené (pro budoucí migrace a upozornění). */
+export interface RulesCompat {
+  id: string;
+  versions: string[];
+}
+
+/** Pravidla výběru armády (Armies, Picking the Army). Minima pod jednou "tisícovkou" se ignorují (logika v @wmr/core). */
+export interface ArmySelection {
+  /** Min/max jednotek platí na každých celých tolik bodů (v knize 1000). */
+  tierPoints: number;
+  /** Kolik generálů musí armáda mít (v knize přesně 1). */
+  generals: number;
+}
+
+/** Balíček armád. */
+export interface ArmiesPack extends PackHeader {
+  type: "armies";
+  rulesCompat: RulesCompat;
+  selection: ArmySelection;
   armies: ArmyDefinition[];
   /** Volitelné rozšíření Regiments of Renown. */
   regiments?: RegimentsDefinition;
-  /** Obecné magické předměty. */
-  items?: ItemsDefinition;
 }
 
-/** Zdrojový pack.json v repozitáři (před sloučením). */
-export interface PackSource {
-  schema: number;
-  id: string;
-  name: string;
-  channel: PackChannel;
-  version: string;
-  /** Id jiného balíčku, jehož armády se převezmou; vlastní armády je přepíšou (podle id) nebo doplní. */
+/** Hotový (sloučený) balíček dat – to, co se stahuje, ukládá a používá. */
+export type DataPack = RulesPack | ArmiesPack;
+
+/**
+ * Zdrojový pack.json v repozitáři (před sloučením). Balíček armád s `extends` převezme armády, Regiments,
+ * rulesCompat a selection z jiného balíčku armád; vlastní armády je přepíšou (podle id) nebo doplní.
+ */
+export interface PackSource extends PackHeader {
   extends?: string;
+  rulesCompat?: RulesCompat;
+  selection?: ArmySelection;
 }
 
 /** Záznam v publikovaném index.json. */
 export interface PackIndexEntry {
+  type: PackType;
   id: string;
   name: string;
   channel: PackChannel;
@@ -265,8 +314,10 @@ export interface PackIndexEntry {
   /** SHA-256 (hex) přesného obsahu souboru balíčku. */
   sha256: string;
   bytes: number;
-  /** Id armád v balíčku (pro rychlý náhled bez stažení). */
-  armies: string[];
+  /** Jen u armies: id armád v balíčku (pro rychlý náhled bez stažení). */
+  armies?: string[];
+  /** Jen u armies: kompatibilní Rules balíčky. */
+  rulesCompat?: RulesCompat;
 }
 
 export interface PackIndex {

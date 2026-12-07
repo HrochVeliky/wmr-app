@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
-import type { ArmyDefinition, DataPack } from "@wmr/data";
-import type { ArmyList } from "@wmr/core";
+import type { ArmyDefinition } from "@wmr/data";
+import type { ArmyList, PackExtras } from "@wmr/core";
 import { Chip } from "../components/Chip.tsx";
 import { s } from "../styles.ts";
 import { toggleRegiment } from "./edits.ts";
@@ -10,14 +10,14 @@ export function RegimentsPicker({
   current,
   update,
   def,
-  pack,
+  ctx,
 }: {
   current: ArmyList;
   update: (patch: Partial<ArmyList>) => void;
   def: ArmyDefinition;
-  pack: DataPack;
+  ctx: PackExtras;
 }) {
-  const regimentsDef = pack.regiments;
+  const regimentsDef = ctx.regiments;
   const hireable = (regimentsDef?.units ?? []).filter((r) => r.alliedWith.includes(def.id));
   if (hireable.length === 0) return null;
   return (
