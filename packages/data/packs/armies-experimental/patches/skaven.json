@@ -1,0 +1,117 @@
+{
+  "army": "skaven",
+  "replaceUnits": [
+    {
+      "id": "unit-jezzails",
+      "name": "Jezzails",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "r1"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "unit-weapon-team",
+      "name": "Weapon Team",
+      "kind": "addon",
+      "type": "infantry",
+      "attacks": "2/2",
+      "hits": 3,
+      "armour": 6,
+      "command": null,
+      "unitSize": "+1",
+      "points": 25,
+      "min": null,
+      "max": 2,
+      "attach": {
+        "units": [
+          "unit-clanrats"
+        ]
+      },
+      "notes": "Uses the armour of the Clanrat unit it joins.",
+      "rules": [
+        "exp-weapon-team"
+      ]
+    },
+    {
+      "id": "unit-hellpit-abomination",
+      "name": "Hellpit Abomination",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "6/2",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "1",
+      "points": 125,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-hellpit-abomination"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "item-verminlord",
+      "name": "Verminlord",
+      "kind": "upgrade",
+      "points": 75,
+      "host": [
+        {
+          "units": [
+            "char-grey-seer"
+          ]
+        }
+      ],
+      "min": null,
+      "max": 1,
+      "attacks": "+3",
+      "rules": [
+        "exp-verminlord"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "exp-weapon-team",
+      "title": "Weapon Team (experimental)",
+      "summary": "Never fielded alone: each stand joins a Clanrat unit as its fourth stand, uses the unit's armour, fights normally and may be removed as a casualty by choice. Its losses never cause Command penalties or an irregular formation, and it benefits from the unit's magic standard. Two shots at 15 cm with 360 degree vision for shooting (front-edge line of sight still needed to charge or evade); enemy armour counts one worse against it."
+    },
+    {
+      "id": "exp-hellpit-abomination",
+      "title": "Hellpit Abomination (experimental)",
+      "summary": "Never joins a brigade, even with another Abomination. Causes terror. Shoots warpfire at 20 cm with 2 Attacks. After all hits in a combat round, if it survives, it regenerates one hit taken that round (still counted for the result). Per 1000 points an army may field a Hellpit Abomination or a Doom Wheel, not both."
+    },
+    {
+      "id": "exp-verminlord",
+      "title": "Verminlord (experimental)",
+      "summary": "An upgrade for the Grey Seer only: +3 Attacks, and a unit he joins causes terror."
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "combinedMax",
+      "units": [
+        "unit-doom-wheel",
+        "unit-hellpit-abomination"
+      ],
+      "perThousand": 1
+    },
+    {
+      "kind": "absoluteMax",
+      "unit": "item-verminlord",
+      "max": 1
+    }
+  ]
+}

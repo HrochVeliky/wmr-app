@@ -1,0 +1,462 @@
+{
+  "language": "cs",
+  "languageName": "Čeština",
+  "name": "Warmaster Revolution – Armády s experimentálními jednotkami",
+  "armies": {
+    "empire": {
+      "units": {
+        "unit-greatswords": {
+          "name": "Velkomečníci"
+        },
+        "unit-foot-knights": {
+          "name": "Pěší rytíři"
+        },
+        "unit-demigryph-knights": {
+          "name": "Rytíři na demigryfech"
+        },
+        "unit-huntsmen": {
+          "name": "Lovci"
+        },
+        "unit-outriders": {
+          "name": "Předjezdci"
+        },
+        "char-warrior-priest": {
+          "name": "Bojový kněz"
+        }
+      },
+      "rules": {
+        "exp-greatswords": {
+          "title": "Velkomečníci (experimentální)",
+          "summary": "+1 útok v prvním kole boje, do kterého vtrhli zteči. Šiky střelců se k nim nesmějí přidat."
+        },
+        "exp-demigryph-knights": {
+          "title": "Rytíři na demigryfech (experimentální)",
+          "summary": "Nemají postih −1 k útokům za boj s nepřáteli, kteří působí hrůzu."
+        },
+        "exp-huntsmen": {
+          "title": "Lovci (experimentální)",
+          "summary": "Smějí nastoupit ze zálohy jako trpasličí hraničáři nebo Waywatchers a mají +1 k hodům na střelbu (zasahují na 3+ v otevřeném terénu, 4+ bráněné a 5+ opevněné cíle)."
+        },
+        "exp-outriders": {
+          "title": "Předjezdci (experimentální)",
+          "summary": "Až dvě jednotky pistolníků lze vyměnit za předjezdce za +10 bodů (předjezdci tak sdílejí limit pistolníků). Proti jejich střelbě se zbroj nepřítele počítá o stupeň horší, stejně jako proti arkebuzírům."
+        },
+        "exp-warrior-priest": {
+          "title": "Bojový kněz (experimentální)",
+          "summary": "Jednoho čaroděje na každých celých 1000 bodů lze vyměnit za bojového kněze za +15 bodů (sdílejí tak limit čaroděje). Sesílá kouzla ze seznamu Lovců čarodějnic, ne Impéria."
+        }
+      }
+    },
+    "bretonnia": {
+      "units": {
+        "unit-foot-knights": {
+          "name": "Pěší rytíři"
+        }
+      }
+    },
+    "dwarfs": {
+      "units": {
+        "unit-clansmen": {
+          "name": "Klanoví bojovníci"
+        },
+        "unit-longbeards": {
+          "name": "Dlouhovousí"
+        },
+        "unit-hammerers": {
+          "name": "Kladiváři"
+        }
+      },
+      "rules": {
+        "exp-clansmen": {
+          "title": "Klanoví bojovníci (experimentální)",
+          "summary": "Klanoví bojovníci nahrazují válečníky jako povinnou jednotku: aspoň 2 na každých celých 1000 bodů, válečníci nemají minimum. Jedna jednotka arkebuzírů na každých celých 1000 bodů se započítává do minima klanových bojovníků (jako dříve u válečníků)."
+        },
+        "exp-longbeards": {
+          "title": "Dlouhovousí (experimentální)",
+          "summary": "Nemají postih −1 k útokům za boj s nepřáteli, kteří působí hrůzu."
+        },
+        "exp-hammerers": {
+          "title": "Kladiváři (experimentální)",
+          "summary": "Osobní stráž generála: trpasličí armáda smí mít jen jednu jednotku, bez ohledu na velikost."
+        }
+      }
+    },
+    "high-elves": {
+      "units": {
+        "unit-seaguard": {
+          "name": "Mořská stráž"
+        },
+        "unit-swordmasters": {
+          "name": "Mistři meče"
+        },
+        "unit-phoenix-guard": {
+          "name": "Fénixova garda"
+        },
+        "unit-dragon-princes": {
+          "name": "Dračí princové"
+        }
+      },
+      "rules": {
+        "exp-seaguard": {
+          "title": "Mořská stráž (experimentální)",
+          "summary": "Jednu jednotku kopiníků na každých celých 1000 bodů lze vylepšit na mořskou stráž za +25 bodů (zde celkem 85 bodů); dál se počítá do minima kopiníků. Dostřel jen 15 cm."
+        },
+        "exp-phoenix-guard": {
+          "title": "Fénixova garda (experimentální)",
+          "summary": "Nemají postih −1 k útokům za boj s nepřáteli, kteří působí hrůzu."
+        },
+        "exp-dragon-princes": {
+          "title": "Dračí princové (experimentální)",
+          "summary": "Smějí si přehodit neúspěšné hody na zbroj proti ohnivým útokům (např. warpový oheň, plamenné dělo, Ohnivá koule, dračí dech). Jen jedna jednotka v armádě, bez ohledu na velikost."
+        }
+      }
+    },
+    "kislev": {
+      "units": {
+        "unit-urugan-cannons": {
+          "name": "Uruganská děla"
+        }
+      },
+      "rules": {
+        "exp-urugan-cannons": {
+          "title": "Uruganská děla (experimentální)",
+          "summary": "Řídí se pravidly jízdních děl ze seznamu Psů války."
+        }
+      }
+    },
+    "dark-elves": {
+      "units": {
+        "unit-executioners": {
+          "name": "Popravčí"
+        },
+        "unit-black-guard": {
+          "name": "Černá garda"
+        },
+        "unit-cold-one-chariots": {
+          "name": "Vozy studenokrevných"
+        }
+      },
+      "rules": {
+        "exp-executioners": {
+          "title": "Popravčí (experimentální)",
+          "summary": "Každá šestka na zásah zhorší cíli hod na zbroj o stupeň (4+ na 5+, 5+ na 6+, 6+ na žádnou). Neplatí proti jednotkám v opevněném terénu."
+        },
+        "exp-cold-one-chariots": {
+          "title": "Vozy studenokrevných (experimentální)",
+          "summary": "Libovolnou jednotku rytířů na studenokrevných lze vyměnit za vozy studenokrevných, které se pak počítají do limitu rytířů. Nesou opakovací kuše a smějí tvořit brigádu jen s vozy studenokrevných nebo rytíři na studenokrevných (a naopak)."
+        }
+      }
+    },
+    "beastmen": {
+      "units": {
+        "unit-pestigors": {
+          "name": "Pestigorové"
+        },
+        "unit-cygor": {
+          "name": "Cygor"
+        }
+      },
+      "rules": {
+        "exp-pestigors": {
+          "title": "Pestigorové (experimentální)",
+          "summary": "Jednu jednotku bestigorů na každých celých 1000 bodů lze vylepšit na pestigory za +35 bodů (zde celkem 115 bodů), sdílejí tedy limit bestigorů."
+        },
+        "exp-cygor": {
+          "title": "Cygor (experimentální)",
+          "summary": "Jeho střelba se řídí pravidly vrhače kamenů z Pravidel."
+        }
+      }
+    },
+    "orcs": {
+      "units": {
+        "unit-boar-chariots": {
+          "name": "Kančí vozy"
+        }
+      }
+    },
+    "vampire-counts": {
+      "units": {
+        "unit-blood-knights": {
+          "name": "Krvaví rytíři"
+        },
+        "unit-varghulf": {
+          "name": "Varghulf"
+        }
+      },
+      "rules": {
+        "exp-blood-knights": {
+          "title": "Krvaví rytíři (experimentální)",
+          "summary": "Armádní pravidlo Nemrtví se na ně nevztahuje, ale proti děsivým nepřátelům mají dál postih −1 v boji. +1 útok v prvním kole každého boje, když bojují čelem. Jen jedna jednotka v armádě."
+        },
+        "exp-varghulf": {
+          "title": "Varghulf (experimentální)",
+          "summary": "Nikdy nemá postih −1 k útokům za útok do boku nebo týlu. Po všech zásazích v kole boje, pokud přežije, si zregeneruje jeden zásah z toho kola (zásah se do výsledku boje přesto počítá)."
+        }
+      }
+    },
+    "skaven": {
+      "units": {
+        "unit-weapon-team": {
+          "name": "Zbraňový tým",
+          "notes": "Používá zbroj jednotky klanových krys, ke které se přidá."
+        },
+        "unit-hellpit-abomination": {
+          "name": "Ohavnost z pekelné jámy"
+        }
+      },
+      "items": {
+        "item-verminlord": {
+          "name": "Pán havěti"
+        }
+      },
+      "rules": {
+        "exp-weapon-team": {
+          "title": "Zbraňový tým (experimentální)",
+          "summary": "Nikdy nestojí sám: každý stojan se přidá k jednotce klanových krys jako její čtvrtý stojan, používá její zbroj, bojuje normálně a hráč ho smí odebrat jako ztrátu. Jeho ztráty nikdy nezpůsobí postih k velení ani nepravidelnou formaci a využívá magický prapor jednotky. Dva výstřely na 15 cm s výhledem do všech stran (ke zteči a úniku stále potřebuje výhled z čelní hrany); zbroj nepřítele se proti němu počítá o stupeň horší."
+        },
+        "exp-hellpit-abomination": {
+          "title": "Ohavnost z pekelné jámy (experimentální)",
+          "summary": "Nikdy netvoří brigádu, ani s jinou ohavností. Působí hrůzu. Střílí warpový oheň na 20 cm se 2 útoky. Po všech zásazích v kole boje, pokud přežije, si zregeneruje jeden zásah z toho kola (do výsledku se přesto počítá). Na každých 1000 bodů smí armáda mít buď ohavnost, nebo kolo zkázy, ne obojí."
+        },
+        "exp-verminlord": {
+          "title": "Pán havěti (experimentální)",
+          "summary": "Vylepšení jen pro šedého věštce: +3 útoky a jednotka, ke které se připojí, působí hrůzu."
+        }
+      }
+    },
+    "tomb-kings": {
+      "units": {
+        "unit-ushabti": {
+          "name": "Ušabti"
+        },
+        "unit-tomb-guard": {
+          "name": "Hrobková stráž"
+        }
+      },
+      "rules": {
+        "exp-elite-slots": {
+          "title": "Ušabti a hrobková stráž (experimentální)",
+          "summary": "Každá jednotka ušabti nebo hrobkové stráže se počítá i do limitu kostlivých vozů (např. při 1000 bodech zbude vedle jedné jednotky ušabti a jedné hrobkové stráže místo pro jednu jednotku vozů)."
+        },
+        "exp-ushabti": {
+          "title": "Ušabti (experimentální)",
+          "summary": "Rozkazy hrobkového krále ušabti (nebo brigádě, která je obsahuje) mají −1 k velení; liší kněz je vydává bez postihu."
+        },
+        "exp-tomb-guard": {
+          "title": "Hrobková stráž (experimentální)",
+          "summary": "První rozkaz, který generál osobně vydá jednotce hrobkové stráže v tahu, uspěje na 10 nebo méně bez postihů; další rozkazy používají jeho běžné velení a postihy. Platí jen pro jednotky hrobkové stráže, ne pro smíšené brigády."
+        }
+      },
+      "spells": {
+        "spell-eternal-servitude": {
+          "name": "Věčná služba",
+          "summary": "Cílem je spřátelená jednotka kostlivců, kostlivých lučištníků nebo kostlivé jízdy, která začala se třemi stojany a jeden nebo dva ztratila; výhled není potřeba. Jeden stojan se vrátí, postaví se tak, aby se dotýkal stojanu jednotky a hleděl stejným směrem. V boji se smí dotýkat nepřítele a počítá se jako útočící zteči, pokud jednotka útočila. Nejde-li umístit, kouzlo selže."
+        },
+        "spell-doom-and-despair": {
+          "name": "Zkáza a zoufalství",
+          "summary": "Cílem je nepřátelská jednotka v dosahu, viditelná i neviditelná. Do konce příštího tahu soupeře nesmí vést zteč a v boji nebude pronásledovat ani postupovat, ani když by normálně musela. Platí i na nemrtvé."
+        }
+      }
+    },
+    "kingdoms-of-ind": {
+      "name": "Království Indu",
+      "units": {
+        "unit-archers": {
+          "name": "Lučištníci"
+        },
+        "unit-warriors": {
+          "name": "Válečníci"
+        },
+        "unit-devan-hosts": {
+          "name": "Zástupy dévů"
+        },
+        "unit-forest-creatures": {
+          "name": "Lesní tvorové"
+        },
+        "unit-nobles": {
+          "name": "Šlechtici"
+        },
+        "unit-horsemen": {
+          "name": "Jezdci"
+        },
+        "unit-devan-riders": {
+          "name": "Dévští jezdci"
+        },
+        "unit-elephants": {
+          "name": "Sloni"
+        },
+        "unit-devan-flyers": {
+          "name": "Létající dévové"
+        },
+        "char-maharajah": {
+          "name": "Maharádža"
+        },
+        "char-rajah": {
+          "name": "Rádža"
+        },
+        "char-purohita": {
+          "name": "Purohita"
+        },
+        "mount-elephant": {
+          "name": "Slon"
+        },
+        "mount-chariot": {
+          "name": "Vůz"
+        }
+      },
+      "rules": {
+        "battling-devans": {
+          "title": "Bojující dévové",
+          "summary": "Na začátku každého tahu Indu, pokud má armáda ještě stojan dévů nebo avatara, hoď K6: na 5–6 smí hráč Indu v tom tahu kdykoli přehodit jednu K6; na 1–2 smí soupeř přinutit hráče Indu přehodit jednu K6; na 3–4 se nic neděje."
+        },
+        "r1": {
+          "title": "Dévové",
+          "summary": "Nemají postih −1 k útokům proti děsivým nepřátelům. Rozkazy dévům v brigádě s jinými jednotkami mají −1 k velení. Na začátku fáze velení hodí každá jednotka dévů, která ztratila stojan, K6 (−1, pokud ztratila dva stojany a je dál než 20 cm od avatara nebo purohity): 0–1 ztratí stojan (avatar u ní zmizí s posledním stojanem), 2–3 jednotka je zmatená, 4–5 nic (zmatená jednotka se vzpamatuje), 6 jednotka získá zpět stojan ve formaci, je-li místo."
+        },
+        "r2": {
+          "title": "Lesní tvorové",
+          "summary": "Smějí tvořit brigádu jen s jinými lesními tvory a nemají postih −1 k velení za hustý terén."
+        },
+        "r3": {
+          "title": "Jezdci",
+          "summary": "Dostřel 15 cm a smějí střílet z kterékoli hrany podstavce."
+        },
+        "r4": {
+          "title": "Sloni",
+          "summary": "Působí hrůzu a nesmějí tvořit brigádu s jízdou ani vozy. Kdykoli by byli zmateni, místo toho se splaší: nepřijímají rozkazy ani nejednají z iniciativy; na začátku fáze velení hoď K6: 1–2 plný pohyb k nejbližšímu nepříteli, 3–4 plný pohyb přímo od nejbližšího nepřítele (v obou případech je dotyk s nepřítelem zteč, s přáteli jimi proniknou), 5 plný pohyb k nejbližší spřátelené jednotce, 6 plný pohyb přímo od ní (dotyk s jakoukoli jednotkou je zteč). Splašená jednotka, která vede zteč, bojuje v tom boji jako nepřátelská, po vítězství musí pronásledovat a místo postupu se zastaví. Splašení skončí na konci příští fáze velení jejího hráče."
+        },
+        "r5": {
+          "title": "Létající dévové",
+          "summary": "Létají a stojí čelem k dlouhé hraně podstavce."
+        },
+        "r6": {
+          "title": "Avatar",
+          "summary": "Avatar se nekupuje: objeví se jen kouzlem Hle, avatar, místo purohity. Je to hrdina s +3 útoky a velením 6 a jednotka, ke které se připojí, působí hrůzu."
+        },
+        "r7": {
+          "title": "Slon (nosič)",
+          "summary": "Postava na slonovi se nesmí připojit ke spřátelené smrtelné jízdě ani vozům. Jednotka, ke které se připojí, působí hrůzu."
+        }
+      },
+      "spells": {
+        "spell-behold-the-avatar": {
+          "name": "Hle, avatar",
+          "summary": "Smí uspět jen jednou za hru. Purohita se nahradí avatarem (viz pravidlo Avatar); purohita se počítá jako ztracený pro vítězné body."
+        },
+        "spell-thousand-eyed-spies": {
+          "name": "Tisícioké špehy",
+          "summary": "Cílem je viditelná nepřátelská jednotka, která není v boji. Do konce příští fáze velení jejího hráče nesmí být součástí brigády."
+        },
+        "spell-tongues-of-fire": {
+          "name": "Ohnivé jazyky",
+          "summary": "Cílem je viditelná nepřátelská jednotka, která není v boji. Dostane 3 střelecké útoky, které ignorují zbroj, a lze ji zatlačit jako běžnou střelbou."
+        },
+        "spell-summon-devans": {
+          "name": "Přivolání dévů",
+          "summary": "Cílem je spřátelená jednotka dévů, která ztratila jeden nebo dva stojany; výhled není potřeba. Jeden stojan se vrátí do formace; v boji se smí dotýkat nepřítele a počítá se jako útočící zteči, pokud jednotka útočila. Nejde-li umístit, kouzlo selže."
+        }
+      }
+    },
+    "weihnachtsmann": {
+      "name": "Weihnachtsmann (Ježíškova armáda)",
+      "units": {
+        "unit-elfen": {
+          "name": "Elfové"
+        },
+        "unit-wichtel": {
+          "name": "Skřítci"
+        },
+        "unit-mail-order-trolls": {
+          "name": "Zásilkoví trollové"
+        },
+        "unit-gruene-zipfelmuetzen": {
+          "name": "Zelené čepičky"
+        },
+        "unit-polar-bears": {
+          "name": "Lední medvědi"
+        },
+        "unit-christmas-trees": {
+          "name": "Vánoční stromky"
+        },
+        "unit-ghost": {
+          "name": "Duch"
+        },
+        "unit-present-lobber": {
+          "name": "Vrhač dárků"
+        },
+        "unit-snow-cannon": {
+          "name": "Sněžné dělo"
+        },
+        "char-nikolaus": {
+          "name": "Mikuláš"
+        },
+        "char-knecht-ruprecht": {
+          "name": "Knecht Ruprecht"
+        },
+        "char-weihnachtssaenger": {
+          "name": "Koledník"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Skřítci",
+          "summary": "Dostřel 15 cm s běžným palebným úhlem."
+        },
+        "r2": {
+          "title": "Zásilkoví trollové",
+          "summary": "Velmi tupí: rozkazy jim nebo brigádě, která je obsahuje, mají navíc −1 k velení. Po odebrání celých stojanů v každém kole boje si zregenerují jeden zbylý zásah (do výsledku boje se přesto počítá)."
+        },
+        "r3": {
+          "title": "Zelené čepičky",
+          "summary": "Saně létají jako běžní letci a při zteči na nepřítele v otevřeném terénu mají +1 útok jako vozy. Smějí útočit na jednotky na hradbách, ty se ale stále počítají jako opevněné."
+        },
+        "r4": {
+          "title": "Lední medvědi",
+          "summary": "Netvoři postavení jako pěchota (čelem k dlouhé hraně), lesy a horami se pohybují jako pěchota, ale nejsou tam bránění. Brigádu tvoří jen s jinými ledními medvědy. Vyhrají-li první kolo boje na zásahy, dostanou před vyhodnocením jeden útok navíc za každý stojan. Musejí pronásledovat a postupovat, když mohou."
+        },
+        "r5": {
+          "title": "Vánoční stromky",
+          "summary": "Postavené jako pěchota, smějí vstoupit do lesa, ale nejsou tam bránění. Smějí se rozestavit ve vlastní zóně nebo v kterémkoli lese na stole. Dobré armády (Albion, Arábie, Bretonnie, Kitaj, Psi války, Trpaslíci, Impérium, Vznešení elfové, Kislev, Ještěři, Nippon, Seveřané, Lovci čarodějnic, Lesní elfové) na ně z iniciativy nevedou zteč. Jednotky do 20 cm od stojanu stromků mají navíc −1 k velení; zlé a nemrtvé armády se jich nebojí."
+        },
+        "r6": {
+          "title": "Duch",
+          "summary": "Brigádu tvoří jen s jinými duchy. Nemůže útočit ani být napaden, působí hrůzu nepřátelským stojanům do 20 cm a pro výhled se počítá jako postava. Přátelé jím smějí projít, ale nesmějí na něm skončit pohyb; nepřátelé na něj nesmějí vést zteč ani jím projít."
+        },
+        "r7": {
+          "title": "Vrhač dárků",
+          "summary": "Dostřel 60 cm, nesmí střílet při obraně proti zteči. Zásah nezpůsobí ztráty ani zatlačení, ale cíl je automaticky zmatený. Jiná střelba a magie takto zmatenou jednotku nezatlačují, ztráty však platí."
+        },
+        "r8": {
+          "title": "Sněžné dělo",
+          "summary": "Dostřel 30 cm. Místo hodu na zásah hodí 2K6 na zatlačení (o 2 kostky víc, pokud byl cíl už zasažen); úpravy za opevnění a bránění platí. Když střílí při obraně proti zteči, útočník ztratí 2K6 cm pohybu; nedosáhne-li pak, dojde do kontaktu a je odtlačen o chybějící vzdálenost (ve fázi velení mu lze dál dávat rozkazy, při iniciativě ne)."
+        },
+        "r9": {
+          "title": "Mikuláš",
+          "summary": "Jede na létajících saních, které se počítají jako létající vůz; útok navíc za zteč už je v jeho profilu."
+        },
+        "r10": {
+          "title": "Knecht Ruprecht",
+          "summary": "Jednotka, ke které se připojí, působí hrůzu zlým armádám (Zvířecí lidé, Chaos, Trpaslíci chaosu, Démoni, Temní elfové, Goblini, Zlobří království, Orkové, Skaveni, Hrobkoví králové, Upíří hrabata)."
+        }
+      },
+      "spells": {
+        "spell-stille-nacht": {
+          "name": "Tichá noc",
+          "summary": "Cílová nepřátelská jednotka nesmí v příští fázi velení přijímat rozkazy (iniciativa a návrat k postavě dál fungují)."
+        },
+        "spell-o-tannenbaum": {
+          "name": "Ó jedličko",
+          "summary": "Je-li na stole les, umísti do něj jednotku vánočních stromků (potřebuješ náhradní modely). Nesmí se postavit do boje."
+        },
+        "spell-ihr-kinderlein-kommet": {
+          "name": "Pojďte, dítky",
+          "summary": "Cílová nepřátelská jednotka udělá plný pohyb k sesilateli, nejbližší stojan první, zastaví se 1 cm před ním a obchází neprůchodný terén. Přátelé v cestě musejí uhnout, jinak se jednotka zastaví zmatená; dosažení nepřítele je běžná zteč."
+        },
+        "spell-froehliche-weihnacht": {
+          "name": "Veselé Vánoce všude",
+          "summary": "Cílem je boj s aspoň jedním stojanem v dosahu. Zruší se dřív, než začne, a obě strany hned hodí na ústup a ustoupí, nepřítel sesilatele první."
+        }
+      }
+    }
+  }
+}

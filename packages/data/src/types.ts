@@ -180,7 +180,7 @@ export interface Spell {
   range: number | null;
   /** Shrnutí vlastními slovy; plné znění je v knize. */
   summary: string;
-  /** Tištěné číslo strany v knize. */
+  /** Tištěné číslo strany v knize; 0 = zdroj bez stran (např. experimentální seznamy z webu). */
   page: number;
 }
 
@@ -255,6 +255,7 @@ export interface MagicDefinition {
 export interface ArmyDefinition {
   id: string;
   name: string;
+  /** page 0 = zdroj bez stran (např. experimentální seznamy z webu). */
   source: { book: string; version: string; page: number };
   units: Unit[];
   rules: SpecialRule[];
@@ -262,6 +263,31 @@ export interface ArmyDefinition {
   items?: Item[];
   /** Seznam kouzel armády; armáda bez kouzel (např. Dwarfs) ho nemá. */
   spells?: Spell[];
+  constraints?: Constraint[];
+  minCredits?: MinCredit[];
+}
+
+/**
+ * Doplněk armády ze základního balíčku (packs/<pack>/patches/<armáda>.json, jen balíčky s `extends`).
+ * Přidá k armádě nové jednotky, pravidla, předměty, kouzla a omezení, nebo nahradí jednotky se stejným id,
+ * aniž by se musela kopírovat celá armáda. Existující id se nemění (share kódy). Výsledkem je běžná armáda.
+ */
+export interface ArmyPatch {
+  /** Id armády v základním balíčku. */
+  army: string;
+  /** Nové jednotky; každá se zařadí za poslední jednotku stejného druhu (kind). */
+  units?: Unit[];
+  /** Jednotky, které celé nahradí jednotku se stejným id (např. nová výjimka v attach). */
+  replaceUnits?: Unit[];
+  rules?: SpecialRule[];
+  /** Pravidla, která celá nahradí pravidlo se stejným id (změněné znění). */
+  replaceRules?: SpecialRule[];
+  items?: Item[];
+  spells?: Spell[];
+  /** Kouzla, která celá nahradí kouzlo se stejným id (např. jiný dosah). */
+  replaceSpells?: Spell[];
+  /** Id kouzel, která se odeberou (kouzla nejsou v share kódech). */
+  removeSpells?: string[];
   constraints?: Constraint[];
   minCredits?: MinCredit[];
 }

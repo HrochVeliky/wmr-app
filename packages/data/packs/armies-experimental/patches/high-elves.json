@@ -1,0 +1,101 @@
+{
+  "army": "high-elves",
+  "units": [
+    {
+      "id": "unit-seaguard",
+      "name": "Seaguard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-seaguard"
+      ]
+    },
+    {
+      "id": "unit-swordmasters",
+      "name": "Swordmasters",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "unit-phoenix-guard",
+      "name": "Phoenix Guard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-phoenix-guard"
+      ]
+    },
+    {
+      "id": "unit-dragon-princes",
+      "name": "Dragon Princes",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 165,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-dragon-princes"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "exp-seaguard",
+      "title": "Seaguard (experimental)",
+      "summary": "One Spearmen unit per full 1000 points may be upgraded to Seaguard for +25 points (85 points in total here); it still counts towards the Spearmen minimum. Shooting range only 15 cm."
+    },
+    {
+      "id": "exp-phoenix-guard",
+      "title": "Phoenix Guard (experimental)",
+      "summary": "They ignore the -1 Attack penalty for fighting enemies that cause terror."
+    },
+    {
+      "id": "exp-dragon-princes",
+      "title": "Dragon Princes (experimental)",
+      "summary": "They may re-roll failed armour saves against fire attacks (e.g. Warpfire, Flame Cannon, Ball of Flame, dragon breath). Only one unit per army, however large."
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "absoluteMax",
+      "unit": "unit-dragon-princes",
+      "max": 1
+    }
+  ],
+  "minCredits": [
+    {
+      "unit": "unit-seaguard",
+      "countsTowardMinOf": "unit-spearmen",
+      "perThousand": 1
+    }
+  ]
+}

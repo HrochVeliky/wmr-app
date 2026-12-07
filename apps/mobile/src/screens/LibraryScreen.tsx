@@ -64,7 +64,7 @@ export function LibraryArmyScreen({ armyId }: { armyId: string }) {
 
   return (
     <Screen>
-      <TopBar title={def.name} subtitle={`${packRef(armies)} · ${t("common.page", { page: def.source.page })}`} />
+      <TopBar title={def.name} subtitle={def.source.page > 0 ? `${packRef(armies)} · ${t("common.page", { page: def.source.page })}` : packRef(armies)} />
       <Body bottom={32} gap={8}>
         <Row gap={6}>
           <Pill label={t("library.units")} active={part === "units"} onPress={() => setPart("units")} />
@@ -113,7 +113,7 @@ export function LibraryArmyScreen({ armyId }: { armyId: string }) {
                 <Accordion
                   key={s.id}
                   title={s.name}
-                  meta={[t("library.castValue", { cast: s.castLabel }), s.rangeLabel ? t("library.range", { range: s.rangeLabel }) : t("library.noRange"), t("common.page", { page: s.page })].join(" · ")}
+                  meta={[t("library.castValue", { cast: s.castLabel }), s.rangeLabel ? t("library.range", { range: s.rangeLabel }) : t("library.noRange"), ...(s.page > 0 ? [t("common.page", { page: s.page })] : [])].join(" · ")}
                   initiallyOpen={!!q}
                 >
                   <Txt>{s.summary}</Txt>

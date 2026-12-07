@@ -1,0 +1,306 @@
+{
+  "id": "weihnachtsmann",
+  "name": "Weihnachtsmann",
+  "source": {
+    "book": "Warmaster Revolution Experimental Units (warmaster.info)",
+    "version": "Weihnachtsmann",
+    "page": 0
+  },
+  "units": [
+    {
+      "id": "unit-elfen",
+      "name": "Elfen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 60,
+      "min": 2,
+      "max": null
+    },
+    {
+      "id": "unit-wichtel",
+      "name": "Wichtel",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 55,
+      "min": 1,
+      "max": null,
+      "rules": [
+        "r1"
+      ]
+    },
+    {
+      "id": "unit-mail-order-trolls",
+      "name": "Mail Order Trolls",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "5",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 3,
+      "rules": [
+        "r2"
+      ]
+    },
+    {
+      "id": "unit-gruene-zipfelmuetzen",
+      "name": "Grüne Zipfelmützen",
+      "kind": "troop",
+      "type": "chariot",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": 3,
+      "flying": true,
+      "rules": [
+        "r3"
+      ]
+    },
+    {
+      "id": "unit-polar-bears",
+      "name": "Polar Bears",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "5",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 85,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r4"
+      ]
+    },
+    {
+      "id": "unit-christmas-trees",
+      "name": "Christmas Trees",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "3",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 125,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r5"
+      ]
+    },
+    {
+      "id": "unit-ghost",
+      "name": "Ghost",
+      "kind": "troop",
+      "type": "monster",
+      "attacks": "-",
+      "hits": null,
+      "armour": null,
+      "command": null,
+      "unitSize": "1",
+      "points": 100,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r6"
+      ]
+    },
+    {
+      "id": "unit-present-lobber",
+      "name": "Present Lobber",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "1",
+      "points": 30,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r7"
+      ]
+    },
+    {
+      "id": "unit-snow-cannon",
+      "name": "Snow Cannon",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/2",
+      "hits": 2,
+      "armour": null,
+      "command": null,
+      "unitSize": "1",
+      "points": 35,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r8"
+      ]
+    },
+    {
+      "id": "char-nikolaus",
+      "name": "Nikolaus",
+      "kind": "character",
+      "type": "general",
+      "attacks": "+3",
+      "hits": null,
+      "armour": null,
+      "command": 10,
+      "unitSize": "1",
+      "points": 165,
+      "min": 1,
+      "max": 1,
+      "rules": [
+        "r9"
+      ]
+    },
+    {
+      "id": "char-knecht-ruprecht",
+      "name": "Knecht Ruprecht",
+      "kind": "character",
+      "type": "hero",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 8,
+      "unitSize": "1",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "r10"
+      ]
+    },
+    {
+      "id": "char-weihnachtssaenger",
+      "name": "Weihnachtssänger",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+0",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 45,
+      "min": null,
+      "max": 1
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "number": 1,
+      "title": "Wichtel",
+      "summary": "Shooting range 15 cm with the normal arc of fire."
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "title": "Mail Order Trolls",
+      "summary": "Very dim: orders to them, or to a brigade containing them, take an extra -1 Command. After whole stands are removed in each combat round they regenerate one leftover hit (it still counts for the combat result)."
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "title": "Grüne Zipfelmützen",
+      "summary": "The sleighs fly like normal flyers and get the chariot +1 Attack when charging enemies in the open. They may attack units on walls, which still count as fortified."
+    },
+    {
+      "id": "r4",
+      "number": 4,
+      "title": "Polar Bears",
+      "summary": "Monsters based like infantry (facing the long edge) that move through woods and mountains like infantry without counting as defended. They brigade only with other Polar Bears. If they win the first combat round on hits, they get one extra attack per stand before results are worked out. They must pursue and advance when able."
+    },
+    {
+      "id": "r5",
+      "number": 5,
+      "title": "Christmas Trees",
+      "summary": "Based like infantry and can enter woods without counting as defended. They may deploy in their own zone or in any wood on the table. Good armies (Albion, Araby, Bretonnia, Cathay, Dogs of War, Dwarfs, Empire, High Elves, Kislev, Lizardmen, Nippon, Norse, Witch Hunters, Wood Elves) will not charge them on initiative. Units within 20 cm of a Tree stand take an extra -1 Command; evil and undead armies are immune."
+    },
+    {
+      "id": "r6",
+      "number": 6,
+      "title": "Ghost",
+      "summary": "Brigades only with other Ghosts. It cannot attack or be attacked, causes terror in enemy stands within 20 cm and counts as a character for line of sight. Friends may move through it but not end a move on it; enemies may not charge or move through it."
+    },
+    {
+      "id": "r7",
+      "number": 7,
+      "title": "Present Lobber",
+      "summary": "Range 60 cm, cannot stand and shoot. A hit causes no casualties and no drive back but automatically confuses the target. Other shooting and magic do not drive the unit back while it is confused this way, though casualties still apply."
+    },
+    {
+      "id": "r8",
+      "number": 8,
+      "title": "Snow Cannon",
+      "summary": "Range 30 cm. Instead of rolling to hit it rolls 2D6 for drive back (2 more dice if the target was already hit); fortified and defended modifiers apply. When it stands and shoots, the charger loses 2D6 cm of movement; if it then falls short, it moves into contact and is pushed back by the shortfall (it can still be ordered if this was in the Command phase, but not if it was on initiative)."
+    },
+    {
+      "id": "r9",
+      "number": 9,
+      "title": "Nikolaus",
+      "summary": "Rides a flying sleigh that counts as a flying chariot; the extra charge Attack is already in his profile."
+    },
+    {
+      "id": "r10",
+      "number": 10,
+      "title": "Knecht Ruprecht",
+      "summary": "A unit he joins causes terror against evil armies (Beastmen, Chaos, Chaos Dwarfs, Daemons, Dark Elves, Goblins, Ogre Kingdoms, Orcs, Skaven, Tomb Kings, Vampire Counts)."
+    }
+  ],
+  "spells": [
+    {
+      "id": "spell-stille-nacht",
+      "name": "Stille Nacht",
+      "cast": 4,
+      "range": 30,
+      "summary": "The target enemy unit cannot receive orders in its next Command phase (initiative and homing back still work).",
+      "page": 0
+    },
+    {
+      "id": "spell-o-tannenbaum",
+      "name": "O Tannenbaum",
+      "cast": 6,
+      "range": null,
+      "summary": "If there is a wood or forest on the table, place a Christmas Trees unit in one of them (spare models needed). It cannot be placed into combat.",
+      "page": 0
+    },
+    {
+      "id": "spell-ihr-kinderlein-kommet",
+      "name": "Ihr Kinderlein kommet",
+      "cast": 5,
+      "range": 30,
+      "summary": "The target enemy unit moves its full move towards the caster, closest stand first, stopping 1 cm short of him and going round impassable terrain. Friends in the way must make room or the unit stops confused; reaching an enemy is a normal charge.",
+      "page": 0
+    },
+    {
+      "id": "spell-froehliche-weihnacht",
+      "name": "Fröhliche Weihnacht überall",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target a combat with at least one stand in range. It is cancelled before it starts and both sides immediately roll for and make fall backs, the caster's enemy first.",
+      "page": 0
+    }
+  ]
+}

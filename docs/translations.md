@@ -59,7 +59,9 @@ Balíček pravidel (`packs/rules/i18n/cs.json`):
 ```
 
 Balíček s `extends` převezme překlady základního balíčku kromě armád, které sám přepisuje, a kromě Regiments,
-pokud má vlastní. Vlastní soubor `i18n/<jazyk>.json` je doplní nebo nahradí po celých armádách.
+pokud má vlastní. Vlastní soubor `i18n/<jazyk>.json` je doplní nebo nahradí po celých armádách; u armády upravené
+doplňkem (`patches/`) se vlastní texty přidají k převzatým po jednotlivých jednotkách, pravidlech, předmětech a kouzlech
+(texty kouzel, která doplněk odebral, se zahodí).
 
 ## Jak to používá appka
 

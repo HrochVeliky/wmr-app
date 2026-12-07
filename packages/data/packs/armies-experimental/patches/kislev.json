@@ -1,0 +1,29 @@
+{
+  "army": "kislev",
+  "units": [
+    {
+      "id": "unit-urugan-cannons",
+      "name": "Urugan Cannons",
+      "kind": "troop",
+      "type": "artillery",
+      "attacks": "1/2+ bounce",
+      "hits": 2,
+      "armour": null,
+      "command": null,
+      "unitSize": "2",
+      "points": 90,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-urugan-cannons"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "exp-urugan-cannons",
+      "title": "Urugan Cannons (experimental)",
+      "summary": "They follow the Galloper Guns rules of the Dogs of War list."
+    }
+  ]
+}

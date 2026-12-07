@@ -1,0 +1,75 @@
+{
+  "army": "dark-elves",
+  "units": [
+    {
+      "id": "unit-executioners",
+      "name": "Executioners",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-executioners"
+      ]
+    },
+    {
+      "id": "unit-black-guard",
+      "name": "Black Guard",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "unit-cold-one-chariots",
+      "name": "Cold One Chariots",
+      "kind": "troop",
+      "type": "chariot",
+      "attacks": "3/2",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 120,
+      "min": null,
+      "max": null,
+      "rules": [
+        "exp-cold-one-chariots"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "exp-executioners",
+      "title": "Executioners (experimental)",
+      "summary": "Every to-hit roll of 6 worsens the target's armour save by one (4+ to 5+, 5+ to 6+, 6+ to none). No effect on units in fortified terrain."
+    },
+    {
+      "id": "exp-cold-one-chariots",
+      "title": "Cold One Chariots (experimental)",
+      "summary": "Any Cold One Knights unit may be swapped for Cold One Chariots, which then count towards the Cold One Knights limit. They carry repeater crossbows and may brigade only with Cold One Chariots or Cold One Knights (and vice versa)."
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "combinedMax",
+      "units": [
+        "unit-cold-one-knights",
+        "unit-cold-one-chariots"
+      ],
+      "perThousand": 3
+    }
+  ]
+}

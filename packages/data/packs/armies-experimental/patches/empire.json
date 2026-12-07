@@ -1,0 +1,179 @@
+{
+  "army": "empire",
+  "units": [
+    {
+      "id": "unit-greatswords",
+      "name": "Greatswords",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 75,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-greatswords"
+      ]
+    },
+    {
+      "id": "unit-foot-knights",
+      "name": "Foot Knights",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 80,
+      "min": null,
+      "max": 1
+    },
+    {
+      "id": "unit-demigryph-knights",
+      "name": "Demigryph Knights",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 155,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-demigryph-knights"
+      ]
+    },
+    {
+      "id": "unit-huntsmen",
+      "name": "Huntsmen",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "2/1",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "3",
+      "points": 65,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "exp-huntsmen"
+      ]
+    },
+    {
+      "id": "unit-outriders",
+      "name": "Outriders",
+      "kind": "troop",
+      "type": "cavalry",
+      "attacks": "3/1",
+      "hits": 3,
+      "armour": 5,
+      "command": null,
+      "unitSize": "3",
+      "points": 105,
+      "min": null,
+      "max": 2,
+      "rules": [
+        "exp-outriders"
+      ]
+    },
+    {
+      "id": "char-warrior-priest",
+      "name": "Warrior Priest",
+      "kind": "character",
+      "type": "wizard",
+      "attacks": "+1",
+      "hits": null,
+      "armour": null,
+      "command": 7,
+      "unitSize": "1",
+      "points": 60,
+      "min": null,
+      "max": 1,
+      "rules": [
+        "exp-warrior-priest"
+      ]
+    }
+  ],
+  "replaceUnits": [
+    {
+      "id": "unit-skirmishers",
+      "name": "Skirmishers",
+      "kind": "addon",
+      "type": "infantry",
+      "attacks": "4",
+      "hits": 3,
+      "armour": null,
+      "command": null,
+      "unitSize": "+1",
+      "points": 20,
+      "min": null,
+      "max": null,
+      "armourAlt": 6,
+      "attach": {
+        "types": [
+          "infantry"
+        ],
+        "excludeUnits": [
+          "unit-flagellants",
+          "unit-greatswords"
+        ]
+      },
+      "rules": [
+        "r3"
+      ],
+      "notes": "Armour is the same as the unit this stand is added to (printed as 'none or X+' in the book)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "exp-greatswords",
+      "title": "Greatswords (experimental)",
+      "summary": "+1 Attack in the first round of a combat in which they charged. Skirmishers cannot join them."
+    },
+    {
+      "id": "exp-demigryph-knights",
+      "title": "Demigryph Knights (experimental)",
+      "summary": "They ignore the -1 Attack penalty for fighting enemies that cause terror."
+    },
+    {
+      "id": "exp-huntsmen",
+      "title": "Huntsmen (experimental)",
+      "summary": "They may ambush like Dwarf Rangers or Waywatchers and add +1 to their shooting rolls (hit on 3+ in the open, 4+ defended, 5+ fortified)."
+    },
+    {
+      "id": "exp-outriders",
+      "title": "Outriders (experimental)",
+      "summary": "Up to two Pistolier units may be swapped for Outriders at +10 points each (so Outriders share the Pistoliers' limit). Enemy Armour counts one worse against their shooting, as against Handgunners."
+    },
+    {
+      "id": "exp-warrior-priest",
+      "title": "Warrior Priest (experimental)",
+      "summary": "One Wizard per full 1000 points may be swapped for a Warrior Priest at +15 points (so they share the Wizard's limit). He casts spells from the Witch Hunters list, not the Empire one."
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "combinedMax",
+      "units": [
+        "unit-pistoliers",
+        "unit-outriders"
+      ],
+      "perThousand": 4
+    },
+    {
+      "kind": "combinedMax",
+      "units": [
+        "char-wizard",
+        "char-warrior-priest"
+      ],
+      "perThousand": 1
+    }
+  ]
+}

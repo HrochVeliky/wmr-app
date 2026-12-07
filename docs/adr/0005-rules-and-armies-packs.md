@@ -18,6 +18,9 @@ say which rules it was built with. Future migrations between rules and army vers
     `rulesCompat` = the rules pack id and versions the army book was written for. The source `pack.json` may list
     `order` (army ids in the order of the army book's contents); the build emits `armies` in that order.
 - `wmr-armies-experimental` extends `wmr-armies`. Extending is only allowed between armies packs.
+  Besides whole armies (`armies/`, replacing the army with the same id or adding a new one, after the official ones)
+  an extending pack may carry patches (`patches/<army>.json`, `ArmyPatch`) that add or replace units, rules, items,
+  spells and limits of a base army. The build applies them, so the finished pack holds ordinary armies.
 - The app bundles one pack of each type and keeps one **active** pack per type. Installing, switching and removing
   work per type; `isCompatible(rules, armies)` checks `rulesCompat` and the app warns when it does not match.
 - Game logic stays in `@wmr/core`; packs only carry data and parameters (`packContext(rules, armies)` builds what
