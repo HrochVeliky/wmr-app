@@ -4,8 +4,11 @@ import { BUNDLED_ARMIES, BUNDLED_RULES, findArmy, withArmiesTranslations, withRu
 import { armyReference, localizePack, packContext, packLanguages, resolveLanguage, validateArmy } from "../src/index.ts";
 import type { ArmyList } from "../src/index.ts";
 
+const { translations: _a, ...ARMIES } = BUNDLED_ARMIES;
+const { translations: _r, ...RULES } = BUNDLED_RULES;
+
 // Jen testovací překlad (texty s prefixem), skutečné překlady obsahu zatím nejsou.
-const armies = withArmiesTranslations(BUNDLED_ARMIES, [
+const armies = withArmiesTranslations(ARMIES, [
   {
     language: "cs",
     languageName: "Čeština",
@@ -16,13 +19,13 @@ const armies = withArmiesTranslations(BUNDLED_ARMIES, [
     regiments: { units: { "unit-pirazzos-lost-legion": { name: "[cs] Lost Legion" } } },
   },
 ]);
-const rules = withRulesTranslations(BUNDLED_RULES, [{ language: "cs", languageName: "Čeština", items: { "item-battle-banner": { name: "[cs] Battle Banner" } } }]);
+const rules = withRulesTranslations(RULES, [{ language: "cs", languageName: "Čeština", items: { "item-battle-banner": { name: "[cs] Battle Banner" } } }]);
 
 test("English and unknown languages return the same pack", () => {
   assert.equal(localizePack(armies, "en"), armies);
   assert.equal(localizePack(armies, "de"), armies);
   assert.equal(localizePack(armies, undefined), armies);
-  assert.equal(localizePack(BUNDLED_ARMIES, "cs"), BUNDLED_ARMIES);
+  assert.equal(localizePack(ARMIES, "cs"), ARMIES);
   assert.equal(resolveLanguage(armies, "de"), "en");
   assert.equal(resolveLanguage(armies, "cs"), "cs");
   assert.deepEqual(packLanguages(rules), ["en", "cs"]);
@@ -31,7 +34,7 @@ test("English and unknown languages return the same pack", () => {
 test("translated texts replace English, missing ones fall back, ids and numbers stay", () => {
   const cs = localizePack(armies, "cs");
   const empire = findArmy(cs, "empire")!;
-  const enEmpire = findArmy(BUNDLED_ARMIES, "empire")!;
+  const enEmpire = findArmy(ARMIES, "empire")!;
   assert.equal(empire.name, "[cs] Empire");
   assert.equal(empire.units[0]!.name, "[cs] Halberdiers");
   assert.equal(empire.units[1]!.name, enEmpire.units[1]!.name);
@@ -41,8 +44,8 @@ test("translated texts replace English, missing ones fall back, ids and numbers 
   assert.equal(findArmy(cs, "dwarfs")!.items!.find((i) => i.id === "item-anvil")!.name, "[cs] Anvil");
   assert.equal(cs.regiments!.units.find((u) => u.id === "unit-pirazzos-lost-legion")!.name, "[cs] Lost Legion");
   // mimo texty je balíček stejný
-  const strip = (p: typeof BUNDLED_ARMIES) => JSON.stringify(p, (k, v) => (["name", "title", "summary", "notes", "countsAsText", "translations"].includes(k) ? undefined : v));
-  assert.equal(strip(cs), strip(BUNDLED_ARMIES));
+  const strip = (p: typeof ARMIES) => JSON.stringify(p, (k, v) => (["name", "title", "summary", "notes", "countsAsText", "translations"].includes(k) ? undefined : v));
+  assert.equal(strip(cs), strip(ARMIES));
   assert.equal(cs.type, "armies");
   // vstup se nemění
   assert.equal(findArmy(armies, "empire")!.name, "Empire");
@@ -70,4 +73,11 @@ test("a saved army works the same in every language (it stores only ids)", () =>
   const ref = armyReference(cs, list, csCtx);
   assert.ok(JSON.stringify(ref).includes("[cs] Halberdiers"));
   assert.ok(JSON.stringify(ref).includes("[cs] Battle Banner"));
+});
+
+test("bundled Czech: names switch, ids stay", () => {
+  const cs = localizePack(BUNDLED_ARMIES, "cs");
+  assert.equal(findArmy(cs, "empire")!.name, "Císařství");
+  assert.equal(findArmy(BUNDLED_ARMIES, "empire")!.name, "Empire");
+  assert.deepEqual(findArmy(cs, "empire")!.units.map((u) => u.id), findArmy(BUNDLED_ARMIES, "empire")!.units.map((u) => u.id));
 });

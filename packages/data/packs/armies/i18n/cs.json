@@ -1,0 +1,2347 @@
+{
+  "language": "cs",
+  "languageName": "Čeština",
+  "name": "Warmaster Revolution – Armády",
+  "armies": {
+    "albion": {
+      "name": "Albion",
+      "units": {
+        "unit-warriors": {
+          "name": "Válečníci"
+        },
+        "unit-slingers": {
+          "name": "Prakovníci"
+        },
+        "unit-ogres": {
+          "name": "Zlobři"
+        },
+        "unit-wolfhounds": {
+          "name": "Vlkodavové"
+        },
+        "unit-riders": {
+          "name": "Jezdci"
+        },
+        "unit-chariots": {
+          "name": "Válečné vozy"
+        },
+        "unit-giant": {
+          "name": "Obr"
+        },
+        "unit-giant-eagles": {
+          "name": "Obří orli"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-druid": {
+          "name": "Druid"
+        },
+        "mount-giant-eagle": {
+          "name": "Obří orel"
+        },
+        "mount-chariot": {
+          "name": "Válečný vůz"
+        },
+        "unit-fenbeast": {
+          "name": "Bažinná bestie",
+          "notes": "Nelze postavit běžným způsobem: objeví se jen díky kouzlu druida Přivolání bažinné bestie, takže nestojí žádné body."
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Zlobři",
+          "summary": "Pokud by zlobři mohli na začátku fáze velení využít iniciativu ke zteči na nepřátelskou jednotku lidí, musí tak automaticky učinit. „Lidmi“ se rozumějí všichni lidé včetně válečníků a nájezdníků Chaosu, ale ne trpaslíci, elfové a podobně."
+        },
+        "r2": {
+          "title": "Obr",
+          "summary": "Obři vždy dostávají vlastní rozkaz a do brigády je lze spojit jen s jinými obry. Neúspěšný rozkaz znamená hod v tabulce Obr šílí (přehmaty se ignorují). S 5–7 zásahy na konci fáze střelby nebo boje a mimo boj je obr těžce raněn: zásahy se odstraní a jeho zásahy a útoky se sníží na polovinu (na 4). Obři působí hrůzu."
+        },
+        "r3": {
+          "title": "Obří orel",
+          "summary": "Obří orli létají."
+        },
+        "r4": {
+          "title": "Obří orel jako nosič",
+          "summary": "Na obřím orlu smějí jezdit jen druidové. Létá (pohyb jezdce 60 až 100 cm) a přidává +2 útoky."
+        },
+        "r5": {
+          "title": "Válečný vůz jako nosič",
+          "summary": "Generálové, druidové a hrdinové smějí jet na válečném voze a přičíst si +1 k útokům."
+        },
+        "r6": {
+          "title": "Bažinná bestie",
+          "summary": "Nestaví se běžným způsobem: objeví se jen díky kouzlu druida Přivolání bažinné bestie. Nelze ji spojit do brigády (ani s jinými bažinnými bestiemi) a nikdy se nepohybuje z iniciativy. Druid jí velí s velením 8 (o jedno lepším než jeho vlastní 7). Bažinami se pohybuje jako otevřeným terénem, uvolní cestu spřáteleným jednotkám a působí hrůzu."
+        }
+      }
+    },
+    "araby": {
+      "name": "Arábie",
+      "units": {
+        "unit-spearmen": {
+          "name": "Kopiníci"
+        },
+        "unit-bowmen": {
+          "name": "Lučištníci"
+        },
+        "unit-guards": {
+          "name": "Gardisté"
+        },
+        "unit-knights": {
+          "name": "Rytíři"
+        },
+        "unit-desert-riders": {
+          "name": "Pouštní jezdci"
+        },
+        "unit-camel-riders": {
+          "name": "Jezdci na velbloudech"
+        },
+        "unit-magic-carpets": {
+          "name": "Kouzelné koberce"
+        },
+        "unit-elephants": {
+          "name": "Sloni"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-wizard": {
+          "name": "Čaroděj"
+        },
+        "mount-flying-carpet": {
+          "name": "Létající koberec"
+        },
+        "mount-elephant": {
+          "name": "Slon"
+        },
+        "mount-djinn": {
+          "name": "Džin"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Gardisté",
+          "summary": "První rozkaz vydaný gardistům v každém tahu uspěje na hod velení 10 nebo méně, pokud ho vydá sám generál, bez postihů. Další rozkazy používají generálovu běžnou hodnotu a postihy. Platí jen pro samotné gardisty, ne pro brigády, jejichž jsou součástí."
+        },
+        "r2": {
+          "title": "Pouštní jezdci",
+          "summary": "Dostřel je jen 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči); ke zteči je stále potřeba přímá viditelnost z přední hrany."
+        },
+        "r3": {
+          "title": "Jezdci na velbloudech",
+          "summary": "Rozkazy jezdcům na velbloudech ignorují modifikátory za vzdálenost (postavy ale musí být v dosahu), ale každý rozkaz jim nebo brigádě, která je obsahuje, má −1 k velení."
+        },
+        "r4": {
+          "title": "Kouzelné koberce",
+          "summary": "Létají, počítají se jako vzdušná jízda a může je pronásledovat jakýkoli typ nepřítele. Střílejí na 15 cm s výhledem 360 stupňů, ale ke zteči stále potřebují přímou viditelnost z přední hrany."
+        },
+        "r5": {
+          "title": "Sloni",
+          "summary": "Sloni působí hrůzu a nelze je spojit do brigády s jízdou. Místo zmatení se splaší až do konce příští fáze velení svého hráče: nelze jim velet ani nemohou použít iniciativu a na začátku fáze velení každý hodí K6 (1–2 k nejbližšímu nepříteli, 3–4 od nejbližšího nepřítele, 5 k nejbližší spřátelené jednotce, 6 od nejbližší spřátelené jednotky) a provede zteč nebo se prodere čímkoli, na co narazí. Splašený slon, který provede zteč, bojuje jako nepřítel všech, při vítězství musí pronásledovat a zastaví se, pokud je protivník zničen."
+        },
+        "r6": {
+          "title": "Létající koberec",
+          "summary": "Počítá se jako létající válečný vůz jako nosič."
+        },
+        "r7": {
+          "title": "Slon",
+          "summary": "Běžný nosič – monstrum, jen postava na něm se nemůže připojit ke spřátelené jízdní jednotce. Jednotka, ke které se jezdec připojí, působí hrůzu."
+        },
+        "r8": {
+          "title": "Džin",
+          "summary": "Džin promění pána i sebe ve vír, takže stojan létá jako s jakýmkoli létajícím nosičem. Čaroděj s džinem sesílá Kletbu džina s +1 a džin přidává +2 střelecké útoky jednomu stojanu jednotky, ke které se připojil (jen když je připojen). Jednotka, ke které se čaroděj připojí, působí hrůzu."
+        }
+      }
+    },
+    "beastmen": {
+      "name": "Zvěrolidé",
+      "units": {
+        "unit-gor": {
+          "name": "Gorové"
+        },
+        "unit-ungor": {
+          "name": "Ungorové"
+        },
+        "unit-bestigors": {
+          "name": "Bestigorové"
+        },
+        "unit-minotaurs": {
+          "name": "Minotauři"
+        },
+        "unit-centigors": {
+          "name": "Kentigorové"
+        },
+        "unit-chaos-hounds": {
+          "name": "Psi Chaosu"
+        },
+        "unit-dragon-ogres": {
+          "name": "Dračí zlobři"
+        },
+        "unit-chaos-spawn": {
+          "name": "Zplozenci Chaosu"
+        },
+        "unit-dragon-ogre-shaggoth": {
+          "name": "Dračí zlobr Shaggoth"
+        },
+        "char-beastlord": {
+          "name": "Pán zvěře"
+        },
+        "char-doombull": {
+          "name": "Zkázobýk"
+        },
+        "char-wargor": {
+          "name": "Wargor"
+        },
+        "char-bray-shaman": {
+          "name": "Šaman zvěrolidí"
+        },
+        "mount-tuskgor-chariot": {
+          "name": "Kančí vůz"
+        }
+      },
+      "rules": {
+        "the-thing-in-the-woods": {
+          "title": "Věc z lesů",
+          "summary": "Pěchota zvěrolidí nemá v lese postih −1 k velení."
+        },
+        "r1": {
+          "title": "Gorové/Ungorové",
+          "summary": "Až polovina jednotek gorů a polovina jednotek ungorů (zaokrouhleno dolů) mohou být záložníci v úkrytu; před hrou řekni soupeři kolik. Rozmisťují se ve fázi velení místo na začátku: urči postavu, jednotky v záloze a bod v hustém terénu nebo u kteréhokoli okraje stolu kromě nepřítelova a vydej rozkaz k přepadu (dosah se ignoruje; modifikátory za vzdálenost a nepřítele platí, postihy za hustý terén ne). Při úspěchu tam polož jeden stojan a ostatní seřaď kolem něj (brigády do jednoho plného kroku; v hustém terénu musí být každý stojan aspoň zčásti uvnitř), nikdy ne blíže než 1 cm k nepříteli. Rozkaz se počítá jako jejich první, neúspěšné pokusy lze opakovat a potom se chovají jako běžné jednotky. Ungorové střílejí na 15 cm."
+        },
+        "r2": {
+          "title": "Minotauři",
+          "summary": "Krvežíznivost: když je to možné, vždy využijí iniciativu ke zteči (nelze jim místo toho velet), nikdy neuhýbají a musí pronásledovat nebo postoupit. Jsou imunní vůči hrůze a střelba je nemůže zatlačit."
+        },
+        "r3": {
+          "title": "Kentigorové",
+          "summary": "Dostřel je jen 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči); ke zteči je stále potřeba přímá viditelnost z přední hrany."
+        },
+        "r4": {
+          "title": "Dračí zlobři",
+          "summary": "Dračí zlobři jsou imunní vůči hrůze."
+        },
+        "r5": {
+          "title": "Zplozenci Chaosu",
+          "summary": "−1 k velení, pokud brigáda nemá víc jednotek, které nejsou zplozenci, než zplozenců; až dva zplozenci v brigádě se nezapočítávají do její velikosti. Působí hrůzu, střelba je nemůže zatlačit a po vítězství musí pronásledovat nebo postoupit. Střílejí na 15 cm s výhledem 360 stupňů (ke zteči je stále potřeba přímá viditelnost z přední hrany)."
+        },
+        "r6": {
+          "title": "Dračí zlobr Shaggoth",
+          "summary": "Vždy dostává vlastní rozkaz a nelze ho spojit do brigády, ani s jinými shaggothy. S 5–7 zásahy na konci fáze střelby nebo boje a mimo boj je těžce raněn: zásahy se odstraní a jeho zásahy a útoky se sníží na polovinu (na 4). Působí hrůzu."
+        },
+        "r7": {
+          "title": "Zkázobýk",
+          "summary": "Jednotka, ke které se připojí zkázobýk, působí hrůzu a připojení gorové, ungorové a bestigorové trpí krvežíznivostí jako minotauři až do konce následující fáze velení zvěrolidí."
+        },
+        "r8": {
+          "title": "Kančí vůz",
+          "summary": "Pán zvěře nebo wargorové smějí jet na kančím voze a přičíst si +1 k útokům."
+        }
+      }
+    },
+    "bretonnia": {
+      "name": "Bretonnie",
+      "units": {
+        "unit-men-at-arms": {
+          "name": "Zbrojnoši"
+        },
+        "unit-bowmen": {
+          "name": "Lučištníci"
+        },
+        "unit-peasants": {
+          "name": "Sedláci"
+        },
+        "unit-squires": {
+          "name": "Panoši"
+        },
+        "unit-knights": {
+          "name": "Rytíři"
+        },
+        "unit-grail-knights": {
+          "name": "Grálští rytíři"
+        },
+        "unit-pegasus-knights": {
+          "name": "Rytíři na pegasech"
+        },
+        "unit-trebuchet": {
+          "name": "Trebuchet"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-enchantress": {
+          "name": "Čarodějka"
+        },
+        "mount-unicorn": {
+          "name": "Jednorožec"
+        },
+        "mount-pegasus": {
+          "name": "Pegas"
+        },
+        "mount-hippogriff": {
+          "name": "Hipogryf"
+        },
+        "unit-grail-reliquae": {
+          "name": "Grálová relikvie"
+        }
+      },
+      "rules": {
+        "feudal-society": {
+          "title": "Feudální společnost",
+          "summary": "Bretonnie ustupuje podle jiného počtu: na začátku se počítají jen jednotky rytířů, grálských rytířů a rytířů na pegasech a armáda musí ustoupit, jakmile ztratí polovinu nebo více těchto jednotek."
+        },
+        "r1": {
+          "title": "Sedláci",
+          "summary": "Sedláci mají navíc postih −1 k velení, který odpadá, pokud jejich brigáda obsahuje jednotku, která není sedláky. Nemohou provést zteč z iniciativy (ale mohou uhnout), mohou provádět podpůrné zteče a nedostávají bonus za zteč."
+        },
+        "r2": {
+          "title": "Rytíři",
+          "summary": "Rytíři vždy využijí iniciativu ke zteči, když je to možné (nelze jim místo toho velet), a nikdy neuhýbají. Ignorují postih za hrůzu."
+        },
+        "r3": {
+          "title": "Grálští rytíři",
+          "summary": "Při zteči na nepřítele v otevřeném terénu mají grálští rytíři navíc +1 útok, stejně jako vozy a monstra."
+        },
+        "r4": {
+          "title": "Rytíři na pegasech",
+          "summary": "Rytíři na pegasech létají."
+        },
+        "r5": {
+          "title": "Trebuchet",
+          "summary": "Používá podstavec 40 × 60 mm (krátkou hranou dopředu). Smí se pohnout nebo střílet, ne obojí v jednom tahu, a je zničen, pokud ho střelba zatlačí o více než 10 cm nebo musí ustoupit z boje; kouzlo Gerroff!!! na něj nepůsobí. Dostřel 80 cm; opevněné cíle se počítají jako bráněné, bráněné jako otevřené a hod na zbroj není povolen. Nemůže střílet na útočící při zteči, ale smí střílet přes spřátelené jednotky a překážky na nižším terénu. Bez viditelného cíle smí střílet naslepo na nejbližšího nepřítele v dosahu, vždy zasahuje na 6+."
+        },
+        "r6": {
+          "title": "Jednorožec",
+          "summary": "Na jednorožci smí jet jen čarodějka; přidává +1 útok. Jednou za bitvu jeho magie dá +1 k hodu na seslání kouzla, oznámí se před hodem."
+        },
+        "r7": {
+          "title": "Pegas",
+          "summary": "Generál, hrdina nebo čarodějka smějí jet na pegasovi, získají +1 útok a schopnost létat."
+        },
+        "r8": {
+          "title": "Hipogryf",
+          "summary": "Na hipogryfovi smí jet jediný generál nebo hrdina. Létá (pohyb jezdce 60 až 100 cm), přidává +2 útoky a jednotka, ke které se připojí, působí hrůzu."
+        },
+        "r9": {
+          "title": "Grálová relikvie",
+          "summary": "Dostane ji jen jedna jednotka sedláků v celé armádě. Ta a všechny jednotky sedláků, které se jí dotýkají, jsou po dobu kontaktu grálovými poutníky: imunní vůči hrůze, bez postihu k velení, +1 útok (stále bez bonusu za zteč v otevřeném terénu), musí útočit z iniciativy, když je to možné, a nelze je zatlačit ani zmást. Kontakt se ověřuje před každou akcí; bez něj jsou to obyčejní sedláci."
+        }
+      }
+    },
+    "cathay": {
+      "name": "Kitaj",
+      "units": {
+        "unit-bannermen": {
+          "name": "Praporečníci"
+        },
+        "unit-crossbows": {
+          "name": "Kušiníci"
+        },
+        "unit-handguns": {
+          "name": "Pušky"
+        },
+        "unit-terracotta-warriors": {
+          "name": "Terakotoví válečníci"
+        },
+        "unit-maneaters": {
+          "name": "Lidožrouti"
+        },
+        "unit-imperial-cavalry": {
+          "name": "Císařská jízda"
+        },
+        "unit-hu-cavalry": {
+          "name": "Jízda Hu"
+        },
+        "unit-rocket-launcher": {
+          "name": "Raketomet"
+        },
+        "unit-triple-bows": {
+          "name": "Trojité luky"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-sorcerer": {
+          "name": "Mág"
+        },
+        "mount-chariot": {
+          "name": "Válečný vůz"
+        },
+        "mount-celestial-dragon": {
+          "name": "Nebeský drak"
+        },
+        "mount-tiger": {
+          "name": "Tygr"
+        },
+        "mount-qilin": {
+          "name": "Čchi-lin"
+        }
+      },
+      "rules": {
+        "structure-and-discipline": {
+          "title": "Struktura a disciplína",
+          "summary": "Velitelé Kitaje smějí velet brigádám až o 6 jednotkách místo 4, ale taková brigáda musí obsahovat aspoň 2 jednotky praporečníků a nesmí obsahovat vozy, jízdu ani terakotové válečníky."
+        },
+        "r1": {
+          "title": "Pušky",
+          "summary": "Kteroukoli nebo všechny jednotky kušiníků lze nahradit puškami, které se stále počítají do min/max kušiníků. Jednotky zasažené puškami mají −1 k hodu na zbroj."
+        },
+        "r2": {
+          "title": "Terakotoví válečníci",
+          "summary": "Nemrtví: nemohou jednat z iniciativy, ignorují hrůzu a postih za nepřítele do 20 cm a nelze je zmást. Do brigády je lze spojit a podporovat se mohou jen navzájem. Velet jim mohou jen mágové, a to s +1 k velení."
+        },
+        "r3": {
+          "title": "Jízda Hu",
+          "summary": "Dostřel je jen 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči). Ke zteči je stále potřeba přímá viditelnost z přední hrany."
+        },
+        "r4": {
+          "title": "Raketomet",
+          "summary": "Vrhač kamenů (Pravidla str. 75), který střílí 1K6krát za fázi a proti jeho zásahům se hází na zbroj s −1. Hod 1 na počet výstřelů znamená selhání (K6: 1 exploduje, 2–3 nevydařený výstřel s jedním útokem, 4–5 přestřel s K6 útoky na první jednotku za cílem, 6 dává 2K6 útoků)."
+        },
+        "r5": {
+          "title": "Trojité luky",
+          "summary": "Vrhače šipek podle Pravidel (str. 75)."
+        },
+        "r6": {
+          "title": "Nebeský drak",
+          "summary": "Jeden mág v armádě se smí stát drakem: létá, vydává rozkazy, sesílá kouzla a působí hrůzu. Nemůže velet terakotovým válečníkům."
+        },
+        "r7": {
+          "title": "Tygr",
+          "summary": "Na tygrech nesmějí jezdit mágové."
+        },
+        "r8": {
+          "title": "Čchi-lin",
+          "summary": "Na čchi-linovi smí jet jen mág. Jednou za bitvu jeho magie přidá +1 k hodu na seslání kouzla, oznámí se předem."
+        }
+      }
+    },
+    "chaos-dwarfs": {
+      "name": "Chaotičtí trpaslíci",
+      "units": {
+        "unit-chaos-dwarfs": {
+          "name": "Chaotičtí trpaslíci"
+        },
+        "unit-blunderbusses": {
+          "name": "Hromovnice"
+        },
+        "unit-hobgoblins": {
+          "name": "Hobgoblini"
+        },
+        "unit-black-orcs": {
+          "name": "Černí skřeti"
+        },
+        "unit-orc-slaves": {
+          "name": "Skřetí otroci"
+        },
+        "unit-hobgoblin-wolf-riders": {
+          "name": "Hobgoblini na vlcích"
+        },
+        "unit-bull-centaurs": {
+          "name": "Býčí kentauři"
+        },
+        "unit-earthshaker-cannon": {
+          "name": "Dělo Zemětřas"
+        },
+        "unit-death-rocket": {
+          "name": "Raketa smrti"
+        },
+        "unit-bolt-thrower": {
+          "name": "Vrhač šipek"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-sorcerer": {
+          "name": "Mág"
+        },
+        "mount-great-taurus": {
+          "name": "Velký býk"
+        },
+        "mount-lammasu": {
+          "name": "Lamassu"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Hromovnice",
+          "summary": "Dostřel jen 15 cm, se 2 střeleckými útoky; zasažené jednotky mají −1 k hodu na zbroj. Jedna jednotka hromovnic na každých celých 1000 bodů smí nahradit jednotku chaotických trpaslíků a stále se počítat do jejich min/max (počítá se i do max hromovnic)."
+        },
+        "r2": {
+          "title": "Hobgoblini",
+          "summary": "Hobgoblini a hobgoblini na vlcích střílejí jen na 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči); ke zteči je stále potřeba přímá viditelnost z přední hrany. Nenávidí skřety: nelze je spojit do brigády s černými skřety ani skřetími otroky, pokud v brigádě není jednotka chaotických trpaslíků nebo hromovnic."
+        },
+        "r3": {
+          "title": "Skřetí otroci",
+          "summary": "Rozkazy skřetím otrokům mají navíc postih −1 k velení, který odpadá, pokud jsou v brigádě s černými skřety, chaotickými trpaslíky nebo hromovnicemi."
+        },
+        "r4": {
+          "title": "Dělo Zemětřas",
+          "summary": "Vrhač kamenů (Pravidla str. 75), jehož zatlačení zmate na 4+ místo 6 a jednotky dotýkající se oběti se zmatou na 6 (hází se za každou jednotku). Zemětřasy a rakety smrti jsou dohromady omezeny na 1 na 1000 bodů."
+        },
+        "r5": {
+          "title": "Raketa smrti",
+          "summary": "Chová se jako vrhač kamenů, ale střílí 1K6krát za fázi a proti zásahům se hází na zbroj s −1. Hod 1 na počet výstřelů znamená selhání (K6: 1 exploduje, 2–3 nevydařený výstřel s jedním útokem, 4–5 přestřel s K6 útoky na první jednotku za cílem, 6 dává 2K6 útoků). Zemětřasy a rakety smrti jsou dohromady omezeny na 1 na 1000 bodů."
+        },
+        "r6": {
+          "title": "Vrhač šipek",
+          "summary": "Hobgoblinský vrhač šipek je vrhač šipek podle Pravidel (str. 75)."
+        },
+        "r7": {
+          "title": "Velký býk",
+          "summary": "Smí na něm jet kterákoli postava. Působí hrůzu a létá."
+        },
+        "r8": {
+          "title": "Lamassu",
+          "summary": "Jet na něm smí jen mág chaotických trpaslíků. Létá a jednou za tah se smí pokusit rozptýlit jedno nepřátelské kouzlo seslané na spřátelenou jednotku do 30 cm na K6 4+. Jen jeden lamassu v armádě."
+        },
+        "r9": {
+          "title": "Pán mágů",
+          "summary": "Generál smí být pánem mágů: sesílá kouzla jako čaroděj, smí nést magický předmět čaroděje a jednou za bitvu přidá +1 k hodu na seslání kouzla, oznámí se předem."
+        }
+      },
+      "items": {
+        "item-sorcerer-lord": {
+          "name": "Pán mágů"
+        }
+      }
+    },
+    "chaos": {
+      "name": "Chaos",
+      "units": {
+        "unit-chaos-warriors": {
+          "name": "Válečníci Chaosu"
+        },
+        "unit-chaos-marauders": {
+          "name": "Nájezdníci Chaosu"
+        },
+        "unit-ogres": {
+          "name": "Zlobři"
+        },
+        "unit-trolls": {
+          "name": "Trollové"
+        },
+        "unit-marauder-horsemen": {
+          "name": "Jízdní nájezdníci"
+        },
+        "unit-chaos-knights": {
+          "name": "Rytíři Chaosu"
+        },
+        "unit-chaos-hounds": {
+          "name": "Psi Chaosu"
+        },
+        "unit-chaos-chariots": {
+          "name": "Vozy Chaosu"
+        },
+        "unit-harpies": {
+          "name": "Harpyje"
+        },
+        "unit-dragon-ogres": {
+          "name": "Dračí zlobři"
+        },
+        "unit-chaos-spawn": {
+          "name": "Zplozenci Chaosu"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-sorcerer": {
+          "name": "Mág"
+        },
+        "mount-chaos-dragon": {
+          "name": "Drak Chaosu"
+        },
+        "mount-chariot": {
+          "name": "Válečný vůz"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Zlobři",
+          "summary": "Pokud by zlobři mohli na začátku fáze velení využít iniciativu ke zteči na nepřátelskou jednotku lidí, musí tak automaticky učinit. „Lidmi“ se rozumějí všichni lidé včetně válečníků a nájezdníků Chaosu, ale ne trpaslíci, elfové a podobně."
+        },
+        "r2": {
+          "title": "Trollové",
+          "summary": "Postihy k velení za vzdálenost k jednotce trollů (nebo jejich brigádě) jsou dvojnásobné: žádný na 20 cm, −2 na 40 cm, −4 na 60 cm. Po odstranění celých stojanů v kole boje se trollům zregeneruje jeden zbývající zásah (jen pokud nějaké zásahy zbývají); zregenerované zásahy se stále počítají do výsledku boje."
+        },
+        "r3": {
+          "title": "Harpyje",
+          "summary": "Harpyje létají a mají podstavec dlouhou hranou dopředu jako pěchota. Postava se nemůže připojit k jednotce harpyjí."
+        },
+        "r4": {
+          "title": "Dračí zlobři",
+          "summary": "Dračí zlobři jsou imunní vůči hrůze."
+        },
+        "r5": {
+          "title": "Zplozenci",
+          "summary": "Zplozenci v boji působí hrůzu, střelba je nemůže zatlačit a po vítězství musí pronásledovat nebo postoupit, kde je to dovoleno. Střílejí na 15 cm s výhledem 360 stupňů (ke zteči je stále potřeba přímá viditelnost z přední hrany). Mají −1 k velení, pokud jejich brigáda nemá víc jednotek, které nejsou zplozenci, než zplozenců; až dva zplozenci se smějí připojit k jakékoli brigádě, aniž by se počítali do její velikosti."
+        },
+        "r6": {
+          "title": "Drak Chaosu",
+          "summary": "Smějí na něm jet generálové, čarodějové a hrdinové. Létá (pohyb jezdce 60 až 100 cm), přidává +3 útoky a jednotka, ke které se připojí, působí hrůzu. Jeho ohnivý dech na 20 cm má 3 útoky a funguje jen tehdy, když je jezdec připojen k jednotce a není v boji."
+        },
+        "r7": {
+          "title": "Válečný vůz jako nosič",
+          "summary": "Generálové, mágové a hrdinové smějí jet na válečném voze; jezdec si přičte +1 k útokům."
+        }
+      }
+    },
+    "daemons": {
+      "name": "Démoni",
+      "units": {
+        "unit-daemon-horde": {
+          "name": "Démonská horda"
+        },
+        "unit-daemon-swarm": {
+          "name": "Démonský roj"
+        },
+        "unit-daemon-cavalry": {
+          "name": "Démonská jízda"
+        },
+        "unit-daemon-hounds": {
+          "name": "Démonští psi"
+        },
+        "unit-daemon-beasts": {
+          "name": "Démonské bestie"
+        },
+        "unit-daemon-flyers": {
+          "name": "Démonští letci"
+        },
+        "unit-greater-daemon": {
+          "name": "Velký démon"
+        },
+        "char-daemon-overlord": {
+          "name": "Démonský vládce"
+        },
+        "char-daemon-lord-hero": {
+          "name": "Démonský pán hrdina"
+        },
+        "char-daemon-sorcerer": {
+          "name": "Démonský mág"
+        },
+        "mount-chariot": {
+          "name": "Válečný vůz"
+        }
+      },
+      "rules": {
+        "ignore-terror": {
+          "title": "Ignorují hrůzu",
+          "summary": "Démonské jednotky ignorují postih −1 k útokům za boj proti děsivým jednotkám."
+        },
+        "daemonic-instability": {
+          "title": "Démonská nestálost",
+          "summary": "Na začátku tvé fáze velení, před pohyby z iniciativy, testuje každá démonská jednotka, která ztratila aspoň jeden stojan, hodem K6 (−1, pokud zbývá jen jeden stojan ze tří a do 20 cm není spřátelený démonský čaroděj). Na 0–1 se odstraní stojan (a připojená postava s posledním stojanem je zničena), na 2–3 se jednotka zmate, na 4–5 se nic nestane, pokud není zmatená, jinak se vzpamatuje, a na 6+ jednotka získá zpět jeden stojan, postavený k jinému stojanu se stejným natočením, pokud je místo."
+        },
+        "r1": {
+          "title": "Démonské roje",
+          "summary": "Střelba je nemůže zatlačit a nikdy se na zatlačení nehází. Démonský roj nesmí nést magický předmět."
+        },
+        "r2": {
+          "title": "Démonští letci",
+          "summary": "Létají a na rozdíl od jiných monster mají podstavec dlouhou hranou dopředu jako pěchota."
+        },
+        "r3": {
+          "title": "Velcí démoni",
+          "summary": "Létají, ať model vypadá jakkoli, a působí hrůzu. Se 4–5 zásahy na konci fáze střelby nebo boje a mimo boj jsou těžce raněni: zásahy se odstraní a zásahy a útoky se sníží na polovinu (na 3 zásahy a 4 útoky)."
+        },
+        "r4": {
+          "title": "Démonský vládce",
+          "summary": "Generál. Za +25 bodů získá schopnosti čaroděje a pak smí nést magický předmět pro generála nebo čaroděje. Jeho dosah velení stále pokrývá celé bojiště."
+        },
+        "r5": {
+          "title": "Démonská křídla",
+          "summary": "Démonským postavám lze dát schopnost létat (křídla, vznášející se disky nebo teleportace, podle modelu)."
+        },
+        "r6": {
+          "title": "Přízeň bohů",
+          "summary": "Smí ji získat démonský vládce, páni hrdinové nebo mágové: +1 útok a postava působí hrůzu."
+        },
+        "r7": {
+          "title": "Válečný vůz jako nosič",
+          "summary": "Generálové, čarodějové a hrdinové smějí jet na válečném voze a přičíst si +1 k útokům."
+        }
+      },
+      "items": {
+        "item-daemonic-wings": {
+          "name": "Démonská křídla"
+        },
+        "item-favour-of-the-gods": {
+          "name": "Přízeň bohů"
+        },
+        "item-wizard-powers": {
+          "name": "Schopnosti čaroděje"
+        }
+      }
+    },
+    "dark-elves": {
+      "name": "Temní elfové",
+      "units": {
+        "unit-spearmen": {
+          "name": "Kopiníci"
+        },
+        "unit-crossbowmen": {
+          "name": "Kušiníci"
+        },
+        "unit-witch-elves": {
+          "name": "Čarodějnice"
+        },
+        "unit-dark-riders": {
+          "name": "Temní jezdci"
+        },
+        "unit-cold-one-knights": {
+          "name": "Rytíři na studenokrevných"
+        },
+        "unit-harpies": {
+          "name": "Harpyje"
+        },
+        "unit-war-hydra": {
+          "name": "Válečná hydra"
+        },
+        "unit-bolt-thrower": {
+          "name": "Vrhač šipek"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-sorceress": {
+          "name": "Čarodějka"
+        },
+        "mount-manticore": {
+          "name": "Mantikora"
+        },
+        "mount-chariot": {
+          "name": "Válečný vůz"
+        },
+        "mount-cauldron-of-blood": {
+          "name": "Kotel krve"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Kušiníci a temní jezdci",
+          "summary": "Opakovací kuše: jeden výstřel na stojan do 30 cm a dva na stojan do 15 cm (jednotka o třech stojanech střílí 6 útoky na 15 cm a méně, 3 dál). Na útočící při zteči střílejí 1 útokem na stojan bez ohledu na vzdálenost."
+        },
+        "r2": {
+          "title": "Čarodějnice",
+          "summary": "Vždy využijí iniciativu ke zteči, když je to možné (nelze jim místo toho velet), a nikdy neuhýbají. Střelba je nemůže zatlačit, po vítězství musí pronásledovat nebo postoupit a ignorují postih za hrůzu."
+        },
+        "r3": {
+          "title": "Rytíři na studenokrevných",
+          "summary": "+1 útok v prvním kole každého boje, když bojují dopředu (dotýkají se nepřítele v předním oblouku přední hranou nebo rohy). Do brigády je lze spojit jen s jinými rytíři na studenokrevných."
+        },
+        "r4": {
+          "title": "Harpyje",
+          "summary": "Harpyje létají a mají podstavec dlouhou hranou dopředu jako pěchota. Postava se nemůže připojit k jednotce harpyjí."
+        },
+        "r5": {
+          "title": "Válečná hydra",
+          "summary": "Nesmí být v žádné brigádě, ani s jinými hydrami, a působí hrůzu. Ohnivý dech: 20 cm, 2 útoky. Po kole boje, pokud přežije, se jí zregeneruje 1 zásah utržený v tom kole (zásah se stále počítá do výsledku)."
+        },
+        "r6": {
+          "title": "Vrhač šipek",
+          "summary": "Vrhače šipek temných elfů jsou elfské vrhače šipek (Pravidla str. 75)."
+        },
+        "r7": {
+          "title": "Generál",
+          "summary": "Pokud hrdina nebo čarodějka hodí u rozkazu dvě šestky, musí generál ztratit 1 úroveň velení (např. z 10 na 9) nebo postavu popravit (odstraní se, aniž by nepřítel získal vítězné body). Generál, který se dopustí přehmatu, také ztratí 1 úroveň. Klesnout smí nejvýše o 2 úrovně (na 8); pak je každý podřízený s přehmatem popraven a jeho vlastní přehmaty jen ukončí fázi."
+        },
+        "r8": {
+          "title": "Mantikora",
+          "summary": "Smějí na ní jet generálové, hrdinové a čarodějka. Létá (pohyb jezdce 100 cm), přidává +2 útoky a jednotka, ke které se připojí, působí hrůzu."
+        },
+        "r9": {
+          "title": "Kotel krve",
+          "summary": "Smí ho nést čarodějka, čímž se její pohyb sníží na 30 cm. Jen jeden v armádě a jen pokud má armáda aspoň jednu jednotku čarodějnic. Přidává +2 útoky a jednou za bitvu +1 k hodu na seslání kouzla, oznámí se před hodem."
+        }
+      }
+    },
+    "dogs-of-war": {
+      "name": "Psi války",
+      "units": {
+        "unit-pikemen": {
+          "name": "Pikenýři"
+        },
+        "unit-crossbowmen": {
+          "name": "Kušiníci"
+        },
+        "unit-handgunners": {
+          "name": "Arkebuzíři"
+        },
+        "unit-swordsmen": {
+          "name": "Šermíři"
+        },
+        "unit-ogres": {
+          "name": "Zlobři"
+        },
+        "unit-dwarfs": {
+          "name": "Trpaslíci"
+        },
+        "unit-marauders": {
+          "name": "Nájezdníci"
+        },
+        "unit-light-cavalry": {
+          "name": "Lehká jízda"
+        },
+        "unit-knights": {
+          "name": "Rytíři"
+        },
+        "unit-galloper-guns": {
+          "name": "Jízdní děla"
+        },
+        "unit-giant": {
+          "name": "Obr"
+        },
+        "unit-birdmen": {
+          "name": "Ptačí muži"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-paymaster": {
+          "name": "Pokladník"
+        },
+        "char-wizard": {
+          "name": "Čaroděj"
+        },
+        "mount-griffon": {
+          "name": "Gryf"
+        },
+        "mount-pay-wagon": {
+          "name": "Vůz s žoldem"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Pikenýři",
+          "summary": "Pikenýři mají podstavec krátkou hranou dopředu jako jízda, nesmějí vstoupit do hustého terénu (ani zčásti) a jsou bránění, jen když bojují dopředu na vyvýšeném terénu nebo za nízkou překážkou. Nepřátelé nedostávají bonus za zteč do jejich čela a pikenýři sami také ne. Podporovat a být podporováni mohou jen jinými pikenýři; jinak se počítají jako pěchota."
+        },
+        "r2": {
+          "title": "Arkebuzíři",
+          "summary": "Zbroj nepřítele se při střelbě arkebuzírů počítá o stupeň horší. Jednu jednotku kušiníků na každých celých 1000 bodů lze nahradit arkebuzíry (za příplatek) a stále se počítá do min/max kušiníků a zároveň do min/max arkebuzírů."
+        },
+        "r3": {
+          "title": "Zlobři",
+          "summary": "Jednotka zlobrů musí využít iniciativu ke zteči na nepřátelskou jednotku lidí (lidí, ne trpaslíků, elfů a podobně), která je na začátku fáze velení do 20 cm a lze na ni dosáhnout. Je to automatické."
+        },
+        "r4": {
+          "title": "Lehká jízda",
+          "summary": "Dostřel je jen 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči). Ke zteči je stále potřeba přímá viditelnost z přední hrany."
+        },
+        "r5": {
+          "title": "Jízdní děla",
+          "summary": "Lehké dělostřelectvo, které se pohybuje 20 cm (poloviční krok 10 cm) a střílí podle pravidel pro děla (odraz, bez hodu na zbroj, menší krytí; Pravidla str. 74) s dostřelem jen 40 cm. Na útočící při zteči smějí jako obvykle střílet kartáčem."
+        },
+        "r6": {
+          "title": "Obři",
+          "summary": "Obři vždy dostávají vlastní rozkaz a do brigády je lze spojit jen s jinými obry. Neúspěšný rozkaz znamená hod v tabulce Obr šílí (přehmaty se ignorují). S 5–7 zásahy na konci fáze střelby nebo boje a mimo boj je obr těžce raněn: zásahy se odstraní a jeho zásahy a útoky se sníží na polovinu (na 4). Obři působí hrůzu."
+        },
+        "r7": {
+          "title": "Ptačí muži",
+          "summary": "Ptačí muži létají a stále střílejí z kuší, ale může je pronásledovat jakýkoli typ nepřítele. Mají podstavec dlouhou hranou dopředu jako jiná pěchota."
+        },
+        "r8": {
+          "title": "Pokladník, vůz s žoldem",
+          "summary": "Nejvýše jeden pokladník v armádě a vůz s žoldem smí použít jen pokladník. S vozem smí podplatit blízké jednotky a na jeden tah si přičíst +1 ke všem svým testům velení."
+        },
+        "r9": {
+          "title": "Gryf",
+          "summary": "Generálové, čarodějové a hrdinové smějí jet na gryfovi. Létá (pohyb jezdce 100 cm), přidává +2 útoky a jednotka, ke které se připojí, působí hrůzu."
+        }
+      }
+    },
+    "dwarfs": {
+      "name": "Trpaslíci",
+      "units": {
+        "unit-warriors": {
+          "name": "Válečníci"
+        },
+        "unit-miners": {
+          "name": "Horníci"
+        },
+        "unit-handgunners": {
+          "name": "Arkebuzíři"
+        },
+        "unit-rangers": {
+          "name": "Hraničáři"
+        },
+        "unit-troll-slayers": {
+          "name": "Zabijáci trollů"
+        },
+        "unit-cannon": {
+          "name": "Dělo"
+        },
+        "unit-flame-cannon": {
+          "name": "Plamenné dělo"
+        },
+        "unit-gyrocopter": {
+          "name": "Gyrokoptéra"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-runesmith": {
+          "name": "Runový kovář"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Arkebuzíři",
+          "summary": "Pušky snadno probijí zbroj: zbroj nepřítele se při jejich střelbě počítá o stupeň horší. Jedna jednotka arkebuzírů na každých celých 1000 bodů smí nahradit jednotku válečníků a stále se počítat do jejich min/max (počítá se i do max arkebuzírů)."
+        },
+        "r2": {
+          "title": "Hraničáři",
+          "summary": "Jedna jednotka hraničářů na každých celých 1000 bodů smí vynechat rozmístění a proniknout později: urči bod a vydej rozkaz k proniknutí od kterékoli postavy (dosah pokrývá celý stůl; modifikátory za vzdálenost a nepřítele platí, postihy za hustý terén ne). Bod musí být v hustém terénu na stole nebo u okraje stolu jiného než nepřítelova; při úspěchu tam jednotku postav tak, aby se nedotýkala nepřátel, a rozkaz se počítá jako její první. Při neúspěchu to zkus později. Hraničáři ignorují postih −1 k velení za hustý terén a smějí pronásledovat jakýkoli typ ustupujícího nepřítele."
+        },
+        "r3": {
+          "title": "Zabijáci trollů",
+          "summary": "Vždy využijí iniciativu ke zteči, když je to možné (nelze jim místo toho velet), a nikdy neuhýbají. Střelba je nemůže zatlačit, po vítězství musí pronásledovat nebo postoupit, ignorují postih za hrůzu a mají +1 útok proti monstrům. Pokud přežije kterýkoli stojan, nepřítel získá plnou cenu jednotky jako vítězné body; pokud je jednotka zničena, nikdo za ni body nezíská (stále se počítá jako ztráta trpaslíků pro ústup)."
+        },
+        "r4": {
+          "title": "Děla",
+          "summary": "Úplná pravidla pro děla jsou v Pravidlech (str. 74)."
+        },
+        "r5": {
+          "title": "Plamenné dělo",
+          "summary": "Dostřel 30 cm a 2K6 útoků. Hod dvou stejných čísel znamená selhání: exploduje bez útoků, exploduje po 4+2K6 útocích, vystřelí 6 útoků a dál jen 1K6, tento tah nevystřelí, vystřelí 10 útoků, nebo vystřelí 12+K6 útoků (dvojice 1 až 6 v tomto pořadí). Na útočící při zteči smí střílet normálně."
+        },
+        "r6": {
+          "title": "Gyrokoptéra",
+          "summary": "Létající stroj, který je vždy samostatnou jednotkou, dostává vlastní rozkazy, nelze ho spojit do brigády a nemůže se k němu připojit postava. Jeho lehké dělo počítá zbroj nepřítele o stupeň horší. Má výhled 360 stupňů pro uhýbání a střelbu, ale ke zteči potřebuje přímou viditelnost z přední hrany."
+        },
+        "r7": {
+          "title": "Hrdina",
+          "summary": "Jeden hrdina v armádě smí nést kámen přísahy za +15 bodů. Jednou za hru povzbudí jednotku, ke které se připojil (ne zabijáky trollů): hrdina i jednotka mají +1 útok na stojan a jsou imunní vůči hrůze až do konce fáze boje."
+        },
+        "r8": {
+          "title": "Runový kovář",
+          "summary": "Není čaroděj, ale umí působit proti magii: když nepřátelský čaroděj do 50 cm sesílá jakékoli kouzlo, hoď K6; na 4+ je kouzlo rozptýleno. Libovolný počet kouzel za tah, ale každé kouzlo lze zkusit zrušit jen jednou, i když je v dosahu víc runových kovářů."
+        },
+        "r9": {
+          "title": "Kovadlina",
+          "summary": "Jen jedna kovadlina v armádě, nesená na stojanu runového kováře. Jednou za bitvu tento runový kovář přidá +1 k hodu proti magii. Ve své fázi střelby smí udeřit do kovadliny: na K6 4+ ignorují všechny trpasličí jednotky do 20 cm hrůzu až do začátku dalšího tahu trpasličího hráče."
+        }
+      },
+      "items": {
+        "item-anvil": {
+          "name": "Kovadlina"
+        },
+        "item-oathstone": {
+          "name": "Kámen přísahy"
+        }
+      }
+    },
+    "empire": {
+      "name": "Císařství",
+      "units": {
+        "unit-halberdiers": {
+          "name": "Halapartníci"
+        },
+        "unit-crossbowmen": {
+          "name": "Kušiníci"
+        },
+        "unit-handgunners": {
+          "name": "Arkebuzíři"
+        },
+        "unit-flagellants": {
+          "name": "Flagelanti"
+        },
+        "unit-skirmishers": {
+          "name": "Šiky střelců",
+          "notes": "Zbroj je stejná jako u jednotky, ke které se stojan přidá (v knize uvedeno jako „žádná nebo X+“)."
+        },
+        "unit-knights": {
+          "name": "Rytíři"
+        },
+        "unit-pistoliers": {
+          "name": "Pistolníci"
+        },
+        "unit-helblaster": {
+          "name": "Pekelná salva"
+        },
+        "unit-cannon": {
+          "name": "Dělo"
+        },
+        "unit-steam-tank": {
+          "name": "Parní tank"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-wizard": {
+          "name": "Čaroděj"
+        },
+        "mount-griffon": {
+          "name": "Gryf"
+        },
+        "mount-war-altar": {
+          "name": "Válečný oltář"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Arkebuzíři",
+          "summary": "Zbroj nepřítele se při zásahu z pušky počítá o stupeň horší (z 3+ je 4+, z 5+ je 6+ a 6+ nemá hod na zbroj). Jednu jednotku kušiníků na každých celých 1000 bodů lze nahradit arkebuzíry (za příplatek 10 bodů) a stále se počítá do min/max kušiníků; počítá se i do min/max arkebuzírů."
+        },
+        "r2": {
+          "title": "Flagelanti",
+          "summary": "Vždy využijí iniciativu ke zteči, když je to možné (nelze jim místo toho velet), a nikdy neuhýbají. Střelba je nemůže zatlačit, po vítězství musí pronásledovat nebo postoupit a ignorují postih za hrůzu."
+        },
+        "r3": {
+          "title": "Šiky střelců",
+          "summary": "Nerozmisťuje se samostatně: kterákoli pěší jednotka kromě flagelantů si smí přidat jeden stojan šiků střelců (jednotka má pak 4 stojany). Má zbroj jednotky, bojuje jako její součást, může padnout jako ztráta a nikdy nezpůsobuje postihy k velení ani nepravidelnou formaci."
+        },
+        "r4": {
+          "title": "Pistolníci",
+          "summary": "Dostřel je jen 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči). Ke zteči je stále potřeba přímá viditelnost z přední hrany."
+        },
+        "r5": {
+          "title": "Pekelná salva",
+          "summary": "Kulomet poháněný klikou s dostřelem 30 cm a 8, 4 nebo 2 útoky na 1–10, 11–20 a 21–30 cm. Cíle počítají svou zbroj o stupeň horší. Před vyhodnocením zásahů spočítej jedničky hozené na zásah: jedna nebo dvě znamenají zadrhnutí (útoky normálně), tři selhání (žádné zásahy), čtyři a víc výbuch, který pekelnou salvu zničí (žádné zásahy, ledaže střílela na útočící při zteči; pak automaticky dopadne 6 zásahů)."
+        },
+        "r6": {
+          "title": "Parní tank",
+          "summary": "Samostatná jednotka, která se pohybuje až 20 cm, potřebuje vlastní rozkaz, nelze ji spojit do brigády ani se k ní nemůže připojit postava a má výhled 360 stupňů (ke zteči je stále potřeba přímá viditelnost z přední hrany). Střílí na 30 cm na nejbližší cíl, smí střílet na útočící při zteči a zbroj nepřítele se počítá o stupeň horší. Vždy se počítá jako bráněný, střelba ho nemůže zatlačit ani rozprášit a dvě šestky u jeho rozkazu znamenají hod v tabulce poruch (K6: 1 zničen, 2 natrvalo porouchaný, 3 tento tah uvízl a nestřílí, 4 velitel zabit, od teď −1 k velení, 5 tento tah se zastaví, 6 přetlak páry s dvojnásobnými útoky (6) při střelbě). Na poruchy hází i generál."
+        },
+        "r7": {
+          "title": "Gryfové",
+          "summary": "Generálové, čarodějové a hrdinové smějí jet na gryfovi. Létá (pohyb jezdce 60 až 100 cm), přidává +2 útoky a jednotka, ke které se připojí, působí hrůzu."
+        },
+        "r8": {
+          "title": "Válečný oltář",
+          "summary": "Čaroděj smí jet na válečném oltáři, který mu sníží pohyb na 30 cm. Jen jeden v armádě a jen pokud má armáda aspoň jednu jednotku flagelantů. Přidává +2 útoky a jednou za bitvu +1 k hodu na seslání kouzla, oznámí se před hodem."
+        }
+      }
+    },
+    "goblins": {
+      "name": "Goblini",
+      "units": {
+        "unit-goblins": {
+          "name": "Goblini"
+        },
+        "unit-squig-herd": {
+          "name": "Stádo squigů"
+        },
+        "unit-trolls": {
+          "name": "Trollové"
+        },
+        "unit-wolf-riders": {
+          "name": "Vlčí jezdci"
+        },
+        "unit-wolf-chariots": {
+          "name": "Vlčí vozy"
+        },
+        "unit-pump-wagon": {
+          "name": "Pumpovací vůz"
+        },
+        "unit-giant": {
+          "name": "Obr"
+        },
+        "unit-doom-diver": {
+          "name": "Potápěč zkázy"
+        },
+        "unit-spear-chukka": {
+          "name": "Oštěpomet"
+        },
+        "char-goblin-warboss": {
+          "name": "Goblinský náčelník"
+        },
+        "char-goblin-hero": {
+          "name": "Goblinský hrdina"
+        },
+        "char-goblin-shaman": {
+          "name": "Goblinský šaman"
+        },
+        "mount-chariot": {
+          "name": "Válečný vůz"
+        },
+        "mount-wyvern": {
+          "name": "Wyverna"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Goblini",
+          "summary": "Goblinské jednotky smějí střílet, jako by měly luky, ale jen na 15 cm. Až dvě goblinské jednotky na každých celých 1000 bodů lze nahradit stádem squigů a stále se počítají do min/max goblinů."
+        },
+        "r2": {
+          "title": "Trollové",
+          "summary": "Postihy k velení za vzdálenost k jednotce trollů (nebo jejich brigádě) jsou dvojnásobné: žádný na 20 cm, −2 na 40 cm, −4 na 60 cm. Po odstranění celých stojanů v kole boje se trollům zregeneruje jeden zbývající zásah (jen pokud nějaké zásahy zbývají); zregenerované zásahy se stále počítají do výsledku boje."
+        },
+        "r3": {
+          "title": "Vlčí jezdci",
+          "summary": "Dostřel je jen 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči). Ke zteči je stále potřeba přímá viditelnost z přední hrany."
+        },
+        "r4": {
+          "title": "Pumpovací vůz",
+          "summary": "Nikdy se nepohybuje z iniciativy ani na rozkaz; místo toho se automaticky jednou za fázi velení kdykoli posune o 1K6 × 10 cm, aniž by přerušil rozkazy nebo jiné pohyby. Při zteči, pronásledování nebo postupu má K6 útoků navíc (K3, když na něj někdo provede zteč nebo ustupuje), hází se každé kolo. Střelba ho nemůže zatlačit, ignoruje zmatení, nelze ho spojit do brigády ani se k němu nemohou připojit postavy, při zničení nedává vítězné body a nikdy se nepočítá do hranice zlomení armády."
+        },
+        "r5": {
+          "title": "Obr",
+          "summary": "Obři vždy dostávají vlastní rozkaz a do brigády je lze spojit jen s jinými obry. Neúspěšný rozkaz znamená hod v tabulce Obr šílí (přehmaty se ignorují). S 5–7 zásahy na konci fáze střelby nebo boje a mimo boj je obr těžce raněn: zásahy se odstraní a jeho zásahy a útoky se sníží na polovinu (na 4). Obři působí hrůzu."
+        },
+        "r6": {
+          "title": "Potápěč zkázy",
+          "summary": "Dostřel 60 cm; cíl smí provést běžný hod na zbroj. Střílí po tak vysoké dráze, že nemůže střílet na útočící při zteči."
+        },
+        "r7": {
+          "title": "Oštěpomet",
+          "summary": "Vrhač šipek (Pravidla str. 75)."
+        },
+        "r8": {
+          "title": "Vlčí vůz",
+          "summary": "Generál, hrdina nebo čaroděj smí jet na vlčím voze a přičíst si +1 k útokům."
+        },
+        "r9": {
+          "title": "Wyverna",
+          "summary": "Postavy smějí jet na wyverně. Létá (pohyb jezdce 60 až 100 cm), přidává +2 útoky a jednotka, ke které se připojí, působí hrůzu."
+        }
+      }
+    },
+    "high-elves": {
+      "name": "Vznešení elfové",
+      "units": {
+        "unit-spearmen": {
+          "name": "Kopiníci"
+        },
+        "unit-archers": {
+          "name": "Lukostřelci"
+        },
+        "unit-silver-helms": {
+          "name": "Stříbrné přilby"
+        },
+        "unit-reavers": {
+          "name": "Nájezdníci"
+        },
+        "unit-chariots": {
+          "name": "Válečné vozy"
+        },
+        "unit-giant-eagles": {
+          "name": "Obří orli"
+        },
+        "unit-dragon-rider": {
+          "name": "Dračí jezdec"
+        },
+        "unit-elven-bolt-thrower": {
+          "name": "Elfský vrhač šipek"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-mage": {
+          "name": "Mág"
+        },
+        "mount-giant-eagle": {
+          "name": "Obří orel"
+        },
+        "mount-dragon": {
+          "name": "Drak"
+        },
+        "mount-chariot": {
+          "name": "Válečný vůz"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Lukostřelci",
+          "summary": "Lukostřelci vznešených elfů mají +1 ke kostkám střelby, takže zasahují na 3+ v otevřeném terénu, 4+ proti bráněným a 5+ proti opevněným cílům."
+        },
+        "r2": {
+          "title": "Obří orli",
+          "summary": "Obří orli létají."
+        },
+        "r3": {
+          "title": "Draci",
+          "summary": "Draci létají. Dračí jezdci a každá jednotka, ke které se připojí postava na drakovi, působí hrůzu. Se 4–5 zásahy na konci fáze střelby nebo boje a mimo boj je dračí jezdec těžce raněn: zásahy se odstraní a zásahy a útoky se sníží na polovinu (na 3 zásahy a 3/2 útoky). Ohnivý dech: 20 cm, 3 útoky zasahující na 4+, pro dračí jezdce a pro draky, na nichž jede postava připojená k jednotce, která není v boji. Generálové, čarodějové a hrdinové smějí jet na drakovi (pohyb 60 až 100 cm, +3 útoky)."
+        },
+        "r4": {
+          "title": "Elfský vrhač šipek",
+          "summary": "Používá pravidla pro vrhač šipek z Pravidel (str. 75)."
+        },
+        "r5": {
+          "title": "Čaroděj",
+          "summary": "Mágové vznešených elfů smějí přehodit neúspěšné kouzlo při jakémkoli výsledku kromě 1."
+        },
+        "r6": {
+          "title": "Obří orel jako nosič",
+          "summary": "Generálové, čarodějové a hrdinové smějí jet na obřím orlu. Létá (pohyb jezdce 60 až 100 cm) a přidává +2 útoky."
+        },
+        "r7": {
+          "title": "Válečný vůz jako nosič",
+          "summary": "Generálové, čarodějové a hrdinové smějí jet na válečném voze a přičíst si +1 k útokům."
+        }
+      }
+    },
+    "kislev": {
+      "name": "Kislev",
+      "units": {
+        "unit-winged-lancers": {
+          "name": "Okřídlení kopiníci"
+        },
+        "unit-horse-archers": {
+          "name": "Jízdní lučištníci"
+        },
+        "unit-cossacks": {
+          "name": "Kozáci"
+        },
+        "unit-bowmen": {
+          "name": "Lučištníci"
+        },
+        "unit-red-guard": {
+          "name": "Rudá garda"
+        },
+        "unit-axemen": {
+          "name": "Sekerníci"
+        },
+        "unit-bears": {
+          "name": "Medvědi"
+        },
+        "unit-war-wagon": {
+          "name": "Válečný vůz (hradba)"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-shaman": {
+          "name": "Šaman"
+        },
+        "mount-bear": {
+          "name": "Medvěd"
+        },
+        "mount-yozhin": {
+          "name": "Ježin"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Okřídlení kopiníci",
+          "summary": "Okřídlení kopiníci mají +1 útok v prvním kole každého boje, když bojují dopředu, a jsou imunní vůči hrůze."
+        },
+        "r2": {
+          "title": "Jízdní lučištníci, kozáci",
+          "summary": "Kislevští jezdci střílejí jen na 15 cm, ale mají výhled 360 stupňů pro uhýbání a střelbu (i na útočící při zteči). Ke zteči stále potřebují přímou viditelnost z přední hrany."
+        },
+        "r3": {
+          "title": "Lučištníci",
+          "summary": "Jedna jednotka lučištníků na každých celých 1000 bodů smí nahradit jednotku sekerníků a stále se počítat do jejich min/max."
+        },
+        "r4": {
+          "title": "Rudá garda",
+          "summary": "Kromě seker mají i pušky: zbroj nepřítele se při jejich střelbě počítá o stupeň horší (z 3+ je 4+, 6+ nemá hod na zbroj)."
+        },
+        "r5": {
+          "title": "Medvědi",
+          "summary": "Medvědi jsou podle pravidel pěchota, ale při zteči na nepřítele v otevřeném terénu mají +1 útok jako monstra a vozy. Podporovat a být podporováni mohou jen jednotkami medvědů, musí pronásledovat a postoupit, když je to možné, a mimo hustý terén se nikdy nepočítají jako bránění. Platí jen pro jednotky medvědů, ne pro postavy na medvědech ani šamany v podobě medvědího monstra."
+        },
+        "r6": {
+          "title": "Válečný vůz (hradba)",
+          "summary": "Stojan vozu a stojan koňského spřežení, vždy v koloně (spřežení vpředu) nebo ve vozové hradbě (spřežení vedle vozu). Nemůže provést zteč a pohybuje se 20 cm; pohyb nad 5 cm znamená skončit v koloně, a pokud se jeden stojan pohne o 5 cm nebo méně, smí skončit ve vozové hradbě (i jako uhnutí). Ve vozové hradbě nepronásleduje ani neustupuje, ústupem nikdy není zničen a počítá se jako bráněný. Ztráta spřežení nechá vůz ve vozové hradbě; ztráta vozu nechá spřežení bez zbroje a útoků. Kislevská pěchota dotýkající se krátké hrany vozu ve vozové hradbě se v prvním kole boje počítá jako bráněná. Útoky se dělí mezi stojany: 4 útoky v boji zblízka a 4 střelecké útoky s výhledem 360 stupňů; zbroj nepřítele se počítá o stupeň horší; střelba ho nemůže zatlačit ani rozprášit, ale na zmatení hází jako bráněný. Vůz v koloně nemůže pronásledovat."
+        },
+        "r7": {
+          "title": "Medvěd jako nosič",
+          "summary": "Generálové, hrdinové a šamani smějí jet na medvědovi, který jezdci přidá +1 útok."
+        },
+        "r8": {
+          "title": "Ježin",
+          "summary": "Bažinný tvor, který nenávidí Chaos. Jedinému šamanovi v armádě smí pomáhat ježin, který se volně pohybuje vodou, mokřinami a bažinami, přidává +1 útok a jednotka, ke které se připojí, působí hrůzu."
+        },
+        "r9": {
+          "title": "Carevna",
+          "summary": "Generál smí být carevnou, která jede na saních tažených koňmi (nejde o válečný vůz). Sesílá kouzla jako čaroděj, smí nést magický předmět čaroděje a jednou za bitvu přidá +1 k hodu na seslání kouzla, oznámí se předem."
+        }
+      },
+      "items": {
+        "item-tzarina": {
+          "name": "Carevna"
+        }
+      }
+    },
+    "lizardmen": {
+      "name": "Ještěrani",
+      "units": {
+        "unit-skinks": {
+          "name": "Skinkové"
+        },
+        "unit-saurus": {
+          "name": "Saurové"
+        },
+        "unit-temple-guard": {
+          "name": "Chrámová stráž"
+        },
+        "unit-salamander": {
+          "name": "Salamandr"
+        },
+        "unit-kroxigor": {
+          "name": "Kroxigor"
+        },
+        "unit-cold-one-riders": {
+          "name": "Jezdci na studenokrevných"
+        },
+        "unit-terradons": {
+          "name": "Terradoni"
+        },
+        "unit-stegadon": {
+          "name": "Stegadon"
+        },
+        "char-slann-mage-palanquin": {
+          "name": "Nosítka mága Slanna"
+        },
+        "char-saurus-hero": {
+          "name": "Saurský hrdina"
+        },
+        "char-skink-hero": {
+          "name": "Skinkský hrdina"
+        },
+        "char-skink-shaman": {
+          "name": "Skinkský šaman"
+        },
+        "mount-stegadon": {
+          "name": "Stegadon"
+        },
+        "mount-carnosaur": {
+          "name": "Karnosaurus"
+        }
+      },
+      "rules": {
+        "born-in-jungle": {
+          "title": "Zrození v džungli",
+          "summary": "Jednotky ještěranů nemají postih k velení za hustý terén."
+        },
+        "r1": {
+          "title": "Skinkové",
+          "summary": "Skinkové střílejí jen na 15 cm, ale mají výhled 360 stupňů pro uhýbání a střelbu (i na útočící při zteči). Ke zteči stále potřebují přímou viditelnost z přední hrany."
+        },
+        "r2": {
+          "title": "Plazi",
+          "summary": "Plazím jednotkám smí velet jen postava do 20 cm; u brigády musí být každá plazí jednotka do 20 cm od velící postavy."
+        },
+        "r3": {
+          "title": "Salamandr",
+          "summary": "Nerozmisťuje se samostatně: kterákoli pěší jednotka skinků si smí přidat jeden stojan salamandra (jednotka má pak 4 stojany). Má zbroj jednotky, bojuje jako její součást, může padnout jako ztráta a nikdy nezpůsobuje postihy k velení ani nepravidelnou formaci. Celá jednotka pak střílí se salamandřím jedem (hody nepřítele na zbroj mají −1). Stojan salamandra má 2 střelecké útoky, dostřel 15 cm a výhled 360 stupňů a smí střílet na útočící při zteči."
+        },
+        "r4": {
+          "title": "Terradon",
+          "summary": "Terradoni létají. Jejich jezdci střílejí jen na 15 cm, ale s výhledem 360 stupňů (ke zteči je stále potřeba přímá viditelnost z přední hrany)."
+        },
+        "r5": {
+          "title": "Stegadon",
+          "summary": "Používá podstavec 40 × 60 mm (krátkou hranou dopředu) a působí hrůzu. Do brigády ho lze spojit jen s jednotkami skinků bez salamandra (nikdy s jinými stegadony). Jeho posádka střílí na 15 cm s výhledem 360 stupňů. S 6–9 zásahy na konci fáze střelby nebo boje a mimo boj je těžce raněn: zásahy se odstraní a zásahy a útoky se sníží na polovinu (5 zásahů, 5/2 útoků)."
+        },
+        "r6": {
+          "title": "Mág Slann",
+          "summary": "Generál, ale nemůže vydávat rozkazy. Kterákoli skinkská postava do 20 cm smí využít božského vedení a odečíst 1 od svého hodu na velení (takový hod nemůže být přehmatem; dvě šestky jsou jen neúspěch). Pokud selže, ostatní postavy, které v tom tahu ještě nevelely, ho použít nemohou a mají +1 k prvnímu rozkazu. Slann sesílá kouzla jako čaroděj, neúspěch přehazuje, pokud nepadla 1, smí použít skinkského šamana jako ohnisko kouzla a smí nést magický předmět generála nebo čaroděje."
+        },
+        "r7": {
+          "title": "Stegadon jako nosič",
+          "summary": "Na stegadonu smí jet jen mág Slann. Přidává +3 útoky a každá jednotka, ke které se připojí, působí hrůzu."
+        },
+        "r8": {
+          "title": "Karnosaurus",
+          "summary": "Na karnosaurovi smí jet jen saurský hrdina; každá jednotka, ke které se připojí, působí hrůzu."
+        }
+      }
+    },
+    "nippon": {
+      "name": "Nippon",
+      "units": {
+        "unit-ashigaru": {
+          "name": "Ašigaru"
+        },
+        "unit-ashigaru-bowmen": {
+          "name": "Ašigaru lučištníci"
+        },
+        "unit-ashigaru-teppo": {
+          "name": "Ašigaru s teppó"
+        },
+        "unit-samurai": {
+          "name": "Samurajové"
+        },
+        "unit-mikata-ronin-monks": {
+          "name": "Mikata (róninové a mniši)"
+        },
+        "unit-ninja": {
+          "name": "Nindžové"
+        },
+        "unit-oni": {
+          "name": "Oni"
+        },
+        "unit-samurai-cavalry": {
+          "name": "Samurajská jízda"
+        },
+        "unit-komainu": {
+          "name": "Komainu"
+        },
+        "unit-tengu": {
+          "name": "Tengu"
+        },
+        "char-shogun": {
+          "name": "Šógun"
+        },
+        "char-daimyo": {
+          "name": "Daimjó"
+        },
+        "char-shugenja": {
+          "name": "Šugendža"
+        },
+        "mount-tatsu": {
+          "name": "Tacu"
+        }
+      },
+      "rules": {
+        "honour-and-duty": {
+          "title": "Čest a povinnost",
+          "summary": "Armáda Nipponu ustupuje o jednu jednotku později než obvykle: k počtu ztracených jednotek potřebných k ústupu se přičítá 1 (16 jednotek normálně ustupuje při 8 ztrátách, Nippon při 9)."
+        },
+        "r1": {
+          "title": "Ašigaru s teppó",
+          "summary": "Pušky na černý prach: zasažené jednotky mají −1 k hodu na zbroj."
+        },
+        "r2": {
+          "title": "Bušidó",
+          "summary": "Samurajové nemohou využít iniciativu k uhnutí a na zatlačení házejí o jednu kostku méně."
+        },
+        "r3": {
+          "title": "Mikata",
+          "summary": "Vždy využijí iniciativu ke zteči, když je to možné (nelze jim místo toho velet), a nikdy neuhýbají. Střelba je nemůže zatlačit, po vítězství musí pronásledovat nebo postoupit a ignorují postih za hrůzu."
+        },
+        "r4": {
+          "title": "Nindžové",
+          "summary": "Střílejí jen na 15 cm, ale s výhledem 360 stupňů pro uhýbání a střelbu (ke zteči je stále potřeba přímá viditelnost z přední hrany). Nemusí se rozmístit: urči bod a vydej rozkaz k proniknutí od kterékoli postavy (dosah pokrývá celý stůl; modifikátory za vzdálenost a nepřítele platí, postihy za hustý terén ne). Bod musí být v hustém terénu na stole nebo u okraje stolu jiného než nepřítelova; jednotku tam postav tak, aby se nedotýkala nepřátel. Rozkaz se počítá jako její první a neúspěšné pokusy lze opakovat. Nindžové ignorují postihy za hustý terén a pro pravidla průzkumu se počítají jako stokoví běžci."
+        },
+        "r5": {
+          "title": "Chrámoví démoni",
+          "summary": "Imunní vůči hrůze a nesmějí nést magické předměty. Na začátku fáze velení Nipponu testuje každá taková jednotka, která ztratila stojan, hodem K6 (−1, pokud zbývá jen jeden stojan ze tří): 0–1 odstraní stojan (a připojená postava s posledním stojanem je zničena), 2–3 jednotku zmate, 4–5 nic, pokud není zmatená, jinak se vzpamatuje, a 6 vrátí ztracený stojan do formace, pokud je místo."
+        },
+        "r6": {
+          "title": "Komainu",
+          "summary": "+1 útok při zteči na nepřítele v otevřeném terénu, jako vozy a monstra. Platí pro ně nestálost a imunita vůči hrůze jako pro ostatní chrámové démony."
+        },
+        "r7": {
+          "title": "Tengu",
+          "summary": "Tengu létají a na rozdíl od jiných monster mají podstavec dlouhou hranou dopředu jako pěchota. Platí pro ně nestálost a imunita vůči hrůze jako pro ostatní chrámové démony."
+        },
+        "r8": {
+          "title": "Šógun",
+          "summary": "Pokud daimjó nebo šugendža hodí u rozkazu dvě šestky, hází se v tabulce přehmatů s −1. Výsledek „Snad jsi se zbláznil“ dá postih −1 k velení jednotce samurajů nebo samurajské jízdy v rozkazu nebo brigádě (při více možnostech vybírá hráč)."
+        },
+        "r9": {
+          "title": "Šugendža",
+          "summary": "Proti magii: když nepřátelský čaroděj do 50 cm sesílá jakékoli kouzlo, hoď K6; na 4+ je rozptýleno. Libovolný počet kouzel za tah, ale každé kouzlo jen jednou, i když je v dosahu víc šugendžů. Přidává +1 k hodům na démonskou nestálost spřátelených jednotek chrámových démonů do 20 cm a smí si vzít svitek rozptýlení."
+        },
+        "r10": {
+          "title": "Tacu",
+          "summary": "Generálové a hrdinové smějí jet na tacu, nipponském drakovi. Létá, působí hrůzu a přidává +2 útoky."
+        },
+        "r11": {
+          "title": "Svatyně",
+          "summary": "Jen jedna svatyně v armádě, nesená na stojanu šugendži. Jednou za bitvu přidá +1 k hodu proti magii. Ve své fázi střelby smí vzývat bohy: na K6 4+ ignorují všechny jednotky Nipponu do 20 cm hrůzu až do začátku dalšího tahu hráče Nipponu."
+        }
+      },
+      "items": {
+        "item-shrine": {
+          "name": "Svatyně"
+        }
+      }
+    },
+    "norse": {
+      "name": "Seveřané",
+      "units": {
+        "unit-bondsmen": {
+          "name": "Nevolníci"
+        },
+        "unit-huscarls": {
+          "name": "Huskarlové"
+        },
+        "unit-huntsmen": {
+          "name": "Lovci"
+        },
+        "unit-berserkers": {
+          "name": "Berserkři"
+        },
+        "unit-ulfwerener": {
+          "name": "Ulfwerenaři"
+        },
+        "unit-hird-horsemen": {
+          "name": "Jízda hirdu"
+        },
+        "unit-storm-giant": {
+          "name": "Bouřný obr"
+        },
+        "unit-war-mammoth": {
+          "name": "Válečný mamut"
+        },
+        "unit-valkyries": {
+          "name": "Valkýry"
+        },
+        "char-jarl": {
+          "name": "Jarl"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-shaman": {
+          "name": "Šaman"
+        },
+        "mount-were-kin": {
+          "name": "Vlkodlačí rod"
+        },
+        "mount-horn-of-resounding": {
+          "name": "Roh ozvěny"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Berserkři",
+          "summary": "Vždy využijí iniciativu ke zteči, když je to možné (nelze jim místo toho velet), a nikdy neuhýbají. Střelba je nemůže zatlačit, po vítězství musí pronásledovat nebo postoupit a ignorují postih za hrůzu."
+        },
+        "r2": {
+          "title": "Ulfwerenaři",
+          "summary": "Mají podstavec krátkou hranou dopředu jako jízda. +1 útok při zteči na nepřítele v otevřeném terénu (jako monstra a vozy) a smějí pronásledovat jízdu a vozy. Nikdy nemohou podporovat ani být podporováni. Připojit se k nim smějí jen postavy s vylepšením vlkodlačí rod a nesmějí nést magické předměty."
+        },
+        "r3": {
+          "title": "Bouřný obr",
+          "summary": "Obři vždy dostávají vlastní rozkaz a do brigády je lze spojit jen s jinými obry. Neúspěšný rozkaz znamená hod v tabulce Obr šílí (přehmaty se ignorují). S 5–7 zásahy na konci fáze střelby nebo boje a mimo boj je obr těžce raněn: zásahy se odstraní a jeho zásahy a útoky se sníží na polovinu (na 4). Obři působí hrůzu."
+        },
+        "r4": {
+          "title": "Válečný mamut",
+          "summary": "Používá podstavec 40 × 60 mm (krátkou hranou dopředu) a působí hrůzu. Při obléhání smí chobotem zasahovat vojáky na hradbách jako obr, klevami bušit do zdi nebo brány jako beranidlo, nebo nechat jednu severskou pěší jednotku zaútočit na hradbu přes svůj hřbet (obránci se pak počítají jako bránění místo opevnění) a mamut pak nedělá nic jiného. S 6–9 zásahy na konci fáze střelby nebo boje a mimo boj je těžce raněn: zásahy se odstraní a zásahy a útoky se sníží na polovinu (na 5 zásahů a 4 útoky)."
+        },
+        "r5": {
+          "title": "Valkýry",
+          "summary": "Valkýry létají. Vždy využijí iniciativu ke zteči, když je to možné (nelze jim místo toho velet), nikdy neuhýbají a ignorují postih za hrůzu."
+        },
+        "r6": {
+          "title": "Vlkodlačí rod",
+          "summary": "Toto vylepšení smí získat kterákoli severská postava; ve skutečnosti nejde o nosič. Postava má +1 útok a jednotka, ke které se připojí, působí hrůzu. Neplatí žádná omezení terénu."
+        },
+        "r7": {
+          "title": "Roh ozvěny",
+          "summary": "Jediný šaman si smí vzít toto vylepšení vozu za +1 útok. Jednou za bitvu přidá na jeden tah +1 ke všem jeho testům velení."
+        }
+      }
+    },
+    "ogre-kingdoms": {
+      "name": "Království zlobrů",
+      "units": {
+        "unit-bull-ogres": {
+          "name": "Býčí zlobři"
+        },
+        "unit-leadbelchers": {
+          "name": "Olovochrliči"
+        },
+        "unit-ironguts": {
+          "name": "Železná břicha"
+        },
+        "unit-yhetees": {
+          "name": "Jetiové"
+        },
+        "unit-gnoblars": {
+          "name": "Gnoblaři"
+        },
+        "unit-gorgers": {
+          "name": "Žrouti"
+        },
+        "unit-rhinox-riders": {
+          "name": "Jezdci na rhinoxech"
+        },
+        "unit-sabretusks": {
+          "name": "Šavlozubí"
+        },
+        "unit-slave-giant": {
+          "name": "Otrocký obr"
+        },
+        "unit-scrap-launcher": {
+          "name": "Vrhač šrotu"
+        },
+        "char-tyrant": {
+          "name": "Tyran"
+        },
+        "char-bruiser": {
+          "name": "Rváč"
+        },
+        "char-butcher": {
+          "name": "Řezník"
+        },
+        "mount-bull-rhinox": {
+          "name": "Býčí rhinox"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Býčí zlobři",
+          "summary": "Pokud by býčí zlobři mohli na začátku fáze velení využít iniciativu ke zteči na nepřátelskou jednotku lidí, musí tak automaticky učinit. „Lidmi“ se rozumějí všichni lidé včetně válečníků a nájezdníků Chaosu, ale ne trpaslíci, elfové a podobně."
+        },
+        "r2": {
+          "title": "Olovochrliči",
+          "summary": "Jejich děla dostřelí jen na 15 cm; jednotka má 2 střelecké útoky a její zásahy dávají −1 k hodu na zbroj."
+        },
+        "r3": {
+          "title": "Jetiové",
+          "summary": "Při zteči na nepřítele v otevřeném terénu mají navíc +1 útok, jako vozy a monstra. Podporovat a být podporováni mohou jen jinými jednotkami jetiů a musí pronásledovat ustupující nepřátele a postoupit do boje, když mohou."
+        },
+        "r4": {
+          "title": "Gnoblaři",
+          "summary": "Smějí střílet, jako by měli luky, ale jen na 15 cm. Stojan gnoblarů smí být podporován jen jinými stojany gnoblarů (ale sám smí podporovat jinou pěchotu). Gnoblaři nesmějí nést magické předměty a postavy se k nim nemohou připojit."
+        },
+        "r5": {
+          "title": "Žrouti",
+          "summary": "Rozkazy žroutům (nebo brigádě s nimi) mají −1 k velení, ale modifikátory za vzdálenost se ignorují, a smějí pronásledovat jakéhokoli ustupujícího nepřítele. Nemusí se rozmístit: urči bod a vydej rozkaz k proniknutí od kterékoli postavy (dosah pokrývá celý stůl; platí běžný −1 a blízkost nepřítele). Bod musí být v hustém terénu na stole nebo u okraje stolu jiného než nepřítelova; jednotku tam postav tak, aby se nedotýkala nepřátel. Rozkaz se počítá jako její první a neúspěšné pokusy lze opakovat. Žádný postih k velení za hustý terén."
+        },
+        "r6": {
+          "title": "Jezdci na rhinoxech",
+          "summary": "Imunní vůči hrůze a +1 útok při zteči na nepřítele v otevřeném terénu, jako vozy a monstra."
+        },
+        "r7": {
+          "title": "Otrocký obr",
+          "summary": "Obři vždy dostávají vlastní rozkaz a do brigády je lze spojit jen s jinými obry. Neúspěšný rozkaz znamená hod v tabulce Obr šílí (přehmaty se ignorují). S 5–7 zásahy na konci fáze střelby nebo boje a mimo boj je obr těžce raněn: zásahy se odstraní a jeho zásahy a útoky se sníží na polovinu (na 4). Obři působí hrůzu."
+        },
+        "r8": {
+          "title": "Vrhač šrotu",
+          "summary": "Vrhač kamenů podle Pravidel (str. 75)."
+        },
+        "r9": {
+          "title": "Býčí rhinox",
+          "summary": "Smějí na něm jet tyran, rváči a řezníci. Jednotka, ke které se připojí postava na této bestii, působí hrůzu."
+        }
+      }
+    },
+    "orcs": {
+      "name": "Skřeti",
+      "units": {
+        "unit-orc-warriors": {
+          "name": "Skřetí válečníci"
+        },
+        "unit-goblins": {
+          "name": "Goblini"
+        },
+        "unit-black-orcs": {
+          "name": "Černí skřeti"
+        },
+        "unit-trolls": {
+          "name": "Trollové"
+        },
+        "unit-ogres": {
+          "name": "Zlobři"
+        },
+        "unit-boar-riders": {
+          "name": "Jezdci na kancích"
+        },
+        "unit-wolf-riders": {
+          "name": "Vlčí jezdci"
+        },
+        "unit-wolf-chariots": {
+          "name": "Vlčí vozy"
+        },
+        "unit-giant": {
+          "name": "Obr"
+        },
+        "unit-rock-lobber": {
+          "name": "Vrhač balvanů"
+        },
+        "char-orc-general": {
+          "name": "Skřetí generál"
+        },
+        "char-orc-hero": {
+          "name": "Skřetí hrdina"
+        },
+        "char-orc-shaman": {
+          "name": "Skřetí šaman"
+        },
+        "char-goblin-hero": {
+          "name": "Goblinský hrdina"
+        },
+        "char-goblin-shaman": {
+          "name": "Goblinský šaman"
+        },
+        "mount-wyvern": {
+          "name": "Wyverna"
+        },
+        "mount-chariot": {
+          "name": "Válečný vůz"
+        }
+      },
+      "rules": {
+        "r1": {
+          "title": "Goblini",
+          "summary": "Goblinské jednotky smějí střílet, jako by měly luky, ale jen na 15 cm."
+        },
+        "r2": {
+          "title": "Trollové",
+          "summary": "Postihy k velení za vzdálenost k jednotce trollů (nebo jejich brigádě) jsou dvojnásobné: žádný na 20 cm, −2 na 40 cm, −4 na 60 cm. Po odstranění celých stojanů v kole boje se trollům zregeneruje jeden zbývající zásah (jen pokud nějaké zásahy zbývají); zregenerované zásahy se stále počítají do výsledku boje."
+        },
+        "r3": {
+          "title": "Zlobři",
+          "summary": "Pokud by zlobři mohli na začátku fáze velení využít iniciativu ke zteči na nepřátelskou jednotku lidí, musí tak automaticky učinit. „Lidmi“ se rozumějí všichni lidé včetně válečníků a nájezdníků Chaosu, ale ne trpaslíci, elfové a podobně."
+        },
+        "r4": {
+          "title": "Vlčí jezdci",
+          "summary": "Dostřel je jen 15 cm. Mají výhled 360 stupňů pro uhýbání a střelbu (i na útočící při zteči), ale ke zteči stále potřebují přímou viditelnost z přední hrany."
+        },
+        "r5": {
+          "title": "Obři",
+          "summary": "Obři vždy dostávají vlastní rozkaz a do brigády je lze spojit jen s jinými obry. Neúspěšný rozkaz znamená hod v tabulce Obr šílí (přehmaty se ignorují). S 5–7 zásahy na konci fáze střelby nebo boje a mimo boj je obr těžce raněn: zásahy se odstraní a jeho zásahy a útoky se sníží na polovinu (na 4). Obři působí hrůzu."
+        },
+        "r6": {
+          "title": "Vrhač balvanů",
+          "summary": "Vrhač kamenů podle Pravidel (str. 75)."
+        },
+        "r7": {
+          "title": "Skřetí generál",
+          "summary": "Jednou za hru, kdykoli ve fázi velení, ignoruje až do konce té fáze postih k velení za nepřítele do 20 cm od jednotky."
+        },
+        "r8": {
+          "title": "Wyverny",
+          "summary": "Smějí na ní jet generálové, čarodějové a hrdinové. Létá (pohyb jezdce 60 až 100 cm), přidává +2 útoky a jednotka, ke které se připojí, působí hrůzu."
+        },
+        "r9": {
+          "title": "Válečné vozy",
+          "summary": "Generál, čaroděj nebo hrdina smí jet na válečném voze a přičíst si +1 k útokům."
+        }
+      }
+    },
+    "skaven": {
+      "name": "Skaveni",
+      "units": {
+        "unit-clanrats": {
+          "name": "Klanové krysy"
+        },
+        "unit-stormvermin": {
+          "name": "Bouřní havěť"
+        },
+        "unit-jezzails": {
+          "name": "Džezaily"
+        },
+        "unit-plague-monks": {
+          "name": "Mniši moru"
+        },
+        "unit-rat-swarms": {
+          "name": "Krysí roje"
+        },
+        "unit-gutter-runners": {
+          "name": "Stokoví běžci"
+        },
+        "unit-rat-ogres": {
+          "name": "Krysí zlobři"
+        },
+        "unit-warp-lightning-cannon": {
+          "name": "Dělo warpového blesku"
+        },
+        "unit-doom-wheel": {
+          "name": "Kolo zkázy"
+        },
+        "char-grey-seer": {
+          "name": "Šedý věštec"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-warlock": {
+          "name": "Warlock"
+        },
+        "unit-screaming-bell": {
+          "name": "Ječící zvon"
+        },
+        "mount-rat-ogre-bodyguard": {
+          "name": "Tělesná stráž z krysích zlobrů"
+        }
+      },
+      "rules": {
+        "strength-in-numbers": {
+          "title": "Síla v počtu",
+          "summary": "Brigády skavenů mohou mít jakoukoli velikost; běžné maximum čtyř jednotek neplatí."
+        },
+        "vermintide": {
+          "title": "Krysí příliv",
+          "summary": "Jednotka skavenů, která vyhraje kolo boje, smí pronásledovat jakéhokoli ustupujícího nepřítele bez ohledu na typ (i dělostřelectvo, a dokonce letce, jízdu a vozy), terén a opevnění však pronásledování stále omezují."
+        },
+        "under-the-lash": {
+          "title": "Pod bičem",
+          "summary": "Všechny skavenské postavy, včetně generálů, mají dosah velení jen 20 cm."
+        },
+        "r1": {
+          "title": "Džezaily",
+          "summary": "Zbroj nepřítele se při střelbě džezailů počítá o stupeň horší (z 3+ je 4+, z 5+ je 6+ a 6+ nemá hod na zbroj)."
+        },
+        "r2": {
+          "title": "Mniši moru",
+          "summary": "Vždy využijí iniciativu ke zteči, když je to možné (nelze jim místo toho velet), a nikdy neuhýbají. Střelba je nemůže zatlačit, po vítězství musí pronásledovat nebo postoupit a ignorují postih za hrůzu."
+        },
+        "r3": {
+          "title": "Krysí roje",
+          "summary": "Střelba je nemůže zatlačit. Stojan krysího roje smí být podporován jen jinými stojany krysích rojů (ale sám smí podporovat jinou pěchotu) a nesmí nést magické předměty."
+        },
+        "r4": {
+          "title": "Stokoví běžci",
+          "summary": "Střílejí, jako by měli luky, ale jen na 15 cm, s výhledem 360 stupňů (ke zteči je stále potřeba přímá viditelnost z přední hrany). Nemusí se rozmístit: urči bod a vydej rozkaz k proniknutí od kterékoli postavy (dosah pokrývá celý stůl; modifikátory za vzdálenost a nepřítele platí, postihy za hustý terén ne). Bod musí být v hustém terénu na stole nebo u okraje stolu jiného než nepřítelova; jednotku tam postav tak, aby se nedotýkala nepřátel. Rozkaz se počítá jako její první a postavy při velení jim ignorují pravidlo Pod bičem. Neúspěšné pokusy lze opakovat. Žádný postih k velení za hustý terén."
+        },
+        "r5": {
+          "title": "Dělo warpového blesku",
+          "summary": "Řídí se pravidly elfského vrhače šipek (Pravidla str. 75), ale pohybuje se 20 cm (poloviční krok 10 cm). Dvě jedničky při hodu na zásah jednotku zmatou, i když stojí a střílí."
+        },
+        "r6": {
+          "title": "Kolo zkázy",
+          "summary": "Při zteči na cíle v otevřeném terénu získá K6 útoků navíc k běžnému bonusu za zteč (jen při zteči, ne při pronásledování, postupu ani když na něj někdo provede zteč). Pohybuje se 20 cm a působí hrůzu."
+        },
+        "r7": {
+          "title": "Šedý věštec",
+          "summary": "Generál armády. Používá skavenskou magii jako warlock a smí nést magický předmět určený pro generála nebo čaroděje."
+        },
+        "r8": {
+          "title": "Ječící zvon",
+          "summary": "Používá podstavec 40 × 60 mm (krátkou hranou dopředu) a nemůže se pohybovat sám: pohybuje se 20 cm jen ve fázi velení jako součást brigády s pěchotou. Střelba ho nemůže zatlačit a je zničen, pokud musí ustoupit. Pronásledovat, postoupit nebo se stáhnout smí, jen když se dotýká skavenské pěchoty. Skavenské jednotky, které se ho dotýkají, ignorují hrůzu; skavenští hrdinové a warlockové do 30 cm mají +1 k velení, nepřátelské postavy do 30 cm −1. Nejvýše jeden v armádě."
+        },
+        "r9": {
+          "title": "Tělesná stráž z krysích zlobrů",
+          "summary": "Šedý věštec, hrdinové a warlockové smějí mít tělesnou stráž z krysích zlobrů, která postavě přidá +1 k útokům."
+        }
+      }
+    },
+    "tomb-kings": {
+      "name": "Hrobkoví králové",
+      "units": {
+        "unit-skeletons": {
+          "name": "Kostlivci"
+        },
+        "unit-skeleton-bowmen": {
+          "name": "Kostliví lučištníci"
+        },
+        "unit-skeleton-cavalry": {
+          "name": "Kostlivá jízda"
+        },
+        "unit-skeletal-chariots": {
+          "name": "Kostlivé vozy"
+        },
+        "unit-carrion": {
+          "name": "Mrchožrouti"
+        },
+        "unit-bone-giant": {
+          "name": "Kostěný obr"
+        },
+        "unit-sphinx": {
+          "name": "Sfinga"
+        },
+        "unit-skull-chukka": {
+          "name": "Lebkomet"
+        },
+        "unit-bone-thrower": {
+          "name": "Vrhač kostí"
+        },
+        "char-tomb-king": {
+          "name": "Hrobkový král"
+        },
+        "char-liche-priest": {
+          "name": "Liší kněz"
+        },
+        "mount-zombie-dragon": {
+          "name": "Zombie drak"
+        },
+        "mount-liche-chariot": {
+          "name": "Liší vůz"
+        }
+      },
+      "rules": {
+        "undead": {
+          "title": "Nemrtví",
+          "summary": "Nemrtví nikdy nejednají z iniciativy a ve fázi velení se pohybují jen na rozkaz (mrchožrouti se také smějí vrátit k postavě). Ignorují postih −1 k velení za nepřítele do 20 cm i postih −1 v boji proti děsivým jednotkám a nikdy nemohou být zmateni."
+        },
+        "r1": {
+          "title": "Mrchožrouti",
+          "summary": "Mrchožrouti létají a na začátku fáze velení se vždy smějí vrátit k postavě."
+        },
+        "r2": {
+          "title": "Kostěný obr",
+          "summary": "Kostění obři působí hrůzu. Rozkazy hrobkového krále kostěnému obrovi (nebo brigádě, která ho obsahuje) mají −1 k velení; liší kněz je vydává bez postihu."
+        },
+        "r3": {
+          "title": "Sfinga",
+          "summary": "Působí hrůzu. Pokud má na konci fáze střelby nebo boje 4–5 zásahů a není v boji, je těžce raněna: zásahy se odstraní a její maximální zásahy a útoky se do konce bitvy sníží na polovinu (na 3 a 2)."
+        },
+        "r4": {
+          "title": "Lebkomet",
+          "summary": "Vrhač kamenů (Pravidla str. 75). Jednotka zatlačená jeho zásahy se zmate na 4, 5 nebo 6 místo jen na 6; tyto kostky se házejí zvlášť od ostatních zásahů."
+        },
+        "r5": {
+          "title": "Vrhač kostí",
+          "summary": "Vrhač šipek podle Pravidel (str. 75)."
+        },
+        "r6": {
+          "title": "Hrobkový král",
+          "summary": "Jednou za bitvu smí na jednu fázi boje zvýšit útoky v boji každého stojanu jedné jednotky do 20 cm o +1."
+        },
+        "r7": {
+          "title": "Zombie drak",
+          "summary": "Smí na něm jet hrobkový král nebo liší kněz. Létá (pohyb jezdce 60 až 100 cm), přidává +3 útoky a jednotka, ke které se připojí, působí hrůzu. Má také žíravý dech na 20 cm se 3 útoky, použitelný jen tehdy, když je jezdec připojen k jednotce a není v boji."
+        },
+        "r8": {
+          "title": "Liší vůz",
+          "summary": "Smí na něm jet hrobkový král nebo liší kněz; jezdec si přičte +1 k útokům."
+        }
+      }
+    },
+    "vampire-counts": {
+      "name": "Upíří hrabata",
+      "units": {
+        "unit-skeletons": {
+          "name": "Kostlivci"
+        },
+        "unit-zombies": {
+          "name": "Zombie"
+        },
+        "unit-ghouls": {
+          "name": "Ghúlové"
+        },
+        "unit-grave-guard": {
+          "name": "Hrobová stráž"
+        },
+        "unit-ethereal-host": {
+          "name": "Éterický zástup"
+        },
+        "unit-black-knights": {
+          "name": "Černí rytíři"
+        },
+        "unit-dire-wolves": {
+          "name": "Zlovlci"
+        },
+        "unit-fell-bats": {
+          "name": "Zlonetopýři"
+        },
+        "char-vampire-lord": {
+          "name": "Upíří pán"
+        },
+        "char-vampire": {
+          "name": "Upír"
+        },
+        "char-necromancer": {
+          "name": "Nekromant"
+        },
+        "mount-winged-nightmare": {
+          "name": "Okřídlená můra"
+        },
+        "mount-black-coach": {
+          "name": "Černý kočár"
+        }
+      },
+      "rules": {
+        "undead": {
+          "title": "Nemrtví",
+          "summary": "Všechny jednotky kromě ghúlů jsou nemrtví: nikdy nejednají z iniciativy (takže nemohou provést podpůrnou zteč pro ghúly útočící z iniciativy) a ve fázi velení se pohybují jen na rozkaz (zlonetopýři se smějí vrátit k postavě). Ignorují postih −1 k velení za nepřítele do 20 cm i postih −1 v boji proti děsivým jednotkám a nikdy nemohou být zmateni. Ghúlové se počítají jako obyčejní smrtelníci."
+        },
+        "r1": {
+          "title": "Éterický zástup",
+          "summary": "Vždy zasahují na 4+, ať je nepřítel v otevřeném terénu, bráněný nebo opevněný (pro vše ostatní, např. bonusy za zteč, se nepřítel stále tak počítá). Střelba je nemůže zatlačit, působí hrůzu a nesmějí nést magické předměty."
+        },
+        "r2": {
+          "title": "Zlovlci",
+          "summary": "Při zteči na nepřítele v otevřeném terénu mají navíc +1 útok, stejně jako vozy a monstra. Zlovlci nesmějí nést magické předměty."
+        },
+        "r3": {
+          "title": "Zlonetopýři",
+          "summary": "Zlonetopýři létají a smějí se vrátit k postavě bez rozkazu, iniciativu ale použít nemohou. Mají podstavec dlouhou hranou dopředu jako pěchota."
+        },
+        "r4": {
+          "title": "Upíří páni",
+          "summary": "Generál je zároveň čarodějem: sesílá kouzla jako čaroděj a smí nést magický předmět pro generála nebo čaroděje. Jeho dosah velení stále pokrývá celé bojiště."
+        },
+        "r5": {
+          "title": "Okřídlená můra",
+          "summary": "Smí na ní jet kterákoli postava. Létá (pohyb jezdce 100 cm), přidává +2 útoky a jednotka, ke které se připojí, působí hrůzu."
+        },
+        "r6": {
+          "title": "Černý kočár",
+          "summary": "Smí v něm jet upíří pán nebo upír a přičíst si +1 k útokům. Jednotka, ke které se připojí, působí hrůzu."
+        }
+      }
+    },
+    "witch-hunters": {
+      "name": "Lovci čarodějnic",
+      "units": {
+        "unit-zealots": {
+          "name": "Zéloti"
+        },
+        "unit-halberdiers": {
+          "name": "Halapartníci"
+        },
+        "unit-crossbowmen": {
+          "name": "Kušiníci"
+        },
+        "unit-handgunners": {
+          "name": "Arkebuzíři"
+        },
+        "unit-flagellants": {
+          "name": "Flagelanti"
+        },
+        "unit-warhounds": {
+          "name": "Váleční psi",
+          "notes": "Zbroj je stejná jako u jednotky, ke které se stojan přidá (v knize uvedeno jako „žádná nebo X+“)."
+        },
+        "unit-knights": {
+          "name": "Rytíři"
+        },
+        "unit-pistoliers": {
+          "name": "Pistolníci"
+        },
+        "unit-cannon": {
+          "name": "Dělo"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-hero": {
+          "name": "Hrdina"
+        },
+        "char-warrior-priest": {
+          "name": "Bojový kněz"
+        },
+        "mount-war-altar": {
+          "name": "Válečný oltář"
+        }
+      },
+      "rules": {
+        "chaos-and-undead": {
+          "title": "Chaos a nemrtví",
+          "summary": "Některé schopnosti lovců čarodějnic působí na „Chaos“ (armády Chaosu, démonů, zvěrolidí, chaotických trpaslíků a skavenů) a na „nemrtvé“ (armády hrobkových králů a upířích hrabat, včetně ghúlů)."
+        },
+        "r1": {
+          "title": "Zéloti",
+          "summary": "+1 útok v prvním kole boje proti nemrtvým nebo Chaosu (bez ohledu na to, kdo provedl zteč). Na takové nepřátele vždy využijí iniciativu ke zteči, když je to možné, a po vítězství nad nimi musí pronásledovat nebo postoupit."
+        },
+        "r2": {
+          "title": "Arkebuzíři",
+          "summary": "Zbroj nepřítele se při zásahu z pušky počítá o stupeň horší (z 3+ je 4+, z 5+ je 6+ a 6+ nemá hod na zbroj)."
+        },
+        "r3": {
+          "title": "Flagelanti",
+          "summary": "Vždy využijí iniciativu ke zteči, když je to možné (nelze jim místo toho velet), a nikdy neuhýbají. Střelba je nemůže zatlačit, po vítězství musí pronásledovat nebo postoupit a ignorují postih za hrůzu."
+        },
+        "r4": {
+          "title": "Váleční psi",
+          "summary": "Nerozmisťuje se samostatně: kterákoli pěší jednotka si smí přidat jeden stojan válečných psů (jednotka má pak 4 stojany). Má zbroj jednotky, bojuje jako její součást, může padnout jako ztráta, nikdy nezpůsobuje postihy k velení ani nepravidelnou formaci a jednotka díky němu smí pronásledovat jízdu a vozy."
+        },
+        "r5": {
+          "title": "Pistolníci",
+          "summary": "Dostřel je jen 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči). Ke zteči je stále potřeba přímá viditelnost z přední hrany."
+        },
+        "r6": {
+          "title": "Děla",
+          "summary": "Pravidla pro děla jsou v Pravidlech (str. 74)."
+        },
+        "r7": {
+          "title": "Válečný oltář",
+          "summary": "Bojový kněz smí jet na válečném oltáři, který mu sníží pohyb na 30 cm. Jen jeden v armádě a jen pokud má armáda aspoň jednu jednotku flagelantů. Přidává +2 útoky a jednou za bitvu +1 k hodu na seslání kouzla, oznámí se před hodem."
+        }
+      }
+    },
+    "wood-elves": {
+      "name": "Lesní elfové",
+      "units": {
+        "unit-glade-guard": {
+          "name": "Mýtinová stráž"
+        },
+        "unit-eternal-guard": {
+          "name": "Věčná stráž"
+        },
+        "unit-wardancers": {
+          "name": "Váleční tanečníci",
+          "notes": "Zbroj je stejná jako u jednotky, ke které se stojan přidá (v knize uvedeno jako „žádná nebo X+“)."
+        },
+        "unit-waywatchers": {
+          "name": "Strážci stezek"
+        },
+        "unit-dryads": {
+          "name": "Dryády"
+        },
+        "unit-treekin": {
+          "name": "Stromoví příbuzní"
+        },
+        "unit-glade-riders": {
+          "name": "Mýtinoví jezdci"
+        },
+        "unit-wild-riders": {
+          "name": "Divocí jezdci"
+        },
+        "unit-warhawk-riders": {
+          "name": "Jezdci na válečných jestřábech"
+        },
+        "unit-treeman": {
+          "name": "Stroman"
+        },
+        "char-general": {
+          "name": "Generál"
+        },
+        "char-noble": {
+          "name": "Šlechtic"
+        },
+        "char-treeman-ancient": {
+          "name": "Prastarý stroman"
+        },
+        "char-branchwraith": {
+          "name": "Větvový přízrak"
+        },
+        "char-spellweaver": {
+          "name": "Tkadlena kouzel"
+        },
+        "mount-giant-stag": {
+          "name": "Obří jelen"
+        },
+        "mount-unicorn": {
+          "name": "Jednorožec"
+        },
+        "mount-warhawk": {
+          "name": "Válečný jestřáb"
+        },
+        "mount-forest-dragon": {
+          "name": "Lesní drak"
+        }
+      },
+      "rules": {
+        "woodland-folk": {
+          "title": "Lesní lid",
+          "summary": "Pěchota lesních elfů nemá v lese postih −1 k velení."
+        },
+        "r1": {
+          "title": "Mýtinová stráž",
+          "summary": "Mají +1 ke kostkám střelby, takže zasahují na 3+ v otevřeném terénu, 4+ proti bráněným a 5+ proti opevněným cílům."
+        },
+        "r2": {
+          "title": "Váleční tanečníci",
+          "summary": "Nerozmisťuje se samostatně: kterákoli jednotka mýtinové nebo věčné stráže si smí přidat jeden stojan válečných tanečníků (jednotka má pak 4 stojany). Má zbroj jednotky, bojuje jako její součást, může padnout jako ztráta a nikdy nezpůsobuje postihy k velení ani nepravidelnou formaci."
+        },
+        "r3": {
+          "title": "Strážci stezek",
+          "summary": "Mají +1 ke kostkám střelby a jejich zásahy počítají zbroj nepřítele o stupeň horší. Nemusí se rozmístit: urči bod a vydej rozkaz k proniknutí od kterékoli postavy (dosah pokrývá celý stůl; modifikátory za vzdálenost a nepřítele platí, postihy za hustý terén ne). Bod musí být v hustém terénu na stole nebo u okraje stolu jiného než nepřítelova; jednotku tam postav tak, aby se nedotýkala nepřátel. Rozkaz se počítá jako její první a neúspěšné pokusy lze opakovat. Žádný postih k velení za hustý terén."
+        },
+        "r4": {
+          "title": "Lesní duchové",
+          "summary": "Lesní duchové jsou imunní vůči hrůze a mají −1 k velení, když jim velí generál nebo šlechtic."
+        },
+        "r5": {
+          "title": "Divocí jezdci",
+          "summary": "+1 útok v prvním kole každého boje, když bojují dopředu."
+        },
+        "r6": {
+          "title": "Jezdci na válečných jestřábech",
+          "summary": "Létají. Dostřel je jen 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči); ke zteči je stále potřeba přímá viditelnost z přední hrany."
+        },
+        "r7": {
+          "title": "Stroman",
+          "summary": "Smí vstoupit do lesa bez postihu k velení, ale nezíská tam status bráněného. Působí hrůzu."
+        },
+        "r8": {
+          "title": "Prastarý stroman",
+          "summary": "−1 k velení, když velí čemukoli jinému než lesním duchům. Smí se připojit jen k jednotkám lesních duchů, sesílá kouzlo Zpěv stromů a jednotka, ke které se připojí, působí hrůzu. Jen jeden v armádě; žádné magické předměty."
+        },
+        "r9": {
+          "title": "Větvový přízrak",
+          "summary": "−1 k velení, když velí čemukoli jinému než lesním duchům. Smí se připojit jen k jednotkám lesních duchů a sesílá kouzlo Zpěv stromů. Žádné magické předměty."
+        },
+        "r10": {
+          "title": "Obří jelen",
+          "summary": "Generál, šlechtici a tkadleny kouzel smějí jet na obřím jelenovi, který přidává +1 útok."
+        },
+        "r11": {
+          "title": "Jednorožec",
+          "summary": "Jet na něm smí jen tkadlena kouzel: +1 útok a jednou za bitvu +1 k hodu na seslání kouzla, oznámí se předem. Jen jeden jednorožec v armádě."
+        },
+        "r12": {
+          "title": "Válečný jestřáb",
+          "summary": "Generál, šlechtici a tkadleny kouzel smějí jet na válečném jestřábovi. Létá (pohyb jezdce 60 až 100 cm) a přidává +1 útok."
+        },
+        "r13": {
+          "title": "Lesní drak",
+          "summary": "Smějí na něm jet generál, šlechtici a tkadleny kouzel. Létá (pohyb jezdce 100 cm), přidává +3 útoky a jednotka, ke které se připojí, působí hrůzu. Když je připojen k jednotce, má žíravý dech na 20 cm se 3 útoky."
+        }
+      }
+    }
+  },
+  "regiments": {
+    "units": {
+      "unit-pirazzos-lost-legion": {
+        "name": "Pirazzova ztracená legie",
+        "countsAsText": "Zabere místo omezené pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje. V armádě hrobkových králů navíc zabere místo jednoho libovolného typu monstra (podle volby hráče)."
+      },
+      "unit-alcatani-fellowship": {
+        "name": "Alcatanské bratrstvo",
+        "countsAsText": "Zabere místo omezené pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje. V armádě hrobkových králů navíc zabere místo jednoho libovolného typu monstra (podle volby hráče)."
+      },
+      "unit-riccos-republican-guard": {
+        "name": "Riccova republikánská garda",
+        "countsAsText": "Zabere místo omezené pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje. V armádě hrobkových králů navíc zabere místo jednoho libovolného typu monstra (podle volby hráče)."
+      },
+      "unit-leopolds-leopard-company": {
+        "name": "Leopoldova levhartí rota",
+        "countsAsText": "Zabere místo omezené pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje. V armádě hrobkových králů navíc zabere místo jednoho libovolného typu monstra (podle volby hráče)."
+      },
+      "unit-marksmen-of-miragliano": {
+        "name": "Střelci z Miragliana",
+        "countsAsText": "Zabere místo omezené střelecké pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje."
+      },
+      "unit-braganzas-besiegers": {
+        "name": "Braganzovi obléhači",
+        "countsAsText": "Zabere místo omezené pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje. V armádě hrobkových králů navíc zabere místo jednoho libovolného typu monstra (podle volby hráče)."
+      },
+      "unit-lumpin-croops-cocks": {
+        "name": "Kohouti Lumpina Croopa",
+        "countsAsText": "Zabere místo omezené střelecké pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje."
+      },
+      "unit-vesperos-vendetta": {
+        "name": "Vesperova vendeta",
+        "countsAsText": "Najmutí neomezuje žádné jiné jednotky."
+      },
+      "unit-the-cursed-company": {
+        "name": "Prokletá rota",
+        "countsAsText": "Zabere místo omezené pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje."
+      },
+      "unit-mengils-manflyers": {
+        "name": "Mengilovi lidoletci",
+        "countsAsText": "Zabere místo omezené pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje. V armádě hrobkových králů navíc zabere místo jednoho libovolného typu monstra (podle volby hráče)."
+      },
+      "unit-anakondas-amazons": {
+        "name": "Anakondiny amazonky",
+        "countsAsText": "Najmutí neomezuje žádné jiné jednotky."
+      },
+      "unit-bearmen-of-urslo": {
+        "name": "Medvědí muži z Urslo",
+        "countsAsText": "Zabere místo omezené pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje. V armádě hrobkových králů navíc zabere místo jednoho libovolného typu monstra (podle volby hráče)."
+      },
+      "unit-rugluds-armoured-orcs": {
+        "name": "Rugludovi obrnění skřeti",
+        "countsAsText": "Zabere místo omezené pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje. V armádě hrobkových králů navíc zabere místo jednoho libovolného typu monstra (podle volby hráče)."
+      },
+      "unit-long-drongs-slayer-pirates": {
+        "name": "Zabijáčtí piráti Dlouhého Dronga",
+        "countsAsText": "Zabere místo omezené pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje. V armádě hrobkových králů navíc zabere místo jednoho libovolného typu monstra (podle volby hráče)."
+      },
+      "unit-golgfags-mercenary-ogres": {
+        "name": "Golgfagovi žoldnéřští zlobři",
+        "countsAsText": "Zabere místo omezené pěší jednotky armády s nejvyšší cenou; pokud žádná není, najmutí nic neomezuje. V armádě hrobkových králů navíc zabere místo jednoho libovolného typu monstra (podle volby hráče)."
+      },
+      "unit-volands-venators": {
+        "name": "Volandovi venátoři",
+        "countsAsText": "Zabere místo omezené jízdní jednotky nebo vozu armády s nejvyšší cenou. V armádě trpaslíků se počítá jako jednotka hraničářů, v armádě skavenů jako jednotka stokových běžců."
+      },
+      "unit-al-muktars-desert-dogs": {
+        "name": "Pouštní psi Al Muktara",
+        "countsAsText": "Zabere místo omezené jízdní jednotky nebo vozu armády s nejvyšší cenou. V armádě trpaslíků se počítá jako jednotka hraničářů, v armádě skavenů jako jednotka stokových běžců."
+      },
+      "unit-oglah-khans-wolfboyz": {
+        "name": "Vlčí kluci Oglaha Khana",
+        "countsAsText": "Zabere místo omezené jízdní jednotky nebo vozu armády s nejvyšší cenou. V armádě skavenů se počítá jako jednotka stokových běžců."
+      },
+      "unit-tichi-huichis-raiders": {
+        "name": "Nájezdníci Tichi-Huichiho",
+        "countsAsText": "Zabere místo omezené jízdní jednotky nebo vozu armády s nejvyšší cenou. V armádě trpaslíků se počítá jako jednotka hraničářů."
+      },
+      "unit-birdmen-of-catrazza": {
+        "name": "Ptačí muži z Catrazzy",
+        "countsAsText": "Zabere místo jedné omezené létající jednotky o třech stojanech v armádě (podle volby hráče); pokud žádná není, najmutí nic neomezuje."
+      },
+      "unit-bronzinos-galloper-guns": {
+        "name": "Bronzinova jízdní děla",
+        "countsAsText": "Zabere místo dělostřelecké jednotky armády s nejvyšší cenou."
+      },
+      "char-asarnil-the-dragonlord": {
+        "name": "Asarnil, Dračí pán",
+        "countsAsText": "Zabere místo jednoho hrdiny jakéhokoli typu a omezeného monstrózního nosiče armády s nejvyšší cenou, který působí hrůzu."
+      },
+      "char-gotrek-and-felix": {
+        "name": "Gotrek a Felix",
+        "countsAsText": "Zabere místo jednoho hrdiny jakéhokoli typu."
+      },
+      "char-the-witch-hunters": {
+        "name": "Lovci čarodějnic",
+        "countsAsText": "Zabere místo jednoho hrdiny jakéhokoli typu."
+      }
+    },
+    "rules": {
+      "for-hire": {
+        "title": "K najmutí",
+        "summary": "Armáda smí najmout nejvýše jeden proslulý regiment na každých celých 1000 bodů, vybraný podle tabulky spojenců. Každá najatá jednotka zabere místo typu jednotky uvedeného u jejího najímání."
+      },
+      "led-by-the-hero": {
+        "title": "Vedeni hrdinou",
+        "summary": "Regimenty (včetně dělostřelectva a hrdinů) stojí o 10 bodů více než odpovídající běžné jednotky; body navíc už jsou v uvedené ceně. Jeden stojan má navíc celkem +1 útok (ne na stojan), který v profilu není. Najaté jednotky a hrdinové nesmějí nést magické předměty."
+      },
+      "independent-and-exclusive": {
+        "title": "Nezávislí a výjimeční",
+        "summary": "Regimenty ignorují rasová pravidla armády, ke které se přidají, dobrá i špatná. Velí se jim a spojují se do brigád bez postihů, ale když jsou v brigádě s běžnými jednotkami, hází se za ně přehmat zvlášť. Spřátelení čarodějové na ně nemohou cílit a nezískávají nic ze spřátelených kouzel ani efektů, včetně plošných. Každý regiment smí být v armádě jen jednou; pokud oba hráči najmou tentýž, o tom, kdo má ten pravý, rozhodne pro zábavu hod kostkou."
+      },
+      "pikemen": {
+        "title": "Pikenýři",
+        "summary": "Mají podstavec krátkou hranou dopředu jako jízda, nesmějí vstoupit do hustého terénu (ani zčásti) a jsou bránění, jen když bojují dopředu na vyvýšeném terénu nebo za nízkou překážkou. Nepřátelé nedostávají bonus za zteč do jejich čela a pikenýři sami také ne. Podporovat a být podporováni mohou jen jinými pikenýři; jinak se počítají jako pěchota."
+      },
+      "dense-terrain": {
+        "title": "Hustý terén",
+        "summary": "Žádný postih k velení za hustý terén."
+      },
+      "throwing-weapons": {
+        "title": "Vrhací zbraně",
+        "summary": "Dostřel je jen 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči). Ke zteči jednotka stále potřebuje přímou viditelnost z přední hrany."
+      },
+      "undead": {
+        "title": "Nemrtví",
+        "summary": "Nikdy nejedná z iniciativy a ve fázi velení se pohybuje jen na rozkaz. Ignoruje postih −1 k velení za nepřítele do 20 cm i postih −1 v boji proti děsivým jednotkám a nikdy nemůže být zmatena."
+      },
+      "repeating-crossbows": {
+        "title": "Opakovací kuše",
+        "summary": "Střílí jednou do 30 cm a dvakrát do 15 cm (jednotka o třech stojanech má 6 útoků do 15 cm, 3 dál). Na útočící při zteči střílí 1 útokem na stojan bez ohledu na vzdálenost."
+      },
+      "pistols": {
+        "title": "Pistole",
+        "summary": "Dostřel je jen 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči). Ke zteči jednotka stále potřebuje přímou viditelnost z přední hrany."
+      },
+      "ogres": {
+        "title": "Zlobři",
+        "summary": "Pokud by jednotka zlobrů mohla na začátku fáze velení využít iniciativu ke zteči na nepřátelskou jednotku lidí, musí tak automaticky učinit (ne proti trpaslíkům, elfům a podobně)."
+      },
+      "light-cavalry": {
+        "title": "Lehká jízda",
+        "summary": "Dostřel je jen 15 cm, s výhledem 360 stupňů pro uhýbání a střelbu (i na útočící při zteči). Ke zteči jednotka stále potřebuje přímou viditelnost z přední hrany."
+      },
+      "birdmen": {
+        "title": "Ptačí muži",
+        "summary": "Ptačí muži létají a stále střílejí z kuší, ale může je pronásledovat jakýkoli typ nepřítele. Mají podstavec dlouhou hranou dopředu jako jiná pěchota."
+      },
+      "galloper-guns": {
+        "title": "Jízdní děla",
+        "summary": "Lehké dělostřelectvo, které se pohybuje 20 cm a střílí podle pravidel pro děla (odraz, bez hodu na zbroj, menší krytí) s dostřelem jen 40 cm. Na útočící při zteči smějí jako obvykle střílet kartáčem."
+      },
+      "dragons": {
+        "title": "Draci",
+        "summary": "Asarnil jede na drakovi: létá (pohyb jezdce 100 cm) a jeho +3 útoky už jsou v profilu. Chrlí oheň (20 cm, 3 útoky), pokud je připojen k jednotce, která není v boji, a Asarnil působí hrůzu."
+      }
+    }
+  }
+}

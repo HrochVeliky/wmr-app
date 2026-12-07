@@ -1,0 +1,79 @@
+{
+  "language": "cs",
+  "languageName": "Čeština",
+  "name": "Warmaster Revolution – Pravidla",
+  "items": {
+    "item-battle-banner": {
+      "name": "Bitevní korouhev",
+      "summary": "Každý stojan jednotky má +1 útok v boji zblízka. Kdykoli jednotka ztratí stojan, hoď K6: na 1–3 je korouhev ztracena."
+    },
+    "item-banner-of-shielding": {
+      "name": "Korouhev ochrany",
+      "summary": "Zbroj jednotky je o stupeň lepší (z 5+ je 4+ a tak dále). Kdykoli jednotka ztratí stojan, hoď K6: na 1–3 je korouhev ztracena."
+    },
+    "item-banner-of-fortitude": {
+      "name": "Korouhev odolnosti",
+      "summary": "Každý stojan jednotky má +1 zásah. Kdykoli jednotka ztratí stojan, hoď K6: na 1–3 je korouhev ztracena."
+    },
+    "item-banner-of-steadfastness": {
+      "name": "Korouhev neochvějnosti",
+      "summary": "V každém tahu se ignoruje jeden střelecký zásah, který projde zbrojí jednotky, včetně magických zásahů ve fázi střelby. Kdykoli jednotka ztratí stojan, hoď K6: na 1–3 je korouhev ztracena."
+    },
+    "item-banner-of-fortune": {
+      "name": "Korouhev štěstěny",
+      "summary": "Jednou za hru smí hráč přehodit všechny kostky útoků jednotky ve fázi střelby nebo boje, včetně bonusových útoků. Přehodit se musí všechny kostky, i ty, které zasáhly."
+    },
+    "item-sword-of-destruction": {
+      "name": "Meč zkázy",
+      "summary": "Jedna nepřátelská jednotka dotýkající se nositele musí v každém kole boje přehodit jeden úspěšný hod na zbroj. Ovlivněna je jen jedna nepřátelská jednotka."
+    },
+    "item-sword-of-fate": {
+      "name": "Meč osudu",
+      "summary": "V prvním kole prvního boje jednotky má jeden stojan +1 útok (celkem +1, ne na stojan). Funguje jednou za hru."
+    },
+    "item-sword-of-cleaving": {
+      "name": "Meč rozetnutí",
+      "summary": "Jednotka smí v každém kole boje přehodit jednu neúspěšnou kostku útoku."
+    },
+    "item-sword-of-might": {
+      "name": "Meč síly",
+      "summary": "Jeden stojan jednotky má +1 útok, jako bonus postavy (celkem +1, ne na stojan)."
+    },
+    "item-crown-of-command": {
+      "name": "Koruna velení",
+      "summary": "Generál vydává svůj první rozkaz v každém tahu proti nemodifikovanému velení 10, bez postihů. Pokud tento první rozkaz selže (11 nebo 12), koruna přestane fungovat."
+    },
+    "item-helm-of-dominion": {
+      "name": "Přilba nadvlády",
+      "summary": "Generál má na jeden tah bitvy +1 k velení (nejvýše 10), oznámí se na začátku tahu."
+    },
+    "item-orb-of-majesty": {
+      "name": "Jablko majestátu",
+      "summary": "Jednou za hru smí generál přehodit jeden svůj neúspěšný test velení, jako by měl velení 8 (běžné modifikátory; neúspěšný hod se nepočítá jako postih). Nesmějí použít generálové Temných elfů a Vznešených elfů."
+    },
+    "item-ring-of-magic": {
+      "name": "Prsten magie",
+      "summary": "Jednou za hru sešle čaroděj kouzlo na hod 2+. Nelze kombinovat s jiným předmětem, který dává bonus k sesílání."
+    },
+    "item-staff-of-spellbinding": {
+      "name": "Hůl spoutání",
+      "summary": "Když nepřátelskému čaroději nevyjde kouzlo, je na K6 4+ spoután a má −1 ke všem dalším hodům na sesílání. Hůl přestane fungovat po prvním úspěchu, takže ovlivní jen jednoho nepřátelského čaroděje."
+    },
+    "item-sceptre-of-sovereignty": {
+      "name": "Žezlo svrchovanosti",
+      "summary": "Generál smí ignorovat jeden přehmat (dvě šestky) u rozkazu, který vydal on nebo jiná postava; u jiné postavy se smí přehmat nejdřív hodit a pak rozhodnout. Nesmějí použít generálové Temných elfů a Vznešených elfů."
+    },
+    "item-scroll-of-dispelling": {
+      "name": "Svitek rozptýlení",
+      "summary": "Jednou za hru nositel zruší nepřátelské kouzlo, které právě uspělo, na hod 2+. Runový kovář ho smí použít po neúspěšném hodu proti magii."
+    },
+    "item-wand-of-power": {
+      "name": "Hůlka moci",
+      "summary": "Jednou za hru přičte čaroděj +1 k jednomu hodu na sesílání, oznámí se před hodem. Jednička stále selhává."
+    },
+    "item-rod-of-repetition": {
+      "name": "Prut opakování",
+      "summary": "Jednou za hru, poté co kouzlo uspěje, smí čaroděj ihned seslat další kouzlo (stejné nebo jiné). S kouzly, která už dovolují kouzlo navíc, je sesílání omezeno na tři kouzla za tah."
+    }
+  }
+}

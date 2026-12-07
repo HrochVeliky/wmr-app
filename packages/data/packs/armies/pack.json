@@ -4,8 +4,8 @@
   "id": "wmr-armies",
   "name": "Warmaster Revolution – Armies",
   "channel": "stable",
-  "version": "2.26",
+  "version": "2.26-r1",
   "source": { "book": "Warmaster Revolution Armies", "version": "2.26" },
-  "rulesCompat": { "id": "wmr-rules", "versions": ["2.1.0"] },
+  "rulesCompat": { "id": "wmr-rules", "versions": ["2.1.0", "2.1.0-r1"] },
   "selection": { "tierPoints": 1000, "generals": 1 }
 }
