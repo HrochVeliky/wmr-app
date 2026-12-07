@@ -25,7 +25,9 @@ say which rules it was built with. Future migrations between rules and army vers
 
 ## Saved army metadata
 Every `ArmyList` carries `rules` and `armies` (`id@version` of the packs it was built with), `createdAt`
-(ISO 8601 UTC, seconds) and `updatedAt` (set on save, not shared). An army validates against exactly those packs
+(ISO 8601 UTC, seconds), `updatedAt` (set on save) and `importedAt` (set when the army comes from a share code
+or backup). `updatedAt` and `importedAt` are local to the device and not part of the share code; `createdAt` travels
+with the code. An army validates against exactly those packs
 when installed; otherwise against the active pack of that type, with a notice.
 
 ## Share code WMR2

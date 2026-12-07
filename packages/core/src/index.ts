@@ -4,6 +4,6 @@ export { findItem, availableItems, eligibleItems, itemFit, hostRoles, isGeneralI
 export type { PackExtras, ItemFit } from "./items.ts";
 export { armyReference, unitCard, ruleView, formatArmour } from "./cards.ts";
 export type { ArmyReference, UnitCard, ItemCard, RuleView } from "./cards.ts";
-export { encodeArmy, decodeArmy, ShareCodeError, SHARE_PREFIX, nowTimestamp, isTimestamp } from "./share.ts";
+export { encodeArmy, decodeArmy, importArmy, ShareCodeError, SHARE_PREFIX, nowTimestamp, isTimestamp } from "./share.ts";
 export { PackManager, PackError, PACK_TYPES, packRef, parsePackRef, parseIndex, resolveArmy, resolvePackUrl, isCompatible } from "./packs.ts";
 export type { PackStore, PackManagerOptions, UpdateCheck, ResolvedArmy, ActivePacks } from "./packs.ts";
