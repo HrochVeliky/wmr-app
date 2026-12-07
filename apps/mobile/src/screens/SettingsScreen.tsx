@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
+import * as Application from "expo-application";
 import Constants from "expo-constants";
 import { BUNDLED_ARMIES, BUNDLED_RULES } from "@wmr/data";
 import type { DataPack, PackType } from "@wmr/data";
@@ -12,6 +13,12 @@ import { exportBackup } from "../storage.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { Accordion } from "../ui/rules.tsx";
 import { Badge, BigHeader, Body, Button, Card, Field, Row, Screen, SectionTitle, Segmented, Sheet, Txt } from "../ui/kit.tsx";
+
+function appVersionLabel(): string {
+  const version = Application.nativeApplicationVersion ?? Constants.expoConfig?.version ?? "";
+  const build = Application.nativeBuildVersion ?? process.env.EXPO_PUBLIC_BUILD;
+  return build ? `${version} (${build})` : version;
+}
 
 // Názvy jazyků vždy v daném jazyce, aby je člověk našel i v cizím rozhraní.
 const LANGUAGE_LABEL: Partial<Record<AppSettings["language"], string>> = { en: "English", cs: "Čeština" };
@@ -63,7 +70,9 @@ export function SettingsScreen() {
 
   const contents = (p: DataPack) => (p.type === "armies" ? t("settings.packArmies", { count: p.armies.length }) : t("settings.packItems", { count: p.items.items.length }));
   const channel = (c: string) => (c === "stable" ? t("settings.channel.stable") : c === "experimental" ? t("settings.channel.experimental") : c);
-  const version = Constants.expoConfig?.version ?? "";
+  // Verze a číslo buildu nainstalované appky (Android/iOS: z binárky, číslo buildu zvyšuje EAS při každém buildu);
+  // na webu verze z app.json a číslo buildu z workflow (EXPO_PUBLIC_BUILD).
+  const version = appVersionLabel();
 
   const packList = (type: PackType) =>
     packs.installed
@@ -203,7 +212,13 @@ export function SettingsScreen() {
 
         <SectionTitle title={t("settings.about")} />
         <Card>
-          <Txt>{t("settings.aboutText", { version })}</Txt>
+          <Txt>{t("settings.aboutText")}</Txt>
+          <Txt v="muted" style={{ marginTop: 6 }}>
+            {t("settings.version", { version })}
+          </Txt>
+          <Txt v="bold" style={{ marginTop: 6 }}>
+            Created by Hroch
+          </Txt>
         </Card>
       </Body>
     </Screen>
