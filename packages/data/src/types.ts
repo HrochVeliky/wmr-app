@@ -301,6 +301,8 @@ export type DataPack = RulesPack | ArmiesPack;
  */
 export interface PackSource extends PackHeader {
   extends?: string;
+  /** Pořadí armád podle knihy (id armád). Armády mimo seznam následují v pořadí souborů. Jen ve zdroji, hotový balíček nese armády už seřazené. */
+  order?: string[];
   rulesCompat?: RulesCompat;
   selection?: ArmySelection;
 }

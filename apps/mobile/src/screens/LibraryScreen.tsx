@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { View } from "react-native";
 import { armyLibrary, packContext, packRef } from "@wmr/core";
 import { useNav } from "../nav.tsx";
+import { sortArmies } from "../util.ts";
 import { useSettings } from "../settings.tsx";
 import { useAppData } from "../state.tsx";
 import { armyColor, FONTS } from "../theme.ts";
@@ -11,14 +12,14 @@ import { BigHeader, Body, Card, Field, Pill, Row, Screen, SectionTitle, TopBar, 
 
 /** Knihovna: seznam armád z aktivního balíčku. */
 export function LibraryScreen() {
-  const { t, colors } = useSettings();
+  const { t, colors, settings } = useSettings();
   const nav = useNav();
   const { packs } = useAppData();
   const [query, setQuery] = useState("");
   const armies = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return [...packs.active.armies.armies].sort((a, b) => a.name.localeCompare(b.name)).filter((a) => !q || a.name.toLowerCase().includes(q));
-  }, [packs.active.armies, query]);
+    return sortArmies(packs.active.armies.armies, settings.armyOrder, settings.armiesLanguage).filter((a) => !q || a.name.toLowerCase().includes(q));
+  }, [packs.active.armies, query, settings.armyOrder, settings.armiesLanguage]);
   return (
     <Screen tabs>
       <BigHeader title={t("library.title")} kicker={packRef(packs.active.armies)} />

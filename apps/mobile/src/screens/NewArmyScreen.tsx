@@ -6,11 +6,11 @@ import { useSettings } from "../settings.tsx";
 import { useAppData } from "../state.tsx";
 import { armyColor, FONTS, RADIUS } from "../theme.ts";
 import { BottomAction, Body, Button, Field, Pill, Row, Screen, SectionTitle, TopBar, Txt } from "../ui/kit.tsx";
-import { newList, SIZES } from "../util.ts";
+import { newList, SIZES, sortArmies } from "../util.ts";
 
 /** Nová armáda: název, velikost hry a výběr armády z aktivního balíčku armád. */
 export function NewArmyScreen() {
-  const { t, colors } = useSettings();
+  const { t, colors, settings } = useSettings();
   const nav = useNav();
   const app = useAppData();
   const { armies, rules } = app.packs.active;
@@ -22,8 +22,8 @@ export function NewArmyScreen() {
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return [...armies.armies].sort((a, b) => a.name.localeCompare(b.name)).filter((a) => !q || a.name.toLowerCase().includes(q));
-  }, [armies, query]);
+    return sortArmies(armies.armies, settings.armyOrder, settings.armiesLanguage).filter((a) => !q || a.name.toLowerCase().includes(q));
+  }, [armies, query, settings.armyOrder, settings.armiesLanguage]);
 
   const customSize = Number.parseInt(custom, 10);
   const finalSize = custom ? customSize : size;

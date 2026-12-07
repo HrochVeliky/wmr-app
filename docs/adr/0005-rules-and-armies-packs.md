@@ -15,7 +15,8 @@ say which rules it was built with. Future migrations between rules and army vers
     p. 76-77). Content that appears in both books (e.g. magic items, summarised on Armies p. 88) belongs here.
   - **armies** (`wmr-armies`, version = army book version): army lists, army-specific items and upgrades,
     Regiments of Renown, army selection (`selection`: per full `tierPoints`, `generals` per army; Armies p. 4) and
-    `rulesCompat` = the rules pack id and versions the army book was written for.
+    `rulesCompat` = the rules pack id and versions the army book was written for. The source `pack.json` may list
+    `order` (army ids in the order of the army book's contents); the build emits `armies` in that order.
 - `wmr-armies-experimental` extends `wmr-armies`. Extending is only allowed between armies packs.
 - The app bundles one pack of each type and keeps one **active** pack per type. Installing, switching and removing
   work per type; `isCompatible(rules, armies)` checks `rulesCompat` and the app warns when it does not match.
