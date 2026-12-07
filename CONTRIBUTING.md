@@ -21,6 +21,8 @@
 - Game logic belongs in `packages/core` (no React, no I/O). UI stays thin.
 - Never change an existing unit id; share codes depend on it. Bump the pack `version` when the data changes.
 - Saved armies and share codes are pinned to `packId@version`; old versions stay valid on devices that installed them.
+- UI text lives in `apps/mobile/src/i18n` (`en.ts` is the source, `cs.ts` must have the same keys and placeholders; `pnpm test` checks it). Game data (unit names, rules) stays in English.
+- UI building blocks are in `apps/mobile/src/ui` and colours/fonts in `apps/mobile/src/theme.ts` (Parchment and Night palettes). Touch targets are at least 44 px.
 
 ## Licence (TBD)
 

@@ -30,3 +30,11 @@ export const toggleRegiment = (list: ArmyList, id: string): Partial<ArmyList> =>
   const has = list.regiments?.includes(id);
   return { regiments: has ? list.regiments!.filter((x) => x !== id) : [...(list.regiments ?? []), id] };
 };
+
+/** Ubere jeden kus jednotky: přednostně ten bez nosiče a předmětů, jinak poslední. */
+export const removeOneOf = (list: ArmyList, unitId: string): Partial<ArmyList> => {
+  const idx = list.entries.map((e, i) => ({ e, i })).filter(({ e }) => e.unit === unitId);
+  const plain = [...idx].reverse().find(({ e }) => !e.extras?.length && !e.items?.length);
+  const pick = plain ?? idx[idx.length - 1];
+  return pick ? removeEntry(list, pick.i) : {};
+};

@@ -5,34 +5,50 @@ import type { ArmyList } from "@wmr/core";
 /**
  * Lokální úložiště armád – funguje plně offline.
  * Každá armáda je uložená jako sdílecí kód (WMR2: nese balíčky pravidel a armád a datum vytvoření)
- * plus místní metadata, která se v kódu nesdílí: datum poslední úpravy a datum importu. Starý formát (wmr.armies.v1, kódy WMR1) se nepřevádí.
+ * plus místní metadata, která se v kódu nesdílí: id v zařízení, datum poslední úpravy a datum importu.
+ * Starý formát (wmr.armies.v1, kódy WMR1) se nepřevádí.
  */
 const KEY = "wmr.armies.v2";
 
+/** Armáda uložená v zařízení; `id` je jen místní (v kódu armády se nesdílí). */
+export interface SavedArmy {
+  id: string;
+  list: ArmyList;
+}
+
 interface StoredArmy {
+  /** Chybí u armád uložených před zavedením id; dostanou nové při načtení. */
+  id?: string;
   code: string;
   updatedAt?: string;
   importedAt?: string;
 }
 
-function fromStored(s: StoredArmy): ArmyList {
+/** Náhodné místní id (stačí pro rozlišení armád v jednom zařízení). */
+export const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+
+function fromStored(s: StoredArmy): SavedArmy {
   const list = decodeArmy(s.code);
   const valid = (t: string | undefined): t is string => t !== undefined && isTimestamp(t);
   return {
-    ...list,
-    ...(valid(s.updatedAt) ? { updatedAt: s.updatedAt } : {}),
-    ...(valid(s.importedAt) ? { importedAt: s.importedAt } : {}),
+    id: s.id || newId(),
+    list: {
+      ...list,
+      ...(valid(s.updatedAt) ? { updatedAt: s.updatedAt } : {}),
+      ...(valid(s.importedAt) ? { importedAt: s.importedAt } : {}),
+    },
   };
 }
 
-const toStored = (a: ArmyList): StoredArmy => ({
+const toStored = ({ id, list: a }: SavedArmy): StoredArmy => ({
+  id,
   code: encodeArmy(a),
   ...(a.updatedAt ? { updatedAt: a.updatedAt } : {}),
   ...(a.importedAt ? { importedAt: a.importedAt } : {}),
 });
 
 /** Rozparsuje záznamy; poškozený záznam přeskočí, ostatní nepřijdou o data. */
-function decodeAll<T>(items: T[], decode: (item: T) => ArmyList): ArmyList[] {
+function decodeAll<T, R>(items: T[], decode: (item: T) => R): R[] {
   return items.flatMap((item) => {
     try {
       return [decode(item)];
@@ -42,7 +58,7 @@ function decodeAll<T>(items: T[], decode: (item: T) => ArmyList): ArmyList[] {
   });
 }
 
-export async function loadArmies(): Promise<ArmyList[]> {
+export async function loadArmies(): Promise<SavedArmy[]> {
   try {
     const raw = await AsyncStorage.getItem(KEY);
     return raw ? decodeAll(JSON.parse(raw) as StoredArmy[], fromStored) : [];
@@ -51,7 +67,7 @@ export async function loadArmies(): Promise<ArmyList[]> {
   }
 }
 
-export async function saveArmies(armies: ArmyList[]): Promise<void> {
+export async function saveArmies(armies: SavedArmy[]): Promise<void> {
   await AsyncStorage.setItem(KEY, JSON.stringify(armies.map(toStored)));
 }
 

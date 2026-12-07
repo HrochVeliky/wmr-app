@@ -1,4 +1,4 @@
-import type { ArmyDefinition, RegimentUnit, SpecialRule, Unit } from "@wmr/data";
+import type { ArmyDefinition, Item, RegimentUnit, SpecialRule, Unit } from "@wmr/data";
 import { findItem, isGeneralItem, itemFit } from "./items.ts";
 import type { PackExtras } from "./items.ts";
 import type { ArmyList } from "./types.ts";
@@ -57,6 +57,10 @@ export interface ItemCard {
   rules: RuleView[];
   /** "Rulebook p. 77" u obecných předmětů, "p. 22" u armádních. */
   pageLabel?: string;
+  /** Tištěná strana (bez textu, aby si ji UI mohlo přeložit). */
+  page?: number;
+  /** true = strana je v knize pravidel (obecný předmět), jinak v knize armád. */
+  rulebook?: boolean;
   /** Kdo předmět nese (názvy jednotek/postav, ve více výskytech opakovaně). */
   carriedBy: string[];
 }
@@ -168,7 +172,7 @@ export function armyReference(def: ArmyDefinition, list: ArmyList, ctx?: PackExt
         ...(item.attacks ? { attacks: item.attacks } : {}),
         ...(item.summary ? { summary: item.summary } : {}),
         rules,
-        ...(page !== undefined ? { pageLabel: general ? `Rulebook p. ${page}` : `p. ${page}` } : {}),
+        ...(page !== undefined ? { pageLabel: general ? `Rulebook p. ${page}` : `p. ${page}`, page, rulebook: general } : {}),
         carriedBy: [host?.name ?? e.unit],
       });
     }
@@ -177,4 +181,46 @@ export function armyReference(def: ArmyDefinition, list: ArmyList, ctx?: PackExt
   const armyRules = def.rules.filter((r) => r.number === undefined).map(ruleView);
   if (hired.length && regimentsDef) armyRules.push(...regimentsDef.rules.filter((r) => r.number === undefined).map(ruleView));
   return { cards, items: [...itemCards.values()], armyRules };
+}
+
+/** Karta předmětu bez nositele (pro knihovnu): cena základní, u předmětů se stupni nejnižší. */
+function libraryItemCard(def: ArmyDefinition, item: Item, rulebook: boolean): ItemCard {
+  const rules = (item.rules ?? []).flatMap((rid) => {
+    const r = def.rules.find((x) => x.id === rid);
+    return r ? [ruleView(r)] : [];
+  });
+  const page = rulebook ? item.page : (rules[0]?.page ?? item.page);
+  const points = item.points ?? Math.min(...(item.variants ?? []).map((v) => v.points));
+  return {
+    id: item.id,
+    name: item.name,
+    kind: item.kind,
+    points: Number.isFinite(points) ? points : 0,
+    ...(item.attacks ? { attacks: item.attacks } : {}),
+    ...(item.summary ? { summary: item.summary } : {}),
+    rules,
+    ...(page !== undefined ? { pageLabel: rulebook ? `Rulebook p. ${page}` : `p. ${page}`, page, rulebook } : {}),
+    carriedBy: [],
+  };
+}
+
+export interface ArmyLibrary {
+  /** Všechny jednotky, postavy, nosiči a přídavky armády v pořadí z knihy. */
+  cards: UnitCard[];
+  /** Armádní předměty a vylepšení. */
+  items: ItemCard[];
+  /** Obecné magické předměty z knihy pravidel, které armáda smí použít. */
+  generalItems: ItemCard[];
+  /** Pravidla celé armády (bez čísla). */
+  armyRules: RuleView[];
+}
+
+/** Přehled celé armády bez sestavy (záložka Knihovna). */
+export function armyLibrary(def: ArmyDefinition, ctx?: PackExtras): ArmyLibrary {
+  return {
+    cards: def.units.map((u) => unitCard(u, def.rules, 0)),
+    items: (def.items ?? []).map((i) => libraryItemCard(def, i, false)),
+    generalItems: (ctx?.items?.items ?? []).filter((i) => !i.excludeArmies?.includes(def.id)).map((i) => libraryItemCard(def, i, true)),
+    armyRules: def.rules.filter((r) => r.number === undefined).map(ruleView),
+  };
 }

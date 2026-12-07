@@ -1,0 +1,96 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
+import { useColorScheme } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import type { Language } from "./i18n/types.ts";
+import { LANGUAGES } from "./i18n/types.ts";
+import { languageFromLocale, translate } from "./i18n/translate.ts";
+import type { Params } from "./i18n/translate.ts";
+import type { MessageKey } from "./i18n/en.ts";
+import { PALETTES } from "./theme.ts";
+import type { Palette } from "./theme.ts";
+
+/** Uživatelská nastavení appky (v zařízení). "system" = podle nastavení telefonu. */
+export interface AppSettings {
+  language: Language | "system";
+  theme: "parchment" | "night" | "system";
+}
+
+const KEY = "wmr.settings.v1";
+const DEFAULTS: AppSettings = { language: "system", theme: "parchment" };
+
+function deviceLocale(): string | undefined {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().locale;
+  } catch {
+    return undefined;
+  }
+}
+
+export interface Settings {
+  settings: AppSettings;
+  setSettings: (patch: Partial<AppSettings>) => void;
+  lang: Language;
+  t: (key: MessageKey, params?: Params) => string;
+  /** "2026-12-07T07:41:55Z" → datum v jazyce appky. */
+  formatDate: (iso: string) => string;
+  colors: Palette;
+}
+
+const Ctx = createContext<Settings | null>(null);
+
+export function SettingsProvider({ children }: { children: ReactNode }) {
+  const [settings, setState] = useState<AppSettings>(DEFAULTS);
+  const scheme = useColorScheme();
+
+  useEffect(() => {
+    AsyncStorage.getItem(KEY)
+      .then((raw) => {
+        if (!raw) return;
+        const s = JSON.parse(raw) as Partial<AppSettings>;
+        setState({
+          language: s.language && (s.language === "system" || LANGUAGES.includes(s.language)) ? s.language : DEFAULTS.language,
+          theme: s.theme === "night" || s.theme === "system" || s.theme === "parchment" ? s.theme : DEFAULTS.theme,
+        });
+      })
+      .catch(() => {});
+  }, []);
+
+  const setSettings = useCallback((patch: Partial<AppSettings>) => {
+    setState((s) => {
+      const next = { ...s, ...patch };
+      AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {});
+      return next;
+    });
+  }, []);
+
+  const value = useMemo<Settings>(() => {
+    const lang = settings.language === "system" ? languageFromLocale(deviceLocale()) : settings.language;
+    const night = settings.theme === "night" || (settings.theme === "system" && scheme === "dark");
+    const locale = lang === "cs" ? "cs-CZ" : "en-GB";
+    return {
+      settings,
+      setSettings,
+      lang,
+      t: (key, params) => translate(lang, key, params),
+      formatDate: (iso) => {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        try {
+          return d.toLocaleDateString(locale, { day: "numeric", month: "numeric", year: "numeric" });
+        } catch {
+          return d.toISOString().slice(0, 10);
+        }
+      },
+      colors: night ? PALETTES.night : PALETTES.parchment,
+    };
+  }, [settings, setSettings, scheme]);
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export function useSettings(): Settings {
+  const v = useContext(Ctx);
+  if (!v) throw new Error("useSettings outside SettingsProvider");
+  return v;
+}
