@@ -66,6 +66,11 @@ export function GameScreen() {
                   <Txt v="title" style={{ fontSize: 17 }}>
                     {first.title}
                   </Txt>
+                  {first.page !== undefined ? (
+                    <Txt v="smallBold" color={colors.accent}>
+                      {t("common.rulebookPage", { page: first.page })}
+                    </Txt>
+                  ) : null}
                   <Lines lines={first.lines} />
                   {aids.overview.length > 1 ? (
                     <Pressable accessibilityRole="button" onPress={() => nav.push({ name: "gameOverview" })} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 4 }}>
@@ -84,6 +89,9 @@ export function GameScreen() {
               <Card key={tb.id} label={tb.title} onPress={() => nav.push({ name: "gameTable", id: tb.id })} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10 }}>
                 <View style={{ flex: 1, gap: 2 }}>
                   <Txt v="bold">{tb.title}</Txt>
+                  <Txt v="smallBold" color={colors.accent}>
+                    {t("common.rulebookPage", { page: tb.page })}
+                  </Txt>
                   {tb.when ? (
                     <Txt v="small" numberOfLines={2} style={{ fontSize: 14 }}>
                       {tb.when}
