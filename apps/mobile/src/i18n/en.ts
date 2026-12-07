@@ -167,8 +167,10 @@ export const en = {
   "library.generalItems": "Magic items (rulebook)",
 
   "settings.title": "Settings",
-  "settings.language": "App language",
-  "settings.languageHint": "Unit names and rules stay in English, as in the books.",
+  "settings.languages": "Languages",
+  "settings.language": "App",
+  "settings.languageApp": "Menus, buttons and messages",
+  "settings.languageHint": "English is the default. Rules and armies stay in English until a data pack brings a translation.",
   "settings.system": "System",
   "settings.theme": "Appearance",
   "settings.theme.parchment": "Parchment",

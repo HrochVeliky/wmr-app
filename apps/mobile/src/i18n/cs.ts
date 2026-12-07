@@ -168,8 +168,10 @@ export const cs: Record<MessageKey, Message> = {
   "library.generalItems": "Magické předměty (pravidla)",
 
   "settings.title": "Nastavení",
-  "settings.language": "Jazyk aplikace",
-  "settings.languageHint": "Názvy jednotek a pravidla zůstávají v angličtině jako v knihách.",
+  "settings.languages": "Jazyky",
+  "settings.language": "Aplikace",
+  "settings.languageApp": "Menu, tlačítka a hlášky",
+  "settings.languageHint": "Výchozí je angličtina. Pravidla a armády zůstávají anglicky, dokud překlad nepřinese datový balíček.",
   "settings.system": "Podle systému",
   "settings.theme": "Vzhled",
   "settings.theme.parchment": "Pergamen",

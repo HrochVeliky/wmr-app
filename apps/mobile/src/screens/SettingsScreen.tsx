@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import Constants from "expo-constants";
 import { BUNDLED_ARMIES, BUNDLED_RULES } from "@wmr/data";
 import type { DataPack, PackType } from "@wmr/data";
@@ -9,18 +9,23 @@ import { useSettings } from "../settings.tsx";
 import type { AppSettings } from "../settings.tsx";
 import { useAppData } from "../state.tsx";
 import { exportBackup } from "../storage.ts";
+import { Icon } from "../ui/Icon.tsx";
 import { Accordion } from "../ui/rules.tsx";
-import { Badge, BigHeader, Body, Button, Card, Field, Row, Screen, SectionTitle, Segmented, Txt } from "../ui/kit.tsx";
+import { Badge, BigHeader, Body, Button, Card, Field, Row, Screen, SectionTitle, Segmented, Sheet, Txt } from "../ui/kit.tsx";
+
+// Názvy jazyků vždy v daném jazyce, aby je člověk našel i v cizím rozhraní.
+const LANGUAGE_LABEL: Partial<Record<AppSettings["language"], string>> = { en: "English", cs: "Čeština" };
 
 const BUNDLED_REFS = new Set([packRef(BUNDLED_RULES), packRef(BUNDLED_ARMIES)]);
 
 /** Nastavení: jazyk, vzhled, datové balíčky, záloha armád a informace o appce. */
 export function SettingsScreen() {
-  const { t, settings, setSettings } = useSettings();
+  const { t, settings, setSettings, colors } = useSettings();
   const app = useAppData();
   const { packs } = app;
   const [packText, setPackText] = useState("");
   const [backup, setBackup] = useState("");
+  const [langOpen, setLangOpen] = useState(false);
 
   const contents = (p: DataPack) => (p.type === "armies" ? t("settings.packArmies", { count: p.armies.length }) : t("settings.packItems", { count: p.items.items.length }));
   const channel = (c: string) => (c === "stable" ? t("settings.channel.stable") : c === "experimental" ? t("settings.channel.experimental") : c);
@@ -55,16 +60,25 @@ export function SettingsScreen() {
     <Screen tabs>
       <BigHeader title={t("settings.title")} />
       <Body bottom={32}>
-        <SectionTitle title={t("settings.language")} />
-        <Segmented<AppSettings["language"]>
-          options={[
-            { value: "cs", label: "Čeština" },
-            { value: "en", label: "English" },
-            { value: "system", label: t("settings.system") },
-          ]}
-          value={settings.language}
-          onChange={(language) => setSettings({ language })}
-        />
+        <SectionTitle title={t("settings.languages")} />
+        <Card style={{ padding: 0 }}>
+          <Pressable accessibilityRole="button" onPress={() => setLangOpen(true)} style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, paddingVertical: 8 }}>
+            <View style={{ flex: 1 }}>
+              <Txt v="bold" style={{ fontSize: 16 }}>
+                {t("settings.language")}
+              </Txt>
+              <Txt v="small" style={{ fontSize: 14 }}>
+                {t("settings.languageApp")}
+              </Txt>
+            </View>
+            <Txt v="bold" style={{ fontSize: 16 }}>
+              {LANGUAGE_LABEL[settings.language] ?? t("settings.system")}
+            </Txt>
+            <View style={{ transform: [{ rotate: "-90deg" }] }}>
+              <Icon name="chevronDown" size={18} color={colors.muted} />
+            </View>
+          </Pressable>
+        </Card>
         <Txt v="muted">{t("settings.languageHint")}</Txt>
 
         <SectionTitle title={t("settings.theme")} />
@@ -119,6 +133,21 @@ export function SettingsScreen() {
             <Button label={t("settings.backupShow")} icon="share" disabled={app.armies.length === 0} onPress={() => setBackup(exportBackup(app.armies.map((a) => a.list)))} />
           )}
         </Card>
+
+        <Sheet visible={langOpen} onClose={() => setLangOpen(false)} title={t("settings.language")}>
+          {(["en", "cs", "system"] as const).map((l) => (
+            <Button
+              key={l}
+              label={LANGUAGE_LABEL[l] ?? t("settings.system")}
+              icon={settings.language === l ? "check" : undefined}
+              variant={settings.language === l ? "primary" : "secondary"}
+              onPress={() => {
+                setSettings({ language: l });
+                setLangOpen(false);
+              }}
+            />
+          ))}
+        </Sheet>
 
         <SectionTitle title={t("settings.about")} />
         <Card>
