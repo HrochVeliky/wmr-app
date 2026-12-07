@@ -321,5 +321,39 @@
       "summary": "Only a Saurus Hero may ride a Carnosaur; any unit he joins causes terror.",
       "page": 29
     }
+  ],
+  "spells": [
+    {
+      "id": "spell-gaze-of-sotek",
+      "name": "Gaze of Sotek",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target an enemy unit the Wizard can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 29
+    },
+    {
+      "id": "spell-mazdamundis-revenge",
+      "name": "Mazdamundi's Revenge",
+      "cast": 4,
+      "range": 60,
+      "summary": "Target an enemy unit within range, seen or not. Until the end of the opponent's next turn it cannot charge, and in combat it will not pursue or advance, even if it is normally obliged to.",
+      "page": 29
+    },
+    {
+      "id": "spell-wings-of-the-jungle",
+      "name": "Wings of the Jungle",
+      "cast": 5,
+      "range": null,
+      "summary": "Target an unengaged friendly unit the Wizard has joined. It moves as if it had received an order in the Command phase, carrying the Wizard with it; other joined characters stay behind. Single unit only, no supporting charge.",
+      "page": 29
+    },
+    {
+      "id": "spell-shield-of-the-old-ones",
+      "name": "Shield of the Old Ones",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target a friendly unit engaged in combat within range, seen or not. For the following Combat phase its Armour is one step better, up to 4+ at most (none to 6+, 6+ to 5+, 5+ to 4+); no effect if it already has 4+.",
+      "page": 29
+    }
   ]
 }

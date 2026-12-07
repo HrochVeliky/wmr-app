@@ -302,5 +302,39 @@
       "summary": "Generals, Wizards and Heroes may ride a Chariot and add +1 to their Attacks.",
       "page": 19
     }
+  ],
+  "spells": [
+    {
+      "id": "spell-storm-of-stone",
+      "name": "Storm of Stone",
+      "cast": 6,
+      "range": 30,
+      "summary": "Every enemy unit within 30cm takes 3 attacks. Unengaged units are not driven back; engaged units carry their hits over into the first round of combat.",
+      "page": 20
+    },
+    {
+      "id": "spell-light-of-battle",
+      "name": "Light of Battle",
+      "cast": 5,
+      "range": 30,
+      "summary": "Every friendly unit within 30cm, and every character joined to one, gets a bonus +1 Attack in the following Combat phase; it can go to any stand and move to another stand each round.",
+      "page": 20
+    },
+    {
+      "id": "spell-heavens-fire",
+      "name": "Heaven's Fire",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target a friendly unengaged infantry or cavalry (not artillery) unit with missiles within range; neither it nor its target needs to be seen. It may shoot twice this turn (once more if it has already shot); the second shot is at -1 to hit.",
+      "page": 20
+    },
+    {
+      "id": "spell-hail-of-destruction",
+      "name": "Hail of Destruction",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target an enemy unit the Mage can see that is not engaged in combat. It takes 3 shooting attacks hitting on 4+ that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 20
+    }
   ]
 }

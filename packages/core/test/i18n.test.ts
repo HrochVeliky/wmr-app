@@ -81,3 +81,14 @@ test("bundled Czech: names switch, ids stay", () => {
   assert.equal(findArmy(BUNDLED_ARMIES, "empire")!.name, "Empire");
   assert.deepEqual(findArmy(cs, "empire")!.units.map((u) => u.id), findArmy(BUNDLED_ARMIES, "empire")!.units.map((u) => u.id));
 });
+
+test("bundled Czech: spells and general magic rules are translated, numbers stay", () => {
+  const cs = localizePack(BUNDLED_ARMIES, "cs");
+  const en = findArmy(BUNDLED_ARMIES, "empire")!.spells!;
+  const tr = findArmy(cs, "empire")!.spells!;
+  assert.equal(tr.find((s) => s.id === "spell-ball-of-flame")!.name, "Ohnivá koule");
+  assert.deepEqual(tr.map((s) => [s.id, s.cast, s.range, s.page]), en.map((s) => [s.id, s.cast, s.range, s.page]));
+  const rules = localizePack(BUNDLED_RULES, "cs");
+  assert.equal(rules.magic!.rules.find((r) => r.id === "casting-roll")!.title, "Hod na seslání");
+  assert.equal(rules.magic!.source.page, BUNDLED_RULES.magic!.source.page);
+});

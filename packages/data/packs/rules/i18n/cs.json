@@ -75,5 +75,29 @@
       "name": "Prut opakování",
       "summary": "Jednou za hru, poté co kouzlo uspěje, smí čaroděj ihned seslat další kouzlo (stejné nebo jiné). S kouzly, která už dovolují kouzlo navíc, je sesílání omezeno na tři kouzla za tah."
     }
+  },
+  "magic": {
+    "rules": {
+      "wizards": {
+        "title": "Kdo sesílá kouzla",
+        "summary": "Kouzla sesílají jen čarodějové; patří sem všechny druhy kouzelníků, např. šamani, mágové a kněží nemrtvých. Každá armáda má vlastní seznam kouzel v knize armád."
+      },
+      "casting": {
+        "title": "Seslání kouzla",
+        "summary": "Ve své fázi střelby smí každý čaroděj seslat jedno kouzlo ze seznamu své armády, i když je připojen k jednotce v boji. Cíl musí být v dosahu kouzla, ale na rozdíl od střelby nemusí jít o nejbližšího nepřítele. Čaroděj vidí na všechny strany, výhled mu ale jako obvykle blokují stojany a terén."
+      },
+      "casting-roll": {
+        "title": "Hod na seslání",
+        "summary": "Urči cíl a hoď K6: hodíš-li aspoň hodnotu seslání kouzla (obvykle 4+, 5+ nebo 6+), kouzlo působí podle popisu, jinak se nestane nic. Bez ohledu na modifikátory 1 vždy selže a 6 vždy uspěje."
+      },
+      "same-spell-once": {
+        "title": "Stejné kouzlo jednou za tah",
+        "summary": "Na jednotku smí v jednom tahu působit stejné kouzlo jen jednou. Zasažená je, když bylo kouzlo úspěšně sesláno, nebylo rozptýleno ani zrušeno antimagií a jeho účinek se na ní vyhodnotil, i když nezpůsobil žádnou škodu. Kouzla zasahující vše na čáře nebo v oblasti působí na každou jednotku v ní, takže druhá Ohnivá koule, která tutéž jednotku v tom tahu přetne, na ni už nepůsobí."
+      },
+      "characters": {
+        "title": "Postavy jako cíl",
+        "summary": "Postavy nelze zvolit za samostatný cíl kouzla, stejně jako na ně nelze samostatně střílet ani útočit."
+      }
+    }
   }
 }

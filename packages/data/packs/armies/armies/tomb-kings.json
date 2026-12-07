@@ -291,5 +291,39 @@
       "summary": "A Tomb King or Liche Priest may ride it; the rider adds +1 to his Attacks.",
       "page": 10
     }
+  ],
+  "spells": [
+    {
+      "id": "spell-raise-dead",
+      "name": "Raise Dead",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target a combat engagement within 30cm, seen or not (each engagement at most once per turn). Create a new 3-stand Skeleton unit whose stands touch enemy stands of that engagement or support friends in it, without splitting the engagement; if not all stands fit, the spell fails. Raised units do not count as charging and are ignored for break points and victory points.",
+      "page": 11
+    },
+    {
+      "id": "spell-touch-of-death",
+      "name": "Touch of Death",
+      "cast": 4,
+      "range": null,
+      "summary": "Only when the Wizard has joined a unit in combat: one enemy unit touching that unit takes 3 attacks. Hits count as struck in the first round of combat.",
+      "page": 11
+    },
+    {
+      "id": "spell-doom-and-despair",
+      "name": "Doom and Despair",
+      "cast": 4,
+      "range": 60,
+      "summary": "Target an enemy unit within range, seen or not. Until the end of the opponent's next turn it cannot charge, and in combat it will not pursue or advance, even if it is normally obliged to. Even Undead are affected.",
+      "page": 11
+    },
+    {
+      "id": "spell-death-bolt",
+      "name": "Death Bolt",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target an enemy unit the Wizard can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 11
+    }
   ]
 }

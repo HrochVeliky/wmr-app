@@ -320,6 +320,40 @@
       "page": 37
     }
   ],
+  "spells": [
+    {
+      "id": "spell-doom-bolt",
+      "name": "Doom Bolt",
+      "cast": 5,
+      "range": 30,
+      "summary": "Draw a 30cm line from the Sorceress in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+      "page": 38
+    },
+    {
+      "id": "spell-black-horror",
+      "name": "Black Horror",
+      "cast": 6,
+      "range": 50,
+      "summary": "Target an enemy unit the Sorceress can see that is not engaged in combat. It takes 4 attacks with no armour saves and is not driven back by them.",
+      "page": 38
+    },
+    {
+      "id": "spell-dominion",
+      "name": "Dominion",
+      "cast": 4,
+      "range": 60,
+      "summary": "Target an enemy unit within range, seen or not. Until the end of the opponent's next turn it cannot charge, and in combat it will not pursue or advance, even if it is normally obliged to.",
+      "page": 38
+    },
+    {
+      "id": "spell-soul-stealer",
+      "name": "Soul Stealer",
+      "cast": 5,
+      "range": null,
+      "summary": "Only when the Sorceress has joined a unit in combat: one enemy unit touching that unit takes 3 attacks with no armour saves. Hits count as struck in the first round of combat.",
+      "page": 38
+    }
+  ],
   "constraints": [
     {
       "kind": "absoluteMax",

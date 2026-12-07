@@ -356,5 +356,39 @@
       "summary": "A General, Wizard or Hero may ride a Chariot and adds +1 to his Attacks.",
       "page": 16
     }
+  ],
+  "spells": [
+    {
+      "id": "spell-foot-of-gork",
+      "name": "Foot of Gork",
+      "cast": 6,
+      "range": 50,
+      "summary": "Target an unengaged enemy unit within range, seen or not. It takes 6 attacks and cannot be driven back by them.",
+      "page": 17
+    },
+    {
+      "id": "spell-gotcha",
+      "name": "Gotcha!",
+      "cast": 5,
+      "range": 30,
+      "summary": "Draw a 30cm line from the Shaman in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+      "page": 17
+    },
+    {
+      "id": "spell-gerroff",
+      "name": "Gerroff!!!",
+      "cast": 5,
+      "range": 60,
+      "summary": "Target an unengaged enemy unit within range, seen or not. It is driven back D6 x 5cm by the shortest route towards its own table edge, like a drive back from shooting, but it cannot be routed by it. Leaving the table follows the normal rules.",
+      "page": 17
+    },
+    {
+      "id": "spell-waaagh",
+      "name": "Waaagh!",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target a friendly Orc or Goblin (greenskins only, not Trolls, Ogres or Giants) unit engaged in combat, seen or not. For the following Combat phase every stand, joined characters included, gets +1 Attack.",
+      "page": 17
+    }
   ]
 }

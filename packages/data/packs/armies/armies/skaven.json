@@ -325,6 +325,40 @@
       "page": 26
     }
   ],
+  "spells": [
+    {
+      "id": "spell-wither",
+      "name": "Wither",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target an enemy unit engaged in combat within range, seen or not. In the following Combat phase every stand, joined characters included, has -1 Attack.",
+      "page": 26
+    },
+    {
+      "id": "spell-warp-lightning",
+      "name": "Warp Lightning",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target an enemy unit the Wizard can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 26
+    },
+    {
+      "id": "spell-death-frenzy",
+      "name": "Death Frenzy",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target a friendly unit engaged in combat within range, seen or not. Roll D6s one at a time, up to one per stand, and stop whenever you like; the total is added as bonus attacks in every round of the following Combat phase. If a later die repeats an earlier score, the whole total instead strikes your own unit, once, in the first round.",
+      "page": 26
+    },
+    {
+      "id": "spell-plague",
+      "name": "Plague",
+      "cast": 6,
+      "range": 30,
+      "summary": "Target an unengaged enemy unit within range, seen or not. It takes 6 attacks and cannot be driven back by them.",
+      "page": 26
+    }
+  ],
   "constraints": [
     {
       "kind": "absoluteMax",

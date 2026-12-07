@@ -323,6 +323,40 @@
       "page": 8
     }
   ],
+  "spells": [
+    {
+      "id": "spell-ball-of-flame",
+      "name": "Ball of Flame",
+      "cast": 5,
+      "range": 30,
+      "summary": "Draw a 30cm line from the Wizard in any direction; it passes through units but stops at terrain that would block shooting. Every unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back; engaged units cannot, but their hits carry over into the first round of combat.",
+      "page": 8
+    },
+    {
+      "id": "spell-voice-of-command",
+      "name": "Voice of Command",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target one unengaged friendly unit within range, seen or not. It moves as if it had received an order in the Command phase. Single unit only (never a brigade), no supporting charge; characters that have joined it stay where they are.",
+      "page": 8
+    },
+    {
+      "id": "spell-weird-enchantment",
+      "name": "Weird Enchantment",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target an enemy unit within range, seen or not, until the end of the opponent's next turn. It moves at half pace in every situation (charges too) and counts all enemies as terrifying (-1 Attack) even if normally immune; a unit that causes terror loses it. Undead and Daemons ignore the terror part but suffer the rest.",
+      "page": 8
+    },
+    {
+      "id": "spell-teleport",
+      "name": "Teleport",
+      "cast": 2,
+      "range": null,
+      "summary": "The Wizard moves anywhere on the table and may leave or join a unit (even into or out of combat). Afterwards he may cast one more spell that turn, rolled as normal, but it must not be another Teleport.",
+      "page": 8
+    }
+  ],
   "constraints": [
     {
       "kind": "requires",

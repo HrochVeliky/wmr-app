@@ -2,7 +2,7 @@
 // localizePack vrátí kopii balíčku, ve které jsou texty v daném jazyce a chybějící zůstanou anglicky;
 // id, čísla a pravidla se nemění, takže uložené armády (jen id) fungují v každém jazyce.
 import { BASE_LANGUAGE, packLanguageNames, packLanguages } from "@wmr/data";
-import type { ArmiesPack, ArmyDefinition, ArmyText, DataPack, Item, ItemText, LanguageCode, RegimentUnit, RuleText, RulesPack, SpecialRule, Unit, UnitText } from "@wmr/data";
+import type { ArmiesPack, ArmyDefinition, ArmyText, DataPack, Item, ItemText, LanguageCode, RegimentUnit, RuleText, RulesPack, SpecialRule, Spell, SpellText, Unit, UnitText } from "@wmr/data";
 
 export { BASE_LANGUAGE, packLanguages, packLanguageNames };
 
@@ -33,6 +33,11 @@ function itemText(it: Item, t: ItemText | undefined): Item {
   return out;
 }
 
+function spellText(sp: Spell, t: SpellText | undefined): Spell {
+  if (!t) return sp;
+  return { ...sp, name: pick(t.name, sp.name), summary: pick(t.summary, sp.summary) };
+}
+
 function armyText(a: ArmyDefinition, t: ArmyText | undefined): ArmyDefinition {
   if (!t) return a;
   return {
@@ -41,6 +46,7 @@ function armyText(a: ArmyDefinition, t: ArmyText | undefined): ArmyDefinition {
     units: a.units.map((u) => unitText(u, t.units?.[u.id])),
     rules: a.rules.map((r) => ruleText(r, t.rules?.[r.id])),
     ...(a.items ? { items: a.items.map((it) => itemText(it, t.items?.[it.id])) } : {}),
+    ...(a.spells ? { spells: a.spells.map((sp) => spellText(sp, t.spells?.[sp.id])) } : {}),
   };
 }
 
@@ -65,6 +71,7 @@ export function localizePack<P extends DataPack>(pack: P, language: LanguageCode
       ...rp,
       name: pick(t.name, rp.name),
       items: { ...rp.items, items: rp.items.items.map((it) => itemText(it, t.items?.[it.id])) },
+      ...(rp.magic ? { magic: { ...rp.magic, rules: rp.magic.rules.map((r) => ruleText(r, t.magic?.rules?.[r.id])) } } : {}),
     };
     return out as P;
   }

@@ -310,5 +310,39 @@
         "r4"
       ]
     }
+  ],
+  "spells": [
+    {
+      "id": "spell-summon-daemons",
+      "name": "Summon Daemons",
+      "cast": 4,
+      "range": 60,
+      "summary": "Target a friendly Daemon unit, originally of 3 stands, that has lost 1 or 2 stands; it need not be seen. It regains one stand, placed behind, in front of or beside another of its stands and facing the same way. In combat the stand may be placed touching the enemy and counts as charging if the unit charged. If it cannot be placed, the spell fails.",
+      "page": 41
+    },
+    {
+      "id": "spell-daemonic-rage",
+      "name": "Daemonic Rage",
+      "cast": 5,
+      "range": 30,
+      "summary": "Every friendly unit within 30cm gets a bonus +1 Attack in the following Combat phase; it can go to any stand and move to another stand each round.",
+      "page": 41
+    },
+    {
+      "id": "spell-sorcerous-blast",
+      "name": "Sorcerous Blast",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target an enemy unit the Wizard can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 41
+    },
+    {
+      "id": "spell-frenzy-of-chaos",
+      "name": "Frenzy of Chaos",
+      "cast": 6,
+      "range": 30,
+      "summary": "Target a friendly unit engaged in combat within range, seen or not. Until the end of the following Combat phase it re-rolls failed attack dice in combat; a die that was already re-rolled cannot be re-rolled again.",
+      "page": 41
+    }
   ]
 }

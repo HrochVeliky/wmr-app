@@ -30,7 +30,8 @@ Balíček armád (`packs/armies/i18n/cs.json`):
       "name": "…",
       "units": { "unit-halberdiers": { "name": "…", "notes": "…" } },
       "rules": { "r1": { "title": "…", "summary": "…" } },
-      "items": { "item-…": { "name": "…", "summary": "…" } }
+      "items": { "item-…": { "name": "…", "summary": "…" } },
+      "spells": { "spell-ball-of-flame": { "name": "…", "summary": "…" } }
     }
   },
   "regiments": {
@@ -46,7 +47,8 @@ Balíček pravidel (`packs/rules/i18n/cs.json`):
 {
   "language": "cs",
   "languageName": "Čeština",
-  "items": { "item-battle-banner": { "name": "…", "summary": "…" } }
+  "items": { "item-battle-banner": { "name": "…", "summary": "…" } },
+  "magic": { "rules": { "casting-roll": { "title": "…", "summary": "…" } } }
 }
 ```
 

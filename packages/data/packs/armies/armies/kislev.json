@@ -318,6 +318,40 @@
       ]
     }
   ],
+  "spells": [
+    {
+      "id": "spell-monster-bear",
+      "name": "Monster Bear!",
+      "cast": 5,
+      "range": null,
+      "summary": "Cast by the Wizard on himself while he has joined a unit in combat. For the following Combat phase the unit causes terror and the Wizard adds a further +2 Attacks (the Tzarina thus adds +4 in total).",
+      "page": 35
+    },
+    {
+      "id": "spell-icy-blast",
+      "name": "Icy Blast",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target an enemy unit the Wizard can see that is not engaged in combat. It takes 3 shooting attacks that ignore armour, and it can be driven back as by normal shooting.",
+      "page": 35
+    },
+    {
+      "id": "spell-chill",
+      "name": "Chill",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target an enemy unit engaged in combat within range, seen or not. In the following Combat phase every stand, joined characters included, has -1 Attack.",
+      "page": 35
+    },
+    {
+      "id": "spell-freeze",
+      "name": "Freeze",
+      "cast": 6,
+      "range": 60,
+      "summary": "Target an unengaged enemy unit within range, seen or not. Roll a D6: if it beats the unit's Hits value, one stand is destroyed; otherwise nothing happens. The unit is not driven back.",
+      "page": 35
+    }
+  ],
   "constraints": [
     {
       "kind": "absoluteMax",

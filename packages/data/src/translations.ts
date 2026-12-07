@@ -24,6 +24,10 @@ export function translatableTexts(pack: DataPack): Map<string, string> {
       put(`items.${it.id}.name`, it.name);
       put(`items.${it.id}.summary`, it.summary);
     }
+    for (const r of pack.magic?.rules ?? []) {
+      put(`magic.rules.${r.id}.title`, r.title);
+      put(`magic.rules.${r.id}.summary`, r.summary);
+    }
     return m;
   }
   for (const a of pack.armies) {
@@ -40,6 +44,10 @@ export function translatableTexts(pack: DataPack): Map<string, string> {
     for (const it of a.items ?? []) {
       put(`${p}.items.${it.id}.name`, it.name);
       put(`${p}.items.${it.id}.summary`, it.summary);
+    }
+    for (const sp of a.spells ?? []) {
+      put(`${p}.spells.${sp.id}.name`, sp.name);
+      put(`${p}.spells.${sp.id}.summary`, sp.summary);
     }
   }
   for (const u of pack.regiments?.units ?? []) {

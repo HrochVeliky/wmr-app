@@ -455,6 +455,40 @@
       "page": 69
     }
   ],
+  "spells": [
+    {
+      "id": "spell-tree-singing",
+      "name": "Tree Singing",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target one unengaged friendly infantry unit within range, seen or not. It counts as defended even in the open, until the start of your next turn or until it moves.",
+      "page": 69
+    },
+    {
+      "id": "spell-twilight-host",
+      "name": "Twilight Host",
+      "cast": 4,
+      "range": 30,
+      "summary": "Target a friendly unit within range, seen or not. It causes terror during the Combat phase.",
+      "page": 69
+    },
+    {
+      "id": "spell-call-of-the-hunt",
+      "name": "Call of the Hunt",
+      "cast": 5,
+      "range": 30,
+      "summary": "Target one unengaged friendly unit within range, seen or not. It must charge the nearest visible enemy unit under the normal charge rules. Single unit only, no supporting charge; it cannot be hit by stand-and-shoot until the end of the Shooting phase, and joined characters stay behind.",
+      "page": 69
+    },
+    {
+      "id": "spell-fury-of-the-forest",
+      "name": "Fury of the Forest",
+      "cast": 6,
+      "range": 60,
+      "summary": "Pick a wood within range. Every enemy unit within 10cm of it takes 3 shooting attacks, with no armour save if at least one of its stands is completely inside that wood. Units are not driven back; engaged units carry their hits over into the first round of combat.",
+      "page": 69
+    }
+  ],
   "constraints": [
     {
       "kind": "absoluteMax",

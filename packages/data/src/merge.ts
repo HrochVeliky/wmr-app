@@ -1,4 +1,4 @@
-import type { ArmiesPack, ArmyDefinition, ItemsDefinition, PackSource, RegimentsDefinition, RulesPack } from "./types.ts";
+import type { ArmiesPack, ArmyDefinition, ItemsDefinition, MagicDefinition, PackSource, RegimentsDefinition, RulesPack } from "./types.ts";
 
 const header = (source: PackSource) => ({
   schema: source.schema,
@@ -21,8 +21,8 @@ export function orderArmies(armies: ArmyDefinition[], order: string[] | undefine
 }
 
 /** Sestaví balíček pravidel ze zdrojového pack.json a items.json. */
-export function buildRulesPack(source: PackSource, items: ItemsDefinition): RulesPack {
-  return { ...header(source), type: "rules", items };
+export function buildRulesPack(source: PackSource, items: ItemsDefinition, magic?: MagicDefinition): RulesPack {
+  return { ...header(source), type: "rules", items, ...(magic ? { magic } : {}) };
 }
 
 /**
