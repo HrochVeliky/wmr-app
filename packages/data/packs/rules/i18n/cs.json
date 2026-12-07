@@ -2,6 +2,10 @@
   "language": "cs",
   "languageName": "Čeština",
   "name": "Warmaster Revolution – Pravidla",
+  "withdrawal": {
+    "title": "Bod zlomu",
+    "summary": "Na začátku hry spočítej jednotky své armády; generál, čarodějové a hrdinové se nepočítají, ani když jedou na monstru nebo voze. Jakmile armáda ztratí polovinu tohoto počtu, zaokrouhleno nahoru, musí ustoupit a hra končí. Jednotka zredukovaná ze tří stojanů na jeden se počítá jako napůl ztracená."
+  },
   "items": {
     "item-battle-banner": {
       "name": "Bitevní korouhev",

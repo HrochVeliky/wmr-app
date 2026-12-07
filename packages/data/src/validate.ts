@@ -133,6 +133,17 @@ function armyShapeErrors(a: unknown): string[] {
     if (!Array.isArray(a.minCredits) || !a.minCredits.every((m: unknown) => isObj(m) && isStr(m.unit) && isStr(m.countsTowardMinOf) && isNumOrNull(m.perThousand)))
       e.push("army.minCredits invalid");
   }
+  if (a.withdrawal !== undefined) {
+    const w = a.withdrawal;
+    if (
+      !isObj(w) ||
+      !isStr(w.rule) ||
+      (w.countOnly !== undefined && !isStrArr(w.countOnly)) ||
+      (w.exclude !== undefined && !isStrArr(w.exclude)) ||
+      (w.extraLosses !== undefined && !(isNum(w.extraLosses) && Number.isInteger(w.extraLosses) && w.extraLosses >= 0 && w.extraLosses <= 10))
+    )
+      e.push("army.withdrawal must be {rule, countOnly?, exclude?, extraLosses?}");
+  }
   return e;
 }
 
@@ -187,6 +198,10 @@ export function validateArmyDefinition(input: unknown, opts: { requireGeneral?: 
   }
   for (const m of a.minCredits ?? [])
     for (const r of [m.unit, m.countsTowardMinOf]) if (!ids.has(r)) fail(`minCredit references unknown unit ${r}`);
+  if (a.withdrawal) {
+    for (const r of [...(a.withdrawal.countOnly ?? []), ...(a.withdrawal.exclude ?? [])]) if (!ids.has(r)) fail(`withdrawal references unknown unit ${r}`);
+    if (!ruleIds.has(a.withdrawal.rule)) fail(`withdrawal references unknown rule ${a.withdrawal.rule}`);
+  }
   const generals = a.units.filter((u) => u.type === "general");
   if ((opts.requireGeneral ?? true) && generals.length !== 1) fail(`expected exactly one General entry, found ${generals.length}`);
   return errors;
@@ -285,7 +300,24 @@ function headerErrors(input: Record<string, unknown>): string[] {
 
 function rulesPackErrors(input: Record<string, unknown>): string[] {
   if ("armies" in input || "regiments" in input) return ["rules pack must not contain armies or regiments"];
-  return [...validateItems(input.items), ...(input.magic !== undefined ? validateMagic(input.magic) : []), ...(input.aids !== undefined ? validateAids(input.aids) : [])];
+  return [
+    ...validateItems(input.items),
+    ...(input.magic !== undefined ? validateMagic(input.magic) : []),
+    ...(input.aids !== undefined ? validateAids(input.aids) : []),
+    ...(input.withdrawal !== undefined ? validateWithdrawal(input.withdrawal) : []),
+  ];
+}
+
+const UNIT_KINDS = ["troop", "character", "mount", "addon"];
+
+/** Kontrola obecného pravidla ústupu (break point) v balíčku pravidel. */
+export function validateWithdrawal(input: unknown): string[] {
+  if (!isObj(input)) return ["withdrawal is not an object"];
+  const e: string[] = [];
+  if (!Array.isArray(input.excludeKinds) || !input.excludeKinds.every((k) => UNIT_KINDS.includes(k as string))) e.push(`withdrawal.excludeKinds must list unit kinds (${UNIT_KINDS.join(", ")})`);
+  if (!isNum(input.lossShare) || input.lossShare <= 0 || input.lossShare > 1) e.push("withdrawal.lossShare must be in (0, 1]");
+  if (!isStr(input.title) || !isStr(input.summary) || !isNum(input.page)) e.push("withdrawal needs title, summary and page");
+  return e;
 }
 
 const nonEmpty = (v: unknown): v is string => isStr(v) && v.trim().length > 0;

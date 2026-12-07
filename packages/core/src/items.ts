@@ -1,4 +1,4 @@
-import type { ArmiesPack, ArmyDefinition, ArmySelection, HostCondition, Item, ItemsDefinition, MagicDefinition, RegimentsDefinition, RulesPack, Unit } from "@wmr/data";
+import type { ArmiesPack, ArmyDefinition, ArmySelection, HostCondition, Item, ItemsDefinition, MagicDefinition, RegimentsDefinition, RulesPack, Unit, WithdrawalRules } from "@wmr/data";
 import type { ArmyEntry, ArmyList } from "./types.ts";
 
 /**
@@ -11,6 +11,8 @@ export interface PackExtras {
   magic?: MagicDefinition;
   regiments?: RegimentsDefinition;
   selection?: ArmySelection;
+  /** Pravidlo ústupu (break point) z balíčku pravidel. */
+  withdrawal?: WithdrawalRules;
 }
 
 /** Kontext pro kontroly z dvojice balíčků pravidel a armád. */
@@ -18,6 +20,7 @@ export function packContext(rules: RulesPack | undefined, armies: ArmiesPack | u
   return {
     ...(rules ? { items: rules.items } : {}),
     ...(rules?.magic ? { magic: rules.magic } : {}),
+    ...(rules?.withdrawal ? { withdrawal: rules.withdrawal } : {}),
     ...(armies?.regiments ? { regiments: armies.regiments } : {}),
     ...(armies ? { selection: armies.selection } : {}),
   };

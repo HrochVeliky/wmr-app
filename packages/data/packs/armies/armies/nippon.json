@@ -6,6 +6,7 @@
     "version": "2.26",
     "page": 81
   },
+  "withdrawal": { "extraLosses": 1, "rule": "honour-and-duty" },
   "units": [
     {
       "id": "unit-ashigaru",

@@ -1,6 +1,7 @@
 import type { ArmyDefinition, Item, RegimentUnit, SpecialRule, Spell, Unit } from "@wmr/data";
 import { findItem, isGeneralItem, itemFit } from "./items.ts";
 import type { PackExtras } from "./items.ts";
+import { entryPoints } from "./validate.ts";
 import type { ArmyList } from "./types.ts";
 
 /**
@@ -263,4 +264,74 @@ export function armyLibrary(def: ArmyDefinition, ctx?: PackExtras): ArmyLibrary 
     armyRules: def.rules.filter((r) => r.number === undefined).map(ruleView),
     magic: armyMagic(def, ctx),
   };
+}
+
+/** Jeden kus jednotky v soupisce: index v `list.entries`, cena kusu a jeho výbava. */
+export interface RosterCopy {
+  index: number;
+  points: number;
+  extras: { id: string; name: string }[];
+  items: { id: string; name: string }[];
+}
+
+/** Skupina kusů se stejnou výbavou (pro přehled ve hře): názvy výbavy (prázdné = bez výbavy) a počet kusů. */
+export interface RosterLoadout {
+  names: string[];
+  count: number;
+}
+
+/** Jednotka v soupisce se statistikami, pravidly, kusy a rozpisem podle výbavy. */
+export interface RosterUnit {
+  card: UnitCard;
+  /** Body za všechny kusy včetně výbavy. */
+  points: number;
+  copies: RosterCopy[];
+  /** Kusy seskupené podle stejné výbavy; kusy s výbavou první, v pořadí prvního výskytu. */
+  loadouts: RosterLoadout[];
+  /** Jízdní zvířata a přídavky použité u kusů (statistiky a pravidla k zobrazení u jednotky). */
+  extraCards: UnitCard[];
+}
+
+/**
+ * Sloučený pohled na armádu (sestava + přehled pro hru): jednotky v pořadí z knihy armád, každá s kartou
+ * statistik, jednotlivými kusy a jejich výbavou. Najaté Regiments of Renown sem nepatří (jsou v armyReference).
+ */
+export function armyRoster(def: ArmyDefinition, list: ArmyList, ctx?: PackExtras): RosterUnit[] {
+  const units = new Map(def.units.map((u) => [u.id, u]));
+  const itemName = (id: string) => findItem(def, ctx, id)?.name ?? id;
+  const out: RosterUnit[] = [];
+  for (const u of def.units) {
+    const copies: RosterCopy[] = [];
+    list.entries.forEach((e, index) => {
+      if (e.unit !== u.id) return;
+      copies.push({
+        index,
+        points: entryPoints(def, e, ctx),
+        extras: (e.extras ?? []).map((id) => ({ id, name: units.get(id)?.name ?? id })),
+        items: (e.items ?? []).map((id) => ({ id, name: itemName(id) })),
+      });
+    });
+    if (!copies.length) continue;
+    const groups = new Map<string, RosterLoadout>();
+    for (const c of copies) {
+      const names = [...c.extras.map((x) => x.name), ...c.items.map((x) => x.name)];
+      const key = names.join("\u0000");
+      const g = groups.get(key);
+      if (g) g.count++;
+      else groups.set(key, { names, count: 1 });
+    }
+    const loadouts = [...groups.values()].sort((a, b) => Number(a.names.length === 0) - Number(b.names.length === 0));
+    const extraIds = [...new Set(copies.flatMap((c) => c.extras.map((x) => x.id)))];
+    out.push({
+      card: unitCard(u, def.rules, copies.length),
+      points: copies.reduce((s, c) => s + c.points, 0),
+      copies,
+      loadouts,
+      extraCards: extraIds.flatMap((id) => {
+        const x = units.get(id);
+        return x ? [unitCard(x, def.rules, copies.filter((c) => c.extras.some((y) => y.id === id)).length)] : [];
+      }),
+    });
+  }
+  return out;
 }
