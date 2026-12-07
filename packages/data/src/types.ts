@@ -262,6 +262,8 @@ export interface RulesPack extends PackHeader {
   type: "rules";
   /** Obecné magické předměty a pravidla jejich nošení. */
   items: ItemsDefinition;
+  /** Překlady podle kódu jazyka (bez "en"). */
+  translations?: Record<LanguageCode, RulesTranslation>;
 }
 
 /** S jakými Rules balíčky jsou armády sestavené (pro budoucí migrace a upozornění). */
@@ -286,6 +288,8 @@ export interface ArmiesPack extends PackHeader {
   armies: ArmyDefinition[];
   /** Volitelné rozšíření Regiments of Renown. */
   regiments?: RegimentsDefinition;
+  /** Překlady podle kódu jazyka (bez "en"). */
+  translations?: Record<LanguageCode, ArmiesTranslation>;
 }
 
 /** Hotový (sloučený) balíček dat – to, co se stahuje, ukládá a používá. */
@@ -318,10 +322,72 @@ export interface PackIndexEntry {
   armies?: string[];
   /** Jen u armies: kompatibilní Rules balíčky. */
   rulesCompat?: RulesCompat;
+  /** Jazyky balíčku, vždy začínají "en" (starší indexy pole nemají = jen angličtina). */
+  languages?: LanguageCode[];
+  /** Jména jazyků v daném jazyce (např. { "en": "English", "cs": "Čeština" }). */
+  languageNames?: Record<LanguageCode, string>;
 }
 
 export interface PackIndex {
   schema: number;
   generatedAt: string;
   packs: PackIndexEntry[];
+}
+
+/* ---------- Překlady ----------
+ * Angličtina je přímo v datech (výchozí a povinná). Další jazyky jsou v packs/<pack>/i18n/<jazyk>.json
+ * a build je vloží do hotového balíčku jako `translations`. Překlad je klíčovaný podle id a kopíruje strukturu dat;
+ * každý text může chybět a appka pak ukáže anglický (localizePack v @wmr/core). Překládají se jen texty z knihy;
+ * pevné výrazy (typy jednotek, stupně předmětů superior/major/minor) překládá UI.
+ */
+
+/** Kód jazyka: "cs", "de", "pt-BR"… Nikdy "en" (angličtina je v samotných datech). */
+export type LanguageCode = string;
+
+export interface UnitText {
+  name?: string;
+  notes?: string;
+  /** Jen Regiments of Renown. */
+  countsAsText?: string;
+}
+
+export interface RuleText {
+  title?: string;
+  summary?: string;
+}
+
+export interface ItemText {
+  name?: string;
+  summary?: string;
+}
+
+export interface ArmyText {
+  name?: string;
+  /** Podle id jednotky (unit-, char-, mount-) v rámci armády. */
+  units?: Record<string, UnitText>;
+  /** Podle id speciálního pravidla v rámci armády. */
+  rules?: Record<string, RuleText>;
+  /** Armádní předměty podle id. */
+  items?: Record<string, ItemText>;
+}
+
+interface TranslationHeader {
+  language: LanguageCode;
+  /** Jméno jazyka v tom jazyce (např. "Čeština"), pro výběr v Nastavení. */
+  languageName: string;
+  /** Přeložené jméno balíčku. */
+  name?: string;
+}
+
+/** Soubor packs/<rules-pack>/i18n/<jazyk>.json. */
+export interface RulesTranslation extends TranslationHeader {
+  /** Obecné magické předměty podle id. */
+  items?: Record<string, ItemText>;
+}
+
+/** Soubor packs/<armies-pack>/i18n/<jazyk>.json. */
+export interface ArmiesTranslation extends TranslationHeader {
+  /** Podle id armády. */
+  armies?: Record<string, ArmyText>;
+  regiments?: { units?: Record<string, UnitText>; rules?: Record<string, RuleText> };
 }

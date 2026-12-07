@@ -1,0 +1,88 @@
+// Výběr jazyka herních dat. Angličtina je přímo v balíčku, ostatní jazyky v pack.translations.
+// localizePack vrátí kopii balíčku, ve které jsou texty v daném jazyce a chybějící zůstanou anglicky;
+// id, čísla a pravidla se nemění, takže uložené armády (jen id) fungují v každém jazyce.
+import { BASE_LANGUAGE, packLanguageNames, packLanguages } from "@wmr/data";
+import type { ArmiesPack, ArmyDefinition, ArmyText, DataPack, Item, ItemText, LanguageCode, RegimentUnit, RuleText, RulesPack, SpecialRule, Unit, UnitText } from "@wmr/data";
+
+export { BASE_LANGUAGE, packLanguages, packLanguageNames };
+
+const pick = (t: string | undefined, en: string): string => (t && t.trim().length > 0 ? t : en);
+const pickOpt = (t: string | undefined, en: string | undefined): string | undefined => (en === undefined ? undefined : pick(t, en));
+
+function unitText<U extends Unit>(u: U, t: UnitText | undefined): U {
+  if (!t) return u;
+  const out = { ...u, name: pick(t.name, u.name) };
+  if (u.notes !== undefined) out.notes = pick(t.notes, u.notes);
+  if ("countsAsText" in u) (out as unknown as RegimentUnit).countsAsText = pick(t.countsAsText, (u as unknown as RegimentUnit).countsAsText);
+  return out;
+}
+
+function ruleText(r: SpecialRule, t: RuleText | undefined): SpecialRule {
+  if (!t) return r;
+  const out: SpecialRule = { ...r, summary: pick(t.summary, r.summary) };
+  const title = pickOpt(t.title, r.title);
+  if (title !== undefined) out.title = title;
+  return out;
+}
+
+function itemText(it: Item, t: ItemText | undefined): Item {
+  if (!t) return it;
+  const out: Item = { ...it, name: pick(t.name, it.name) };
+  const summary = pickOpt(t.summary, it.summary);
+  if (summary !== undefined) out.summary = summary;
+  return out;
+}
+
+function armyText(a: ArmyDefinition, t: ArmyText | undefined): ArmyDefinition {
+  if (!t) return a;
+  return {
+    ...a,
+    name: pick(t.name, a.name),
+    units: a.units.map((u) => unitText(u, t.units?.[u.id])),
+    rules: a.rules.map((r) => ruleText(r, t.rules?.[r.id])),
+    ...(a.items ? { items: a.items.map((it) => itemText(it, t.items?.[it.id])) } : {}),
+  };
+}
+
+/** Použije jazyk, pokud ho balíček má; jinak angličtinu. */
+export function resolveLanguage(pack: DataPack, language: LanguageCode | undefined): LanguageCode {
+  return language && packLanguages(pack).includes(language) ? language : BASE_LANGUAGE;
+}
+
+/**
+ * Balíček s texty v daném jazyce. Pro angličtinu nebo jazyk, který balíček nemá, vrátí přímo vstupní balíček
+ * (stejný objekt, hodí se pro memoizaci). Jinak vrátí kopii stejného typu se stejnými id; každý chybějící
+ * text zůstane anglický. Výsledek se dá rovnou předat všem funkcím core (validateArmy, armyReference, …).
+ */
+export function localizePack<P extends DataPack>(pack: P, language: LanguageCode | undefined): P {
+  const lang = resolveLanguage(pack, language);
+  if (lang === BASE_LANGUAGE) return pack;
+  if (pack.type === "rules") {
+    const rp = pack as RulesPack;
+    const t = rp.translations?.[lang];
+    if (!t) return pack;
+    const out: RulesPack = {
+      ...rp,
+      name: pick(t.name, rp.name),
+      items: { ...rp.items, items: rp.items.items.map((it) => itemText(it, t.items?.[it.id])) },
+    };
+    return out as P;
+  }
+  const ap = pack as ArmiesPack;
+  const t = ap.translations?.[lang];
+  if (!t) return pack;
+  const out: ArmiesPack = {
+    ...ap,
+    name: pick(t.name, ap.name),
+    armies: ap.armies.map((a) => armyText(a, t.armies?.[a.id])),
+  };
+  if (ap.regiments) {
+    const rt = t.regiments;
+    out.regiments = {
+      ...ap.regiments,
+      units: ap.regiments.units.map((u) => unitText(u, rt?.units?.[u.id])),
+      rules: ap.regiments.rules.map((r) => ruleText(r, rt?.rules?.[r.id])),
+    };
+  }
+  return out as P;
+}
