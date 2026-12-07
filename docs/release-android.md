@@ -29,8 +29,10 @@ in `app.json`. The first Android build had to be interactive to create the keyst
 1. Play Console → Create app (name, language, free, app/game, declarations).
 2. Testing → **Internal testing** → Create release → upload the `.aab` from the EAS build page.
 3. Testers → create an email list (up to 100) → copy the opt-in link and open it on the phone.
-4. Fill the store listing, content rating, **Data safety** (the app collects no personal data) and the privacy policy URL
-   (see `docs/privacy-policy.md`) before moving to closed/production testing.
+4. Fill the store listing, content rating, **Data safety** (the app collects no personal data; optional sync stores the
+   user's armies in their own Google Drive app folder, see `docs/google-sync-setup.md`) and the privacy policy URL
+   https://hrochveliky.github.io/wmr-app/privacy.html (see `docs/privacy-policy.md`) before moving to closed/production testing.
+   Add an Android OAuth client with the Play App Signing SHA-1 so Google sign-in works in the Play build.
 
 ## Next uploads
 Bump nothing by hand: `autoIncrement` raises `versionCode` on each production build. Optionally automate with

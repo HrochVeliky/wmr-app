@@ -14,7 +14,7 @@ export function ArmyDetails({ saved, view }: { saved: SavedArmy; view: ArmyView 
   const app = useAppData();
   const { list, resolved, def } = view;
   const date = (iso: string | undefined) => (iso ? `${formatDateTime(iso)} (${iso})` : "–");
-  const used = (wanted: string, pack: typeof resolved.rules) => {
+  const used = (wanted: string, pack: Parameters<typeof packRef>[0]) => {
     const ref = packRef(pack);
     return ref === wanted ? wanted : `${wanted} → ${t("details.usedInstead", { ref })}`;
   };
@@ -67,6 +67,7 @@ export function ArmyDetails({ saved, view }: { saved: SavedArmy; view: ArmyView 
     {
       title: t("details.backup"),
       rows: [
+        ...(app.sync.enabled ? [[t("details.syncState"), app.isSynced(saved) ? t("details.synced") : t("details.syncPending")] as [string, string]] : []),
         [t("details.backupState"), app.lastBackup ? (app.isBackedUp(saved) ? t("details.backedUp") : t("details.changedSince", { date: formatDateTime(app.lastBackup.at) })) : t("details.neverBackedUp")],
         [t("details.codeLength"), t("details.chars", { count: code.length })],
       ],

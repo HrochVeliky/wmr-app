@@ -1,13 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { armyPoints, armyStamp, localizePack, mergeArmies, nowTimestamp, packContext, parseBackup, resolveArmy, validateArmy } from "@wmr/core";
-import type { ArmyList, Issue, PackExtras, ResolvedArmy, Tombstone } from "@wmr/core";
+import type { ArmyList, ArmyState, Issue, PackExtras, ResolvedArmy, Tombstone } from "@wmr/core";
 import type { ArmyDefinition, DataPack } from "@wmr/data";
 import { useDataPacks } from "./hooks/useDataPacks.ts";
 import type { DataPacks } from "./hooks/useDataPacks.ts";
 import type { MessageKey } from "./i18n/en.ts";
 import type { Params } from "./i18n/translate.ts";
 import { useSettings } from "./settings.tsx";
+import { useDriveSync } from "./sync/useDriveSync.ts";
+import type { DriveSync } from "./sync/useDriveSync.ts";
 import { armyState, loadArmies, loadBackupRecord, loadDeleted, newId, newUid, saveArmies, saveBackupRecord, saveDeleted } from "./storage.ts";
 import type { BackupRecord, SavedArmy } from "./storage.ts";
 
@@ -36,6 +38,10 @@ export interface AppData {
   markBackedUp: () => void;
   /** Je armáda v poslední záloze ve své současné verzi? */
   isBackedUp: (a: SavedArmy) => boolean;
+  /** Volitelná synchronizace přes Google Disk. */
+  sync: DriveSync;
+  /** Je současná verze armády na Google Disku? */
+  isSynced: (a: SavedArmy) => boolean;
   toast: string;
   notify: (msg: string) => void;
 }
@@ -158,9 +164,30 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   }, []);
   const isBackedUp = useCallback((a: SavedArmy) => lastBackup?.armies[a.uid] === armyStamp(a.list), [lastBackup]);
 
+  const getState = useCallback(() => armyState(armiesRef.current, deletedRef.current), []);
+  const applySync = useCallback(
+    (incoming: ArmyState): ArmyState => {
+      // Výsledek synchronizace se sloučí s aktuálním stavem, aby se neztratila úprava z doby synchronizace.
+      const result = mergeArmies(armyState(armiesRef.current, deletedRef.current), incoming, { mode: "sync" }).state;
+      commit((prev) => {
+        const r = mergeArmies(armyState(prev, deletedRef.current), incoming, { mode: "sync" });
+        if (!r.localChanged) return prev;
+        deletedRef.current = r.state.deleted;
+        saveDeleted(r.state.deleted).catch(() => {});
+        const ids = new Map(prev.map((x) => [x.uid, x.id]));
+        return r.state.armies.map(({ uid, list }) => ({ id: ids.get(uid) ?? newId(), uid, list }));
+      });
+      return result;
+    },
+    [commit],
+  );
+  const sync = useDriveSync({ loaded, changeKey: armies, getState, apply: applySync, newUid });
+  const { isSynced: syncedStamp } = sync;
+  const isSynced = useCallback((a: SavedArmy) => syncedStamp(a.uid, armyStamp(a.list)), [syncedStamp]);
+
   const value = useMemo<AppData>(
-    () => ({ armies, loaded, packs, create, update, remove, duplicate, importText, lastBackup, markBackedUp, isBackedUp, toast, notify }),
-    [armies, loaded, packs, create, update, remove, duplicate, importText, lastBackup, markBackedUp, isBackedUp, toast, notify],
+    () => ({ armies, loaded, packs, create, update, remove, duplicate, importText, lastBackup, markBackedUp, isBackedUp, sync, isSynced, toast, notify }),
+    [armies, loaded, packs, create, update, remove, duplicate, importText, lastBackup, markBackedUp, isBackedUp, sync, isSynced, toast, notify],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

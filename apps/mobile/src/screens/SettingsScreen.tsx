@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, View } from "react-native";
+import { Linking, Pressable, View } from "react-native";
 import * as Application from "expo-application";
 import Constants from "expo-constants";
 import { BUNDLED_ARMIES, BUNDLED_RULES } from "@wmr/data";
@@ -14,6 +14,8 @@ import { backupFileName, backupText } from "../storage.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { Accordion } from "../ui/rules.tsx";
 import { Badge, BigHeader, Body, Button, Card, Field, Row, Screen, SectionTitle, Segmented, Sheet, Txt } from "../ui/kit.tsx";
+
+const PRIVACY_URL = "https://hrochveliky.github.io/wmr-app/privacy.html";
 
 function appVersionLabel(): string {
   const version = Application.nativeApplicationVersion ?? Constants.expoConfig?.version ?? "";
@@ -38,6 +40,37 @@ export function SettingsScreen() {
       (ok) => (ok ? app.markBackedUp() : app.notify(t("settings.backupNoShare"))),
       () => app.notify(t("settings.backupFailed")),
     );
+  const [connecting, setConnecting] = useState(false);
+  const [disconnectOpen, setDisconnectOpen] = useState(false);
+  const connectSync = () => {
+    setConnecting(true);
+    app.sync
+      .connect()
+      .then((ok) => ok && app.notify(t("sync.connected")))
+      .finally(() => setConnecting(false));
+  };
+  const disconnectSync = (deleteRemote: boolean) => {
+    setDisconnectOpen(false);
+    app.sync.disconnect(deleteRemote).then(
+      () => app.notify(deleteRemote ? t("sync.disconnectedDeleted") : t("sync.disconnected")),
+      () => app.notify(t("sync.disconnectFailed")),
+    );
+  };
+  const syncIcon = app.sync.status === "offline" || app.sync.status === "auth" || app.sync.status === "error" || app.sync.status === "newer" ? "cloudOff" : app.sync.status === "syncing" ? "cloudUp" : "cloudCheck";
+  const syncLine =
+    app.sync.status === "syncing"
+      ? t("sync.syncing")
+      : app.sync.status === "offline"
+        ? t("sync.offline")
+        : app.sync.status === "auth"
+          ? t("sync.authNeeded")
+          : app.sync.status === "newer"
+            ? t("sync.newer")
+            : app.sync.status === "error"
+              ? t("sync.error")
+              : app.sync.lastSyncAt
+                ? t("sync.last", { date: formatDateTime(app.sync.lastSyncAt) })
+                : t("sync.never");
   const openFile = () =>
     pickBackupFile().then(
       (text) => text !== null && runImport(app, t, text),
@@ -230,6 +263,37 @@ export function SettingsScreen() {
             </>
           )}
         </Card>
+
+        <SectionTitle title={t("sync.title")} />
+        <Card style={{ gap: 10 }}>
+          {!app.sync.enabled ? (
+            <>
+              <Txt v="muted">{t("sync.offHint")}</Txt>
+              <Button label={t("sync.connect")} icon="cloud" variant="primary" disabled={connecting} onPress={connectSync} />
+              <Txt v="muted" accessibilityRole="link" style={{ fontSize: 13, textDecorationLine: "underline" }} onPress={() => Linking.openURL(PRIVACY_URL)}>
+                {t("sync.privacy")}
+              </Txt>
+            </>
+          ) : (
+            <>
+              <Row gap={8} style={{ flexWrap: "nowrap", alignItems: "flex-start" }}>
+                <Icon name={syncIcon} size={20} color={app.sync.status === "ok" || app.sync.status === "idle" || app.sync.status === "syncing" ? colors.muted : colors.badText} />
+                <View style={{ flexShrink: 1, gap: 2 }}>
+                  {app.sync.email ? <Txt v="bold">{app.sync.email}</Txt> : null}
+                  <Txt v="muted">{syncLine}</Txt>
+                </View>
+              </Row>
+              <Button label={app.sync.status === "auth" ? t("sync.signInAgain") : t("sync.now")} icon="refresh" disabled={app.sync.status === "syncing"} onPress={() => app.sync.syncNow()} />
+              <Button label={t("sync.disconnect")} variant="ghost" onPress={() => setDisconnectOpen(true)} />
+            </>
+          )}
+        </Card>
+
+        <Sheet visible={disconnectOpen} onClose={() => setDisconnectOpen(false)} title={t("sync.disconnectTitle")}>
+          <Txt v="muted">{t("sync.disconnectHint")}</Txt>
+          <Button label={t("sync.disconnectKeep")} onPress={() => disconnectSync(false)} />
+          <Button label={t("sync.disconnectDelete")} variant="danger" icon="trash" onPress={() => disconnectSync(true)} />
+        </Sheet>
 
         <Sheet visible={!!openRow} onClose={() => setLangSheet(null)} title={openRow?.title}>
           {openRow?.options.map((o) => (
