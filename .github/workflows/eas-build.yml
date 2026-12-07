@@ -3,7 +3,8 @@ name: EAS build (Android preview)
 # Ruční spuštění: Actions → "EAS build (Android preview)" → Run workflow.
 # Build běží na serverech Expo. Odkaz na build na expo.dev se hned objeví v souhrnu běhu
 # (Summary). Se zaškrtnutým "Počkat na dokončení" workflow čeká na konec buildu a do souhrnu
-# doplní i přímý odkaz na stažení APK.
+# doplní i přímý odkaz na stažení APK. Oba odkazy mají v souhrnu i QR kód pro telefon
+# (obrázek generuje veřejná služba api.qrserver.com, dostane jen samotný odkaz).
 # Jednorázově: Settings → Secrets and variables → Actions → secret EXPO_TOKEN (token robota Expo).
 on:
   workflow_dispatch:
@@ -62,7 +63,9 @@ jobs:
             echo
             echo "Build na expo.dev: [$id]($url)"
             echo
-            echo "Na stránce buildu je i tlačítko Install a QR kód pro instalaci do telefonu."
+            echo "Na stránce buildu je i tlačítko Install. QR kód stránky buildu pro telefon:"
+            echo
+            echo "![QR kód buildu](https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=$(jq -rn --arg u "$url" '$u|@uri'))"
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Wait for build
         if: ${{ inputs.wait }}
@@ -86,6 +89,8 @@ jobs:
             {
               echo
               echo "**Hotovo.** [Stáhnout APK]($apk)"
+              echo
+              echo "![QR kód APK](https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=$(jq -rn --arg u "$apk" '$u|@uri'))"
             } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "::error title=EAS build::Build skončil ve stavu $status. Podrobnosti: $BUILD_URL"
