@@ -2,6 +2,8 @@ import type { ArmyDefinition, Item, RegimentUnit, SpecialRule, Spell, Unit } fro
 import { findItem, isGeneralItem, itemFit } from "./items.ts";
 import type { PackExtras } from "./items.ts";
 import { entryPoints } from "./validate.ts";
+import { unitIcon } from "./unitIcon.ts";
+import type { UnitIcon } from "./unitIcon.ts";
 import type { ArmyList } from "./types.ts";
 
 /**
@@ -41,6 +43,10 @@ export interface UnitCard {
   rules: RuleView[];
   /** true u najatého Regiment of Renown. */
   regiment?: boolean;
+  /** Ikona typu jednotky (viz unitIcon). */
+  icon: UnitIcon;
+  /** Jednotka sama létá (Unit.flying). */
+  flying: boolean;
 }
 
 export interface ItemCard {
@@ -111,6 +117,8 @@ export function unitCard(unit: Unit, rules: SpecialRule[], count = 1): UnitCard 
     armour: formatArmour(unit),
     command: unit.command === null ? "-" : String(unit.command),
     unitSize: unit.unitSize,
+    icon: unitIcon(unit),
+    flying: unit.flying === true,
     rules: (unit.rules ?? []).flatMap((id) => {
       const r = byId.get(id);
       return r ? [ruleView(r)] : [];
@@ -270,6 +278,8 @@ export function armyLibrary(def: ArmyDefinition, ctx?: PackExtras): ArmyLibrary 
 export interface RosterCopy {
   index: number;
   points: number;
+  /** Kus létá: jednotka létá sama, nebo má létající nosič. */
+  flying: boolean;
   extras: { id: string; name: string }[];
   items: { id: string; name: string }[];
 }
@@ -290,6 +300,8 @@ export interface RosterUnit {
   loadouts: RosterLoadout[];
   /** Jízdní zvířata a přídavky použité u kusů (statistiky a pravidla k zobrazení u jednotky). */
   extraCards: UnitCard[];
+  /** Létá jednotka sama, nebo aspoň jeden kus (postava na létajícím nosiči)? */
+  flying: boolean;
 }
 
 /**
@@ -307,6 +319,7 @@ export function armyRoster(def: ArmyDefinition, list: ArmyList, ctx?: PackExtras
       copies.push({
         index,
         points: entryPoints(def, e, ctx),
+        flying: u.flying === true || (e.extras ?? []).some((id) => units.get(id)?.flying === true),
         extras: (e.extras ?? []).map((id) => ({ id, name: units.get(id)?.name ?? id })),
         items: (e.items ?? []).map((id) => ({ id, name: itemName(id) })),
       });
@@ -327,6 +340,7 @@ export function armyRoster(def: ArmyDefinition, list: ArmyList, ctx?: PackExtras
       points: copies.reduce((s, c) => s + c.points, 0),
       copies,
       loadouts,
+      flying: copies.some((c) => c.flying),
       extraCards: extraIds.flatMap((id) => {
         const x = units.get(id);
         return x ? [unitCard(x, def.rules, copies.filter((c) => c.extras.some((y) => y.id === id)).length)] : [];

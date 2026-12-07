@@ -227,6 +227,7 @@
       "name": "Celestial Dragon",
       "kind": "mount",
       "type": "monstrous-mount",
+      "flying": true,
       "attacks": "+3",
       "hits": null,
       "armour": null,

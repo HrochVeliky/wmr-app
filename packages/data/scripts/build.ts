@@ -6,7 +6,7 @@
 //   node scripts/build.ts --check          selže, když je generovaný soubor zastaralý (pro CI)
 //   node scripts/build.ts --publish <dir>  navíc zapíše <dir>/index.json a <dir>/packs/*.json (pro hosting)
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ArmiesPack, ArmiesTranslation, ArmyDefinition, ArmyPatch, DataPack, GameAids, ItemsDefinition, MagicDefinition, PackIndex, PackSource, RegimentsDefinition, RulesPack, RulesTranslation, WithdrawalRules } from "../src/types.ts";
@@ -146,8 +146,14 @@ if (process.argv.includes("--check")) {
     process.exit(1);
   }
   console.log(`Data OK (${built.size} packs, generated file up to date).`);
+} else if (existsSync(outFile) && readFileSync(outFile, "utf8") === content) {
+  console.log(`${outFile} is up to date.`);
 } else {
-  writeFileSync(outFile, content);
+  // Zápis přes dočasný soubor a přejmenování: testy spouštějí build souběžně a jiný test mezitím
+  // importuje generovaný soubor, takže nesmí nikdy uvidět napůl zapsaný obsah.
+  const tmp = `${outFile}.${process.pid}.tmp`;
+  writeFileSync(tmp, content);
+  renameSync(tmp, outFile);
   console.log(`Generated ${outFile}.`);
 }
 

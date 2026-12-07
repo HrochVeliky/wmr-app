@@ -109,6 +109,7 @@ export const cs: Record<MessageKey, Message> = {
   "section.regiments": "Regiments of Renown",
   "section.all": "Vše",
 
+  "unit.flying": "Létá",
   "type.infantry": "Pěchota",
   "type.cavalry": "Jízda",
   "type.chariot": "Vůz",

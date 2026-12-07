@@ -8,6 +8,7 @@ import { useSettings } from "../settings.tsx";
 import { RADIUS } from "../theme.ts";
 import { Icon } from "./Icon.tsx";
 import { Badge, Card, Row, Txt } from "./kit.tsx";
+import { UnitTypeIcon } from "./UnitTypeIcon.tsx";
 
 // Zobrazení pravidel, předmětů a karet jednotek (Pro hru, Knihovna, Přidat jednotku).
 
@@ -90,11 +91,14 @@ export function UnitCardView({ card }: { card: UnitCard }) {
   ];
   return (
     <Card style={{ gap: 8 }}>
-      <Row style={{ justifyContent: "space-between" }}>
-        <Txt v="bold" style={{ fontSize: 18 }}>
-          {card.name}
-        </Txt>
-        <Badge label={typeLabel(t, card.type)} />
+      <Row style={{ justifyContent: "space-between", flexWrap: "nowrap" }}>
+        <Row gap={8} style={{ flexShrink: 1, flexWrap: "nowrap" }}>
+          <UnitTypeIcon icon={card.icon} flying={card.flying} size={22} />
+          <Txt v="bold" style={{ fontSize: 18, flexShrink: 1 }}>
+            {card.name}
+          </Txt>
+        </Row>
+        <Badge label={card.flying ? `${typeLabel(t, card.type)} · ${t("unit.flying")}` : typeLabel(t, card.type)} />
       </Row>
       <View style={{ flexDirection: "row", gap: 4 }}>
         {cells.map(([k, v]) => (

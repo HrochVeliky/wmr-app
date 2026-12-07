@@ -231,6 +231,7 @@
       "name": "Griffon",
       "kind": "mount",
       "type": "monstrous-mount",
+      "flying": true,
       "attacks": "+2",
       "hits": null,
       "armour": null,

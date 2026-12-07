@@ -108,6 +108,7 @@ export const en = {
   "section.regiments": "Regiments of Renown",
   "section.all": "All",
 
+  "unit.flying": "Flies",
   "type.infantry": "Infantry",
   "type.cavalry": "Cavalry",
   "type.chariot": "Chariot",

@@ -5,6 +5,7 @@ import type { RosterUnit } from "@wmr/core";
 import { useSettings } from "../settings.tsx";
 import type { ArmyView } from "../state.tsx";
 import { Icon } from "../ui/Icon.tsx";
+import { UnitTypeIcon } from "../ui/UnitTypeIcon.tsx";
 import { Badge, Body, Card, Row, SectionTitle, Stepper, Txt } from "../ui/kit.tsx";
 import { addEntry, removeOneOf } from "./edits.ts";
 import { AddUnitFab, ArmyFooter, CopyList, loadoutLabel, RuleNumber, StatChips, UnitRules, useKeepAwake, useLimitText, useSections } from "./shared.tsx";
@@ -22,6 +23,7 @@ export function UnitCardRow({ view, r, open, onToggle, update, showRules = true 
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, padding: 10, paddingLeft: 12 }}>
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={onToggle} style={{ flex: 1, minWidth: 0, gap: 4 }}>
           <Row gap={6} style={{ flexWrap: "nowrap" }}>
+            <UnitTypeIcon icon={r.card.icon} flying={r.flying} />
             <Txt v="bold" numberOfLines={1} style={{ flexShrink: 1 }}>
               {r.card.name}
             </Txt>

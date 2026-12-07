@@ -6,6 +6,7 @@ import { typeLabel } from "../labels.ts";
 import { useSettings } from "../settings.tsx";
 import type { ArmyView } from "../state.tsx";
 import { Body, Card, Row, SectionTitle, Txt } from "../ui/kit.tsx";
+import { UnitTypeIcon } from "../ui/UnitTypeIcon.tsx";
 import { UnitCardList } from "./CardsView.tsx";
 import { AddUnitFab, ArmyFooter, loadoutLabel, useKeepAwake, useReference, useSections } from "./shared.tsx";
 import type { Update } from "./shared.tsx";
@@ -46,8 +47,11 @@ export function StatsTable({ view }: { view: ArmyView }) {
     { label: t("stat.count"), w: 32 },
   ];
   const cell = (i: number) => ({ width: cols[i]!.w, textAlign: "center" as const });
-  const line = (c: UnitCard, sub: string | undefined, top: boolean) => (
+  const line = (c: UnitCard, sub: string | undefined, top: boolean, flying = c.flying) => (
     <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: 10, paddingVertical: 7, borderTopWidth: top ? 1 : 0, borderTopColor: colors.subtle }}>
+      <View style={{ width: 30 }}>
+        <UnitTypeIcon icon={c.icon} flying={flying} size={18} />
+      </View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <Txt v="bold" style={{ fontSize: 16 }} numberOfLines={1}>
           {c.name}
@@ -80,10 +84,10 @@ export function StatsTable({ view }: { view: ArmyView }) {
               const split = r.loadouts.length > 1 || r.loadouts.some((l) => l.names.length);
               return (
                 <View key={r.card.id}>
-                  {line(r.card, split ? undefined : typeLabel(t, r.card.type), true)}
+                  {line(r.card, split ? undefined : typeLabel(t, r.card.type), true, r.flying)}
                   {split &&
                     r.loadouts.map((l, k) => (
-                      <View key={k} style={{ flexDirection: "row", alignItems: "center", paddingLeft: 22, paddingRight: 10, paddingBottom: 4 }}>
+                      <View key={k} style={{ flexDirection: "row", alignItems: "center", paddingLeft: 44, paddingRight: 10, paddingBottom: 4 }}>
                         <Txt v="small" color={l.names.length ? colors.warnText : colors.muted} style={{ flex: 1 }}>
                           {`└ ${loadoutLabel(t, l, false)}`}
                         </Txt>

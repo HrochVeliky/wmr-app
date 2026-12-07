@@ -6,6 +6,7 @@ import { typeLabel } from "../labels.ts";
 import { useSettings } from "../settings.tsx";
 import type { ArmyView } from "../state.tsx";
 import { Icon } from "../ui/Icon.tsx";
+import { UnitTypeIcon } from "../ui/UnitTypeIcon.tsx";
 import { Body, Card, Row, SectionTitle, Sheet, Stepper, Txt } from "../ui/kit.tsx";
 import { addEntry, removeOneOf } from "./edits.ts";
 import { AddUnitFab, ArmyFooter, CopyList, loadoutLabel, StatChips, UnitRules, useKeepAwake, useLimitText, useSections } from "./shared.tsx";
@@ -20,8 +21,9 @@ function UnitSheet({ view, r, onClose, update }: { view: ArmyView; r: RosterUnit
   return (
     <Sheet visible onClose={onClose} title={r.card.name}>
       <Row style={{ flexWrap: "nowrap" }}>
+        <UnitTypeIcon icon={r.card.icon} flying={r.flying} size={22} />
         <Txt v="muted" style={{ flex: 1 }}>
-          {[typeLabel(t, r.card.type), `${r.card.points} ${t("common.pointsShort")}`, limit.text].filter(Boolean).join(" · ")}
+          {[typeLabel(t, r.card.type), r.flying ? t("unit.flying") : "", `${r.card.points} ${t("common.pointsShort")}`, limit.text].filter(Boolean).join(" · ")}
         </Txt>
         <Stepper
           value={r.copies.length}
@@ -90,6 +92,9 @@ export function TableView({ id, view, update, header }: { id: string; view: Army
                     onPress={() => setOpenId(r.card.id)}
                     style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: 10, paddingVertical: 8, borderTopWidth: 1, borderTopColor: k ? colors.subtle : colors.border }}
                   >
+                    <View style={{ width: 30 }}>
+                      <UnitTypeIcon icon={r.card.icon} flying={r.flying} size={18} />
+                    </View>
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <Txt v="bold" style={{ fontSize: 16 }} numberOfLines={1}>
                         {r.card.name}

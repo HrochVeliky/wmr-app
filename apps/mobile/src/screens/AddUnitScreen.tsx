@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import type { Unit } from "@wmr/data";
-import { armyTiers, formatArmour, unitAllowance } from "@wmr/core";
+import { armyTiers, formatArmour, unitAllowance, unitIcon } from "@wmr/core";
 import { addEntry, toggleRegiment } from "../army/edits.ts";
 import { SECTION_ORDER, sectionOf, typeLabel } from "../labels.ts";
 import type { SectionKey } from "../labels.ts";
@@ -9,6 +9,7 @@ import { useSettings } from "../settings.tsx";
 import { useAppData, useArmyView } from "../state.tsx";
 import { Icon } from "../ui/Icon.tsx";
 import { RuleList } from "../ui/rules.tsx";
+import { UnitTypeIcon } from "../ui/UnitTypeIcon.tsx";
 import { Badge, Body, Button, Card, Field, Pill, Row, Screen, TopBar, Txt } from "../ui/kit.tsx";
 
 type Filter = "all" | SectionKey | "regiments";
@@ -76,6 +77,7 @@ export function AddUnitScreen({ id }: { id: string }) {
               <View style={{ flexDirection: "row", alignItems: "center", gap: 10, padding: 10, paddingLeft: 12 }}>
                 <Pressable accessibilityRole="button" accessibilityState={{ expanded: isOpen }} onPress={() => setOpen(isOpen ? null : u.id)} style={{ flex: 1, minWidth: 0, gap: 6 }}>
                   <Row gap={6}>
+                    <UnitTypeIcon icon={unitIcon(u)} flying={u.flying} />
                     <Txt v="bold">{u.name}</Txt>
                     <Txt v="muted" style={{ fontSize: 14 }}>
                       {typeLabel(t, u.type)}
@@ -125,7 +127,10 @@ export function AddUnitScreen({ id }: { id: string }) {
               return (
                 <Card key={r.id} style={{ flexDirection: "row", alignItems: "center", gap: 10, opacity: full ? 0.6 : 1 }}>
                   <View style={{ flex: 1, gap: 2 }}>
-                    <Txt v="bold">{r.name}</Txt>
+                    <Row gap={6}>
+                      <UnitTypeIcon icon={unitIcon(r)} flying={r.flying} />
+                      <Txt v="bold">{r.name}</Txt>
+                    </Row>
                     <Txt v="muted" style={{ fontSize: 14 }}>
                       {typeLabel(t, r.type)} · {r.attacks} / {r.hits ?? "-"} / {formatArmour(r)} · {r.points} {t("common.pointsShort")}
                     </Txt>
