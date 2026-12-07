@@ -25,12 +25,12 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Build a deploy jsou dva joby (vzor z dokumentace GitHub Pages). Když deploy-pages běžel
+# ve stejném jobu hned po nahrání artefaktu, API ho občas ještě nevidělo
+# ("No artifacts named github-pages were found") a publikace náhodně selhávala.
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -62,5 +62,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
