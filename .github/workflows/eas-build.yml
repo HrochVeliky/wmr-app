@@ -1,11 +1,18 @@
 name: EAS build (Android preview)
 
 # Ruční spuštění: Actions → "EAS build (Android preview)" → Run workflow.
-# Build běží na serverech Expo; tady se jen nahraje projekt a workflow skončí (--no-wait).
-# Výsledné APK najdeš na expo.dev u projektu warmaster-revolution-app.
+# Build běží na serverech Expo. Odkaz na build na expo.dev se hned objeví v souhrnu běhu
+# (Summary). Se zaškrtnutým "Počkat na dokončení" workflow čeká na konec buildu a do souhrnu
+# doplní i přímý odkaz na stažení APK. Oba odkazy mají v souhrnu i QR kód pro telefon
+# (obrázek generuje veřejná služba api.qrserver.com, dostane jen samotný odkaz).
 # Jednorázově: Settings → Secrets and variables → Actions → secret EXPO_TOKEN (token robota Expo).
 on:
   workflow_dispatch:
+    inputs:
+      wait:
+        description: Počkat na dokončení buildu a přidat odkaz na stažení APK
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -17,6 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - name: Check EXPO_TOKEN
         env:
@@ -39,5 +47,56 @@ jobs:
       # Celý workspace včetně aplikace: EAS čte konfiguraci a verzi Expo SDK z node_modules.
       - run: pnpm install --frozen-lockfile
       - name: Start EAS build
+        id: start
         working-directory: apps/mobile
-        run: eas build --platform android --profile preview --non-interactive --no-wait
+        run: |
+          eas build --platform android --profile preview --non-interactive --no-wait --json > build.json
+          id=$(jq -r '.[0].id' build.json)
+          owner=$(jq -r '.expo.owner' app.json)
+          slug=$(jq -r '.expo.slug' app.json)
+          url="https://expo.dev/accounts/$owner/projects/$slug/builds/$id"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "::notice title=EAS build::$url"
+          {
+            echo "## EAS build (Android preview)"
+            echo
+            echo "Build na expo.dev: [$id]($url)"
+            echo
+            echo "Na stránce buildu je i tlačítko Install. QR kód stránky buildu pro telefon:"
+            echo
+            echo "![QR kód buildu](https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=$(jq -rn --arg u "$url" '$u|@uri'))"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Wait for build
+        if: ${{ inputs.wait }}
+        working-directory: apps/mobile
+        env:
+          BUILD_ID: ${{ steps.start.outputs.id }}
+          BUILD_URL: ${{ steps.start.outputs.url }}
+        run: |
+          while true; do
+            eas build:view "$BUILD_ID" --json > view.json 2>/dev/null || { sleep 30; continue; }
+            status=$(jq -r '.status' view.json)
+            case "$status" in
+              FINISHED|ERRORED|CANCELED) break ;;
+            esac
+            echo "Stav buildu: $status"
+            sleep 30
+          done
+          apk=$(jq -r '.artifacts.applicationArchiveUrl // .artifacts.buildUrl // empty' view.json)
+          if [ "$status" = "FINISHED" ] && [ -n "$apk" ]; then
+            echo "::notice title=APK ke stažení::$apk"
+            {
+              echo
+              echo "**Hotovo.** [Stáhnout APK]($apk)"
+              echo
+              echo "![QR kód APK](https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=$(jq -rn --arg u "$apk" '$u|@uri'))"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error title=EAS build::Build skončil ve stavu $status. Podrobnosti: $BUILD_URL"
+            {
+              echo
+              echo "**Build skončil ve stavu $status.** Log najdeš na [stránce buildu]($BUILD_URL)."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
