@@ -10,15 +10,9 @@ import type { ArmyEntry, ArmyList } from "./types.ts";
  * Příklad: WMR2:empire:wmr-rules@2.1.0:wmr-armies@2.26:1000:20261207T074155Z:Moje%20armada:char-general+mount-griffon,unit-halberdiers*2,@unit-birdmen-of-catrazza
  *
  * Kód nese odkazy na přesné balíčky pravidel a armád, takže příjemce ví, jaká data se použila
- * (a appka mu může nabídnout stažení, pokud je nemá).
- *
- * Starší kódy WMR1 (jeden společný balíček, bez data) se dál načítají, viz decodeArmy.
+ * (a appka mu může nabídnout stažení, pokud je nemá). Starší kódy WMR1 (jeden společný balíček) se nepodporují.
  */
 export const SHARE_PREFIX = "WMR2";
-export const LEGACY_SHARE_PREFIX = "WMR1";
-
-/** Balíček pravidel, ze kterého pocházely obecné předměty ve starém společném balíčku (WMR1). */
-export const LEGACY_RULES_REF = "wmr-rules@2.1.0";
 
 const PACK_REF_RE = /^[a-z0-9-]+@[A-Za-z0-9][A-Za-z0-9.+-]*$/;
 const ID_RE = /^[a-z0-9-]+$/;
@@ -50,19 +44,6 @@ function fromStamp(stamp: string): string {
   return iso;
 }
 
-/**
- * Starý společný balíček (WMR1) → nový balíček armád. Oficiální balíčky se přejmenovaly
- * (wmr-official → wmr-armies, wmr-experimental → wmr-armies-experimental) a verze zůstala;
- * vlastní (custom) balíček si nechá své id i verzi.
- */
-export function legacyArmiesRef(pack: string): string {
-  const at = pack.indexOf("@");
-  const id = pack.slice(0, at);
-  const version = pack.slice(at + 1);
-  const renamed: Record<string, string> = { "wmr-official": "wmr-armies", "wmr-experimental": "wmr-armies-experimental" };
-  return `${renamed[id] ?? id}@${version}`;
-}
-
 export function encodeArmy(list: ArmyList): string {
   // Stejné záznamy sloučíme do jednoho s počtem.
   const grouped = new Map<string, number>();
@@ -76,14 +57,6 @@ export function encodeArmy(list: ArmyList): string {
 }
 
 export class ShareCodeError extends Error {}
-
-export interface DecodeOptions {
-  /**
-   * Datum vytvoření pro staré kódy WMR1, které ho nenesou. Výchozí je aktuální čas
-   * (u převodu starých uložených armád to je okamžik převodu).
-   */
-  legacyCreatedAt?: string;
-}
 
 function decodeEntries(entriesStr: string): { entries: ArmyEntry[]; regiments: string[] } {
   const entries: ArmyEntry[] = [];
@@ -121,28 +94,15 @@ function parseName(nameEnc: string): string {
   }
 }
 
-/** Načte kód WMR2, nebo starší WMR1 (ten se převede na nové balíčky, viz legacyArmiesRef a LEGACY_RULES_REF). */
-export function decodeArmy(code: string, opts: DecodeOptions = {}): ArmyList {
+/** Načte kód WMR2. */
+export function decodeArmy(code: string): ArmyList {
   const parts = code.trim().split(":");
-  let armyId: string, rules: string, armies: string, sizeStr: string, createdAt: string, nameEnc: string, entriesStr: string;
-  if (parts[0] === SHARE_PREFIX && parts.length === 8) {
-    let stamp: string;
-    [, armyId, rules, armies, sizeStr, stamp, nameEnc, entriesStr] = parts as [string, string, string, string, string, string, string, string];
-    if (!PACK_REF_RE.test(rules)) throw new ShareCodeError("Invalid rules pack reference");
-    if (!PACK_REF_RE.test(armies)) throw new ShareCodeError("Invalid armies pack reference");
-    createdAt = fromStamp(stamp);
-  } else if (parts[0] === LEGACY_SHARE_PREFIX && parts.length === 6) {
-    let pack: string;
-    [, armyId, pack, sizeStr, nameEnc, entriesStr] = parts as [string, string, string, string, string, string];
-    if (!PACK_REF_RE.test(pack)) throw new ShareCodeError("Invalid data pack reference");
-    rules = LEGACY_RULES_REF;
-    armies = legacyArmiesRef(pack);
-    createdAt = opts.legacyCreatedAt ?? nowTimestamp();
-    if (!isTimestamp(createdAt)) throw new ShareCodeError("Invalid creation date");
-  } else {
-    throw new ShareCodeError("Not a WMR share code");
-  }
+  if (parts[0] !== SHARE_PREFIX || parts.length !== 8) throw new ShareCodeError("Not a WMR2 share code");
+  const [, armyId, rules, armies, sizeStr, stamp, nameEnc, entriesStr] = parts as [string, string, string, string, string, string, string, string];
   if (!ID_RE.test(armyId)) throw new ShareCodeError("Invalid army id");
+  if (!PACK_REF_RE.test(rules)) throw new ShareCodeError("Invalid rules pack reference");
+  if (!PACK_REF_RE.test(armies)) throw new ShareCodeError("Invalid armies pack reference");
+  const createdAt = fromStamp(stamp);
   const size = parseSize(sizeStr);
   const name = parseName(nameEnc);
   const { entries, regiments } = decodeEntries(entriesStr);

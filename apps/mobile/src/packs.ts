@@ -10,7 +10,7 @@ import { PACK_INDEX_URL } from "./config.ts";
  * Stažené balíčky žijí v zařízení (offline). Každý balíček je v samostatném záznamu,
  * aby jeden velký balíček nepřekročil limit velikosti záznamu v AsyncStorage.
  * Klíče mají v3 (balíčky rozdělené na rules a armies). Balíčky starého formátu (jeden společný balíček)
- * pod staršími klíči appka nečte a nemaže; armády na ně připnuté se převádějí přes share kódy (viz decodeArmy).
+ * pod staršími klíči appka nečte ani nepřevádí.
  */
 const REFS_KEY = "wmr.packs.v3.refs";
 const activeKey = (type: string) => `wmr.packs.v3.active.${type}`;

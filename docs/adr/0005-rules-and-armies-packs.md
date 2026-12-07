@@ -32,7 +32,5 @@ when installed; otherwise against the active pack of that type, with a notice.
 `WMR2:<army>:<rulesId>@<ver>:<armiesId>@<ver>:<size>:<created>:<name>:<entries>`, `created` = `20261207T074155Z`.
 The creation date travels with the army, so a backup (one code per line) keeps it.
 
-**WMR1 codes keep working:** they are decoded with `rules = wmr-rules@2.1.0` (the rulebook the old general items
-came from) and `armies` renamed from the old pack (`wmr-official` → `wmr-armies`, `wmr-experimental` →
-`wmr-armies-experimental`, same version; custom ids unchanged). WMR1 has no date: armies saved in the old storage
-get the time of the migration as `createdAt`, imported WMR1 codes the time of the import. Unit ids did not change.
+**No migration from the old format:** the old format was barely used, so WMR1 codes and armies saved by older
+app versions are not converted (decided by the project owner). Unit ids did not change.

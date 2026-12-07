@@ -315,9 +315,3 @@ test("army pinned to packs that are not installed falls back to the active packs
   assert.ok(r.def); // dá se zobrazit a zvalidovat podle aktivního balíčku
   assert.equal(encodeArmy(list).split(":")[3], "wmr-armies@9.99"); // připnutí se při sdílení neztratí
 });
-
-test("old WMR1 army resolves exactly against the split bundled packs", () => {
-  const list = decodeArmy("WMR1:empire:wmr-official@2.26:1000:Old:char-general,unit-halberdiers*2,unit-crossbowmen*2");
-  const r = resolveArmy(list, [BUNDLED_RULES, BUNDLED_ARMIES], BUNDLED);
-  assert.equal(r.exact, true);
-});
