@@ -94,6 +94,15 @@ function parseName(nameEnc: string): string {
   }
 }
 
+/**
+ * Import armády ze sdíleného kódu nebo zálohy: decodeArmy + datum importu.
+ * Datum vytvoření zůstane původní (je v kódu), datum importu je teď.
+ */
+export function importArmy(code: string, now: string = nowTimestamp()): ArmyList {
+  if (!isTimestamp(now)) throw new ShareCodeError("Invalid import date");
+  return { ...decodeArmy(code), importedAt: now };
+}
+
 /** Načte kód WMR2. */
 export function decodeArmy(code: string): ArmyList {
   const parts = code.trim().split(":");

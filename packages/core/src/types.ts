@@ -21,6 +21,8 @@ export interface ArmyList {
   createdAt: string;
   /** Kdy byla armáda naposledy uložena se změnou (stejný formát). Nesdílí se v kódu armády. */
   updatedAt?: string;
+  /** Kdy byla armáda naimportována do tohoto zařízení ze sdíleného kódu nebo zálohy (stejný formát). Nesdílí se v kódu armády; u vlastních armád chybí. */
+  importedAt?: string;
   /** Maximální body armády (např. 1000, 2000, 1500). */
   size: number;
   name: string;

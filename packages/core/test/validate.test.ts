@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUNDLED_ARMIES, BUNDLED_RULES, findArmy } from "@wmr/data";
-import { validateArmy, armyPoints, decodeArmy, encodeArmy, packContext, ShareCodeError } from "../src/index.ts";
+import { validateArmy, armyPoints, decodeArmy, encodeArmy, importArmy, packContext, ShareCodeError } from "../src/index.ts";
 import type { ArmyList, ArmyEntry } from "../src/index.ts";
 
 const empire = findArmy(BUNDLED_ARMIES, "empire")!;
@@ -137,6 +137,16 @@ test("share code round-trips", () => {
   // pořadí se po sloučení stejných záznamů může změnit, obsah ne
   const sort = (e: ArmyEntry[]) => e.map((x) => [x.unit, ...(x.extras ?? [])].join("+")).sort();
   assert.deepEqual(sort(back.entries), sort(l.entries));
+});
+
+test("import keeps the creation date and adds the import date, which is not shared", () => {
+  const code = encodeArmy(list(1000, base1000()));
+  const imported = importArmy(code, "2026-12-24T18:00:00Z");
+  assert.equal(imported.createdAt, "2026-12-07T07:41:55Z");
+  assert.equal(imported.importedAt, "2026-12-24T18:00:00Z");
+  assert.equal(encodeArmy(imported), code);
+  assert.match(importArmy(code).importedAt!, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+  assert.throws(() => importArmy(code, "tomorrow"), ShareCodeError);
 });
 
 test("share code: bad input is rejected", () => {

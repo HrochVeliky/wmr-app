@@ -12,6 +12,7 @@ export function SavedArmies({ saved, onOpen }: { saved: ArmyList[]; onOpen: (arm
           <Text style={s.cardTitle}>{a.name}</Text>
           <Text style={s.muted}>
             {a.armyId} · {a.size} pts · {a.entries.length} units · created {formatDate(a.createdAt)}
+            {a.importedAt ? ` · imported ${formatDate(a.importedAt)}` : ""}
           </Text>
           <Text style={s.muted}>
             {a.armies} + {a.rules}
