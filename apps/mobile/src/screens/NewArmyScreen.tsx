@@ -4,7 +4,8 @@ import { packRef } from "@wmr/core";
 import { useNav } from "../nav.tsx";
 import { useSettings } from "../settings.tsx";
 import { useAppData } from "../state.tsx";
-import { armyColor, FONTS, RADIUS } from "../theme.ts";
+import { RADIUS } from "../theme.ts";
+import { ArmyEmblem } from "../ui/ArmyEmblem.tsx";
 import { BottomAction, Body, Button, Field, Pill, Row, Screen, SectionTitle, TopBar, Txt } from "../ui/kit.tsx";
 import { newList, SIZES, sortArmies } from "../util.ts";
 
@@ -83,11 +84,7 @@ export function NewArmyScreen() {
                     paddingHorizontal: 10,
                   }}
                 >
-                  <View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: armyColor(a.id), alignItems: "center", justifyContent: "center" }}>
-                    <Txt color="#F4ECDC" style={{ fontFamily: FONTS.display, fontSize: 14 }}>
-                      {a.name.charAt(0)}
-                    </Txt>
-                  </View>
+                  <ArmyEmblem emblem={a.emblem} name={a.name} size={32} shield={false} background={active ? colors.badBg : colors.card} />
                   <Txt v={active ? "bold" : "medium"} style={{ flex: 1 }}>
                     {a.name}
                   </Txt>

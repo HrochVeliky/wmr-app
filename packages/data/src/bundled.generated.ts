@@ -1071,7 +1071,7 @@ export const BUNDLED_ARMIES: ArmiesPack = {
   "id": "wmr-armies",
   "name": "Warmaster Revolution – Armies",
   "channel": "stable",
-  "version": "2.26-r5",
+  "version": "2.26-r6",
   "source": {
     "book": "Warmaster Revolution Armies",
     "version": "2.26"
@@ -1098,6 +1098,46 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 7
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M27 37C35 26 44 17 54 10",
+            "stroke": "accent",
+            "strokeWidth": 5,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M31 42C40 34 47 28 55 24",
+            "stroke": "ink",
+            "strokeWidth": 3,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M22 33C27 24 32 17 38 11",
+            "stroke": "ink",
+            "strokeWidth": 3,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M22 32L25.5 39.5L33 41L27 46L28.5 54L22 50L15.5 54L17 46L11 41L18.5 39.5Z",
+            "fill": "gold",
+            "stroke": "ink",
+            "strokeWidth": 1.6,
+            "strokeLinejoin": "round"
+          },
+          {
+            "el": "circle",
+            "cx": 22,
+            "cy": 45,
+            "r": 3,
+            "fill": "field"
+          }
+        ]
       },
       "units": [
         {
@@ -1480,6 +1520,41 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 10
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "circle",
+            "cx": 32,
+            "cy": 17,
+            "r": 6.5,
+            "fill": "gold"
+          },
+          {
+            "el": "path",
+            "d": "M21 17C24 13 26 15 25.5 17M43 17C40 13 38 15 38.5 17",
+            "fill": "none",
+            "stroke": "gold",
+            "strokeWidth": 2
+          },
+          {
+            "el": "path",
+            "d": "M32 25L52 50H12Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M32 25L40 50H52Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M22 38H42M17 44H47",
+            "stroke": "field",
+            "strokeWidth": 1.2,
+            "opacity": 0.6
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-skeletons",
@@ -1808,6 +1883,45 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 13
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M21 25C14 24 11 17 13 10C16 16 19 18 24 19Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M43 25C50 24 53 17 51 10C48 16 45 18 40 19Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M20 22C20 15 26 13 32 13C38 13 44 15 44 22V44L38 51H26L20 44Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M23 31H30L32 34L34 31H41",
+            "fill": "none",
+            "stroke": "field",
+            "strokeWidth": 2.6,
+            "strokeLinejoin": "round"
+          },
+          {
+            "el": "path",
+            "d": "M32 37V47",
+            "stroke": "field",
+            "strokeWidth": 2
+          },
+          {
+            "el": "path",
+            "d": "M32 15V27",
+            "stroke": "gold",
+            "strokeWidth": 2
+          }
+        ]
       },
       "units": [
         {
@@ -2165,6 +2279,98 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 16
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M19 25L5 18L9 25L6 27L17 34Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M45 25L59 18L55 25L58 27L47 34Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M20 15C26 10 38 10 44 15L47 25L48 36L51 46C49 52 42 56 32 56C22 56 15 52 13 46L16 36L17 25Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M19 23L30 28M45 23L34 28",
+            "stroke": "field",
+            "strokeWidth": 2.6,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M21 27.5L29.5 30.5L23 34Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M43 27.5L34.5 30.5L41 34Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M28.5 34C28.5 38 30 40 32 40C34 40 35.5 38 35.5 34",
+            "fill": "none",
+            "stroke": "field",
+            "strokeWidth": 1.6,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "circle",
+            "cx": 30.3,
+            "cy": 39,
+            "r": 1,
+            "fill": "field"
+          },
+          {
+            "el": "circle",
+            "cx": 33.7,
+            "cy": 39,
+            "r": 1,
+            "fill": "field"
+          },
+          {
+            "el": "path",
+            "d": "M19 47C25 45 39 45 45 47",
+            "fill": "none",
+            "stroke": "field",
+            "strokeWidth": 2,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M28 46.5L29.5 43.5L31 46M33 46L34.5 43.5L36 46.5",
+            "fill": "field",
+            "stroke": "field",
+            "strokeWidth": 1,
+            "strokeLinejoin": "round"
+          },
+          {
+            "el": "path",
+            "d": "M22 47.5C21 44 21.5 40 23.5 36.5C25 40 26 43 26.5 46.5Z",
+            "fill": "gold"
+          },
+          {
+            "el": "path",
+            "d": "M42 47.5C43 44 42.5 40 40.5 36.5C39 40 38 43 37.5 46.5Z",
+            "fill": "gold"
+          },
+          {
+            "el": "path",
+            "d": "M25 15L28 21M39 14L37 19",
+            "stroke": "field",
+            "strokeWidth": 1.2,
+            "strokeLinecap": "round",
+            "opacity": 0.5
+          }
+        ]
       },
       "units": [
         {
@@ -2560,6 +2766,48 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 19
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M32 9L37 20H27Z",
+            "fill": "gold"
+          },
+          {
+            "el": "path",
+            "d": "M28 20H36L38 42H26Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M30.5 26C30.5 24 33.5 24 33.5 26V30H30.5Z",
+            "fill": "gold"
+          },
+          {
+            "el": "path",
+            "d": "M24 22L28 25M40 22L36 25",
+            "stroke": "ink",
+            "strokeWidth": 2,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M13 45C17 41 21 41 25 45C29 49 35 49 39 45C43 41 47 41 51 45",
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 3,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M16 51C19 48.5 22 48.5 25 51C29 54 35 54 39 51C42 48.5 45 48.5 48 51",
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 2.4,
+            "strokeLinecap": "round"
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-spearmen",
@@ -2900,6 +3148,37 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 22
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "g",
+            "transform": "translate(32 31.5) scale(0.94) translate(-30.5 -37.5)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M6 21C14 21 18 22 22 22H55V31H44C41 31 39 33 39 36V39C39 41 41 43 43 44L46 46V50H18V46L21 44C23 43 25 41 25 39V36C25 33 23 31 21 31H19C13 31 9 26 6 21Z",
+                "fill": "ink"
+              },
+              {
+                "el": "path",
+                "d": "M16 25H52",
+                "stroke": "gold",
+                "strokeWidth": 2,
+                "strokeLinecap": "round"
+              },
+              {
+                "el": "rect",
+                "x": 14,
+                "y": 50,
+                "width": 36,
+                "height": 4,
+                "rx": 1,
+                "fill": "accent"
+              }
+            ]
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-warriors",
@@ -3213,6 +3492,59 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 25
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M14 13H50",
+            "stroke": "ink",
+            "strokeWidth": 3.4,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M19 13V9M45 13V9",
+            "stroke": "ink",
+            "strokeWidth": 3,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "rect",
+            "x": 29,
+            "y": 13,
+            "width": 6,
+            "height": 5,
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M32 17C24 17 21 23 21 30V39L15 46H49L43 39V30C43 23 40 17 32 17Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M21 39H43",
+            "stroke": "gold",
+            "strokeWidth": 1.8
+          },
+          {
+            "el": "path",
+            "d": "M34 19L29.5 26L34.5 30.5L30 38L33 44",
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 2.6,
+            "strokeLinejoin": "round",
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "circle",
+            "cx": 32,
+            "cy": 50,
+            "r": 3.4,
+            "fill": "gold"
+          }
+        ]
       },
       "units": [
         {
@@ -3583,6 +3915,106 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 28
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "g",
+            "transform": "translate(32 30) scale(0.84) translate(-31 -33)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M53 33C52 29 48 26 43 24C36 19 26 13 14 10C12 18 13 25 15 30C13 38 12 47 12 56H34C34 50 37 46 42 43C47 41 53 39 53 35Z",
+                "fill": "ink"
+              },
+              {
+                "el": "path",
+                "d": "M13.5 34L9.5 36L13 39L9 41.5L12.5 44L8.5 47L12 49",
+                "fill": "ink",
+                "stroke": "ink",
+                "strokeWidth": 1.2,
+                "strokeLinejoin": "round"
+              },
+              {
+                "el": "path",
+                "d": "M17 13C25 15 32 19 37 23",
+                "fill": "none",
+                "stroke": "field",
+                "strokeWidth": 1.6,
+                "strokeLinecap": "round",
+                "opacity": 0.6
+              },
+              {
+                "el": "path",
+                "d": "M53 36C47 38.5 41 38.5 35 36.5",
+                "fill": "none",
+                "stroke": "accent",
+                "strokeWidth": 2.4,
+                "strokeLinecap": "round"
+              },
+              {
+                "el": "circle",
+                "cx": 38,
+                "cy": 29,
+                "r": 7.5,
+                "fill": "gold"
+              },
+              {
+                "el": "circle",
+                "cx": 38.5,
+                "cy": 29,
+                "r": 4.8,
+                "fill": "none",
+                "stroke": "ink",
+                "strokeWidth": 1.3
+              },
+              {
+                "el": "circle",
+                "cx": 40,
+                "cy": 28.5,
+                "r": 2.4,
+                "fill": "ink"
+              },
+              {
+                "el": "g",
+                "fill": "field",
+                "opacity": 0.5,
+                "children": [
+                  {
+                    "el": "circle",
+                    "cx": 21,
+                    "cy": 40,
+                    "r": 1.3
+                  },
+                  {
+                    "el": "circle",
+                    "cx": 26,
+                    "cy": 44,
+                    "r": 1.3
+                  },
+                  {
+                    "el": "circle",
+                    "cx": 20,
+                    "cy": 47,
+                    "r": 1.3
+                  },
+                  {
+                    "el": "circle",
+                    "cx": 26,
+                    "cy": 51,
+                    "r": 1.3
+                  },
+                  {
+                    "el": "circle",
+                    "cx": 22,
+                    "cy": 33,
+                    "r": 1.3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-skinks",
@@ -3941,6 +4373,78 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 31
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "g",
+            "transform": "translate(32 32) scale(1.1) translate(-33 -30)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M18 36C14 37 11 41 9 45C12 44 15 42 17 40",
+                "fill": "ink"
+              },
+              {
+                "el": "path",
+                "d": "M20 42L14 50M24 43L22 52M42 42L49 47M38 43L40 52",
+                "stroke": "ink",
+                "strokeWidth": 3.2,
+                "strokeLinecap": "round"
+              },
+              {
+                "el": "path",
+                "d": "M40 33C42 28 45 23 49 20C52 19 54 22 55 26L57 30C57 32 55 33 53 32L50 29C48 32 46 35 44 37Z",
+                "fill": "ink"
+              },
+              {
+                "el": "path",
+                "d": "M49 20L50 16L52 19.5",
+                "fill": "ink"
+              },
+              {
+                "el": "path",
+                "d": "M17 35C17 31 22 30 30 30C38 30 44 31 45 35V41L42 44L39 41L36 44L33 41L30 44L27 41L24 44L21 41L18 44L16 41Z",
+                "fill": "accent"
+              },
+              {
+                "el": "path",
+                "d": "M27 30C26 25 27 21 30 20H34C36 21 37 25 36 30Z",
+                "fill": "ink"
+              },
+              {
+                "el": "path",
+                "d": "M29 12H35V18C35 20 34 21 32 21C30 21 29 20 29 18Z",
+                "fill": "ink"
+              },
+              {
+                "el": "path",
+                "d": "M29.5 15.5H34.5",
+                "stroke": "field",
+                "strokeWidth": 1.2
+              },
+              {
+                "el": "path",
+                "d": "M32 12C31 8 34 6 37 7C35 8 34 10 34 12Z",
+                "fill": "accent"
+              },
+              {
+                "el": "path",
+                "d": "M22 31L58 9",
+                "stroke": "gold",
+                "strokeWidth": 2.4,
+                "strokeLinecap": "round"
+              },
+              {
+                "el": "path",
+                "d": "M25 24C25 22 26 21 28 21H31V31C29 31 26 30 25 28Z",
+                "fill": "gold",
+                "stroke": "ink",
+                "strokeWidth": 1.4
+              }
+            ]
+          }
+        ]
       },
       "withdrawal": {
         "countOnly": [
@@ -4343,6 +4847,63 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 34
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M17 38C17 33 23 31 32 31C41 31 47 33 47 38C47 44 43 51 38 51C35 51 34 49 32 49C30 49 29 51 26 51C21 51 17 44 17 38Z",
+            "fill": "ink"
+          },
+          {
+            "el": "g",
+            "fill": "ink",
+            "children": [
+              {
+                "el": "ellipse",
+                "cx": 15,
+                "cy": 27,
+                "rx": 3.8,
+                "ry": 4.4
+              },
+              {
+                "el": "ellipse",
+                "cx": 23,
+                "cy": 21.5,
+                "rx": 4,
+                "ry": 4.6
+              },
+              {
+                "el": "ellipse",
+                "cx": 32,
+                "cy": 19.5,
+                "rx": 4.2,
+                "ry": 4.8
+              },
+              {
+                "el": "ellipse",
+                "cx": 41,
+                "cy": 21.5,
+                "rx": 4,
+                "ry": 4.6
+              },
+              {
+                "el": "ellipse",
+                "cx": 49,
+                "cy": 27,
+                "rx": 3.8,
+                "ry": 4.4
+              }
+            ]
+          },
+          {
+            "el": "path",
+            "d": "M13.5 21.5L12.5 18.5M22 15.5L21.5 12.5M32 13.5V10.5M42 15.5L42.5 12.5M50.5 21.5L51.5 18.5",
+            "stroke": "accent",
+            "strokeWidth": 2.4,
+            "strokeLinecap": "round"
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-winged-lancers",
@@ -4717,6 +5278,46 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 37
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M44 16A17 17 0 1 0 44 48A13.5 13.5 0 1 1 44 16Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M32 12L35 18V40H29V18Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M32 14V38",
+            "stroke": "field",
+            "strokeWidth": 1
+          },
+          {
+            "el": "path",
+            "d": "M24 40H40",
+            "stroke": "ink",
+            "strokeWidth": 3.2,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M32 42V49",
+            "stroke": "ink",
+            "strokeWidth": 3.4
+          },
+          {
+            "el": "circle",
+            "cx": 32,
+            "cy": 52,
+            "r": 2.6,
+            "fill": "gold"
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-spearmen",
@@ -5088,6 +5689,33 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 40
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M32 9C35 15 40 14 41 19C44 16 46 14 46 11C51 18 52 26 49 32C46 26 40 24 32 24C24 24 18 26 15 32C12 26 13 18 18 11C18 14 20 16 23 19C24 14 29 15 32 9Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M12 37C18 28 25 25 32 25C39 25 46 28 52 37C46 46 39 49 32 49C25 49 18 46 12 37Z",
+            "fill": "ink"
+          },
+          {
+            "el": "ellipse",
+            "cx": 32,
+            "cy": 37,
+            "rx": 8,
+            "ry": 9,
+            "fill": "gold"
+          },
+          {
+            "el": "path",
+            "d": "M32 29C30 33 30 41 32 45C34 41 34 33 32 29Z",
+            "fill": "ink"
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-daemon-horde",
@@ -5436,6 +6064,42 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 43
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M32 22C29 22 28 25 28 27C24 22 17 20 10 22C14 25 15 28 14 32C18 30 21 31 23 34C24 31 27 31 28 33C29 36 31 38 32 40C33 38 35 36 36 33C37 31 40 31 41 34C43 31 46 30 50 32C49 28 50 25 54 22C47 20 40 22 36 27C36 25 35 22 32 22Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M29.5 21L29 17L31 20.5M34.5 21L35 17L33 20.5",
+            "fill": "ink",
+            "stroke": "ink",
+            "strokeWidth": 1.2,
+            "strokeLinejoin": "round"
+          },
+          {
+            "el": "path",
+            "d": "M32 42C35 46 36 48 36 50C36 52.5 34 54 32 54C30 54 28 52.5 28 50C28 48 29 46 32 42Z",
+            "fill": "accent"
+          },
+          {
+            "el": "circle",
+            "cx": 30.5,
+            "cy": 26,
+            "r": 1,
+            "fill": "gold"
+          },
+          {
+            "el": "circle",
+            "cx": 33.5,
+            "cy": 26,
+            "r": 1,
+            "fill": "gold"
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-skeletons",
@@ -5750,6 +6414,81 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 46
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M15 43C20 37 30 38 33 41H44L51 35C52 34 53.5 35 53 36.5L48 44C46 48 40 50 32 50C24 50 17 48 15 43Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M26 50H38L40 54H24Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M15 43C13 42 12 40 13.5 39",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 2.4,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M28 38C26 36 27 34 29 33",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 2.4,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M51.5 33.5C50 30 45 30 44 26",
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 2,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M44 26C43 22 47 20 46 16",
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 3.2,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M46 16C45 10 37 8 32 11C27 14 28 21 33 21C37 21 37 16 34 16",
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 4.2,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "circle",
+            "cx": 22,
+            "cy": 22,
+            "r": 1.6,
+            "fill": "gold"
+          },
+          {
+            "el": "circle",
+            "cx": 18,
+            "cy": 15,
+            "r": 1.1,
+            "fill": "gold"
+          },
+          {
+            "el": "circle",
+            "cx": 25,
+            "cy": 12,
+            "r": 1.1,
+            "fill": "gold"
+          }
+        ]
       },
       "units": [
         {
@@ -6095,6 +6834,69 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 49
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M19 45L47 17M45 45L17 17",
+            "stroke": "ink",
+            "strokeWidth": 3.4,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M47 17L49 13L50 15Z M17 17L15 13L14 15Z",
+            "fill": "ink",
+            "stroke": "ink",
+            "strokeWidth": 2.4,
+            "strokeLinejoin": "round"
+          },
+          {
+            "el": "path",
+            "d": "M14 40L24 50M50 40L40 50",
+            "stroke": "ink",
+            "strokeWidth": 3,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "circle",
+            "cx": 15,
+            "cy": 49,
+            "r": 2.6,
+            "fill": "ink"
+          },
+          {
+            "el": "circle",
+            "cx": 49,
+            "cy": 49,
+            "r": 2.6,
+            "fill": "ink"
+          },
+          {
+            "el": "circle",
+            "cx": 32,
+            "cy": 31,
+            "r": 10.5,
+            "fill": "gold",
+            "stroke": "ink",
+            "strokeWidth": 2.2
+          },
+          {
+            "el": "circle",
+            "cx": 32,
+            "cy": 31,
+            "r": 6.5,
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 1.2
+          },
+          {
+            "el": "path",
+            "d": "M32 26.5L33.3 29.7L36.6 30L34.1 32.1L34.9 35.4L32 33.6L29.1 35.4L29.9 32.1L27.4 30L30.7 29.7Z",
+            "fill": "accent"
+          }
+        ]
       },
       "units": [
         {
@@ -6522,6 +7324,112 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 53
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "g",
+            "transform": "translate(32 32) rotate(-45) translate(-32 -30)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M24 2H40V27C40 29 39 30 37 30H27C25 30 24 29 24 27Z",
+                "fill": "ink"
+              },
+              {
+                "el": "circle",
+                "cx": 35.5,
+                "cy": 7,
+                "r": 2,
+                "fill": "field"
+              },
+              {
+                "el": "path",
+                "d": "M25 27H39",
+                "stroke": "gold",
+                "strokeWidth": 2
+              },
+              {
+                "el": "rect",
+                "x": 29,
+                "y": 30,
+                "width": 6,
+                "height": 28,
+                "rx": 2,
+                "fill": "ink"
+              },
+              {
+                "el": "path",
+                "d": "M29 48H35M29 53H35",
+                "stroke": "field",
+                "strokeWidth": 1
+              }
+            ]
+          },
+          {
+            "el": "g",
+            "transform": "translate(32 32) scale(0.68) translate(-34 -32)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M26 40L15 51",
+                "stroke": "ink",
+                "strokeWidth": 7,
+                "strokeLinecap": "round"
+              },
+              {
+                "el": "path",
+                "d": "M26 40L15 51",
+                "stroke": "gold",
+                "strokeWidth": 3.6,
+                "strokeLinecap": "round"
+              },
+              {
+                "el": "circle",
+                "cx": 11.5,
+                "cy": 50,
+                "r": 3.6,
+                "fill": "gold",
+                "stroke": "ink",
+                "strokeWidth": 1.8
+              },
+              {
+                "el": "circle",
+                "cx": 16,
+                "cy": 54.5,
+                "r": 3.6,
+                "fill": "gold",
+                "stroke": "ink",
+                "strokeWidth": 1.8
+              },
+              {
+                "el": "path",
+                "d": "M22 43C19 34 22 22 31 15C39 9 50 9 54 14C58 19 56 30 49 38C42 45 30 49 22 43Z",
+                "fill": "accent",
+                "stroke": "ink",
+                "strokeWidth": 3,
+                "strokeLinejoin": "round"
+              },
+              {
+                "el": "path",
+                "d": "M24 37C26 41 30 42 33 41",
+                "fill": "none",
+                "stroke": "gold",
+                "strokeWidth": 3,
+                "strokeLinecap": "round"
+              },
+              {
+                "el": "path",
+                "d": "M36 20C42 17 48 17 50 20M33 27C40 24 46 25 48 28",
+                "fill": "none",
+                "stroke": "field",
+                "strokeWidth": 1.6,
+                "strokeLinecap": "round",
+                "opacity": 0.55
+              }
+            ]
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-bull-ogres",
@@ -6864,6 +7772,51 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 56
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M14 47Q32 40 50 47V50H14Z",
+            "fill": "accent"
+          },
+          {
+            "el": "rect",
+            "x": 18,
+            "y": 24,
+            "width": 7,
+            "height": 21,
+            "rx": 1.5,
+            "fill": "ink"
+          },
+          {
+            "el": "rect",
+            "x": 39,
+            "y": 24,
+            "width": 7,
+            "height": 21,
+            "rx": 1.5,
+            "fill": "ink"
+          },
+          {
+            "el": "rect",
+            "x": 15.5,
+            "y": 17,
+            "width": 33,
+            "height": 6,
+            "rx": 1.5,
+            "fill": "ink"
+          },
+          {
+            "el": "rect",
+            "x": 29,
+            "y": 31,
+            "width": 6,
+            "height": 14,
+            "rx": 1.5,
+            "fill": "gold"
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-warriors",
@@ -7180,6 +8133,62 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 59
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M10 33C10 20 20 13 32 13C44 13 54 20 54 33C46 30 18 30 10 33Z",
+            "fill": "accent"
+          },
+          {
+            "el": "circle",
+            "cx": 24,
+            "cy": 22,
+            "r": 3,
+            "fill": "field"
+          },
+          {
+            "el": "circle",
+            "cx": 37,
+            "cy": 19,
+            "r": 2.4,
+            "fill": "field"
+          },
+          {
+            "el": "circle",
+            "cx": 44,
+            "cy": 26,
+            "r": 2.2,
+            "fill": "field"
+          },
+          {
+            "el": "circle",
+            "cx": 17,
+            "cy": 28,
+            "r": 1.8,
+            "fill": "field"
+          },
+          {
+            "el": "path",
+            "d": "M26 32C26 40 24 46 22 50H42C40 46 38 40 38 32Z",
+            "fill": "ink"
+          },
+          {
+            "el": "circle",
+            "cx": 29,
+            "cy": 40,
+            "r": 1.6,
+            "fill": "gold"
+          },
+          {
+            "el": "circle",
+            "cx": 35,
+            "cy": 40,
+            "r": 1.6,
+            "fill": "gold"
+          }
+        ]
       },
       "withdrawal": {
         "exclude": [
@@ -7542,6 +8551,43 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 62
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M32 4C36 10 42 13 40 21C44 19 45 16 45 14C49 20 47 29 42 32H22C17 29 15 21 20 15C20 18 22 20 24 21C23 14 29 10 32 4Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M32 13C35 18 37 21 35 26C34 28 30 28 29 26C27 21 29 18 32 13Z",
+            "fill": "gold"
+          },
+          {
+            "el": "path",
+            "d": "M21 31H43L40 37H24Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M23 33.5H41",
+            "stroke": "gold",
+            "strokeWidth": 1.4
+          },
+          {
+            "el": "path",
+            "d": "M27 37H37L34.5 58H29.5Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M28 43L36 46M28.5 49L35.5 52",
+            "stroke": "field",
+            "strokeWidth": 1.4,
+            "opacity": 0.6
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-zealots",
@@ -7875,6 +8921,61 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 65
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M20 46C18 40 23 38 22 33C26 36 26 40 28 40C27 35 30 31 32 29C34 31 37 35 36 40C38 40 38 36 42 33C41 38 46 40 44 46Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M24 20C18 20 13 17 13 12C17 16 21 15 25 15Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M40 20C46 20 51 17 51 12C47 16 43 15 39 15Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M24 15H40L41 27L37 36H27L23 27Z",
+            "fill": "ink"
+          },
+          {
+            "el": "circle",
+            "cx": 28.5,
+            "cy": 23,
+            "r": 2,
+            "fill": "gold"
+          },
+          {
+            "el": "circle",
+            "cx": 35.5,
+            "cy": 23,
+            "r": 2,
+            "fill": "gold"
+          },
+          {
+            "el": "circle",
+            "cx": 32,
+            "cy": 35,
+            "r": 2.4,
+            "fill": "none",
+            "stroke": "gold",
+            "strokeWidth": 1.6
+          },
+          {
+            "el": "path",
+            "d": "M18 49H46",
+            "stroke": "ink",
+            "strokeWidth": 2.4,
+            "strokeLinejoin": "round",
+            "strokeLinecap": "round"
+          }
+        ]
       },
       "units": [
         {
@@ -8279,6 +9380,30 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 68
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M27 27C22 22 20 16 21 10M22 16L17 13M23 21L17 21M37 27C42 22 44 16 43 10M42 16L47 13M41 21L47 21",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 2.8,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M32 26C36 28 38 30 36 32C40 32 41 35 38 37C41 38 41 42 37 42C39 45 36 48 32 52C28 48 25 45 27 42C23 42 23 38 26 37C23 35 24 32 28 32C26 30 28 28 32 26Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M32 30V54",
+            "stroke": "gold",
+            "strokeWidth": 1.8,
+            "strokeLinecap": "round"
+          }
+        ]
       },
       "units": [
         {
@@ -8784,6 +9909,72 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 71
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M25 21C17 12 8 18 11 27C13 33 21 32 21 27C21 24 18 24 18 26",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 4,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M39 21C47 12 56 18 53 27C51 33 43 32 43 27C43 24 46 24 46 26",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 4,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M23 20C26 18 38 18 41 20L42 33L38 46L35 52L32 50L29 52L26 46L22 33Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M24 26L31 31.5L25.5 33Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M40 26L33 31.5L38.5 33Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M23 25L31 30M41 25L33 30",
+            "stroke": "ink",
+            "strokeWidth": 2.2,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M30 39L32 37L34 39",
+            "fill": "none",
+            "stroke": "field",
+            "strokeWidth": 1.4,
+            "strokeLinejoin": "round"
+          },
+          {
+            "el": "path",
+            "d": "M27 44L29 47L31 44.5L33 47L35 44.5L37 44",
+            "fill": "none",
+            "stroke": "field",
+            "strokeWidth": 1.5,
+            "strokeLinejoin": "round"
+          },
+          {
+            "el": "path",
+            "d": "M28 21L30 25M36 21L34 25",
+            "stroke": "field",
+            "strokeWidth": 1.2,
+            "strokeLinecap": "round",
+            "opacity": 0.5
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-gor",
@@ -9122,6 +10313,86 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "version": "2.26",
         "page": 74
       },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M11 39H53C51 46 45 49 32 49C19 49 13 46 11 39Z",
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M11 39C9 35 9 31 12 29C14 28 15 30 14 31",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 2.8,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M53 39C55 35 55 31 52 29",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 2.8,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M32 12V39",
+            "stroke": "ink",
+            "strokeWidth": 2.4,
+            "strokeLinejoin": "round",
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M21 15H43L45 33H19Z",
+            "fill": "accent"
+          },
+          {
+            "el": "path",
+            "d": "M26.5 15L26 33M37.5 15L38 33",
+            "stroke": "field",
+            "strokeWidth": 2
+          },
+          {
+            "el": "g",
+            "fill": "gold",
+            "children": [
+              {
+                "el": "circle",
+                "cx": 19,
+                "cy": 43,
+                "r": 2
+              },
+              {
+                "el": "circle",
+                "cx": 26,
+                "cy": 43.5,
+                "r": 2
+              },
+              {
+                "el": "circle",
+                "cx": 33,
+                "cy": 43.5,
+                "r": 2
+              },
+              {
+                "el": "circle",
+                "cx": 40,
+                "cy": 43.5,
+                "r": 2
+              },
+              {
+                "el": "circle",
+                "cx": 46,
+                "cy": 43,
+                "r": 2
+              }
+            ]
+          }
+        ]
+      },
       "units": [
         {
           "id": "unit-bondsmen",
@@ -9455,6 +10726,60 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 78
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M32 11V16",
+            "stroke": "ink",
+            "strokeWidth": 2.4,
+            "strokeLinejoin": "round",
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M14 23Q32 17 50 23L46 25H18Z",
+            "fill": "accent"
+          },
+          {
+            "el": "rect",
+            "x": 22,
+            "y": 25,
+            "width": 20,
+            "height": 7,
+            "fill": "ink"
+          },
+          {
+            "el": "path",
+            "d": "M11 36Q32 29 53 36L49 38H15Z",
+            "fill": "accent"
+          },
+          {
+            "el": "rect",
+            "x": 20,
+            "y": 38,
+            "width": 24,
+            "height": 10,
+            "fill": "ink"
+          },
+          {
+            "el": "rect",
+            "x": 29,
+            "y": 41,
+            "width": 6,
+            "height": 7,
+            "fill": "gold"
+          },
+          {
+            "el": "rect",
+            "x": 15,
+            "y": 48,
+            "width": 34,
+            "height": 3,
+            "fill": "ink"
+          }
+        ]
       },
       "units": [
         {
@@ -9850,6 +11175,86 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "book": "Warmaster Revolution Armies",
         "version": "2.26",
         "page": 81
+      },
+      "emblem": {
+        "shapes": [
+          {
+            "el": "path",
+            "d": "M14 48L50 14",
+            "stroke": "ink",
+            "strokeWidth": 2.6,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "path",
+            "d": "M50 48L14 14",
+            "stroke": "ink",
+            "strokeWidth": 2.6,
+            "strokeLinecap": "round"
+          },
+          {
+            "el": "circle",
+            "cx": 32,
+            "cy": 31,
+            "r": 14,
+            "fill": "field",
+            "stroke": "ink",
+            "strokeWidth": 2.4
+          },
+          {
+            "el": "g",
+            "fill": "accent",
+            "children": [
+              {
+                "el": "ellipse",
+                "cx": 32,
+                "cy": 24.5,
+                "rx": 4,
+                "ry": 6,
+                "transform": "rotate(0 32 31)"
+              },
+              {
+                "el": "ellipse",
+                "cx": 32,
+                "cy": 24.5,
+                "rx": 4,
+                "ry": 6,
+                "transform": "rotate(72 32 31)"
+              },
+              {
+                "el": "ellipse",
+                "cx": 32,
+                "cy": 24.5,
+                "rx": 4,
+                "ry": 6,
+                "transform": "rotate(144 32 31)"
+              },
+              {
+                "el": "ellipse",
+                "cx": 32,
+                "cy": 24.5,
+                "rx": 4,
+                "ry": 6,
+                "transform": "rotate(216 32 31)"
+              },
+              {
+                "el": "ellipse",
+                "cx": 32,
+                "cy": 24.5,
+                "rx": 4,
+                "ry": 6,
+                "transform": "rotate(288 32 31)"
+              }
+            ]
+          },
+          {
+            "el": "circle",
+            "cx": 32,
+            "cy": 31,
+            "r": 2.6,
+            "fill": "gold"
+          }
+        ]
       },
       "withdrawal": {
         "extraLosses": 1,

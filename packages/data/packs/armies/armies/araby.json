@@ -6,6 +6,20 @@
     "version": "2.26",
     "page": 46
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M15 43C20 37 30 38 33 41H44L51 35C52 34 53.5 35 53 36.5L48 44C46 48 40 50 32 50C24 50 17 48 15 43Z", "fill": "ink"},
+      {"el": "path", "d": "M26 50H38L40 54H24Z", "fill": "ink"},
+      {"el": "path", "d": "M15 43C13 42 12 40 13.5 39", "fill": "none", "stroke": "ink", "strokeWidth": 2.4, "strokeLinecap": "round"},
+      {"el": "path", "d": "M28 38C26 36 27 34 29 33", "fill": "none", "stroke": "ink", "strokeWidth": 2.4, "strokeLinecap": "round"},
+      {"el": "path", "d": "M51.5 33.5C50 30 45 30 44 26", "fill": "none", "stroke": "accent", "strokeWidth": 2, "strokeLinecap": "round"},
+      {"el": "path", "d": "M44 26C43 22 47 20 46 16", "fill": "none", "stroke": "accent", "strokeWidth": 3.2, "strokeLinecap": "round"},
+      {"el": "path", "d": "M46 16C45 10 37 8 32 11C27 14 28 21 33 21C37 21 37 16 34 16", "fill": "none", "stroke": "accent", "strokeWidth": 4.2, "strokeLinecap": "round"},
+      {"el": "circle", "cx": 22, "cy": 22, "r": 1.6, "fill": "gold"},
+      {"el": "circle", "cx": 18, "cy": 15, "r": 1.1, "fill": "gold"},
+      {"el": "circle", "cx": 25, "cy": 12, "r": 1.1, "fill": "gold"}
+    ]
+  },
   "units": [
     {
       "id": "unit-spearmen",

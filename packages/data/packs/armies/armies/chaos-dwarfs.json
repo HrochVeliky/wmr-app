@@ -6,6 +6,18 @@
     "version": "2.26",
     "page": 65
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M20 46C18 40 23 38 22 33C26 36 26 40 28 40C27 35 30 31 32 29C34 31 37 35 36 40C38 40 38 36 42 33C41 38 46 40 44 46Z", "fill": "accent"},
+      {"el": "path", "d": "M24 20C18 20 13 17 13 12C17 16 21 15 25 15Z", "fill": "ink"},
+      {"el": "path", "d": "M40 20C46 20 51 17 51 12C47 16 43 15 39 15Z", "fill": "ink"},
+      {"el": "path", "d": "M24 15H40L41 27L37 36H27L23 27Z", "fill": "ink"},
+      {"el": "circle", "cx": 28.5, "cy": 23, "r": 2, "fill": "gold"},
+      {"el": "circle", "cx": 35.5, "cy": 23, "r": 2, "fill": "gold"},
+      {"el": "circle", "cx": 32, "cy": 35, "r": 2.4, "fill": "none", "stroke": "gold", "strokeWidth": 1.6},
+      {"el": "path", "d": "M18 49H46", "stroke": "ink", "strokeWidth": 2.4, "strokeLinejoin": "round", "strokeLinecap": "round"}
+    ]
+  },
   "units": [
     {
       "id": "unit-chaos-dwarfs",

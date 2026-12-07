@@ -6,6 +6,15 @@
     "version": "2.26",
     "page": 56
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M14 47Q32 40 50 47V50H14Z", "fill": "accent"},
+      {"el": "rect", "x": 18, "y": 24, "width": 7, "height": 21, "rx": 1.5, "fill": "ink"},
+      {"el": "rect", "x": 39, "y": 24, "width": 7, "height": 21, "rx": 1.5, "fill": "ink"},
+      {"el": "rect", "x": 15.5, "y": 17, "width": 33, "height": 6, "rx": 1.5, "fill": "ink"},
+      {"el": "rect", "x": 29, "y": 31, "width": 6, "height": 14, "rx": 1.5, "fill": "gold"}
+    ]
+  },
   "units": [
     {
       "id": "unit-warriors",

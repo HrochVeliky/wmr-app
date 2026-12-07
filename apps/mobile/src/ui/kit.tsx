@@ -87,12 +87,13 @@ export function BigHeader({ title, kicker, right }: { title: string; kicker?: st
 }
 
 /** Lišta podobrazovky se šipkou zpět. */
-export function TopBar({ title, subtitle, right, flat }: { title: string; subtitle?: string; right?: ReactNode; flat?: boolean }) {
+export function TopBar({ title, subtitle, right, flat, icon }: { title: string; subtitle?: string; right?: ReactNode; flat?: boolean; icon?: ReactNode }) {
   const { colors, t } = useSettings();
   const nav = useNav();
   return (
     <View style={{ backgroundColor: colors.bar, paddingVertical: 6, paddingRight: 8, flexDirection: "row", alignItems: "center", borderBottomWidth: flat ? 0 : 3, borderBottomColor: colors.gold }}>
       <IconButton icon="back" label={t("common.back")} onPress={nav.back} color={colors.onBar} />
+      {icon ? <View style={{ marginRight: 10 }}>{icon}</View> : null}
       <View style={{ flex: 1, minWidth: 0 }}>
         <Txt v="title" color={colors.onBar} numberOfLines={1}>
           {title}

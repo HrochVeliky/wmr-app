@@ -267,6 +267,46 @@ export interface ArmyDefinition {
   minCredits?: MinCredit[];
   /** Výjimky armády z výpočtu ústupu (break point); obecné pravidlo je v balíčku pravidel (RulesPack.withdrawal). */
   withdrawal?: ArmyWithdrawal;
+  /** Logo armády (vlastní kresba, ne znak Games Workshop). Appka ho kreslí ve štítu nebo samostatně; bez loga ukáže obecný štít. */
+  emblem?: Emblem;
+}
+
+/**
+ * Logo armády jako jednoduchá vektorová kresba v poli 64×64 (souřadnice jako SVG viewBox "0 0 64 64").
+ * Barvy jsou jen jména z palety appky, aby logo fungovalo v režimu Pergamen i Noc:
+ * ink (inkoust, v Noci světlý), accent (karmín), gold (stará zlatá), field (barva podkladu, na "vyřezané" detaily), none.
+ */
+export interface Emblem {
+  shapes: EmblemShape[];
+}
+
+export type EmblemColor = "ink" | "accent" | "gold" | "field" | "none";
+
+/** Jeden tvar loga; povolené jsou jen tyto prvky a atributy (kontroluje validateArmyDefinition). */
+export interface EmblemShape {
+  el: "path" | "circle" | "ellipse" | "rect" | "g";
+  /** path */
+  d?: string;
+  cx?: number;
+  cy?: number;
+  r?: number;
+  rx?: number;
+  ry?: number;
+  x?: number;
+  y?: number;
+  width?: number;
+  height?: number;
+  /** SVG transform: jen translate, scale a rotate. */
+  transform?: string;
+  fill?: EmblemColor;
+  stroke?: EmblemColor;
+  strokeWidth?: number;
+  strokeLinecap?: "round" | "butt" | "square";
+  strokeLinejoin?: "round" | "miter" | "bevel";
+  strokeDasharray?: string;
+  opacity?: number;
+  /** Jen g: vnořené tvary. */
+  children?: EmblemShape[];
 }
 
 /** Výjimka armády z obecného pravidla ústupu. Výpočet je v @wmr/core (breakPoint). */

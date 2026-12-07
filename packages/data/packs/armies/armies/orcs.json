@@ -6,6 +6,24 @@
     "version": "2.26",
     "page": 16
   },
+  "emblem": {
+    "shapes": [
+      {"el": "path", "d": "M19 25L5 18L9 25L6 27L17 34Z", "fill": "ink"},
+      {"el": "path", "d": "M45 25L59 18L55 25L58 27L47 34Z", "fill": "ink"},
+      {"el": "path", "d": "M20 15C26 10 38 10 44 15L47 25L48 36L51 46C49 52 42 56 32 56C22 56 15 52 13 46L16 36L17 25Z", "fill": "ink"},
+      {"el": "path", "d": "M19 23L30 28M45 23L34 28", "stroke": "field", "strokeWidth": 2.6, "strokeLinecap": "round"},
+      {"el": "path", "d": "M21 27.5L29.5 30.5L23 34Z", "fill": "accent"},
+      {"el": "path", "d": "M43 27.5L34.5 30.5L41 34Z", "fill": "accent"},
+      {"el": "path", "d": "M28.5 34C28.5 38 30 40 32 40C34 40 35.5 38 35.5 34", "fill": "none", "stroke": "field", "strokeWidth": 1.6, "strokeLinecap": "round"},
+      {"el": "circle", "cx": 30.3, "cy": 39, "r": 1, "fill": "field"},
+      {"el": "circle", "cx": 33.7, "cy": 39, "r": 1, "fill": "field"},
+      {"el": "path", "d": "M19 47C25 45 39 45 45 47", "fill": "none", "stroke": "field", "strokeWidth": 2, "strokeLinecap": "round"},
+      {"el": "path", "d": "M28 46.5L29.5 43.5L31 46M33 46L34.5 43.5L36 46.5", "fill": "field", "stroke": "field", "strokeWidth": 1, "strokeLinejoin": "round"},
+      {"el": "path", "d": "M22 47.5C21 44 21.5 40 23.5 36.5C25 40 26 43 26.5 46.5Z", "fill": "gold"},
+      {"el": "path", "d": "M42 47.5C43 44 42.5 40 40.5 36.5C39 40 38 43 37.5 46.5Z", "fill": "gold"},
+      {"el": "path", "d": "M25 15L28 21M39 14L37 19", "stroke": "field", "strokeWidth": 1.2, "strokeLinecap": "round", "opacity": 0.5}
+    ]
+  },
   "units": [
     {
       "id": "unit-orc-warriors",

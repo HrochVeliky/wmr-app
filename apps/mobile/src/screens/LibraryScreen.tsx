@@ -5,7 +5,7 @@ import { useNav } from "../nav.tsx";
 import { sortArmies } from "../util.ts";
 import { useSettings } from "../settings.tsx";
 import { useAppData } from "../state.tsx";
-import { armyColor, FONTS } from "../theme.ts";
+import { ArmyEmblem } from "../ui/ArmyEmblem.tsx";
 import { Icon } from "../ui/Icon.tsx";
 import { Accordion, ItemBody, itemMeta, UnitCardView } from "../ui/rules.tsx";
 import { BigHeader, Body, Card, Field, Pill, Row, Screen, SectionTitle, TopBar, Txt } from "../ui/kit.tsx";
@@ -28,11 +28,7 @@ export function LibraryScreen() {
         <Field value={query} onChange={setQuery} placeholder={t("new.searchArmy")} search />
         {armies.map((a) => (
           <Card key={a.id} label={a.name} onPress={() => nav.push({ name: "libraryArmy", armyId: a.id })} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10 }}>
-            <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: armyColor(a.id), alignItems: "center", justifyContent: "center" }}>
-              <Txt color="#F4ECDC" style={{ fontFamily: FONTS.display, fontSize: 16 }}>
-                {a.name.charAt(0)}
-              </Txt>
-            </View>
+            <ArmyEmblem emblem={a.emblem} name={a.name} size={44} />
             <View style={{ flex: 1 }}>
               <Txt v="bold">{a.name}</Txt>
               <Txt v="small">{t("common.units", { count: a.units.length })}</Txt>
@@ -64,7 +60,7 @@ export function LibraryArmyScreen({ armyId }: { armyId: string }) {
 
   return (
     <Screen>
-      <TopBar title={def.name} subtitle={def.source.page > 0 ? `${packRef(armies)} · ${t("common.page", { page: def.source.page })}` : packRef(armies)} />
+      <TopBar icon={<ArmyEmblem emblem={def.emblem} name={def.name} size={40} />} title={def.name} subtitle={def.source.page > 0 ? `${packRef(armies)} · ${t("common.page", { page: def.source.page })}` : packRef(armies)} />
       <Body bottom={32} gap={8}>
         <Row gap={6}>
           <Pill label={t("library.units")} active={part === "units"} onPress={() => setPart("units")} />
