@@ -85,6 +85,11 @@ for (const src of sources) {
     }
     const pack = buildArmies(src, base);
     if (pack) built.set(source.id, pack);
+    // pořadí armád podle knihy: jen známá id, každé jednou
+    const order = source.order ?? [];
+    const known = new Set(pack?.armies.map((x) => x.id));
+    for (const id of order) if (!known.has(id)) errors.push(`${source.id}: order lists unknown army ${id}`);
+    if (new Set(order).size !== order.length) errors.push(`${source.id}: order lists an army twice`);
   } else errors.push(`${dir}: pack.json needs type "rules" or "armies"`);
 }
 for (const p of built.values()) for (const m of validatePack(p)) errors.push(`${p.id}: ${m}`);

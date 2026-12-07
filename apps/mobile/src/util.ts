@@ -16,3 +16,9 @@ export const newList = (rules: RulesPack, armies: ArmiesPack, armyId?: string | 
 });
 
 export const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+/** Seznam armád podle nastavení: pořadí z balíčku (= kniha armád), nebo abecedně v jazyce názvů. */
+export function sortArmies<A extends { name: string }>(armies: readonly A[], order: "book" | "alpha", locale: string): A[] {
+  if (order === "book") return [...armies];
+  return [...armies].sort((a, b) => a.name.localeCompare(b.name, locale));
+}

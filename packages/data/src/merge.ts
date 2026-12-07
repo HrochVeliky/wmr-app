@@ -10,6 +10,16 @@ const header = (source: PackSource) => ({
   ...(source.source ? { source: source.source } : {}),
 });
 
+/** Seřadí armády podle `order` (pořadí v knize); armády mimo seznam zůstanou za nimi v původním pořadí. */
+export function orderArmies(armies: ArmyDefinition[], order: string[] | undefined): ArmyDefinition[] {
+  if (!order?.length) return armies;
+  const rank = new Map(order.map((id, i) => [id, i]));
+  return armies
+    .map((a, i) => ({ a, k: rank.get(a.id) ?? order.length + i }))
+    .sort((x, y) => x.k - y.k)
+    .map((x) => x.a);
+}
+
 /** Sestaví balíček pravidel ze zdrojového pack.json a items.json. */
 export function buildRulesPack(source: PackSource, items: ItemsDefinition): RulesPack {
   return { ...header(source), type: "rules", items };
@@ -34,7 +44,7 @@ export function mergeArmiesPack(source: PackSource, own: ArmyDefinition[], base?
     type: "armies",
     rulesCompat,
     selection,
-    armies: [...byId.values()],
+    armies: orderArmies([...byId.values()], source.order),
     ...(reg ? { regiments: reg } : {}),
   };
 }

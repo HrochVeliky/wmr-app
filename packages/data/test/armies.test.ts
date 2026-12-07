@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BUNDLED_ARMIES, findArmy, validatePack } from "../src/index.ts";
+import { BUNDLED_ARMIES, findArmy, orderArmies, validatePack } from "../src/index.ts";
+import type { ArmyDefinition } from "../src/index.ts";
 
 const army = (id: string) => {
   const a = findArmy(BUNDLED_ARMIES, id);
@@ -132,4 +133,17 @@ test("Regiments of Renown: 24 units, allies table and exclusions", () => {
   // 600 cells of the Allies Table were checked against the printed page: 441 "+" and 159 "/"
   const plus = reg.units.reduce((s, u) => s + u.alliedWith.length, 0);
   assert.equal(plus, 441);
+});
+
+test("armies are in the order of the Armies book", () => {
+  const ids = BUNDLED_ARMIES.armies.map((a) => a.id);
+  assert.deepEqual(ids.slice(0, 6), ["empire", "tomb-kings", "chaos", "orcs", "high-elves", "dwarfs"]);
+  assert.equal(ids.at(-1), "nippon");
+  assert.equal(ids.length, 25);
+});
+
+test("orderArmies keeps armies missing from the order after the listed ones", () => {
+  const mk = (id: string) => ({ id }) as unknown as ArmyDefinition;
+  assert.deepEqual(orderArmies([mk("a"), mk("b"), mk("c")], ["c", "a"]).map((a) => a.id), ["c", "a", "b"]);
+  assert.deepEqual(orderArmies([mk("a"), mk("b")], undefined).map((a) => a.id), ["a", "b"]);
 });

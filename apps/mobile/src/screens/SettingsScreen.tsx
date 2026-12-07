@@ -122,6 +122,17 @@ export function SettingsScreen() {
         </Card>
         <Txt v="muted">{t("settings.languageHint")}</Txt>
 
+        <SectionTitle title={t("settings.armyOrder")} />
+        <Segmented<AppSettings["armyOrder"]>
+          options={[
+            { value: "book", label: t("settings.armyOrder.book") },
+            { value: "alpha", label: t("settings.armyOrder.alpha") },
+          ]}
+          value={settings.armyOrder}
+          onChange={(armyOrder) => setSettings({ armyOrder })}
+        />
+        <Txt v="muted">{t("settings.armyOrderHint")}</Txt>
+
         <SectionTitle title={t("settings.theme")} />
         <Segmented<AppSettings["theme"]>
           options={[

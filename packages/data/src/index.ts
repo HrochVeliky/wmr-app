@@ -4,7 +4,7 @@ import type { ArmiesPack, ArmyDefinition } from "./types.ts";
 export type * from "./types.ts";
 export { BUNDLED_ARMIES, BUNDLED_RULES };
 export { PACK_SCHEMA, ID_RE, VERSION_RE, validatePack, validatePackPair, validateArmyDefinition, validateRegiments, validateItems } from "./validate.ts";
-export { buildRulesPack, mergeArmiesPack } from "./merge.ts";
+export { buildRulesPack, mergeArmiesPack, orderArmies } from "./merge.ts";
 export {
   BASE_LANGUAGE,
   LANGUAGE_RE,
