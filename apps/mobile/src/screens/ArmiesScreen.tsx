@@ -3,7 +3,8 @@ import { Pressable, Share, View } from "react-native";
 import { encodeArmy, packRef } from "@wmr/core";
 import { useNav } from "../nav.tsx";
 import { useSettings } from "../settings.tsx";
-import { armyView, useAppData } from "../state.tsx";
+import { pickBackupFile } from "../backupFile.ts";
+import { armyView, runImport, useAppData } from "../state.tsx";
 import type { SavedArmy } from "../storage.ts";
 import { armyColor, FONTS } from "../theme.ts";
 import { Icon } from "../ui/Icon.tsx";
@@ -30,14 +31,18 @@ export function ArmiesScreen() {
       .sort((x, y) => (y.a.list.updatedAt ?? y.a.list.createdAt).localeCompare(x.a.list.updatedAt ?? x.a.list.createdAt));
   }, [app.armies, app.packs, query]);
 
-  const doImport = () => {
-    const r = app.importText(importText);
-    app.notify([t("import.result", { count: r.imported }), r.invalid ? t("import.invalid", { count: r.invalid }) : ""].filter(Boolean).join(" "));
-    if (r.imported) {
+  const finishImport = (text: string) => {
+    if (runImport(app, t, text)) {
       setImportText("");
       setImportOpen(false);
     }
   };
+  const doImport = () => finishImport(importText);
+  const importFile = () =>
+    pickBackupFile().then(
+      (text) => text !== null && finishImport(text),
+      () => app.notify(t("import.badFile")),
+    );
 
   return (
     <Screen tabs>
@@ -78,6 +83,11 @@ export function ArmiesScreen() {
                 <Row gap={6}>
                   {l.entries.length > 0 && (view.issues.length === 0 ? <Badge tone="ok" label={`✓ ${t("armies.valid")}`} /> : <Badge tone="bad" label={`! ${t("armies.problems", { count: view.issues.length })}`} />)}
                   {older && <Badge tone="warn" label={t("armies.olderData")} />}
+                  {app.isBackedUp(a) && (
+                    <View accessible accessibilityLabel={t("armies.backedUp")} style={{ marginLeft: "auto" }}>
+                      <Icon name="saved" size={16} color={colors.muted} />
+                    </View>
+                  )}
                 </Row>
               </View>
             </Card>
@@ -172,6 +182,7 @@ export function ArmiesScreen() {
         <Txt v="muted">{t("import.hint")}</Txt>
         <Field value={importText} onChange={setImportText} placeholder={t("import.placeholder")} multiline />
         <Button label={t("import.action")} variant="primary" icon="import" onPress={doImport} disabled={!importText.trim()} />
+        <Button label={t("import.fromFile")} icon="import" onPress={importFile} />
       </Sheet>
     </Screen>
   );

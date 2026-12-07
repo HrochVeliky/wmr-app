@@ -1,13 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { armyPoints, localizePack, nowTimestamp, packContext, resolveArmy, validateArmy } from "@wmr/core";
-import type { ArmyList, Issue, PackExtras, ResolvedArmy } from "@wmr/core";
+import { armyPoints, armyStamp, localizePack, mergeArmies, nowTimestamp, packContext, parseBackup, resolveArmy, validateArmy } from "@wmr/core";
+import type { ArmyList, Issue, PackExtras, ResolvedArmy, Tombstone } from "@wmr/core";
 import type { ArmyDefinition, DataPack } from "@wmr/data";
 import { useDataPacks } from "./hooks/useDataPacks.ts";
 import type { DataPacks } from "./hooks/useDataPacks.ts";
+import type { MessageKey } from "./i18n/en.ts";
+import type { Params } from "./i18n/translate.ts";
 import { useSettings } from "./settings.tsx";
-import { importBackup, loadArmies, newId, saveArmies } from "./storage.ts";
-import type { SavedArmy } from "./storage.ts";
+import { armyState, loadArmies, loadBackupRecord, loadDeleted, newId, newUid, saveArmies, saveBackupRecord, saveDeleted } from "./storage.ts";
+import type { BackupRecord, SavedArmy } from "./storage.ts";
 
 /**
  * Sdílený stav appky: uložené armády (ukládají se automaticky při každé změně), datové balíčky
@@ -23,10 +25,30 @@ export interface AppData {
   update: (id: string, patch: Partial<ArmyList> | ((l: ArmyList) => Partial<ArmyList>)) => void;
   remove: (id: string) => void;
   duplicate: (id: string, name: string) => string | undefined;
-  /** Import kódů / zálohy: vrátí počet naimportovaných a chybných řádků. */
-  importText: (text: string) => { imported: number; invalid: number };
+  /**
+   * Import souboru zálohy nebo kódů WMR2: sloučí armády podle uid (nic nemaže).
+   * Neplatný soubor vyhodí chybu (BackupError z @wmr/core).
+   */
+  importText: (text: string) => ImportResult;
+  /** Poslední záloha do souboru (nebo null). */
+  lastBackup: BackupRecord | null;
+  /** Zapamatuje si, že se teď všechny armády zálohovaly. */
+  markBackedUp: () => void;
+  /** Je armáda v poslední záloze ve své současné verzi? */
+  isBackedUp: (a: SavedArmy) => boolean;
   toast: string;
   notify: (msg: string) => void;
+}
+
+export interface ImportResult {
+  /** Nově přidané armády. */
+  added: number;
+  /** Armády nahrazené novější verzí ze zálohy. */
+  updated: number;
+  /** Armády, které tu už byly ve stejné nebo novější verzi. */
+  unchanged: number;
+  /** Chybné záznamy, které se přeskočily. */
+  invalid: number;
 }
 
 const Ctx = createContext<AppData | null>(null);
@@ -34,6 +56,8 @@ const Ctx = createContext<AppData | null>(null);
 export function AppDataProvider({ children }: { children: ReactNode }) {
   const { t, settings } = useSettings();
   const [armies, setArmies] = useState<SavedArmy[]>([]);
+  const deletedRef = useRef<Tombstone[]>([]);
+  const [lastBackup, setLastBackup] = useState<BackupRecord | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [toast, setToast] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -56,7 +80,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const packs: DataPacks = { ...rawPacks, ...localized };
 
   useEffect(() => {
-    loadArmies().then((a) => {
+    Promise.all([loadArmies(), loadDeleted(), loadBackupRecord()]).then(([a, d, b]) => {
+      deletedRef.current = d;
+      setLastBackup(b);
       setArmies(a);
       setLoaded(true);
     });
@@ -74,17 +100,29 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const create = useCallback(
     (list: ArmyList) => {
       const id = newId();
-      commit((a) => [{ id, list }, ...a]);
+      commit((a) => [{ id, uid: newUid(), list }, ...a]);
       return id;
     },
     [commit],
   );
   const update = useCallback(
     (id: string, patch: Partial<ArmyList> | ((l: ArmyList) => Partial<ArmyList>)) =>
-      commit((a) => a.map((x) => (x.id === id ? { id, list: { ...x.list, ...(typeof patch === "function" ? patch(x.list) : patch), updatedAt: nowTimestamp() } } : x))),
+      commit((a) => a.map((x) => (x.id === id ? { ...x, list: { ...x.list, ...(typeof patch === "function" ? patch(x.list) : patch), updatedAt: nowTimestamp() } } : x))),
     [commit],
   );
-  const remove = useCallback((id: string) => commit((a) => a.filter((x) => x.id !== id)), [commit]);
+  const remove = useCallback(
+    (id: string) =>
+      commit((a) => {
+        const gone = a.find((x) => x.id === id);
+        if (gone) {
+          // Záznam o smazání, aby budoucí synchronizace smazala armádu i v ostatních zařízeních.
+          deletedRef.current = [...deletedRef.current.filter((d) => d.uid !== gone.uid), { uid: gone.uid, deletedAt: nowTimestamp() }];
+          saveDeleted(deletedRef.current).catch(() => {});
+        }
+        return a.filter((x) => x.id !== id);
+      }),
+    [commit],
+  );
   const armiesRef = useRef(armies);
   armiesRef.current = armies;
   const duplicate = useCallback(
@@ -98,18 +136,55 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   );
   const importText = useCallback(
     (text: string) => {
-      const { armies: imported, errors } = importBackup(text);
-      if (imported.length) commit((a) => [...imported.map((list) => ({ id: newId(), list })), ...a]);
-      return { imported: imported.length, invalid: errors.length };
+      const parsed = parseBackup(text, newUid);
+      const current = armiesRef.current;
+      const r = mergeArmies(armyState(current, deletedRef.current), parsed, { mode: "import" });
+      if (r.localChanged) {
+        const ids = new Map(current.map((x) => [x.uid, x.id]));
+        const next = r.state.armies.map(({ uid, list }) => ({ id: ids.get(uid) ?? newId(), uid, list }));
+        commit(() => next);
+        deletedRef.current = r.state.deleted;
+        saveDeleted(r.state.deleted).catch(() => {});
+      }
+      return { added: r.added, updated: r.updated, unchanged: r.unchanged, invalid: parsed.errors.length };
     },
     [commit],
   );
 
+  const markBackedUp = useCallback(() => {
+    const record: BackupRecord = { at: nowTimestamp(), armies: Object.fromEntries(armiesRef.current.map((a) => [a.uid, armyStamp(a.list)])) };
+    setLastBackup(record);
+    saveBackupRecord(record).catch(() => {});
+  }, []);
+  const isBackedUp = useCallback((a: SavedArmy) => lastBackup?.armies[a.uid] === armyStamp(a.list), [lastBackup]);
+
   const value = useMemo<AppData>(
-    () => ({ armies, loaded, packs, create, update, remove, duplicate, importText, toast, notify }),
-    [armies, loaded, packs, create, update, remove, duplicate, importText, toast, notify],
+    () => ({ armies, loaded, packs, create, update, remove, duplicate, importText, lastBackup, markBackedUp, isBackedUp, toast, notify }),
+    [armies, loaded, packs, create, update, remove, duplicate, importText, lastBackup, markBackedUp, isBackedUp, toast, notify],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+/**
+ * Spustí import (text nebo soubor) a ohlásí výsledek. Vrací true, když se něco naimportovalo
+ * nebo záloha byla platná (i když už bylo vše aktuální).
+ */
+export function runImport(app: AppData, t: (key: MessageKey, params?: Params) => string, text: string): boolean {
+  let r: ImportResult;
+  try {
+    r = app.importText(text);
+  } catch {
+    app.notify(t("import.badFile"));
+    return false;
+  }
+  const parts = [
+    r.added ? t("import.result", { count: r.added }) : "",
+    r.updated ? t("import.updated", { count: r.updated }) : "",
+    r.unchanged ? t("import.unchanged", { count: r.unchanged }) : "",
+    r.invalid ? t("import.invalid", { count: r.invalid }) : "",
+  ].filter(Boolean);
+  app.notify(parts.length ? parts.join(" ") : t("import.nothing"));
+  return r.added + r.updated + r.unchanged > 0;
 }
 
 export function useAppData(): AppData {

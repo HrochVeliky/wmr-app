@@ -12,3 +12,5 @@ export { PackManager, PackError, PACK_TYPES, packRef, parsePackRef, parseIndex, 
 export type { PackStore, PackManagerOptions, UpdateCheck, ResolvedArmy, ActivePacks } from "./packs.ts";
 export { gameAids, aidRowLabel, aidRowFor } from "./aids.ts";
 export { localizePack, resolveLanguage, packLanguages, packLanguageNames, BASE_LANGUAGE } from "./i18n.ts";
+export { BACKUP_FORMAT, BACKUP_VERSION, BackupError, armyStamp, createBackup, isUid, mergeArmies, parseBackup } from "./backup.ts";
+export type { ArmyState, BackupArmy, BackupFile, MergeOptions, MergeResult, ParsedBackup, SyncArmy, Tombstone } from "./backup.ts";

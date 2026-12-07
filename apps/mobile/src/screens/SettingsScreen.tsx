@@ -8,8 +8,9 @@ import { packLanguageNames, packLanguages, packRef } from "@wmr/core";
 import { copyText, TextBox } from "../army/ShareTab.tsx";
 import { useSettings } from "../settings.tsx";
 import type { AppSettings } from "../settings.tsx";
-import { useAppData } from "../state.tsx";
-import { exportBackup } from "../storage.ts";
+import { pickBackupFile, saveBackupFile } from "../backupFile.ts";
+import { runImport, useAppData } from "../state.tsx";
+import { backupFileName, backupText } from "../storage.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { Accordion } from "../ui/rules.tsx";
 import { Badge, BigHeader, Body, Button, Card, Field, Row, Screen, SectionTitle, Segmented, Sheet, Txt } from "../ui/kit.tsx";
@@ -27,11 +28,21 @@ const BUNDLED_REFS = new Set([packRef(BUNDLED_RULES), packRef(BUNDLED_ARMIES)]);
 
 /** Nastavení: jazyk, vzhled, datové balíčky, záloha armád a informace o appce. */
 export function SettingsScreen() {
-  const { t, settings, setSettings, colors } = useSettings();
+  const { t, settings, setSettings, colors, formatDateTime } = useSettings();
   const app = useAppData();
   const { packs } = app;
   const [packText, setPackText] = useState("");
   const [backup, setBackup] = useState("");
+  const saveFile = () =>
+    saveBackupFile(backupFileName(), backupText(app.armies, appVersionLabel()), t("settings.backupShareTitle")).then(
+      (ok) => (ok ? app.markBackedUp() : app.notify(t("settings.backupNoShare"))),
+      () => app.notify(t("settings.backupFailed")),
+    );
+  const openFile = () =>
+    pickBackupFile().then(
+      (text) => text !== null && runImport(app, t, text),
+      () => app.notify(t("import.badFile")),
+    );
   const [langSheet, setLangSheet] = useState<"app" | "rules" | "armies" | null>(null);
 
   // Jazyk appky je v appce; jazyky pravidel a armád nabízí aktivní balíčky (angličtina vždy).
@@ -182,16 +193,29 @@ export function SettingsScreen() {
         <SectionTitle title={t("settings.backup")} />
         <Card style={{ gap: 10 }}>
           <Txt v="muted">{t("settings.backupHint")}</Txt>
+          {app.lastBackup && (
+            <Row gap={8} style={{ flexWrap: "nowrap", alignItems: "flex-start" }}>
+              <Icon name="saved" size={18} color={colors.muted} />
+              <Txt v="muted" style={{ flexShrink: 1 }}>{t("settings.backupLast", { date: formatDateTime(app.lastBackup.at) })}</Txt>
+            </Row>
+          )}
           {backup ? (
             <>
               <TextBox value={backup} />
               <Row>
-                <Button label={t("share.copy")} icon="copy" onPress={() => copyText(backup, app.notify, t)} style={{ flex: 1 }} />
+                <Button label={t("share.copy")} icon="copy" onPress={() => {
+                    copyText(backup, app.notify, t);
+                    app.markBackedUp();
+                  }} style={{ flex: 1 }} />
                 <Button label={t("common.close")} onPress={() => setBackup("")} style={{ flex: 1 }} />
               </Row>
             </>
           ) : (
-            <Button label={t("settings.backupShow")} icon="share" disabled={app.armies.length === 0} onPress={() => setBackup(exportBackup(app.armies.map((a) => a.list)))} />
+            <>
+              <Button label={t("settings.backupSave")} icon="share" variant="primary" disabled={app.armies.length === 0} onPress={saveFile} />
+              <Button label={t("settings.backupOpen")} icon="import" onPress={openFile} />
+              <Button label={t("settings.backupShow")} icon="copy" variant="ghost" disabled={app.armies.length === 0} onPress={() => setBackup(backupText(app.armies, appVersionLabel()))} />
+            </>
           )}
         </Card>
 
