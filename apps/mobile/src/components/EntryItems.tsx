@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import type { ArmyList, eligibleItems } from "@wmr/core";
+import type { ArmyList, offeredItems } from "@wmr/core";
 import { s } from "../styles.ts";
 import { Chip } from "./Chip.tsx";
 
@@ -12,7 +12,7 @@ export function EntryItems({
   onToggleItem,
 }: {
   entry: ArmyList["entries"][number];
-  options: ReturnType<typeof eligibleItems>;
+  options: ReturnType<typeof offeredItems>;
   names: Map<string, string>;
   open: boolean;
   onToggleOpen: () => void;

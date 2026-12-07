@@ -1,6 +1,6 @@
 import { Text, TextInput, View } from "react-native";
 import type { ArmyDefinition, DataPack, Unit } from "@wmr/data";
-import { canAttach, eligibleItems, entryPoints, isGeneralItem } from "@wmr/core";
+import { canAttach, entryPoints, offeredItems } from "@wmr/core";
 import type { ArmyList, Issue } from "@wmr/core";
 import { Chip } from "../components/Chip.tsx";
 import { EntryItems } from "../components/EntryItems.tsx";
@@ -28,15 +28,6 @@ export function ArmyEditor({
   itemsOpen: number | null;
   setItemsOpen: (index: number | null) => void;
 }) {
-  // Obecný předmět smí být v armádě jen jednou a nositel smí mít jen jeden obecný předmět (armádní předměty mají vlastní pravidla).
-  const usedElsewhere = (index: number, itemId: string) => current.entries.some((e, j) => j !== index && e.items?.includes(itemId));
-  const generalIds = new Set((pack.items?.items ?? []).filter((i) => isGeneralItem(def, i)).map((i) => i.id));
-  const offerItem = (index: number, itemId: string) => {
-    const entry = current.entries[index]!;
-    if (entry.items?.includes(itemId)) return true;
-    if (!generalIds.has(itemId)) return true;
-    return !usedElsewhere(index, itemId) && !(entry.items ?? []).some((x) => generalIds.has(x));
-  };
   // Názvy předmětů pro štítky.
   const itemNames = new Map([...(def.items ?? []), ...(pack.items?.items ?? [])].map((i) => [i.id, i.name]));
   const extrasFor = (host: Unit) => def.units.filter((u) => (u.kind === "mount" || u.kind === "addon") && canAttach(u, host));
@@ -83,7 +74,7 @@ export function ArmyEditor({
             </View>
             <EntryItems
               entry={e}
-              options={eligibleItems(def, pack, e).filter(({ item }) => offerItem(i, item.id))}
+              options={offeredItems(def, pack, current, i)}
               names={itemNames}
               open={itemsOpen === i}
               onToggleOpen={() => setItemsOpen(itemsOpen === i ? null : i)}

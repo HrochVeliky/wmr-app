@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUNDLED_PACK, findArmy } from "@wmr/data";
 import type { ArmyDefinition } from "@wmr/data";
-import { armyPoints, armyReference, decodeArmy, eligibleItems, encodeArmy, entryPoints, findItem, itemFit, validateArmy } from "../src/index.ts";
+import { armyPoints, armyReference, decodeArmy, eligibleItems, encodeArmy, entryPoints, findItem, itemFit, offeredItems, validateArmy } from "../src/index.ts";
 import type { ArmyEntry, ArmyList } from "../src/index.ts";
 
 const ctx = BUNDLED_PACK;
@@ -172,6 +172,26 @@ test("eligibleItems lists what a record may carry, with the price for that host"
   // Orb and Sceptre are not offered to High Elf Generals
   const he = eligibleItems(army("high-elves"), ctx, { unit: "char-general" }).map((e) => e.item.id);
   assert.ok(he.includes("item-crown-of-command") && !he.includes("item-orb-of-majesty") && !he.includes("item-sceptre-of-sovereignty"));
+});
+
+test("offeredItems: a general item only once per army, one general item per host, army items by their own rules", () => {
+  const dwarfs = army("dwarfs");
+  const offered = (entries: ArmyEntry[], index: number) => offeredItems(dwarfs, ctx, mk("dwarfs", entries), index).map((e) => e.item.id);
+  // an empty Hero is offered both general items and the Oathstone
+  const empty = offered([{ unit: "char-hero" }], 0);
+  assert.ok(empty.includes("item-sword-of-might") && empty.includes("item-oathstone"));
+  assert.deepEqual(empty, eligibleItems(dwarfs, ctx, { unit: "char-hero" }).map((e) => e.item.id));
+  // a Hero with a general item keeps it (to remove it) but is offered no other general item; the Oathstone stays
+  const one = offered([{ unit: "char-hero", items: ["item-sword-of-might"] }], 0);
+  assert.ok(one.includes("item-sword-of-might") && one.includes("item-oathstone"));
+  assert.ok(one.every((id) => id === "item-sword-of-might" || !findItem(dwarfs, ctx, id) || dwarfs.items?.some((i) => i.id === id)));
+  // the army upgrade does not take the magic item slot
+  assert.ok(offered([{ unit: "char-hero", items: ["item-oathstone"] }], 0).includes("item-sword-of-might"));
+  // a general item carried elsewhere in the army is not offered again
+  const two = offered([{ unit: "char-hero", items: ["item-sword-of-might"] }, { unit: "char-hero" }], 1);
+  assert.ok(!two.includes("item-sword-of-might") && two.length > 0);
+  // out-of-range index
+  assert.deepEqual(offeredItems(dwarfs, ctx, mk("dwarfs", []), 0), []);
 });
 
 test("share code carries items separately from mounts and add-ons", () => {
