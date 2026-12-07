@@ -9,7 +9,7 @@ import { useSettings } from "../settings.tsx";
 import { useAppData } from "../state.tsx";
 import type { ArmyView } from "../state.tsx";
 import { Icon } from "../ui/Icon.tsx";
-import { Badge, BottomAction, Body, Button, Card, Pill, Row, SectionTitle, Stepper, Txt } from "../ui/kit.tsx";
+import { Badge, BottomAction, Body, Button, Card, IconButton, Pill, Row, SectionTitle, Stepper, Txt } from "../ui/kit.tsx";
 import { addEntry, removeEntry, removeOneOf, toggleExtra, toggleItem, toggleRegiment } from "./edits.ts";
 import { PackNotice } from "./PackNotice.tsx";
 
@@ -141,7 +141,7 @@ export function RosterTab({ id, view }: { id: string; view: ArmyView }) {
                                 {`${u.name} ${t("army.instance", { n: n + 1 })}`}
                                 <Txt v="muted"> · {entryPoints(def, e, ctx)} {t("common.pointsShort")}</Txt>
                               </Txt>
-                              <Button small variant="danger" icon="trash" label={t("army.removeThis")} onPress={() => update((l) => removeEntry(l, i))} />
+                              <IconButton icon="trash" color={colors.badText} label={`${t("army.removeThis")} ${u.name} ${t("army.instance", { n: n + 1 })}`} onPress={() => update((l) => removeEntry(l, i))} />
                             </Row>
                             {extras.length > 0 && (
                               <>
@@ -196,7 +196,7 @@ export function RosterTab({ id, view }: { id: string; view: ArmyView }) {
                     {r.points} {t("common.pointsShort")}
                   </Txt>
                 </View>
-                <Button small variant="danger" icon="close" label={t("settings.remove")} onPress={() => update((l) => toggleRegiment(l, r.id))} />
+                <IconButton icon="trash" color={colors.badText} label={`${t("army.removeThis")} ${r.name}`} onPress={() => update((l) => toggleRegiment(l, r.id))} />
               </Card>
             ))}
           </View>

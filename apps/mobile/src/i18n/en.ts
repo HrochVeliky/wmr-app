@@ -77,7 +77,7 @@ export const en = {
   "army.mounts": "Mounts and extras",
   "army.items": "Magic items",
   "army.removeThis": "Remove",
-  "army.optionsHint": "Tap an option to add it, tap a ticked one to take it off. − removes the last plain one; Remove takes out exactly this one.",
+  "army.optionsHint": "Tap an option to add it, tap a ticked one to take it off. − removes the last plain one; the bin removes exactly this one.",
   "army.noItems": "No items available for this unit.",
   "army.remove": "Remove one {name}",
   "army.add": "Add one {name}",
