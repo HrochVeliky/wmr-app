@@ -134,7 +134,11 @@ export function parseIndex(text: string): PackIndex {
       typeof p.bytes === "number" &&
       (p.armies === undefined || Array.isArray(p.armies));
     if (!ok) continue; // nesrozumitelný záznam přeskočíme, zbytek indexu zůstane použitelný
-    packs.push(p as PackIndexEntry);
+    const entry = { ...p } as PackIndexEntry;
+    // jazyky jsou jen informativní: nesrozumitelné pole zahodíme (= jen angličtina), záznam zůstane
+    if (!Array.isArray(entry.languages) || !entry.languages.every((l) => typeof l === "string")) delete entry.languages;
+    if (typeof entry.languageNames !== "object" || entry.languageNames === null || Array.isArray(entry.languageNames)) delete entry.languageNames;
+    packs.push(entry);
   }
   return { schema: o.schema, generatedAt: String(o.generatedAt ?? ""), packs };
 }

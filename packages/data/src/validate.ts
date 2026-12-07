@@ -1,4 +1,5 @@
-import type { ArmiesPack, ArmyDefinition, Item, ItemsDefinition, RegimentsDefinition, RulesPack } from "./types.ts";
+import type { ArmiesPack, ArmyDefinition, DataPack, Item, ItemsDefinition, RegimentsDefinition, RulesPack } from "./types.ts";
+import { translationsErrors } from "./translations.ts";
 
 /** Nejvyšší verze formátu balíčků, kterou tahle verze kódu umí číst. */
 export const PACK_SCHEMA = 3;
@@ -293,6 +294,8 @@ export function validatePack(input: unknown): string[] {
   const e = headerErrors(input);
   if (input.type === "rules") e.push(...rulesPackErrors(input));
   else if (input.type === "armies") e.push(...armiesPackErrors(input));
+  // překlady se kontrolují proti anglickým textům, takže až nad jinak platným balíčkem
+  if (!e.length && input.translations !== undefined) e.push(...translationsErrors(input as unknown as DataPack));
   return e;
 }
 

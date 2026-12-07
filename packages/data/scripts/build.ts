@@ -1,6 +1,7 @@
 // Postaví datové balíčky z packs/<pack>/pack.json podle typu:
 //   rules:  pack.json + items.json
 //   armies: pack.json + armies/*.json + regiments.json (volitelně extends jiného balíčku armád)
+//   oba:    volitelně i18n/<jazyk>.json s překlady (angličtina je přímo v datech)
 //   node scripts/build.ts                  přegeneruje src/bundled.generated.ts (balíčky přibalené v appce)
 //   node scripts/build.ts --check          selže, když je generovaný soubor zastaralý (pro CI)
 //   node scripts/build.ts --publish <dir>  navíc zapíše <dir>/index.json a <dir>/packs/*.json (pro hosting)
@@ -8,9 +9,10 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ArmiesPack, ArmyDefinition, DataPack, ItemsDefinition, PackIndex, PackSource, RegimentsDefinition, RulesPack } from "../src/types.ts";
+import type { ArmiesPack, ArmiesTranslation, ArmyDefinition, DataPack, ItemsDefinition, PackIndex, PackSource, RegimentsDefinition, RulesPack, RulesTranslation } from "../src/types.ts";
 import { buildRulesPack, mergeArmiesPack } from "../src/merge.ts";
 import { PACK_SCHEMA, validatePack, validatePackPair } from "../src/validate.ts";
+import { packLanguageNames, packLanguages, translationCoverage, withArmiesTranslations, withRulesTranslations } from "../src/translations.ts";
 
 /** Balíčky přibalené v aplikaci (fungují offline od první minuty). */
 const BUNDLED_RULES_ID = "wmr-rules";
@@ -39,7 +41,18 @@ const sources = readdirSync(packsDir, { withFileTypes: true })
       : [];
     const regiments = readOptional<RegimentsDefinition>(join(dir, "regiments.json"));
     const items = readOptional<ItemsDefinition>(join(dir, "items.json"));
-    return { dir: d.name, source, armies, regiments, items };
+    const i18nDir = join(dir, "i18n");
+    const translations = existsSync(i18nDir)
+      ? readdirSync(i18nDir)
+          .filter((f) => f.endsWith(".json"))
+          .sort()
+          .map((f) => {
+            const t = readJson<RulesTranslation & ArmiesTranslation>(join(i18nDir, f));
+            if (t.language !== f.slice(0, -5)) errors.push(`${d.name}/i18n/${f}: language "${t.language}" does not match the file name`);
+            return t;
+          })
+      : [];
+    return { dir: d.name, source, armies, regiments, items, translations };
   })
   .sort((a, b) => a.source.id.localeCompare(b.source.id));
 
@@ -47,19 +60,20 @@ const sources = readdirSync(packsDir, { withFileTypes: true })
 const built = new Map<string, DataPack>();
 const buildArmies = (src: (typeof sources)[number], base?: ArmiesPack): ArmiesPack | undefined => {
   try {
-    return mergeArmiesPack(src.source, src.armies, base, src.regiments);
+    const pack = mergeArmiesPack(src.source, src.armies, base, src.regiments);
+    return withArmiesTranslations(pack, src.translations, base, src.armies.map((a) => a.id), !!src.regiments);
   } catch (e) {
     errors.push((e as Error).message);
     return undefined;
   }
 };
 for (const src of sources) {
-  const { dir, source, armies, regiments, items } = src;
+  const { dir, source, armies, regiments, items, translations } = src;
   if (source.schema > PACK_SCHEMA) errors.push(`${source.id}: schema ${source.schema} is newer than supported ${PACK_SCHEMA}`);
   if (source.type === "rules") {
     if (armies.length || regiments || source.extends) errors.push(`${dir}: a rules pack has only pack.json and items.json`);
     if (!items) errors.push(`${dir}: rules pack needs items.json`);
-    else built.set(source.id, buildRulesPack(source, items));
+    else built.set(source.id, withRulesTranslations(buildRulesPack(source, items), translations));
   } else if (source.type === "armies") {
     if (items) errors.push(`${dir}: general items belong to the rules pack, not to ${source.id}`);
     let base: ArmiesPack | undefined;
@@ -99,6 +113,13 @@ const content =
   `export const BUNDLED_RULES: RulesPack = ${JSON.stringify(bundledRules, null, 2)};\n\n` +
   `export const BUNDLED_ARMIES: ArmiesPack = ${JSON.stringify(bundledArmies, null, 2)};\n`;
 
+// pokrytí překladů (jen informativně)
+for (const p of built.values())
+  for (const lang of packLanguages(p).slice(1)) {
+    const c = translationCoverage(p, lang);
+    console.log(`${p.id} ${lang}: ${c.translated}/${c.total} texts translated (${Math.round((100 * c.translated) / c.total)} %)`);
+  }
+
 if (process.argv.includes("--check")) {
   const current = existsSync(outFile) ? readFileSync(outFile, "utf8") : "";
   if (current !== content) {
@@ -136,6 +157,8 @@ if (pubIdx !== -1) {
       sha256: createHash("sha256").update(text, "utf8").digest("hex"),
       bytes: Buffer.byteLength(text, "utf8"),
       ...(p.type === "armies" ? { armies: p.armies.map((a) => a.id), rulesCompat: p.rulesCompat } : {}),
+      languages: packLanguages(p),
+      languageNames: packLanguageNames(p),
     });
   }
   writeFileSync(join(dir, "index.json"), JSON.stringify(index, null, 2));
