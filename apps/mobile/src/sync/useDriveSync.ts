@@ -4,14 +4,15 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { armyStamp, BackupError, DriveClient, DriveError, syncWithDrive } from "@wmr/core";
 import type { ArmyState } from "@wmr/core";
 import { AuthCancelledError, AuthRequiredError, googleAuth } from "./auth.ts";
+import { MIN_INTERVAL_MS, nextSyncDelay } from "./schedule.ts";
 
 /**
  * Volitelná synchronizace armád přes Google Disk. Dokud ji uživatel nezapne, nic se nenačítá
- * a appka s Googlem nekomunikuje. Synchronizuje se při spuštění, při návratu do appky,
- * asi 5 s po změně a ručně. Chyby se nehlásí oknem, jen stavem (Nastavení, ikona u armád).
+ * a appka s Googlem nekomunikuje. Synchronizuje se při spuštění, při návratu do appky, při
+ * odchodu z appky, po změně a ručně. Chyby se nehlásí oknem, jen stavem (Nastavení, ikony).
+ * Kdy přesně po změně: viz schedule.ts (nejvýš jednou za 10 s).
  */
 const KEY = "wmr.sync.v1";
-const DEBOUNCE_MS = 5000;
 
 export type SyncStatus = "off" | "idle" | "syncing" | "ok" | "offline" | "auth" | "newer" | "error";
 
@@ -67,6 +68,9 @@ export function useDriveSync(opts: {
   const running = useRef<Promise<void> | null>(null);
   const again = useRef(false);
   const lastSig = useRef("");
+  const lastRunAt = useRef(0);
+  const firstPendingAt = useRef<number | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const save = useCallback((next: SyncInfo) => {
     infoRef.current = next;
@@ -92,6 +96,8 @@ export function useDriveSync(opts: {
       again.current = true;
       return running.current;
     }
+    clearTimeout(timer.current);
+    lastRunAt.current = Date.now();
     const task = (async () => {
       setStatus("syncing");
       try {
@@ -104,6 +110,7 @@ export function useDriveSync(opts: {
         const synced = Object.fromEntries(out.state.armies.map((a) => [a.uid, armyStamp(a.list)]));
         if (infoRef.current.enabled) save({ ...infoRef.current, synced, lastSyncAt: new Date().toISOString() });
         lastSig.current = stateSignature(out.state);
+        firstPendingAt.current = null;
         if (stateSignature(final) !== lastSig.current) again.current = true;
         setStatus("ok");
       } catch (e) {
@@ -121,7 +128,8 @@ export function useDriveSync(opts: {
       }
       if (again.current) {
         again.current = false;
-        await run(false);
+        // Další běh (změny z doby synchronizace) až po minimálním odstupu.
+        timer.current = setTimeout(() => run(false), Math.max(0, lastRunAt.current + MIN_INTERVAL_MS - Date.now()));
       }
     })();
     running.current = task;
@@ -132,16 +140,27 @@ export function useDriveSync(opts: {
   useEffect(() => {
     if (!ready || !opts.loaded || !info.enabled) return;
     run(false);
-    const sub = AppState.addEventListener("change", (s) => s === "active" && run(false));
+    const sub = AppState.addEventListener("change", (s) => {
+      if (s === "active") run(false);
+      // Odchod z appky: neodeslané změny poslat hned, ať jsou na Disku i bez návratu.
+      else if (firstPendingAt.current !== null) run(false);
+    });
     return () => sub.remove();
   }, [ready, opts.loaded, info.enabled, run]);
 
   // Pár sekund po změně armád (kromě změn, které přinesla sama synchronizace).
   useEffect(() => {
     if (!ready || !opts.loaded || !infoRef.current.enabled) return;
-    if (stateSignature(optsRef.current.getState()) === lastSig.current) return;
-    const t = setTimeout(() => run(false), DEBOUNCE_MS);
-    return () => clearTimeout(t);
+    if (stateSignature(optsRef.current.getState()) === lastSig.current) {
+      firstPendingAt.current = null;
+      return;
+    }
+    const now = Date.now();
+    firstPendingAt.current ??= now;
+    const delay = nextSyncDelay(now, lastRunAt.current, firstPendingAt.current);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => run(false), delay);
+    return () => clearTimeout(timer.current);
   }, [opts.changeKey, ready, opts.loaded, run]);
 
   const connect = useCallback(async () => {
