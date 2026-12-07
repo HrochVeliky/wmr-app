@@ -17,7 +17,8 @@ export interface AppSettings {
 }
 
 const KEY = "wmr.settings.v1";
-const DEFAULTS: AppSettings = { language: "system", theme: "parchment" };
+// Výchozí jazyk je vždy angličtina (rozhodl Petr); čeština a "podle systému" jsou volitelné.
+const DEFAULTS: AppSettings = { language: "en", theme: "parchment" };
 
 function deviceLocale(): string | undefined {
   try {
