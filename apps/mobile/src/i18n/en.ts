@@ -108,6 +108,10 @@ export const en = {
   "type.special-mount": "Special mount",
   "type.special-bonus": "Special",
 
+  "grade.superior": "superior",
+  "grade.major": "major",
+  "grade.minor": "minor",
+
   "stat.attacks": "Attacks",
   "stat.hits": "Hits",
   "stat.armour": "Armour",
@@ -170,7 +174,11 @@ export const en = {
   "settings.languages": "Languages",
   "settings.language": "App",
   "settings.languageApp": "Menus, buttons and messages",
-  "settings.languageHint": "English is the default. Rules and armies stay in English until a data pack brings a translation.",
+  "settings.rulesLanguage": "Rules",
+  "settings.rulesLanguageHint": "Magic items, general rules · {pack}",
+  "settings.armiesLanguage": "Armies",
+  "settings.armiesLanguageHint": "Units, special rules · {pack}",
+  "settings.languageHint": "English is the default. Rules and armies offer the languages of the loaded data packs; anything not translated stays in English. Saved armies do not change.",
   "settings.system": "System",
   "settings.theme": "Appearance",
   "settings.theme.parchment": "Parchment",

@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { armyPoints, nowTimestamp, packContext, resolveArmy, validateArmy } from "@wmr/core";
+import { armyPoints, localizePack, nowTimestamp, packContext, resolveArmy, validateArmy } from "@wmr/core";
 import type { ArmyList, Issue, PackExtras, ResolvedArmy } from "@wmr/core";
-import type { ArmyDefinition } from "@wmr/data";
+import type { ArmyDefinition, DataPack } from "@wmr/data";
 import { useDataPacks } from "./hooks/useDataPacks.ts";
 import type { DataPacks } from "./hooks/useDataPacks.ts";
 import { useSettings } from "./settings.tsx";
@@ -32,7 +32,7 @@ export interface AppData {
 const Ctx = createContext<AppData | null>(null);
 
 export function AppDataProvider({ children }: { children: ReactNode }) {
-  const { t } = useSettings();
+  const { t, settings } = useSettings();
   const [armies, setArmies] = useState<SavedArmy[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [toast, setToast] = useState("");
@@ -43,7 +43,17 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setToast(""), 3500);
   }, []);
-  const packs = useDataPacks(notify, t);
+  const rawPacks = useDataPacks(notify, t);
+  // Herní data v jazyce zvoleném v Nastavení (zvlášť pravidla a armády); id se nemění, takže uložené armády platí dál.
+  const { rulesLanguage, armiesLanguage } = settings;
+  const localized = useMemo(() => {
+    const loc = (p: DataPack) => localizePack(p, p.type === "rules" ? rulesLanguage : armiesLanguage);
+    return {
+      installed: rawPacks.installed.map(loc),
+      active: { rules: localizePack(rawPacks.active.rules, rulesLanguage), armies: localizePack(rawPacks.active.armies, armiesLanguage) },
+    };
+  }, [rawPacks.installed, rawPacks.active, rulesLanguage, armiesLanguage]);
+  const packs: DataPacks = { ...rawPacks, ...localized };
 
   useEffect(() => {
     loadArmies().then((a) => {

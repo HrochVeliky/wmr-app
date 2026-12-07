@@ -3,7 +3,7 @@ import { Pressable, View } from "react-native";
 import type { SpecialRule } from "@wmr/data";
 import { ruleView } from "@wmr/core";
 import type { ItemCard, RuleView, UnitCard } from "@wmr/core";
-import { typeLabel } from "../labels.ts";
+import { gradeLabel, typeLabel } from "../labels.ts";
 import { useSettings } from "../settings.tsx";
 import { RADIUS } from "../theme.ts";
 import { Icon } from "./Icon.tsx";
@@ -74,7 +74,7 @@ export function ItemBody({ item }: { item: ItemCard }) {
 
 export function itemMeta(t: ReturnType<typeof useSettings>["t"], item: ItemCard): string {
   const page = item.page !== undefined ? (item.rulebook ? t("common.rulebookPage", { page: item.page }) : t("common.page", { page: item.page })) : "";
-  return [`${item.points} ${t("common.pointsShort")}${item.grade ? ` (${item.grade})` : ""}`, page].filter(Boolean).join(" · ");
+  return [`${item.points} ${t("common.pointsShort")}${item.grade ? ` (${gradeLabel(t, item.grade)})` : ""}`, page].filter(Boolean).join(" · ");
 }
 
 /** Karta jednotky se statistikami a pravidly (Knihovna). */

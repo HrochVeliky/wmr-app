@@ -14,11 +14,16 @@ import type { Palette } from "./theme.ts";
 export interface AppSettings {
   language: Language | "system";
   theme: "parchment" | "night" | "system";
+  /** Jazyk balíčku pravidel (kód jazyka, výchozí "en"; když ho balíček nemá, použije se angličtina). */
+  rulesLanguage: string;
+  /** Jazyk balíčku armád (stejně jako rulesLanguage). */
+  armiesLanguage: string;
 }
 
 const KEY = "wmr.settings.v1";
 // Výchozí jazyk je vždy angličtina (rozhodl Petr); čeština a "podle systému" jsou volitelné.
-const DEFAULTS: AppSettings = { language: "en", theme: "parchment" };
+const DEFAULTS: AppSettings = { language: "en", theme: "parchment", rulesLanguage: "en", armiesLanguage: "en" };
+const langCode = (v: unknown) => (typeof v === "string" && /^[a-z]{2,3}(-[A-Za-z0-9]+)?$/.test(v) ? v : "en");
 
 function deviceLocale(): string | undefined {
   try {
@@ -52,6 +57,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         setState({
           language: s.language && (s.language === "system" || LANGUAGES.includes(s.language)) ? s.language : DEFAULTS.language,
           theme: s.theme === "night" || s.theme === "system" || s.theme === "parchment" ? s.theme : DEFAULTS.theme,
+          rulesLanguage: langCode(s.rulesLanguage),
+          armiesLanguage: langCode(s.armiesLanguage),
         });
       })
       .catch(() => {});

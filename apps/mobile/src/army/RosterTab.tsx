@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
 import type { Unit } from "@wmr/data";
 import { canAttach, entryPoints, offeredItems, packRef, unitAllowance } from "@wmr/core";
-import { issueText, SECTION_ORDER, sectionOf, typeLabel } from "../labels.ts";
+import { gradeLabel, issueText, SECTION_ORDER, sectionOf, typeLabel } from "../labels.ts";
 import type { SectionKey } from "../labels.ts";
 import { useNav } from "../nav.tsx";
 import { useSettings } from "../settings.tsx";
@@ -151,7 +151,7 @@ export function RosterTab({ id, view }: { id: string; view: ArmyView }) {
                                 {items.map(({ item, fit }) => (
                                   <Pill
                                     key={item.id}
-                                    label={`${item.name} +${fit.points}${fit.variant ? ` (${fit.variant})` : ""}`}
+                                    label={`${item.name} +${fit.points}${fit.variant ? ` (${gradeLabel(t, fit.variant)})` : ""}`}
                                     active={e.items?.includes(item.id)}
                                     onPress={() => update((l) => toggleItem(l, i, item.id))}
                                   />

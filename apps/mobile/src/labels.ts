@@ -30,3 +30,9 @@ export function sectionOf(u: Unit): SectionKey {
   return (["infantry", "cavalry", "chariot", "monster", "artillery", "machine"] as const).find((s) => s === u.type) ?? "infantry";
 }
 export const SECTION_ORDER: SectionKey[] = ["characters", "infantry", "cavalry", "chariot", "monster", "artillery", "machine", "mounts"];
+
+/** Stupeň předmětu (superior / major / minor) v jazyce appky. */
+export function gradeLabel(t: T, grade: string): string {
+  const k = `grade.${grade}`;
+  return has(k) ? t(k) : grade;
+}

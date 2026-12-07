@@ -109,6 +109,10 @@ export const cs: Record<MessageKey, Message> = {
   "type.special-mount": "Zvláštní nosič",
   "type.special-bonus": "Zvláštní",
 
+  "grade.superior": "nejvyšší",
+  "grade.major": "velký",
+  "grade.minor": "malý",
+
   "stat.attacks": "Útoky",
   "stat.hits": "Zásahy",
   "stat.armour": "Zbroj",
@@ -171,7 +175,11 @@ export const cs: Record<MessageKey, Message> = {
   "settings.languages": "Jazyky",
   "settings.language": "Aplikace",
   "settings.languageApp": "Menu, tlačítka a hlášky",
-  "settings.languageHint": "Výchozí je angličtina. Pravidla a armády zůstávají anglicky, dokud překlad nepřinese datový balíček.",
+  "settings.rulesLanguage": "Pravidla",
+  "settings.rulesLanguageHint": "Magické předměty, obecná pravidla · {pack}",
+  "settings.armiesLanguage": "Armády",
+  "settings.armiesLanguageHint": "Jednotky, speciální pravidla · {pack}",
+  "settings.languageHint": "Výchozí je angličtina. U pravidel a armád jsou na výběr jazyky načtených balíčků, co v překladu chybí, zůstane anglicky. Uložené armády se nemění.",
   "settings.system": "Podle systému",
   "settings.theme": "Vzhled",
   "settings.theme.parchment": "Pergamen",

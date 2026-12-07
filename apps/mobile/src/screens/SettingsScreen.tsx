@@ -3,7 +3,7 @@ import { Pressable, View } from "react-native";
 import Constants from "expo-constants";
 import { BUNDLED_ARMIES, BUNDLED_RULES } from "@wmr/data";
 import type { DataPack, PackType } from "@wmr/data";
-import { packRef } from "@wmr/core";
+import { packLanguageNames, packLanguages, packRef } from "@wmr/core";
 import { copyText, TextBox } from "../army/ShareTab.tsx";
 import { useSettings } from "../settings.tsx";
 import type { AppSettings } from "../settings.tsx";
@@ -25,7 +25,41 @@ export function SettingsScreen() {
   const { packs } = app;
   const [packText, setPackText] = useState("");
   const [backup, setBackup] = useState("");
-  const [langOpen, setLangOpen] = useState(false);
+  const [langSheet, setLangSheet] = useState<"app" | "rules" | "armies" | null>(null);
+
+  // Jazyk appky je v appce; jazyky pravidel a armád nabízí aktivní balíčky (angličtina vždy).
+  const packOptions = (p: DataPack) => {
+    const names = packLanguageNames(p);
+    return packLanguages(p).map((l) => ({ value: l, label: names[l] ?? l }));
+  };
+  const resolvedLang = (p: DataPack, l: string) => (packLanguages(p).includes(l) ? l : "en");
+  const langRows = [
+    {
+      key: "app" as const,
+      title: t("settings.language"),
+      hint: t("settings.languageApp"),
+      value: settings.language as string,
+      options: (["en", "cs", "system"] as const).map((l) => ({ value: l as string, label: LANGUAGE_LABEL[l] ?? t("settings.system") })),
+      set: (v: string) => setSettings({ language: v as AppSettings["language"] }),
+    },
+    {
+      key: "rules" as const,
+      title: t("settings.rulesLanguage"),
+      hint: t("settings.rulesLanguageHint", { pack: packRef(packs.active.rules) }),
+      value: resolvedLang(packs.active.rules, settings.rulesLanguage),
+      options: packOptions(packs.active.rules),
+      set: (v: string) => setSettings({ rulesLanguage: v }),
+    },
+    {
+      key: "armies" as const,
+      title: t("settings.armiesLanguage"),
+      hint: t("settings.armiesLanguageHint", { pack: packRef(packs.active.armies) }),
+      value: resolvedLang(packs.active.armies, settings.armiesLanguage),
+      options: packOptions(packs.active.armies),
+      set: (v: string) => setSettings({ armiesLanguage: v }),
+    },
+  ];
+  const openRow = langRows.find((r) => r.key === langSheet);
 
   const contents = (p: DataPack) => (p.type === "armies" ? t("settings.packArmies", { count: p.armies.length }) : t("settings.packItems", { count: p.items.items.length }));
   const channel = (c: string) => (c === "stable" ? t("settings.channel.stable") : c === "experimental" ? t("settings.channel.experimental") : c);
@@ -62,22 +96,29 @@ export function SettingsScreen() {
       <Body bottom={32}>
         <SectionTitle title={t("settings.languages")} />
         <Card style={{ padding: 0 }}>
-          <Pressable accessibilityRole="button" onPress={() => setLangOpen(true)} style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, paddingVertical: 8 }}>
-            <View style={{ flex: 1 }}>
+          {langRows.map((r, i) => (
+            <Pressable
+              key={r.key}
+              accessibilityRole="button"
+              onPress={() => setLangSheet(r.key)}
+              style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: colors.subtle }}
+            >
+              <View style={{ flex: 1 }}>
+                <Txt v="bold" style={{ fontSize: 16 }}>
+                  {r.title}
+                </Txt>
+                <Txt v="small" style={{ fontSize: 14 }}>
+                  {r.hint}
+                </Txt>
+              </View>
               <Txt v="bold" style={{ fontSize: 16 }}>
-                {t("settings.language")}
+                {r.options.find((o) => o.value === r.value)?.label ?? "English"}
               </Txt>
-              <Txt v="small" style={{ fontSize: 14 }}>
-                {t("settings.languageApp")}
-              </Txt>
-            </View>
-            <Txt v="bold" style={{ fontSize: 16 }}>
-              {LANGUAGE_LABEL[settings.language] ?? t("settings.system")}
-            </Txt>
-            <View style={{ transform: [{ rotate: "-90deg" }] }}>
-              <Icon name="chevronDown" size={18} color={colors.muted} />
-            </View>
-          </Pressable>
+              <View style={{ transform: [{ rotate: "-90deg" }] }}>
+                <Icon name="chevronDown" size={18} color={colors.muted} />
+              </View>
+            </Pressable>
+          ))}
         </Card>
         <Txt v="muted">{t("settings.languageHint")}</Txt>
 
@@ -134,16 +175,16 @@ export function SettingsScreen() {
           )}
         </Card>
 
-        <Sheet visible={langOpen} onClose={() => setLangOpen(false)} title={t("settings.language")}>
-          {(["en", "cs", "system"] as const).map((l) => (
+        <Sheet visible={!!openRow} onClose={() => setLangSheet(null)} title={openRow?.title}>
+          {openRow?.options.map((o) => (
             <Button
-              key={l}
-              label={LANGUAGE_LABEL[l] ?? t("settings.system")}
-              icon={settings.language === l ? "check" : undefined}
-              variant={settings.language === l ? "primary" : "secondary"}
+              key={o.value}
+              label={o.label}
+              icon={openRow.value === o.value ? "check" : undefined}
+              variant={openRow.value === o.value ? "primary" : "secondary"}
               onPress={() => {
-                setSettings({ language: l });
-                setLangOpen(false);
+                openRow.set(o.value);
+                setLangSheet(null);
               }}
             />
           ))}
