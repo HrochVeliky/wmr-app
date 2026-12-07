@@ -204,6 +204,9 @@ export function SettingsScreen() {
         <SectionTitle title={t("settings.about")} />
         <Card>
           <Txt>{t("settings.aboutText", { version })}</Txt>
+          <Txt v="bold" style={{ marginTop: 6 }}>
+            Created by Hroch
+          </Txt>
         </Card>
       </Body>
     </Screen>
