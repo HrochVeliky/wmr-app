@@ -62,10 +62,13 @@ export const packManager = new PackManager({
   indexUrl: PACK_INDEX_URL,
   fetchText: async (url) => {
     // Žádné vlastní hlavičky: v prohlížeči by vyvolaly CORS preflight, který GitHub Pages nepodporuje.
-    // `cache: "no-cache"` jen vynutí revalidaci a preflight nevyvolá.
+    // `cache: "no-cache"` jen vynutí revalidaci a preflight nevyvolá. CDN GitHub Pages ale soubory drží až 10 minut
+    // a na revalidaci prohlížeče může vrátit starý index, takže kontrola aktualizací hned po publikaci nic nenašla.
+    // Parametr v adrese obejde mezipaměť CDN i prohlížeče (balíčky mají verzi v názvu a ověřuje se jejich otisk).
+    const fresh = `${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`;
     let res: Response;
     try {
-      res = await fetch(url, { cache: "no-cache" });
+      res = await fetch(fresh, { cache: "no-cache" });
     } catch {
       throw new Error(`Network error while fetching ${url} (offline, or blocked by the browser)`);
     }
