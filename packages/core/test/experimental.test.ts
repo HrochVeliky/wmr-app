@@ -53,8 +53,10 @@ test("experimental Tomb Kings: Ushabti and Tomb Guard take Skeletal Chariot slot
   assert.ok(codes("tomb-kings", 1000, [...core, { unit: "unit-ushabti" }, { unit: "unit-tomb-guard" }, ...rep("unit-skeletal-chariots", 2)]).includes("COMBINED_MAX"));
 });
 
-test("experimental Dwarfs: Clansmen fill the Warriors minimum, Hammerers once per army", () => {
+test("experimental Dwarfs: Clansmen replace Warriors as the required unit, Hammerers once per army", () => {
   assert.deepEqual(codes("dwarfs", 1000, [{ unit: "char-general" }, ...rep("unit-clansmen", 2)]), []);
+  assert.deepEqual(codes("dwarfs", 1000, [{ unit: "char-general" }, { unit: "unit-clansmen" }, { unit: "unit-handgunners" }]), []);
+  assert.ok(codes("dwarfs", 1000, [{ unit: "char-general" }, ...rep("unit-warriors", 2)]).includes("BELOW_MIN"));
   assert.ok(codes("dwarfs", 2000, [{ unit: "char-general" }, ...rep("unit-clansmen", 4), ...rep("unit-hammerers", 2)]).includes("ABSOLUTE_MAX"));
 });
 

@@ -12,7 +12,7 @@
       "command": null,
       "unitSize": "3",
       "points": 80,
-      "min": null,
+      "min": 2,
       "max": null,
       "rules": [
         "exp-clansmen"
@@ -53,11 +53,30 @@
       ]
     }
   ],
+  "replaceUnits": [
+    {
+      "id": "unit-warriors",
+      "name": "Warriors",
+      "kind": "troop",
+      "type": "infantry",
+      "attacks": "3",
+      "hits": 4,
+      "armour": 4,
+      "command": null,
+      "unitSize": "3",
+      "points": 110,
+      "min": null,
+      "max": null,
+      "rules": [
+        "exp-clansmen"
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "exp-clansmen",
       "title": "Clansmen (experimental)",
-      "summary": "Listed as a required unit (minimum 2). In this app Clansmen count towards the minimum of Warriors, so an army may meet the requirement with either."
+      "summary": "Clansmen replace Warriors as the required unit: at least 2 Clansmen per full 1000 points, Warriors have no minimum. One Handgunners unit per full 1000 points counts towards the Clansmen minimum (as it did for Warriors)."
     },
     {
       "id": "exp-longbeards",
@@ -79,9 +98,9 @@
   ],
   "minCredits": [
     {
-      "unit": "unit-clansmen",
-      "countsTowardMinOf": "unit-warriors",
-      "perThousand": null
+      "unit": "unit-handgunners",
+      "countsTowardMinOf": "unit-clansmen",
+      "perThousand": 1
     }
   ]
 }

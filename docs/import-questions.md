@@ -37,12 +37,16 @@ Tomb Kings Experimental Rework, Kingdoms of Ind v2.1, Weihnachtsmann). Oficiáln
 `packs/armies-experimental/patches/<armáda>.json`, nové armády jsou v `armies/`. Stránky na webu nemají čísla stran,
 proto mají experimentální pravidla stranu vynechanou a kouzla/armády stranu 0 (appka ji neukazuje).
 
-Otevřené otázky (data teď odpovídají uvedené volbě):
+Rozhodnuto (Petr, 2026-12-07):
 
-1. **Seaguard „25 b.“ a Pestigors „35 b.“** – pravidlo říká „vylepšení za X bodů“. Bráno jako příplatek: Seaguard = Spearmen 60 + 25 = 85 b., Pestigors = Bestigors 80 + 35 = 115 b.
-2. **Dwarf Clansmen „(Required)“, min 2** – nový seznam nic neříká o Warriors. Teď: Clansmen se započítávají do minima Warriors (stačí kterákoli z jednotek), vlastní minimum nemají.
-3. **Skaven** – Weapon Team, Hellpit Abomination a Verminlord jsou v Destruction i v samostatném Skaven Experimental. Použitý je Skaven Experimental (Weapon Team zbroj 6+ podle mateřské jednotky; Jezzails 2/1 za 60 b. místo 3/1 za 70 b.).
-4. **Tomb Kings** – podle Tomb Kings Experimental Rework: kouzlo Raise Dead nahrazuje Eternal Servitude, Doom and Despair má dosah 30 cm (oficiálně 60 cm), Zombie Dragon +3/3.
-5. **Urugan / Uruguan Cannons** – tabulka píše „Urugan“, pravidlo „Uruguan“; použito Urugan (id `unit-urugan-cannons`).
-6. **Avatar (Kingdoms of Ind)** nemá cenu ani limit – vzniká jen kouzlem Behold the Avatar, proto není v nabídce jednotek, jen jako pravidlo.
-7. Hvězdičky u Outriders („–/2*“) a Warrior Priest („–/1*“) web nevysvětluje; bráno podle pravidel: Outriders sdílí limit Pistoliers (celkem 4 na 1000 b.), Warrior Priest limit Wizarda (1 na 1000 b.).
+1. **Seaguard a Pestigors** jsou vylepšení stávajících jednotek (Spearmen, Bestigors) za uvedený příplatek: Seaguard = 60 + 25 = 85 b. (1 na 1000 b., počítá se do minima Spearmen), Pestigors = 80 + 35 = 115 b. (1 na 1000 b., sdílí limit Bestigors).
+2. **Dwarf Clansmen nahrazují Warriors jako povinnou jednotku**: Clansmen min 2 na 1000 b., Warriors minimum nemají. Jedna jednotka Handgunners na 1000 b. se započítává do minima Clansmen (přeneseno z pravidla pro Warriors; ověřit).
+3. **Skaven podle seznamu Skaven Experimental v2.1** (Weapon Team zbroj 6+ podle mateřské jednotky; Jezzails 2/1 za 60 b.).
+4. **Weihnachtsmann zůstává** v experimentálním balíčku (vánoční legrace).
+
+Další volby (bez potvrzení):
+
+5. **Tomb Kings** – podle Tomb Kings Experimental Rework: kouzlo Raise Dead nahrazuje Eternal Servitude, Doom and Despair má dosah 30 cm (oficiálně 60 cm), Zombie Dragon +3/3.
+6. **Urugan / Uruguan Cannons** – tabulka píše „Urugan“, pravidlo „Uruguan“; použito Urugan (id `unit-urugan-cannons`).
+7. **Avatar (Kingdoms of Ind)** nemá cenu ani limit – vzniká jen kouzlem Behold the Avatar, proto není v nabídce jednotek, jen jako pravidlo.
+8. Hvězdičky u Outriders („–/2*“) a Warrior Priest („–/1*“) web nevysvětluje; bráno podle pravidel: Outriders sdílí limit Pistoliers (celkem 4 na 1000 b.), Warrior Priest limit Wizarda (1 na 1000 b.).

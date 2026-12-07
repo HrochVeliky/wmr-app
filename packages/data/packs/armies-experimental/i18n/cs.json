@@ -39,7 +39,7 @@
         },
         "exp-outriders": {
           "title": "Předjezdci (experimentální)",
-          "summary": "Až dvě jednotky pistolníků lze vyměnit za předjezdce za +10 bodů (předjezdci tak sdílejí limit pistolníků). Proti jejich střelbě se zbroj nepřítele počítá o stupeň horší, stejně jako proti mušketýrům."
+          "summary": "Až dvě jednotky pistolníků lze vyměnit za předjezdce za +10 bodů (předjezdci tak sdílejí limit pistolníků). Proti jejich střelbě se zbroj nepřítele počítá o stupeň horší, stejně jako proti arkebuzírům."
         },
         "exp-warrior-priest": {
           "title": "Bojový kněz (experimentální)",
@@ -69,7 +69,7 @@
       "rules": {
         "exp-clansmen": {
           "title": "Klanoví bojovníci (experimentální)",
-          "summary": "Uvedeni jako povinná jednotka (minimum 2). V aplikaci se klanoví bojovníci započítávají do minima válečníků, takže požadavek splní kterákoli z obou jednotek."
+          "summary": "Klanoví bojovníci nahrazují válečníky jako povinnou jednotku: aspoň 2 na každých celých 1000 bodů, válečníci nemají minimum. Jedna jednotka arkebuzírů na každých celých 1000 bodů se započítává do minima klanových bojovníků (jako dříve u válečníků)."
         },
         "exp-longbeards": {
           "title": "Dlouhovousí (experimentální)",
