@@ -48,6 +48,12 @@ Balíček pravidel (`packs/rules/i18n/cs.json`):
   "language": "cs",
   "languageName": "Čeština",
   "items": { "item-battle-banner": { "name": "…", "summary": "…" } },
+  "aids": {
+    "overview": { "aid-command": { "title": "…", "lines": { "order-roll": "…" } } },
+    "tables": {
+      "aid-blunder": { "title": "…", "when": "…", "rows": { "crazy": { "title": "…", "text": "…" } }, "notes": { "general": "…" } }
+    }
+  },
   "magic": { "rules": { "casting-roll": { "title": "…", "summary": "…" } } }
 }
 ```

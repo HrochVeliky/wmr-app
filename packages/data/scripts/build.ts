@@ -1,5 +1,5 @@
 // Postaví datové balíčky z packs/<pack>/pack.json podle typu:
-//   rules:  pack.json + items.json (+ magic.json)
+//   rules:  pack.json + items.json (+ magic.json, aids.json)
 //   armies: pack.json + armies/*.json + regiments.json (volitelně extends jiného balíčku armád a patches/*.json = doplňky jeho armád)
 //   oba:    volitelně i18n/<jazyk>.json s překlady (angličtina je přímo v datech)
 //   node scripts/build.ts                  přegeneruje src/bundled.generated.ts (balíčky přibalené v appce)
@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ArmiesPack, ArmiesTranslation, ArmyDefinition, ArmyPatch, DataPack, ItemsDefinition, MagicDefinition, PackIndex, PackSource, RegimentsDefinition, RulesPack, RulesTranslation } from "../src/types.ts";
+import type { ArmiesPack, ArmiesTranslation, ArmyDefinition, ArmyPatch, DataPack, GameAids, ItemsDefinition, MagicDefinition, PackIndex, PackSource, RegimentsDefinition, RulesPack, RulesTranslation } from "../src/types.ts";
 import { buildRulesPack, mergeArmiesPack } from "../src/merge.ts";
 import { PACK_SCHEMA, validatePack, validatePackPair } from "../src/validate.ts";
 import { packLanguageNames, packLanguages, translationCoverage, withArmiesTranslations, withRulesTranslations } from "../src/translations.ts";
@@ -49,6 +49,7 @@ const sources = readdirSync(packsDir, { withFileTypes: true })
     const regiments = readOptional<RegimentsDefinition>(join(dir, "regiments.json"));
     const items = readOptional<ItemsDefinition>(join(dir, "items.json"));
     const magic = readOptional<MagicDefinition>(join(dir, "magic.json"));
+    const aids = readOptional<GameAids>(join(dir, "aids.json"));
     const i18nDir = join(dir, "i18n");
     const translations = existsSync(i18nDir)
       ? readdirSync(i18nDir)
@@ -60,7 +61,7 @@ const sources = readdirSync(packsDir, { withFileTypes: true })
             return t;
           })
       : [];
-    return { dir: d.name, source, armies, patches, regiments, items, magic, translations };
+    return { dir: d.name, source, armies, patches, regiments, items, magic, aids, translations };
   })
   .sort((a, b) => a.source.id.localeCompare(b.source.id));
 
@@ -76,15 +77,16 @@ const buildArmies = (src: (typeof sources)[number], base?: ArmiesPack): ArmiesPa
   }
 };
 for (const src of sources) {
-  const { dir, source, armies, regiments, items, magic, translations } = src;
+  const { dir, source, armies, regiments, items, magic, aids, translations } = src;
   if (source.schema > PACK_SCHEMA) errors.push(`${source.id}: schema ${source.schema} is newer than supported ${PACK_SCHEMA}`);
   if (source.type === "rules") {
-    if (armies.length || src.patches.length || regiments || source.extends) errors.push(`${dir}: a rules pack has only pack.json, items.json and magic.json`);
+    if (armies.length || src.patches.length || regiments || source.extends) errors.push(`${dir}: a rules pack has only pack.json, items.json, magic.json and aids.json`);
     if (!items) errors.push(`${dir}: rules pack needs items.json`);
-    else built.set(source.id, withRulesTranslations(buildRulesPack(source, items, magic), translations));
+    else built.set(source.id, withRulesTranslations(buildRulesPack(source, items, magic, aids), translations));
   } else if (source.type === "armies") {
     if (items) errors.push(`${dir}: general items belong to the rules pack, not to ${source.id}`);
     if (magic) errors.push(`${dir}: general magic rules belong to the rules pack, not to ${source.id}`);
+    if (aids) errors.push(`${dir}: game aids belong to the rules pack, not to ${source.id}`);
     let base: ArmiesPack | undefined;
     if (src.patches.length && !source.extends) errors.push(`${dir}: patches/ needs extends`);
     if (source.extends) {

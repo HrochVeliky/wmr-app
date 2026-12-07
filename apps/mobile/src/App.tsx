@@ -16,6 +16,7 @@ import { ArmyScreen } from "./screens/ArmyScreen.tsx";
 import { LibraryArmyScreen, LibraryScreen } from "./screens/LibraryScreen.tsx";
 import { NewArmyScreen } from "./screens/NewArmyScreen.tsx";
 import { SettingsScreen } from "./screens/SettingsScreen.tsx";
+import { GameOverviewScreen, GameScreen, GameTableScreen } from "./screens/GameScreen.tsx";
 
 function Router() {
   const { route } = useNav();
@@ -24,6 +25,12 @@ function Router() {
       return <ArmiesScreen />;
     case "library":
       return <LibraryScreen />;
+    case "game":
+      return <GameScreen />;
+    case "gameOverview":
+      return <GameOverviewScreen />;
+    case "gameTable":
+      return <GameTableScreen id={route.id} />;
     case "settings":
       return <SettingsScreen />;
     case "newArmy":

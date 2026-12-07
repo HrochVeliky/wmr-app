@@ -120,3 +120,19 @@ test("bundled packs carry a Czech translation that passes validation", () => {
   assert.equal(packLanguageNames(BUNDLED_ARMIES).cs, "Čeština");
   assert.ok(translationCoverage(BUNDLED_ARMIES, "cs").translated > 0);
 });
+
+test("bundled Czech covers every text of the game aids", () => {
+  const cs = BUNDLED_RULES.translations?.cs?.aids;
+  for (const s of BUNDLED_RULES.aids!.overview) {
+    assert.ok(cs?.overview?.[s.id]?.title, `${s.id} title`);
+    for (const l of s.lines) assert.ok(cs?.overview?.[s.id]?.lines?.[l.id], `${s.id}/${l.id}`);
+  }
+  for (const t of BUNDLED_RULES.aids!.tables) {
+    const tt = cs?.tables?.[t.id];
+    assert.ok(tt?.title, `${t.id} title`);
+    for (const r of t.rows) assert.ok(tt?.rows?.[r.id]?.title && tt.rows[r.id]!.text, `${t.id}/${r.id}`);
+    for (const n of t.notes ?? []) assert.ok(tt?.notes?.[n.id], `${t.id} note ${n.id}`);
+  }
+  assert.ok(translatableTexts(RULES).has("aids.tables.aid-blunder.rows.crazy.text"));
+  assert.ok(validateTranslation({ language: "cs", languageName: "Čeština", aids: { tables: { "aid-nope": { title: "x" } } } }, RULES).length > 0);
+});

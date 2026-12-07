@@ -6,6 +6,10 @@ import type { ArmiesPack, DataPack, PackIndex, PackIndexEntry, PackType, RulesPa
 import { PackManager, PackError, packRef, parseIndex, resolvePackUrl, resolveArmy, validateArmy, decodeArmy, encodeArmy, packContext, isCompatible } from "../src/index.ts";
 import type { PackStore, ArmyList } from "../src/index.ts";
 
+/** Přibalené balíčky; verze se mění s každou opravou dat. */
+const RULES_REF = packRef(BUNDLED_RULES);
+const ARMIES_REF = packRef(BUNDLED_ARMIES);
+
 const INDEX_URL = "https://example.test/data/index.json";
 const sha256 = async (t: string) => createHash("sha256").update(t, "utf8").digest("hex");
 const BUNDLED = { rules: BUNDLED_RULES, armies: BUNDLED_ARMIES };
@@ -113,10 +117,10 @@ test("starts with the bundled rules and armies packs as active (offline from the
   const srv = await server([]);
   const { m } = manager(srv);
   const active = await m.getActive();
-  assert.equal(packRef(active.rules), "wmr-rules@2.1.0-r2");
-  assert.equal(packRef(active.armies), "wmr-armies@2.26-r3");
-  assert.deepEqual(refs(await m.installed()), ["wmr-rules@2.1.0-r2", "wmr-armies@2.26-r3"]);
-  assert.deepEqual(refs(await m.installed("rules")), ["wmr-rules@2.1.0-r2"]);
+  assert.equal(packRef(active.rules), RULES_REF);
+  assert.equal(packRef(active.armies), ARMIES_REF);
+  assert.deepEqual(refs(await m.installed()), [RULES_REF, ARMIES_REF]);
+  assert.deepEqual(refs(await m.installed("rules")), [RULES_REF]);
   assert.equal(srv.fetched.length, 0); // žádná síť bez výslovné akce
   assert.ok(isCompatible(active.rules, active.armies));
 });
@@ -128,8 +132,8 @@ test("old stored packs without a type are ignored", async () => {
   store.packs.set("wmr-official@2.26", old);
   store.active.set("armies", "wmr-official@2.26");
   const { m } = manager(srv, store);
-  assert.deepEqual(refs(await m.installed()), ["wmr-rules@2.1.0-r2", "wmr-armies@2.26-r3"]);
-  assert.equal(packRef((await m.getActive()).armies), "wmr-armies@2.26-r3");
+  assert.deepEqual(refs(await m.installed()), [RULES_REF, ARMIES_REF]);
+  assert.equal(packRef((await m.getActive()).armies), ARMIES_REF);
 });
 
 test("checkForUpdates lists only packs that are not installed yet, of both types", async () => {
@@ -151,7 +155,7 @@ test("install → activate → switch back; each type switches on its own and da
   await m.activate("wmr-armies-experimental@2.27-exp.1");
   let active = await m.getActive();
   assert.equal(packRef(active.armies), "wmr-armies-experimental@2.27-exp.1");
-  assert.equal(packRef(active.rules), "wmr-rules@2.1.0-r2"); // pravidla se nezměnila
+  assert.equal(packRef(active.rules), RULES_REF); // pravidla se nezměnila
   assert.equal(active.armies.armies.find((a) => a.id === "empire")!.units.find((u) => u.id === "unit-knights")!.points, 105);
 
   await m.activate("wmr-rules@2.2.0");
@@ -160,7 +164,7 @@ test("install → activate → switch back; each type switches on its own and da
   assert.equal(packRef(active.armies), "wmr-armies-experimental@2.27-exp.1");
   assert.equal(isCompatible(active.rules, active.armies), false); // armády 2.26 se hlásí jen k pravidlům 2.1.0
 
-  await m.activate("wmr-armies@2.26-r3");
+  await m.activate(ARMIES_REF);
   assert.equal((await m.getActive()).armies.armies.find((a) => a.id === "empire")!.units.find((u) => u.id === "unit-knights")!.points, 110);
 });
 
@@ -249,7 +253,7 @@ test("import: custom pack of either type is marked custom; 'wmr-' ids and duplic
   await assert.rejects(() => m.importPack("{}"), /Invalid pack/);
   const houseRules = await m.importPack(JSON.stringify({ ...structuredClone(rules220), id: "house-rules", version: "1" }));
   assert.equal(houseRules.type, "rules");
-  assert.deepEqual(refs(await m.installed("rules")), ["wmr-rules@2.1.0-r2", "house-rules@1"]);
+  assert.deepEqual(refs(await m.installed("rules")), [RULES_REF, "house-rules@1"]);
 });
 
 test("remove: bundled cannot be removed; removing an active pack falls back to the bundled pack of its type", async () => {
@@ -261,19 +265,19 @@ test("remove: bundled cannot be removed; removing an active pack falls back to t
   await m.activate("wmr-rules@2.2.0");
   await m.remove("wmr-armies-experimental@2.27-exp.1");
   let active = await m.getActive();
-  assert.equal(packRef(active.armies), "wmr-armies@2.26-r3");
+  assert.equal(packRef(active.armies), ARMIES_REF);
   assert.equal(packRef(active.rules), "wmr-rules@2.2.0");
   await m.remove("wmr-rules@2.2.0");
   active = await m.getActive();
-  assert.equal(packRef(active.rules), "wmr-rules@2.1.0-r2");
-  await assert.rejects(() => m.remove("wmr-armies@2.26-r3"), /bundled pack cannot be removed/);
-  await assert.rejects(() => m.remove("wmr-rules@2.1.0-r2"), /bundled pack cannot be removed/);
+  assert.equal(packRef(active.rules), RULES_REF);
+  await assert.rejects(() => m.remove(ARMIES_REF), /bundled pack cannot be removed/);
+  await assert.rejects(() => m.remove(RULES_REF), /bundled pack cannot be removed/);
 });
 
 const oldArmy = (): ArmyList => ({
   armyId: "empire",
-  rules: "wmr-rules@2.1.0-r2",
-  armies: "wmr-armies@2.26-r3",
+  rules: RULES_REF,
+  armies: ARMIES_REF,
   createdAt: "2026-12-07T07:41:55Z",
   size: 1000,
   name: "Old army",
@@ -298,20 +302,20 @@ test("saved armies stay pinned to the rules and armies packs they were built wit
   await m.activate("wmr-rules@2.2.0");
   const r = await m.resolve(list);
   assert.equal(r.exact, true);
-  assert.equal(packRef(r.rules), "wmr-rules@2.1.0-r2");
-  assert.equal(packRef(r.armies), "wmr-armies@2.26-r3");
+  assert.equal(packRef(r.rules), RULES_REF);
+  assert.equal(packRef(r.armies), ARMIES_REF);
   assert.ok(r.compatible);
   const ctx = packContext(r.rules, r.armies);
   assert.deepEqual(validateArmy(r.def!, list, ctx), []);
 });
 
 test("army pinned to packs that are not installed falls back to the active packs per type and says so", () => {
-  const list = decodeArmy("WMR2:empire:wmr-rules@2.1.0-r2:wmr-armies@9.99:1000:20261207T074155Z:Friend:char-general,unit-halberdiers*2,unit-crossbowmen*2");
+  const list = decodeArmy(`WMR2:empire:${RULES_REF}:wmr-armies@9.99:1000:20261207T074155Z:Friend:char-general,unit-halberdiers*2,unit-crossbowmen*2`);
   const r = resolveArmy(list, [BUNDLED_RULES, BUNDLED_ARMIES], BUNDLED);
   assert.equal(r.exact, false);
   assert.equal(r.rulesExact, true);
   assert.equal(r.armiesExact, false);
-  assert.deepEqual(r.wanted, { rules: "wmr-rules@2.1.0-r2", armies: "wmr-armies@9.99" });
+  assert.deepEqual(r.wanted, { rules: RULES_REF, armies: "wmr-armies@9.99" });
   assert.ok(r.def); // dá se zobrazit a zvalidovat podle aktivního balíčku
   assert.equal(encodeArmy(list).split(":")[3], "wmr-armies@9.99"); // připnutí se při sdílení neztratí
 });
