@@ -19,6 +19,12 @@ npx eas-cli build -p android --profile production   # AAB (Android App Bundle) f
 ```
 The free Expo plan includes a limited number of low-priority builds per month; builds queue and may take a while.
 
+### From GitHub Actions
+The workflow **EAS build (Android preview)** (`.github/workflows/eas-build.yml`) starts a preview APK build by hand:
+Actions → EAS build (Android preview) → Run workflow. It only uploads the project and exits (`--no-wait`); the APK
+appears on expo.dev. It needs the repository secret `EXPO_TOKEN` (an Expo robot token) and `extra.eas.projectId`
+in `app.json`. The first Android build had to be interactive to create the keystore; later builds reuse it.
+
 ## First upload (manual)
 1. Play Console → Create app (name, language, free, app/game, declarations).
 2. Testing → **Internal testing** → Create release → upload the `.aab` from the EAS build page.
