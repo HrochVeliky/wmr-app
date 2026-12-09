@@ -278,6 +278,17 @@ export interface ArmyDefinition {
  */
 export interface Emblem {
   shapes: EmblemShape[];
+  /** Umístění kresby ve štítu (co největší a vystředěné, nikde nečouhá). Chybí-li, appka použije výchozí zmenšení. */
+  shield?: EmblemPlacement;
+  /** Umístění kresby bez štítu (samotný symbol v poli 64×64). Chybí-li, kreslí se tvary tak, jak jsou. */
+  symbol?: EmblemPlacement;
+}
+
+/** Posun a zvětšení kresby: SVG transform "translate(x y) scale(scale)". */
+export interface EmblemPlacement {
+  scale: number;
+  x: number;
+  y: number;
 }
 
 export type EmblemColor = "ink" | "accent" | "gold" | "field" | "none";

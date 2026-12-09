@@ -1071,7 +1071,7 @@ export const BUNDLED_ARMIES: ArmiesPack = {
   "id": "wmr-armies",
   "name": "Warmaster Revolution – Armies",
   "channel": "stable",
-  "version": "2.26-r7",
+  "version": "2.26-r8",
   "source": {
     "book": "Warmaster Revolution Armies",
     "version": "2.26"
@@ -1102,42 +1102,67 @@ export const BUNDLED_ARMIES: ArmiesPack = {
       "emblem": {
         "shapes": [
           {
-            "el": "path",
-            "d": "M27 37C35 26 44 17 54 10",
-            "stroke": "accent",
-            "strokeWidth": 5,
-            "strokeLinecap": "round"
+            "el": "g",
+            "transform": "rotate(0 32 32)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M30 31L22 8.5L32 14L42 8.5L34 31Z",
+                "fill": "ink"
+              }
+            ]
           },
           {
-            "el": "path",
-            "d": "M31 42C40 34 47 28 55 24",
-            "stroke": "ink",
-            "strokeWidth": 3,
-            "strokeLinecap": "round"
+            "el": "g",
+            "transform": "rotate(90 32 32)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M30 31L22 8.5L32 14L42 8.5L34 31Z",
+                "fill": "ink"
+              }
+            ]
           },
           {
-            "el": "path",
-            "d": "M22 33C27 24 32 17 38 11",
-            "stroke": "ink",
-            "strokeWidth": 3,
-            "strokeLinecap": "round"
+            "el": "g",
+            "transform": "rotate(180 32 32)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M30 31L22 8.5L32 14L42 8.5L34 31Z",
+                "fill": "ink"
+              }
+            ]
           },
           {
-            "el": "path",
-            "d": "M22 32L25.5 39.5L33 41L27 46L28.5 54L22 50L15.5 54L17 46L11 41L18.5 39.5Z",
-            "fill": "gold",
-            "stroke": "ink",
-            "strokeWidth": 1.6,
-            "strokeLinejoin": "round"
+            "el": "g",
+            "transform": "rotate(270 32 32)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M30 31L22 8.5L32 14L42 8.5L34 31Z",
+                "fill": "ink"
+              }
+            ]
           },
           {
             "el": "circle",
-            "cx": 22,
-            "cy": 45,
-            "r": 3,
-            "fill": "field"
+            "cx": 32,
+            "cy": 32,
+            "r": 4,
+            "fill": "gold"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.724,
+          "x": 8.84,
+          "y": 7.34
+        },
+        "symbol": {
+          "scale": 1.241,
+          "x": -7.7,
+          "y": -7.7
+        }
       },
       "units": [
         {
@@ -1554,7 +1579,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "strokeWidth": 1.2,
             "opacity": 0.6
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.747,
+          "x": 8.11,
+          "y": 6.87
+        },
+        "symbol": {
+          "scale": 1.459,
+          "x": -14.69,
+          "y": -12.14
+        }
       },
       "units": [
         {
@@ -1889,41 +1924,172 @@ export const BUNDLED_ARMIES: ArmiesPack = {
       "emblem": {
         "shapes": [
           {
-            "el": "path",
-            "d": "M21 25C14 24 11 17 13 10C16 16 19 18 24 19Z",
-            "fill": "accent"
-          },
-          {
-            "el": "path",
-            "d": "M43 25C50 24 53 17 51 10C48 16 45 18 40 19Z",
-            "fill": "accent"
-          },
-          {
-            "el": "path",
-            "d": "M20 22C20 15 26 13 32 13C38 13 44 15 44 22V44L38 51H26L20 44Z",
-            "fill": "ink"
-          },
-          {
-            "el": "path",
-            "d": "M23 31H30L32 34L34 31H41",
-            "fill": "none",
-            "stroke": "field",
-            "strokeWidth": 2.6,
-            "strokeLinejoin": "round"
-          },
-          {
-            "el": "path",
-            "d": "M32 37V47",
-            "stroke": "field",
-            "strokeWidth": 2
-          },
-          {
-            "el": "path",
-            "d": "M32 15V27",
-            "stroke": "gold",
-            "strokeWidth": 2
+            "el": "g",
+            "transform": "translate(0 -2.5)",
+            "children": [
+              {
+                "el": "g",
+                "transform": "rotate(0 32 32)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M32 32V13",
+                    "stroke": "ink",
+                    "strokeWidth": 3.4
+                  },
+                  {
+                    "el": "path",
+                    "d": "M32 5L37.5 14H26.5Z",
+                    "fill": "ink"
+                  }
+                ]
+              },
+              {
+                "el": "g",
+                "transform": "rotate(45 32 32)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M32 32V13",
+                    "stroke": "ink",
+                    "strokeWidth": 3.4
+                  },
+                  {
+                    "el": "path",
+                    "d": "M32 5L37.5 14H26.5Z",
+                    "fill": "ink"
+                  }
+                ]
+              },
+              {
+                "el": "g",
+                "transform": "rotate(90 32 32)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M32 32V13",
+                    "stroke": "ink",
+                    "strokeWidth": 3.4
+                  },
+                  {
+                    "el": "path",
+                    "d": "M32 5L37.5 14H26.5Z",
+                    "fill": "ink"
+                  }
+                ]
+              },
+              {
+                "el": "g",
+                "transform": "rotate(135 32 32)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M32 32V13",
+                    "stroke": "ink",
+                    "strokeWidth": 3.4
+                  },
+                  {
+                    "el": "path",
+                    "d": "M32 5L37.5 14H26.5Z",
+                    "fill": "ink"
+                  }
+                ]
+              },
+              {
+                "el": "g",
+                "transform": "rotate(180 32 32)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M32 32V13",
+                    "stroke": "ink",
+                    "strokeWidth": 3.4
+                  },
+                  {
+                    "el": "path",
+                    "d": "M32 5L37.5 14H26.5Z",
+                    "fill": "ink"
+                  }
+                ]
+              },
+              {
+                "el": "g",
+                "transform": "rotate(225 32 32)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M32 32V13",
+                    "stroke": "ink",
+                    "strokeWidth": 3.4
+                  },
+                  {
+                    "el": "path",
+                    "d": "M32 5L37.5 14H26.5Z",
+                    "fill": "ink"
+                  }
+                ]
+              },
+              {
+                "el": "g",
+                "transform": "rotate(270 32 32)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M32 32V13",
+                    "stroke": "ink",
+                    "strokeWidth": 3.4
+                  },
+                  {
+                    "el": "path",
+                    "d": "M32 5L37.5 14H26.5Z",
+                    "fill": "ink"
+                  }
+                ]
+              },
+              {
+                "el": "g",
+                "transform": "rotate(315 32 32)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M32 32V13",
+                    "stroke": "ink",
+                    "strokeWidth": 3.4
+                  },
+                  {
+                    "el": "path",
+                    "d": "M32 5L37.5 14H26.5Z",
+                    "fill": "ink"
+                  }
+                ]
+              },
+              {
+                "el": "circle",
+                "cx": 32,
+                "cy": 32,
+                "r": 6.5,
+                "fill": "ink"
+              },
+              {
+                "el": "circle",
+                "cx": 32,
+                "cy": 32,
+                "r": 2.6,
+                "fill": "accent"
+              }
+            ]
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.645,
+          "x": 11.36,
+          "y": 11.47
+        },
+        "symbol": {
+          "scale": 1.079,
+          "x": -2.53,
+          "y": 0.17
+        }
       },
       "units": [
         {
@@ -2373,7 +2539,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "strokeLinecap": "round",
             "opacity": 0.5
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.645,
+          "x": 11.36,
+          "y": 8.81
+        },
+        "symbol": {
+          "scale": 1.079,
+          "x": -2.53,
+          "y": -4.28
+        }
       },
       "units": [
         {
@@ -2773,26 +2949,32 @@ export const BUNDLED_ARMIES: ArmiesPack = {
       "emblem": {
         "shapes": [
           {
-            "el": "path",
-            "d": "M32 9L37 20H27Z",
-            "fill": "gold"
-          },
-          {
-            "el": "path",
-            "d": "M28 20H36L38 42H26Z",
-            "fill": "ink"
-          },
-          {
-            "el": "path",
-            "d": "M30.5 26C30.5 24 33.5 24 33.5 26V30H30.5Z",
-            "fill": "gold"
-          },
-          {
-            "el": "path",
-            "d": "M24 22L28 25M40 22L36 25",
-            "stroke": "ink",
-            "strokeWidth": 2,
-            "strokeLinecap": "round"
+            "el": "g",
+            "transform": "translate(32 44) scale(1.32) translate(-32 -42.5)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M32 9L37 20H27Z",
+                "fill": "gold"
+              },
+              {
+                "el": "path",
+                "d": "M28 20H36L38 42H26Z",
+                "fill": "ink"
+              },
+              {
+                "el": "path",
+                "d": "M30.5 26C30.5 24 33.5 24 33.5 26V30H30.5Z",
+                "fill": "gold"
+              },
+              {
+                "el": "path",
+                "d": "M24 22L28 25M40 22L36 25",
+                "stroke": "ink",
+                "strokeWidth": 2,
+                "strokeLinecap": "round"
+              }
+            ]
           },
           {
             "el": "path",
@@ -2810,7 +2992,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "strokeWidth": 2.4,
             "strokeLinecap": "round"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.662,
+          "x": 10.82,
+          "y": 12.54
+        },
+        "symbol": {
+          "scale": 1.064,
+          "x": -2.06,
+          "y": 3.13
+        }
       },
       "units": [
         {
@@ -3183,7 +3375,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
               }
             ]
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.759,
+          "x": 7.71,
+          "y": 6.59
+        },
+        "symbol": {
+          "scale": 1.268,
+          "x": -8.57,
+          "y": -7.93
+        }
       },
       "units": [
         {
@@ -3550,7 +3752,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r": 3.4,
             "fill": "gold"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.816,
+          "x": 5.89,
+          "y": 5.61
+        },
+        "symbol": {
+          "scale": 1.268,
+          "x": -8.57,
+          "y": -6.67
+        }
       },
       "units": [
         {
@@ -4019,7 +4231,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
               }
             ]
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.834,
+          "x": 5.31,
+          "y": 5.23
+        },
+        "symbol": {
+          "scale": 1.497,
+          "x": -15.9,
+          "y": -13.09
+        }
       },
       "units": [
         {
@@ -4384,73 +4606,75 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "shapes": [
           {
             "el": "g",
-            "transform": "translate(32 32) scale(1.1) translate(-33 -30)",
+            "transform": "translate(32 32) scale(1.08) translate(-32 -31)",
             "children": [
               {
                 "el": "path",
-                "d": "M18 36C14 37 11 41 9 45C12 44 15 42 17 40",
+                "d": "M32 6C38.5 14 39.5 26 34.5 37H29.5C24.5 26 25.5 14 32 6Z",
                 "fill": "ink"
               },
               {
                 "el": "path",
-                "d": "M20 42L14 50M24 43L22 52M42 42L49 47M38 43L40 52",
-                "stroke": "ink",
-                "strokeWidth": 3.2,
-                "strokeLinecap": "round"
-              },
-              {
-                "el": "path",
-                "d": "M40 33C42 28 45 23 49 20C52 19 54 22 55 26L57 30C57 32 55 33 53 32L50 29C48 32 46 35 44 37Z",
+                "d": "M33.5 37C35 27 41 19 49 20C56 21 57 31 51 35C47 37.5 42.5 34 45 30.5C42 31.5 39 34 37 38Z",
                 "fill": "ink"
               },
               {
                 "el": "path",
-                "d": "M49 20L50 16L52 19.5",
+                "d": "M34 41.5C37 45 41 47 46 46C45 42.5 40 41.5 36 41.5Z",
                 "fill": "ink"
               },
               {
-                "el": "path",
-                "d": "M17 35C17 31 22 30 30 30C38 30 44 31 45 35V41L42 44L39 41L36 44L33 41L30 44L27 41L24 44L21 41L18 44L16 41Z",
-                "fill": "accent"
+                "el": "g",
+                "transform": "translate(64 0) scale(-1 1)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M33.5 37C35 27 41 19 49 20C56 21 57 31 51 35C47 37.5 42.5 34 45 30.5C42 31.5 39 34 37 38Z",
+                    "fill": "ink"
+                  },
+                  {
+                    "el": "path",
+                    "d": "M34 41.5C37 45 41 47 46 46C45 42.5 40 41.5 36 41.5Z",
+                    "fill": "ink"
+                  }
+                ]
               },
               {
                 "el": "path",
-                "d": "M27 30C26 25 27 21 30 20H34C36 21 37 25 36 30Z",
+                "d": "M30 41.5H34C34 46.5 33.5 51 32 55C30.5 51 30 46.5 30 41.5Z",
                 "fill": "ink"
               },
               {
-                "el": "path",
-                "d": "M29 12H35V18C35 20 34 21 32 21C30 21 29 20 29 18Z",
-                "fill": "ink"
+                "el": "rect",
+                "x": 22.5,
+                "y": 36,
+                "width": 19,
+                "height": 5.5,
+                "rx": 1.5,
+                "fill": "gold"
               },
               {
                 "el": "path",
-                "d": "M29.5 15.5H34.5",
+                "d": "M32 12C34.5 18 35 25 32.5 33",
+                "fill": "none",
                 "stroke": "field",
-                "strokeWidth": 1.2
-              },
-              {
-                "el": "path",
-                "d": "M32 12C31 8 34 6 37 7C35 8 34 10 34 12Z",
-                "fill": "accent"
-              },
-              {
-                "el": "path",
-                "d": "M22 31L58 9",
-                "stroke": "gold",
-                "strokeWidth": 2.4,
-                "strokeLinecap": "round"
-              },
-              {
-                "el": "path",
-                "d": "M25 24C25 22 26 21 28 21H31V31C29 31 26 30 25 28Z",
-                "fill": "gold",
-                "stroke": "ink",
-                "strokeWidth": 1.4
+                "strokeWidth": 1.3,
+                "strokeLinecap": "round",
+                "opacity": 0.5
               }
             ]
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.705,
+          "x": 9.43,
+          "y": 8.37
+        },
+        "symbol": {
+          "scale": 1.105,
+          "x": -3.35,
+          "y": -2.66
+        }
       },
       "withdrawal": {
         "countOnly": [
@@ -4910,7 +5134,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "strokeWidth": 2.4,
             "strokeLinecap": "round"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.842,
+          "x": 5.04,
+          "y": 5.12
+        },
+        "symbol": {
+          "scale": 1.398,
+          "x": -12.72,
+          "y": -10.1
+        }
       },
       "units": [
         {
@@ -5324,7 +5558,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r": 2.6,
             "fill": "gold"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.966,
+          "x": 0.62,
+          "y": -1.71
+        },
+        "symbol": {
+          "scale": 1.365,
+          "x": -12.35,
+          "y": -13.55
+        }
       },
       "units": [
         {
@@ -5701,29 +5945,106 @@ export const BUNDLED_ARMIES: ArmiesPack = {
       "emblem": {
         "shapes": [
           {
-            "el": "path",
-            "d": "M32 9C35 15 40 14 41 19C44 16 46 14 46 11C51 18 52 26 49 32C46 26 40 24 32 24C24 24 18 26 15 32C12 26 13 18 18 11C18 14 20 16 23 19C24 14 29 15 32 9Z",
-            "fill": "accent"
+            "el": "g",
+            "transform": "translate(14.5 34) scale(-0.55 0.55)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M0 0C-5 0 -6.2 -5.5 -3.6 -9.5C-2.2 -11.6 -2.8 -14 -1.6 -16.4C-0.9 -14.4 0.2 -13.8 0.6 -15.8C1 -17.6 1.6 -19 2.6 -21C3.4 -18.2 2.4 -16 3.2 -13.6C3.9 -14.2 4.6 -15.4 5.2 -16.6C6.6 -12.6 5.6 -9.6 5.4 -6.8C5.2 -2.6 3.2 0 0 0Z",
+                "fill": "accent"
+              }
+            ]
+          },
+          {
+            "el": "g",
+            "transform": "translate(22.5 30.5) scale(-0.78 0.78)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M0 0C-5 0 -6.2 -5.5 -3.6 -9.5C-2.2 -11.6 -2.8 -14 -1.6 -16.4C-0.9 -14.4 0.2 -13.8 0.6 -15.8C1 -17.6 1.6 -19 2.6 -21C3.4 -18.2 2.4 -16 3.2 -13.6C3.9 -14.2 4.6 -15.4 5.2 -16.6C6.6 -12.6 5.6 -9.6 5.4 -6.8C5.2 -2.6 3.2 0 0 0Z",
+                "fill": "accent"
+              },
+              {
+                "el": "path",
+                "d": "M0 0C-2.6 0 -3.2 -3 -1.8 -5.4C-1 -6.8 -0.6 -8.4 0.2 -10.4C1 -8.6 2.8 -6.8 2.8 -4C2.8 -1.6 1.6 0 0 0Z",
+                "fill": "gold"
+              }
+            ]
+          },
+          {
+            "el": "g",
+            "transform": "translate(32 29) scale(1.0 1.0)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M0 0C-5 0 -6.2 -5.5 -3.6 -9.5C-2.2 -11.6 -2.8 -14 -1.6 -16.4C-0.9 -14.4 0.2 -13.8 0.6 -15.8C1 -17.6 1.6 -19 2.6 -21C3.4 -18.2 2.4 -16 3.2 -13.6C3.9 -14.2 4.6 -15.4 5.2 -16.6C6.6 -12.6 5.6 -9.6 5.4 -6.8C5.2 -2.6 3.2 0 0 0Z",
+                "fill": "accent"
+              },
+              {
+                "el": "path",
+                "d": "M0 0C-2.6 0 -3.2 -3 -1.8 -5.4C-1 -6.8 -0.6 -8.4 0.2 -10.4C1 -8.6 2.8 -6.8 2.8 -4C2.8 -1.6 1.6 0 0 0Z",
+                "fill": "gold"
+              }
+            ]
+          },
+          {
+            "el": "g",
+            "transform": "translate(41.5 30.5) scale(0.78 0.78)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M0 0C-5 0 -6.2 -5.5 -3.6 -9.5C-2.2 -11.6 -2.8 -14 -1.6 -16.4C-0.9 -14.4 0.2 -13.8 0.6 -15.8C1 -17.6 1.6 -19 2.6 -21C3.4 -18.2 2.4 -16 3.2 -13.6C3.9 -14.2 4.6 -15.4 5.2 -16.6C6.6 -12.6 5.6 -9.6 5.4 -6.8C5.2 -2.6 3.2 0 0 0Z",
+                "fill": "accent"
+              },
+              {
+                "el": "path",
+                "d": "M0 0C-2.6 0 -3.2 -3 -1.8 -5.4C-1 -6.8 -0.6 -8.4 0.2 -10.4C1 -8.6 2.8 -6.8 2.8 -4C2.8 -1.6 1.6 0 0 0Z",
+                "fill": "gold"
+              }
+            ]
+          },
+          {
+            "el": "g",
+            "transform": "translate(49.5 34) scale(0.55 0.55)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M0 0C-5 0 -6.2 -5.5 -3.6 -9.5C-2.2 -11.6 -2.8 -14 -1.6 -16.4C-0.9 -14.4 0.2 -13.8 0.6 -15.8C1 -17.6 1.6 -19 2.6 -21C3.4 -18.2 2.4 -16 3.2 -13.6C3.9 -14.2 4.6 -15.4 5.2 -16.6C6.6 -12.6 5.6 -9.6 5.4 -6.8C5.2 -2.6 3.2 0 0 0Z",
+                "fill": "accent"
+              }
+            ]
           },
           {
             "el": "path",
-            "d": "M12 37C18 28 25 25 32 25C39 25 46 28 52 37C46 46 39 49 32 49C25 49 18 46 12 37Z",
-            "fill": "ink"
+            "d": "M10 39C16 30 24 27 32 27C40 27 48 30 54 39C48 48 40 51 32 51C24 51 16 48 10 39Z",
+            "fill": "ink",
+            "stroke": "field",
+            "strokeWidth": 1.6
           },
           {
             "el": "ellipse",
             "cx": 32,
-            "cy": 37,
-            "rx": 8,
+            "cy": 39,
+            "rx": 8.5,
             "ry": 9,
             "fill": "gold"
           },
           {
             "el": "path",
-            "d": "M32 29C30 33 30 41 32 45C34 41 34 33 32 29Z",
+            "d": "M32 30.5C29.8 34.5 29.8 43.5 32 47.5C34.2 43.5 34.2 34.5 32 30.5Z",
             "fill": "ink"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.744,
+          "x": 8.18,
+          "y": 8.17
+        },
+        "symbol": {
+          "scale": 1.268,
+          "x": -8.57,
+          "y": -6.03
+        }
       },
       "units": [
         {
@@ -6107,7 +6428,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r": 1,
             "fill": "gold"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.796,
+          "x": 6.53,
+          "y": 2.54
+        },
+        "symbol": {
+          "scale": 1.326,
+          "x": -10.42,
+          "y": -14.57
+        }
       },
       "units": [
         {
@@ -6498,7 +6829,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r": 1.1,
             "fill": "gold"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.788,
+          "x": 6.49,
+          "y": 6.27
+        },
+        "symbol": {
+          "scale": 1.254,
+          "x": -8.6,
+          "y": -6.56
+        }
       },
       "units": [
         {
@@ -6908,7 +7249,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "d": "M32 26.5L33.3 29.7L36.6 30L34.1 32.1L34.9 35.4L32 33.6L29.1 35.4L29.9 32.1L27.4 30L30.7 29.7Z",
             "fill": "accent"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.768,
+          "x": 7.42,
+          "y": 5.58
+        },
+        "symbol": {
+          "scale": 1.459,
+          "x": -14.69,
+          "y": -14.33
+        }
       },
       "units": [
         {
@@ -7341,107 +7692,123 @@ export const BUNDLED_ARMIES: ArmiesPack = {
         "shapes": [
           {
             "el": "g",
-            "transform": "translate(32 32) rotate(-45) translate(-32 -30)",
+            "transform": "translate(0 -3)",
             "children": [
               {
-                "el": "path",
-                "d": "M24 2H40V27C40 29 39 30 37 30H27C25 30 24 29 24 27Z",
-                "fill": "ink"
+                "el": "g",
+                "transform": "translate(32 32) rotate(-45) translate(-32 -30)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M24 2H40V27C40 29 39 30 37 30H27C25 30 24 29 24 27Z",
+                    "fill": "ink"
+                  },
+                  {
+                    "el": "circle",
+                    "cx": 35.5,
+                    "cy": 7,
+                    "r": 2,
+                    "fill": "field"
+                  },
+                  {
+                    "el": "path",
+                    "d": "M25 27H39",
+                    "stroke": "gold",
+                    "strokeWidth": 2
+                  },
+                  {
+                    "el": "rect",
+                    "x": 29,
+                    "y": 30,
+                    "width": 6,
+                    "height": 28,
+                    "rx": 2,
+                    "fill": "ink"
+                  },
+                  {
+                    "el": "path",
+                    "d": "M29 48H35M29 53H35",
+                    "stroke": "field",
+                    "strokeWidth": 1
+                  }
+                ]
               },
               {
-                "el": "circle",
-                "cx": 35.5,
-                "cy": 7,
-                "r": 2,
-                "fill": "field"
-              },
-              {
-                "el": "path",
-                "d": "M25 27H39",
-                "stroke": "gold",
-                "strokeWidth": 2
-              },
-              {
-                "el": "rect",
-                "x": 29,
-                "y": 30,
-                "width": 6,
-                "height": 28,
-                "rx": 2,
-                "fill": "ink"
-              },
-              {
-                "el": "path",
-                "d": "M29 48H35M29 53H35",
-                "stroke": "field",
-                "strokeWidth": 1
-              }
-            ]
-          },
-          {
-            "el": "g",
-            "transform": "translate(32 32) scale(0.68) translate(-34 -32)",
-            "children": [
-              {
-                "el": "path",
-                "d": "M26 40L15 51",
-                "stroke": "ink",
-                "strokeWidth": 7,
-                "strokeLinecap": "round"
-              },
-              {
-                "el": "path",
-                "d": "M26 40L15 51",
-                "stroke": "gold",
-                "strokeWidth": 3.6,
-                "strokeLinecap": "round"
-              },
-              {
-                "el": "circle",
-                "cx": 11.5,
-                "cy": 50,
-                "r": 3.6,
-                "fill": "gold",
-                "stroke": "ink",
-                "strokeWidth": 1.8
-              },
-              {
-                "el": "circle",
-                "cx": 16,
-                "cy": 54.5,
-                "r": 3.6,
-                "fill": "gold",
-                "stroke": "ink",
-                "strokeWidth": 1.8
-              },
-              {
-                "el": "path",
-                "d": "M22 43C19 34 22 22 31 15C39 9 50 9 54 14C58 19 56 30 49 38C42 45 30 49 22 43Z",
-                "fill": "accent",
-                "stroke": "ink",
-                "strokeWidth": 3,
-                "strokeLinejoin": "round"
-              },
-              {
-                "el": "path",
-                "d": "M24 37C26 41 30 42 33 41",
-                "fill": "none",
-                "stroke": "gold",
-                "strokeWidth": 3,
-                "strokeLinecap": "round"
-              },
-              {
-                "el": "path",
-                "d": "M36 20C42 17 48 17 50 20M33 27C40 24 46 25 48 28",
-                "fill": "none",
-                "stroke": "field",
-                "strokeWidth": 1.6,
-                "strokeLinecap": "round",
-                "opacity": 0.55
+                "el": "g",
+                "transform": "translate(32 32) scale(0.86) translate(-34 -32)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M26 40L15 51",
+                    "stroke": "ink",
+                    "strokeWidth": 7,
+                    "strokeLinecap": "round"
+                  },
+                  {
+                    "el": "path",
+                    "d": "M26 40L15 51",
+                    "stroke": "gold",
+                    "strokeWidth": 3.6,
+                    "strokeLinecap": "round"
+                  },
+                  {
+                    "el": "circle",
+                    "cx": 11.5,
+                    "cy": 50,
+                    "r": 3.6,
+                    "fill": "gold",
+                    "stroke": "ink",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "el": "circle",
+                    "cx": 16,
+                    "cy": 54.5,
+                    "r": 3.6,
+                    "fill": "gold",
+                    "stroke": "ink",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "el": "path",
+                    "d": "M22 43C19 34 22 22 31 15C39 9 50 9 54 14C58 19 56 30 49 38C42 45 30 49 22 43Z",
+                    "fill": "accent",
+                    "stroke": "ink",
+                    "strokeWidth": 3,
+                    "strokeLinejoin": "round"
+                  },
+                  {
+                    "el": "path",
+                    "d": "M24 37C26 41 30 42 33 41",
+                    "fill": "none",
+                    "stroke": "gold",
+                    "strokeWidth": 3,
+                    "strokeLinecap": "round"
+                  },
+                  {
+                    "el": "path",
+                    "d": "M36 20C42 17 48 17 50 20M33 27C40 24 46 25 48 28",
+                    "fill": "none",
+                    "stroke": "field",
+                    "strokeWidth": 1.6,
+                    "strokeLinecap": "round",
+                    "opacity": 0.55
+                  }
+                ]
               }
             ]
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.655,
+          "x": 12.42,
+          "y": 12.23
+        },
+        "symbol": {
+          "scale": 1.196,
+          "x": -3.73,
+          "y": -1.34
+        }
       },
       "units": [
         {
@@ -7828,7 +8195,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "rx": 1.5,
             "fill": "gold"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.864,
+          "x": 4.37,
+          "y": 0.31
+        },
+        "symbol": {
+          "scale": 1.622,
+          "x": -19.92,
+          "y": -22.35
+        }
       },
       "units": [
         {
@@ -8202,7 +8579,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r": 1.6,
             "fill": "gold"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.796,
+          "x": 6.53,
+          "y": 5.43
+        },
+        "symbol": {
+          "scale": 1.326,
+          "x": -10.42,
+          "y": -9.76
+        }
       },
       "withdrawal": {
         "exclude": [
@@ -8601,7 +8988,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "strokeWidth": 1.4,
             "opacity": 0.6
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.76,
+          "x": 7.59,
+          "y": 6.95
+        },
+        "symbol": {
+          "scale": 1.079,
+          "x": -2.67,
+          "y": -1.45
+        }
       },
       "units": [
         {
@@ -8990,7 +9387,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "strokeLinejoin": "round",
             "strokeLinecap": "round"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.861,
+          "x": 4.46,
+          "y": 3.71
+        },
+        "symbol": {
+          "scale": 1.526,
+          "x": -16.84,
+          "y": -15.51
+        }
       },
       "units": [
         {
@@ -9401,26 +9808,72 @@ export const BUNDLED_ARMIES: ArmiesPack = {
       "emblem": {
         "shapes": [
           {
-            "el": "path",
-            "d": "M27 27C22 22 20 16 21 10M22 16L17 13M23 21L17 21M37 27C42 22 44 16 43 10M42 16L47 13M41 21L47 21",
-            "fill": "none",
-            "stroke": "ink",
-            "strokeWidth": 2.8,
-            "strokeLinecap": "round"
-          },
-          {
-            "el": "path",
-            "d": "M32 26C36 28 38 30 36 32C40 32 41 35 38 37C41 38 41 42 37 42C39 45 36 48 32 52C28 48 25 45 27 42C23 42 23 38 26 37C23 35 24 32 28 32C26 30 28 28 32 26Z",
-            "fill": "accent"
-          },
-          {
-            "el": "path",
-            "d": "M32 30V54",
-            "stroke": "gold",
-            "strokeWidth": 1.8,
-            "strokeLinecap": "round"
+            "el": "g",
+            "transform": "translate(32 32) scale(1.16) translate(-32 -31.5)",
+            "children": [
+              {
+                "el": "path",
+                "d": "M35 27.5C40 25 44.5 20 45.5 14C46 11 45.5 8.5 44.5 6.5",
+                "fill": "none",
+                "stroke": "ink",
+                "strokeWidth": 3.2,
+                "strokeLinecap": "round"
+              },
+              {
+                "el": "path",
+                "d": "M37.5 26C40 26.5 42.5 26 44.5 24.5M41.5 22.5C40.5 20 40 17 40.5 14M44.5 17.5C46.5 16 48.5 14 49.5 11M45.5 11C47 9.5 48 8 48.5 5.5",
+                "fill": "none",
+                "stroke": "ink",
+                "strokeWidth": 2.3,
+                "strokeLinecap": "round"
+              },
+              {
+                "el": "g",
+                "transform": "translate(64 0) scale(-1 1)",
+                "children": [
+                  {
+                    "el": "path",
+                    "d": "M35 27.5C40 25 44.5 20 45.5 14C46 11 45.5 8.5 44.5 6.5",
+                    "fill": "none",
+                    "stroke": "ink",
+                    "strokeWidth": 3.2,
+                    "strokeLinecap": "round"
+                  },
+                  {
+                    "el": "path",
+                    "d": "M37.5 26C40 26.5 42.5 26 44.5 24.5M41.5 22.5C40.5 20 40 17 40.5 14M44.5 17.5C46.5 16 48.5 14 49.5 11M45.5 11C47 9.5 48 8 48.5 5.5",
+                    "fill": "none",
+                    "stroke": "ink",
+                    "strokeWidth": 2.3,
+                    "strokeLinecap": "round"
+                  }
+                ]
+              },
+              {
+                "el": "path",
+                "d": "M32 26C36 28 38 30 36 32C40 32 41 35 38 37C41 38 41 42 37 42C39 45 36 48 32 52C28 48 25 45 27 42C23 42 23 38 26 37C23 35 24 32 28 32C26 30 28 28 32 26Z",
+                "fill": "accent"
+              },
+              {
+                "el": "path",
+                "d": "M32 30V54",
+                "stroke": "gold",
+                "strokeWidth": 1.8,
+                "strokeLinecap": "round"
+              }
+            ]
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.711,
+          "x": 9.24,
+          "y": 9.56
+        },
+        "symbol": {
+          "scale": 0.991,
+          "x": 0.27,
+          "y": 2.38
+        }
       },
       "units": [
         {
@@ -9992,7 +10445,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "strokeLinecap": "round",
             "opacity": 0.5
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.736,
+          "x": 8.45,
+          "y": 6.03
+        },
+        "symbol": {
+          "scale": 1.228,
+          "x": -7.28,
+          "y": -8.81
+        }
       },
       "units": [
         {
@@ -10410,7 +10873,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
               }
             ]
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.736,
+          "x": 8.45,
+          "y": 8.52
+        },
+        "symbol": {
+          "scale": 1.228,
+          "x": -7.28,
+          "y": -4.67
+        }
       },
       "units": [
         {
@@ -10798,7 +11271,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "height": 3,
             "fill": "ink"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.778,
+          "x": 7.1,
+          "y": 6.82
+        },
+        "symbol": {
+          "scale": 1.389,
+          "x": -12.46,
+          "y": -10.2
+        }
       },
       "units": [
         {
@@ -11274,7 +11757,17 @@ export const BUNDLED_ARMIES: ArmiesPack = {
             "r": 2.6,
             "fill": "gold"
           }
-        ]
+        ],
+        "shield": {
+          "scale": 0.798,
+          "x": 6.48,
+          "y": 4.73
+        },
+        "symbol": {
+          "scale": 1.516,
+          "x": -16.52,
+          "y": -15.01
+        }
       },
       "withdrawal": {
         "extraLosses": 1,

@@ -16,7 +16,9 @@
       {"el": "circle", "cx": 35.5, "cy": 23, "r": 2, "fill": "gold"},
       {"el": "circle", "cx": 32, "cy": 35, "r": 2.4, "fill": "none", "stroke": "gold", "strokeWidth": 1.6},
       {"el": "path", "d": "M18 49H46", "stroke": "ink", "strokeWidth": 2.4, "strokeLinejoin": "round", "strokeLinecap": "round"}
-    ]
+    ],
+    "shield": {"scale": 0.861, "x": 4.46, "y": 3.71},
+    "symbol": {"scale": 1.526, "x": -16.84, "y": -15.51}
   },
   "units": [
     {

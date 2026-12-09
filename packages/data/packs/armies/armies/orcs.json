@@ -22,7 +22,9 @@
       {"el": "path", "d": "M22 47.5C21 44 21.5 40 23.5 36.5C25 40 26 43 26.5 46.5Z", "fill": "gold"},
       {"el": "path", "d": "M42 47.5C43 44 42.5 40 40.5 36.5C39 40 38 43 37.5 46.5Z", "fill": "gold"},
       {"el": "path", "d": "M25 15L28 21M39 14L37 19", "stroke": "field", "strokeWidth": 1.2, "strokeLinecap": "round", "opacity": 0.5}
-    ]
+    ],
+    "shield": {"scale": 0.645, "x": 11.36, "y": 8.81},
+    "symbol": {"scale": 1.079, "x": -2.53, "y": -4.28}
   },
   "units": [
     {

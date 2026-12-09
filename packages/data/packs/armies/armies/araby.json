@@ -18,7 +18,9 @@
       {"el": "circle", "cx": 22, "cy": 22, "r": 1.6, "fill": "gold"},
       {"el": "circle", "cx": 18, "cy": 15, "r": 1.1, "fill": "gold"},
       {"el": "circle", "cx": 25, "cy": 12, "r": 1.1, "fill": "gold"}
-    ]
+    ],
+    "shield": {"scale": 0.788, "x": 6.49, "y": 6.27},
+    "symbol": {"scale": 1.254, "x": -8.6, "y": -6.56}
   },
   "units": [
     {

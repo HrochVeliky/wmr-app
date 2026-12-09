@@ -15,7 +15,9 @@
       {"el": "path", "d": "M21 15H43L45 33H19Z", "fill": "accent"},
       {"el": "path", "d": "M26.5 15L26 33M37.5 15L38 33", "stroke": "field", "strokeWidth": 2},
       {"el": "g", "fill": "gold", "children": [{"el": "circle", "cx": 19, "cy": 43, "r": 2}, {"el": "circle", "cx": 26, "cy": 43.5, "r": 2}, {"el": "circle", "cx": 33, "cy": 43.5, "r": 2}, {"el": "circle", "cx": 40, "cy": 43.5, "r": 2}, {"el": "circle", "cx": 46, "cy": 43, "r": 2}]}
-    ]
+    ],
+    "shield": {"scale": 0.736, "x": 8.45, "y": 8.52},
+    "symbol": {"scale": 1.228, "x": -7.28, "y": -4.67}
   },
   "units": [
     {

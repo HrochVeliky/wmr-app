@@ -8,13 +8,12 @@
   },
   "emblem": {
     "shapes": [
-      {"el": "path", "d": "M32 9L37 20H27Z", "fill": "gold"},
-      {"el": "path", "d": "M28 20H36L38 42H26Z", "fill": "ink"},
-      {"el": "path", "d": "M30.5 26C30.5 24 33.5 24 33.5 26V30H30.5Z", "fill": "gold"},
-      {"el": "path", "d": "M24 22L28 25M40 22L36 25", "stroke": "ink", "strokeWidth": 2, "strokeLinecap": "round"},
+      {"el": "g", "transform": "translate(32 44) scale(1.32) translate(-32 -42.5)", "children": [{"el": "path", "d": "M32 9L37 20H27Z", "fill": "gold"}, {"el": "path", "d": "M28 20H36L38 42H26Z", "fill": "ink"}, {"el": "path", "d": "M30.5 26C30.5 24 33.5 24 33.5 26V30H30.5Z", "fill": "gold"}, {"el": "path", "d": "M24 22L28 25M40 22L36 25", "stroke": "ink", "strokeWidth": 2, "strokeLinecap": "round"}]},
       {"el": "path", "d": "M13 45C17 41 21 41 25 45C29 49 35 49 39 45C43 41 47 41 51 45", "fill": "none", "stroke": "accent", "strokeWidth": 3, "strokeLinecap": "round"},
       {"el": "path", "d": "M16 51C19 48.5 22 48.5 25 51C29 54 35 54 39 51C42 48.5 45 48.5 48 51", "fill": "none", "stroke": "accent", "strokeWidth": 2.4, "strokeLinecap": "round"}
-    ]
+    ],
+    "shield": {"scale": 0.662, "x": 10.82, "y": 12.54},
+    "symbol": {"scale": 1.064, "x": -2.06, "y": 3.13}
   },
   "units": [
     {
