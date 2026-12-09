@@ -16,7 +16,9 @@
       {"el": "circle", "cx": 32, "cy": 31, "r": 10.5, "fill": "gold", "stroke": "ink", "strokeWidth": 2.2},
       {"el": "circle", "cx": 32, "cy": 31, "r": 6.5, "fill": "none", "stroke": "ink", "strokeWidth": 1.2},
       {"el": "path", "d": "M32 26.5L33.3 29.7L36.6 30L34.1 32.1L34.9 35.4L32 33.6L29.1 35.4L29.9 32.1L27.4 30L30.7 29.7Z", "fill": "accent"}
-    ]
+    ],
+    "shield": {"scale": 0.768, "x": 7.42, "y": 5.58},
+    "symbol": {"scale": 1.459, "x": -14.69, "y": -14.33}
   },
   "units": [
     {

@@ -15,7 +15,9 @@
       {"el": "path", "d": "M21 39H43", "stroke": "gold", "strokeWidth": 1.8},
       {"el": "path", "d": "M34 19L29.5 26L34.5 30.5L30 38L33 44", "fill": "none", "stroke": "accent", "strokeWidth": 2.6, "strokeLinejoin": "round", "strokeLinecap": "round"},
       {"el": "circle", "cx": 32, "cy": 50, "r": 3.4, "fill": "gold"}
-    ]
+    ],
+    "shield": {"scale": 0.816, "x": 5.89, "y": 5.61},
+    "symbol": {"scale": 1.268, "x": -8.57, "y": -6.67}
   },
   "units": [
     {

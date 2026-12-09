@@ -13,7 +13,9 @@
       {"el": "path", "d": "M32 25L52 50H12Z", "fill": "ink"},
       {"el": "path", "d": "M32 25L40 50H52Z", "fill": "accent"},
       {"el": "path", "d": "M22 38H42M17 44H47", "stroke": "field", "strokeWidth": 1.2, "opacity": 0.6}
-    ]
+    ],
+    "shield": {"scale": 0.747, "x": 8.11, "y": 6.87},
+    "symbol": {"scale": 1.459, "x": -14.69, "y": -12.14}
   },
   "units": [
     {

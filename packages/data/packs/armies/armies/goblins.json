@@ -16,7 +16,9 @@
       {"el": "path", "d": "M26 32C26 40 24 46 22 50H42C40 46 38 40 38 32Z", "fill": "ink"},
       {"el": "circle", "cx": 29, "cy": 40, "r": 1.6, "fill": "gold"},
       {"el": "circle", "cx": 35, "cy": 40, "r": 1.6, "fill": "gold"}
-    ]
+    ],
+    "shield": {"scale": 0.796, "x": 6.53, "y": 5.43},
+    "symbol": {"scale": 1.326, "x": -10.42, "y": -9.76}
   },
   "withdrawal": { "exclude": ["unit-pump-wagon"], "rule": "r4" },
   "units": [

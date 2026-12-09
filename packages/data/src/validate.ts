@@ -183,6 +183,14 @@ export function emblemErrors(input: unknown): string[] {
   };
   walk(input.shapes, "army.emblem.shapes", 0);
   if (count > 200) e.push("army.emblem has too many shapes (max 200)");
+  for (const k of Object.keys(input)) if (!["shapes", "shield", "symbol"].includes(k)) e.push(`army.emblem.${k} is not allowed`);
+  for (const k of ["shield", "symbol"]) {
+    const v = input[k];
+    if (v === undefined) continue;
+    const ok = isObj(v) && Object.keys(v).every((x) => ["scale", "x", "y"].includes(x)) &&
+      isNum(v.scale) && v.scale >= 0.1 && v.scale <= 4 && isNum(v.x) && Math.abs(v.x) <= 200 && isNum(v.y) && Math.abs(v.y) <= 200;
+    if (!ok) e.push(`army.emblem.${k} must be {scale: 0.1–4, x, y}`);
+  }
   return e;
 }
 
